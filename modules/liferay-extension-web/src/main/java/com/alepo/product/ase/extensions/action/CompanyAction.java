@@ -49,6 +49,14 @@ import java.util.Optional;
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.Base64;
+
+import com.alepo.se.utils.constants.AdminConstants;
+
 
 /**
  * The CompanyAction class extends the GenericCRUDPortlet to provide CRUD (Create, Read,
@@ -77,6 +85,7 @@ public class CompanyAction extends GenericCRUDPortlet
             "countryId", "regionId", "phone", "timeZone");
 
 
+
     /**
      * Processes a specific action request for a given entity and constructs a response
      * with a URL for redirection. This method handles custom logic based on the type of
@@ -97,7 +106,21 @@ public class CompanyAction extends GenericCRUDPortlet
         String cmd = ParamUtil.getString(req, "CMD", "");
         try
         {
-            if (cmd.equalsIgnoreCase("addTenant"))
+            // Handle logo-specific operations
+            if (cmd.equalsIgnoreCase("uploadLogo"))
+            {
+                return uploadLogo(req);
+            }
+            else if (cmd.equalsIgnoreCase("removeLogo"))
+            {
+                return removeLogo(req);
+            }
+            else if (cmd.equalsIgnoreCase("checkLogo"))
+            {
+                return checkLogo(req);
+            }
+            // Handle tenant operations
+            else if (cmd.equalsIgnoreCase("addTenant"))
             {
                 return createCompany(req);
             }
@@ -115,6 +138,191 @@ public class CompanyAction extends GenericCRUDPortlet
         return null;
     }
 
+
+    /**
+     * Uploads a logo for the company. This method processes the base64-encoded logo data
+     * and saves it to the company-specific location.
+     *
+     * @param req The action request containing the logo data
+     * @return ActionResponseClass with the result of the operation
+     * @throws Exception If an error occurs during logo upload
+     */
+    private ActionResponseClass uploadLogo(ActionRequest req) throws Exception
+    {
+        try
+        {
+            long companyId = ParamUtil.getLong(req, "companyId", 0);
+            String logoData = ParamUtil.getString(req, "logoData", "");
+            String logoFileName = ParamUtil.getString(req, "logoFileName", "logo-light.png");
+            String logoFileType = ParamUtil.getString(req, "logoFileType", "image/png");
+            
+            logger.info("Processing logo upload action for company " + companyId + " - fileName: " + logoFileName);
+            
+            if (companyId == 0)
+            {
+                logger.error("Invalid company ID for logo upload");
+                throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                        "Invalid company ID");
+            }
+            
+            if (Validator.isNull(logoData))
+            {
+                logger.error("No logo data received for company: " + companyId);
+                throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                        "No logo data received");
+            }
+            
+            // Remove data URL prefix if present
+            if (logoData.contains(","))
+            {
+                logoData = logoData.substring(logoData.indexOf(",") + 1);
+            }
+            
+            // Decode base64 data
+            byte[] logoBytes = Base64.getDecoder().decode(logoData);
+            
+            // Create directory structure
+            String logoPath = AdminConstants.ASE_FOLDER + File.separator + companyId + 
+                             File.separator + "templates" + File.separator + "image";
+            File logoDir = new File(logoPath);
+            
+            if (!logoDir.exists())
+            {
+                boolean created = logoDir.mkdirs();
+                logger.info("Created logo directory for company " + companyId + ": " + created);
+            }
+            
+            // Save logo file
+            File logoFile = new File(logoDir, "logo-light.png");
+            try (FileOutputStream fos = new FileOutputStream(logoFile))
+            {
+                fos.write(logoBytes);
+                fos.flush();
+                logger.info("Successfully saved logo file at: " + logoFile.getAbsolutePath());
+            }
+            
+            Map<String, Object> responseData = new HashMap<>();
+            responseData.put("logoPath", "logo-light.png");
+            responseData.put("absolutePath", logoFile.getAbsolutePath());
+            
+            return new ActionResponseClass(0, "Logo uploaded successfully", responseData);
+        }
+        catch (Exception e)
+        {
+            logger.error("Error uploading logo", e);
+            throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                    "Failed to upload logo: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Removes the logo for the specified company.
+     *
+     * @param req The action request containing the company ID
+     * @return ActionResponseClass with the result of the operation
+     * @throws Exception If an error occurs during logo removal
+     */
+    private ActionResponseClass removeLogo(ActionRequest req) throws Exception
+    {
+        try
+        {
+            long companyId = ParamUtil.getLong(req, "companyId", 0);
+            
+            if (companyId == 0)
+            {
+                logger.error("Invalid company ID for logo removal");
+                throw new AlepoCustomException("removeLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                        "Invalid company ID");
+            }
+            
+            String logoPath = AdminConstants.ASE_FOLDER + File.separator + companyId + 
+                             File.separator + "templates" + File.separator + "image" + 
+                             File.separator + "logo-light.png";
+            File logoFile = new File(logoPath);
+            
+            if (logoFile.exists())
+            {
+                boolean deleted = logoFile.delete();
+                if (deleted)
+                {
+                    logger.info("Successfully removed logo for company " + companyId + " from: " + logoPath);
+                    return new ActionResponseClass(0, "Logo removed successfully", null);
+                }
+                else
+                {
+                    logger.error("Failed to delete logo file for company " + companyId + " at: " + logoPath);
+                    return new ActionResponseClass(1, "Failed to delete logo file", null);
+                }
+            }
+            else
+            {
+                logger.info("No logo to remove for company " + companyId);
+                return new ActionResponseClass(0, "No logo to remove", null);
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error removing logo", e);
+            throw new AlepoCustomException("removeLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                    "Failed to remove logo: " + e.getMessage());
+        }
+    }
+    
+    /**
+     * Checks if a logo exists for the specified company and returns its information.
+     *
+     * @param req The action request containing the company ID
+     * @return ActionResponseClass with the result of the operation
+     * @throws Exception If an error occurs during logo check
+     */
+    private ActionResponseClass checkLogo(ActionRequest req) throws Exception
+    {
+        try
+        {
+            long companyId = ParamUtil.getLong(req, "companyId", 0);
+            
+            if (companyId == 0)
+            {
+                logger.error("Invalid company ID for logo check");
+                throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                        "Invalid company ID");
+            }
+            
+            String logoPath = AdminConstants.ASE_FOLDER + File.separator + companyId + 
+                             File.separator + "templates" + File.separator + "image" + 
+                             File.separator + "logo-light.png";
+            File logoFile = new File(logoPath);
+            
+            Map<String, Object> responseData = new HashMap<>();
+            
+            if (logoFile.exists() && logoFile.isFile())
+            {
+                // Convert file to base64 for immediate display
+                byte[] fileContent = Files.readAllBytes(logoFile.toPath());
+                String base64Logo = Base64.getEncoder().encodeToString(fileContent);
+                String dataUrl = "data:image/png;base64," + base64Logo;
+                
+                responseData.put("hasLogo", true);
+                responseData.put("logoPath", "logo-light.png");
+                responseData.put("logoUrl", dataUrl);
+                
+                logger.info("Logo found for company " + companyId + " at: " + logoPath);
+                return new ActionResponseClass(0, "Logo found", responseData);
+            }
+            else
+            {
+                responseData.put("hasLogo", false);
+                logger.info("No logo found for company " + companyId);
+                return new ActionResponseClass(0, "No logo found", responseData);
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error checking logo", e);
+            throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                    "Failed to check logo: " + e.getMessage());
+        }
+    }
 
     /**
      * Creates a new company with the details provided in the request.

@@ -16,6 +16,10 @@
 <%@page import="com.liferay.portal.kernel.model.User"%>
 <%@page import="com.liferay.portal.kernel.service.UserLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.util.PropsUtil"%>
+<%@page import="com.alepo.se.administrator.model.SystemConfigurations"%>
+<%@page import="com.alepo.se.administrator.service.persistence.SystemConfigurationsPK"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+
 
 <style>
     /* Loading overlay styles */
@@ -175,6 +179,7 @@
     formatSettings.put("selectedLanguage", "en_US");
     formatSettings.put("selectedCurrency", "");
     formatSettings.put("selectedTimeZone", "");
+
     
     try {
         String queryStr = SqlQueriesUtil.getInstance().getQuery("TENANT_FORMAT_SETTINGS");
@@ -190,6 +195,8 @@
             formatSettings.put("currencyFormat", (String)dbFormatSettings.get(2));
             formatSettings.put("selectedCurrency", (String)dbFormatSettings.get(3));
         }
+        
+
     } catch (Exception ex) {
     	logger.info("Could not retrieve format settings: " + ex.getMessage());
     }
@@ -239,9 +246,49 @@
         }
     }
     
+    // Get color scheme from system configuration
+    String brandingColorScheme = "";
+    if (recId != 0) {
+        try {
+            long originalCompanyId = CompanyThreadLocal.getCompanyId();
+            try {
+                CompanyThreadLocal.setCompanyId(recId);
+                brandingColorScheme = SystemConfigurationsLocalServiceUtil.get("ColorScheme", "");
+                logger.info("Color scheme retrieved successfully: " + brandingColorScheme);
+            } finally {
+                CompanyThreadLocal.setCompanyId(originalCompanyId);
+            }
+        } catch (Exception e) {
+            logger.warn("Failed to retrieve color scheme for company ID " + recId + ": " + e.getMessage());
+            brandingColorScheme = "";
+        }
+    } else {
+        logger.info("No company ID provided (recId=0), skipping color scheme retrieval");
+    }
+
+    // Create separate action URLs for logo operations
+    PortletURL logoUploadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+            themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    logoUploadURL.setParameter("CMD", "uploadLogo");
+    logoUploadURL.setParameter("ENTITY", Company.class.getName());
+
+    PortletURL logoRemoveURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+            themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    logoRemoveURL.setParameter("CMD", "removeLogo");
+    logoRemoveURL.setParameter("ENTITY", Company.class.getName());
+
+    PortletURL logoCheckURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+            themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    logoCheckURL.setParameter("CMD", "checkLogo");
+    logoCheckURL.setParameter("ENTITY", Company.class.getName());
+
     request.setAttribute("currentCompany", currentCompany);
     request.setAttribute("actionURL", actionURL);
     request.setAttribute("ctxPath", ctxPath);
+    request.setAttribute("colorScheme", brandingColorScheme);
+    request.setAttribute("logoUploadURL", logoUploadURL);
+    request.setAttribute("logoRemoveURL", logoRemoveURL);
+    request.setAttribute("logoCheckURL", logoCheckURL);
     
     for (Map.Entry<String, String> entry : formatSettings.entrySet()) {
         request.setAttribute(entry.getKey(), entry.getValue());
@@ -583,6 +630,8 @@
                     </alepo-core:div>
                 </div>
             </div>
+            
+            <%@ include file="branding.jsp" %>
             
             <div class="actions alepo-card-footer mx-2">
                 <c:choose>
