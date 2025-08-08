@@ -66,7 +66,7 @@ import org.osgi.service.component.annotations.Component;
  * business logic associated with subscriber information processing.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
@@ -143,7 +143,12 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             String currencySymbol = constantsMap.get("CurrencySymbol");
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             Date expiryDate = subscriber.getExpiryDate();
-            Map<String, Object> subscriberObjectMap = subscriber.getModelAttributes();
+
+            // Use optimized UIHelper method for better performance
+            // This includes all computed/derived fields that getModelAttributes() misses
+            Map<String, Object> subscriberObjectMap = UIHelper.getObjectPropertiesAsMapOptimized(subscriber);
+
+            // Remove sensitive fields
             subscriberObjectMap.remove("password");
             subscriberObjectMap.remove("pin");
             subscriberObjectMap.remove("ccEncryptionMethod");
@@ -154,15 +159,20 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             subscriberObjectMap.remove("pushNotificationToken");
             for (Map.Entry<String, Object> entry : subscriberObjectMap.entrySet())
             {
-                response.getKeyparamMap().put(entry.getKey(), Optional.ofNullable(entry.getValue()).orElse(""));
+                Object value = entry.getValue();
+                response.getKeyparamMap().put(entry.getKey(), value != null ? value : "");
             }
             // For backward compatibility , setting in userIndex & userId
             response.setValue("userId", subscriber.getSubscriberId());
             response.setValue("userIndex", subscriber.getSubscriberIndex());
             SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
-            for (Map.Entry<String, Object> entry : subscriberDetail.getModelAttributes().entrySet())
+
+            // Use optimized UIHelper method for subscriberDetail as well
+            Map<String, Object> subscriberDetailMap = UIHelper.getObjectPropertiesAsMapOptimized(subscriberDetail);
+            for (Map.Entry<String, Object> entry : subscriberDetailMap.entrySet())
             {
-                response.getKeyparamMap().put(entry.getKey(), Optional.ofNullable(entry.getValue()).orElse(""));
+                Object value = entry.getValue();
+                response.getKeyparamMap().put(entry.getKey(), value != null ? value : "");
             }
             response.setValue("userCategory", subscriberDetail.getUserCategoryName());
             response.setValue("timeRemaining", subscriber.fetchDaysToExpire());
@@ -190,7 +200,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             {
                 response.setValue("userExpiryDate", AjaxHelper.formatDate(expiryDate).split(" ")[0]);
                 response.setValue("manualExpirationDate", "");
-                if (subscriber.fetchBillingPolicy().isIsBillInAdvance())
+                if (subscriber.fetchBillingPolicy() != null && subscriber.fetchBillingPolicy().isIsBillInAdvance())
                 {
                     Bills lastBill = BillsLocalServiceUtil.getLastBill(subscriber.getSubscriberIndex());
                     if (null != lastBill && null != lastBill.getDueDate())
@@ -255,12 +265,28 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
                 {
                     accountExpirationDate = AjaxHelper.formatDate(expiryDate);
                 }
-                response.setValue("advancePayment",
-                        currencySymbol + " " + PaymentAllocationLocalServiceUtil.getAdvancePayment(subscriber.getSubscriberIndex()));
+                try
+                {
+                    double advancePayment = PaymentAllocationLocalServiceUtil.getAdvancePayment(subscriber.getSubscriberIndex());
+                    response.setValue("advancePayment", currencySymbol + " " + advancePayment);
+                }
+                catch (Exception e)
+                {
+                    logger.debug("Failed to get advance payment: " + e.getMessage());
+                    response.setValue("advancePayment", currencySymbol + " 0.0");
+                }
             }
             response.setValue("accountExpirationDate", accountExpirationDate);
-            response.setValue("productName", subscriber.fetchPlan().getPlanName());
-            response.setValue("productDescription", subscriber.fetchPlan().getDescription());
+            if (subscriber.fetchPlan() != null)
+            {
+                response.setValue("productName", subscriber.fetchPlan().getPlanName());
+                response.setValue("productDescription", subscriber.fetchPlan().getDescription());
+            }
+            else
+            {
+                response.setValue("productName", "");
+                response.setValue("productDescription", "");
+            }
             if (subscriberDetail.getMbrUserIndex() > 0)
             {
                 Subscriber mbrParentUser = subscriber.fetchParentSubscriber();
@@ -401,7 +427,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
 
     /**
      * Checks if the given subscriber has an associated eSIM.
-     * 
+     *
      * @param subscriber The subscriber to check for eSIM association
      * @param response The response object to store the result
      */
@@ -411,17 +437,29 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
         try
         {
             response.setValue("hasEsim", StringPool.FALSE);
-            if (subscriber.hasEsim())
+            boolean hasEsim = false;
+            try
+            {
+                hasEsim = subscriber.hasEsim();
+            }
+            catch (Exception e)
+            {
+                logger.debug("Failed to check if subscriber has eSIM: " + e.getMessage());
+            }
+            if (hasEsim)
             {
                 response.setValue("hasEsim", StringPool.TRUE);
                 InventoryType iccidType = InventoryTypeLocalServiceUtil.getInventoryType("ICCID");
                 List<InventoryRepository> inventories = (List<InventoryRepository>) response.getKeyparamMap().get("userInventories");
-                for (InventoryRepository inventory : inventories)
+                if (inventories != null)
                 {
-                    if (inventory.getInventoryTypeIndex() == iccidType.getInventoryTypeIndex())
+                    for (InventoryRepository inventory : inventories)
                     {
-                        response.setValue("esimProfileStatus", InventoryState.getInventoryStateName(inventory.getEsimStatus()));
-                        break;
+                        if (inventory.getInventoryTypeIndex() == iccidType.getInventoryTypeIndex())
+                        {
+                            response.setValue("esimProfileStatus", InventoryState.getInventoryStateName(inventory.getEsimStatus()));
+                            break;
+                        }
                     }
                 }
             }
@@ -444,17 +482,22 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
     {
         try
         {
+            response.setValue("hasPortRequest", StringPool.FALSE);
             String subscriberId = subscriber.getSubscriberId();
-            PortRequests portRequest = PortRequestsLocalServiceUtil.getPortRequestsBySubscriberId(subscriberId);
-            if (portRequest != null)
+            if (subscriberId != null)
             {
-                response.setValue("portStatus", String.valueOf(portRequest.getPortStatus()));
-                response.setValue("hasPortRequest", StringPool.TRUE);
+                PortRequests portRequest = PortRequestsLocalServiceUtil.getPortRequestsBySubscriberId(subscriberId);
+                if (portRequest != null)
+                {
+                    response.setValue("portStatus", String.valueOf(portRequest.getPortStatus()));
+                    response.setValue("hasPortRequest", StringPool.TRUE);
+                }
             }
         }
-        catch (SystemException e)
+        catch (Exception e)
         {
-            logger.error("Error checking Port In Identifier association for subscriber: " + subscriber.getSubscriberId());
+            logger.debug("Error checking Port In Identifier association for subscriber: " +
+                    (subscriber != null ? subscriber.getSubscriberId() : "null") + ", error: " + e.getMessage());
             response.setValue("hasPortRequest", StringPool.FALSE);
         }
     }
