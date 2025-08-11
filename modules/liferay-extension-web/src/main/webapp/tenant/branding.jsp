@@ -21,10 +21,10 @@
                     </alepo-core:span>
                 </div>
                 <div class="row">
-                    <div class="col-12">
+                    <div class="col-12 pr-8">
                         <!-- Upload Container -->
-                        <div id="logoUploadContainer" style="display: none;">
-                            <div class="border border-2 border-dashed border-secondary rounded p-3 text-center">
+                        <div id="logoUploadContainer" style="display: none;" class="card">
+                            <div class="text-center">
                                 <div class="mb-2">
                                     <i class="fa fa-cloud-upload fa-2x text-muted"></i>
                                 </div>
