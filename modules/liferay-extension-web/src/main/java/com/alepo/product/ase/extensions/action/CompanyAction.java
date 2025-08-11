@@ -1,12 +1,11 @@
 package com.alepo.product.ase.extensions.action;
 
+import com.alepo.product.ase.extensions.util.LogoUploadUtil;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.model.SubSystems;
 import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.administrator.service.SubSystemsLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 import com.alepo.se.administrator.utils.ActionResponseClass;
@@ -33,6 +32,7 @@ import com.liferay.portal.kernel.service.OrganizationLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.transaction.Isolation;
 import com.liferay.portal.kernel.transaction.Transactional;
+import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -44,10 +44,11 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
+
+import org.apache.commons.lang.StringUtils;
 
 
 /**
@@ -97,7 +98,20 @@ public class CompanyAction extends GenericCRUDPortlet
         String cmd = ParamUtil.getString(req, "CMD", "");
         try
         {
-            if (cmd.equalsIgnoreCase("addTenant"))
+            // Handle logo-specific operations
+            if (cmd.equalsIgnoreCase("uploadLogo"))
+            {
+                return uploadLogo(req);
+            }
+            else if (cmd.equalsIgnoreCase("removeLogo"))
+            {
+                return removeLogo(req);
+            }
+            else if (cmd.equalsIgnoreCase("checkLogo"))
+            {
+                return checkLogo(req);
+            }
+            else if (cmd.equalsIgnoreCase("addTenant"))
             {
                 return createCompany(req);
             }
@@ -113,6 +127,122 @@ public class CompanyAction extends GenericCRUDPortlet
                     LanguageUtil.get(PortalUtil.getUser(req).getLocale(), "company-operation-failed"));
         }
         return null;
+    }
+
+
+    /**
+     * Uploads a logo file for the specified company to both the file system and Document
+     * and Media library using the LogoUploadUtil.
+     *
+     * @param req The action request containing the logo data and company information
+     * @return ActionResponseClass with the result of the operation
+     * @throws Exception If an error occurs during logo upload
+     */
+    private ActionResponseClass uploadLogo(ActionRequest req) throws Exception
+    {
+        try
+        {
+            // Convert to UploadPortletRequest for proper file handling
+            UploadPortletRequest uploadPortletRequest = PortalUtil.getUploadPortletRequest(req);
+            long companyId = ParamUtil.getLong(uploadPortletRequest, "companyId", 0);
+            String logoData = ParamUtil.getString(uploadPortletRequest, "logoData", "");
+            String logoFileName = ParamUtil.getString(uploadPortletRequest, "logoFileName", "logo-light.png");
+            String logoFileType = ParamUtil.getString(uploadPortletRequest, "logoFileType", "image/png");
+            logger.info("Processing logo upload action for company " + companyId + " - fileName: " + logoFileName);
+            // Use LogoUploadUtil to handle the upload
+            Map<String, Object> uploadResult = LogoUploadUtil.uploadLogo(uploadPortletRequest, companyId, logoData, logoFileName, logoFileType);
+            if ((Boolean) uploadResult.get("success"))
+            {
+                Map<String, Object> responseData = new HashMap<>();
+                responseData.put("logoPath", uploadResult.get("logoPath"));
+                responseData.put("absolutePath", uploadResult.get("absolutePath"));
+                return new ActionResponseClass(0, "Logo uploaded successfully to both file system and Document and Media", responseData);
+            }
+            else
+            {
+                throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                        (String) uploadResult.get("errorMessage"));
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error uploading logo", e);
+            throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                    "Failed to upload logo: " + e.getMessage());
+        }
+    }
+
+
+    /**
+     * Removes the logo for the specified company using LogoUploadUtil.
+     *
+     * @param req The action request containing the company ID and logo filename
+     * @return ActionResponseClass with the result of the operation
+     * @throws Exception If an error occurs during logo removal
+     */
+    private ActionResponseClass removeLogo(ActionRequest req) throws Exception
+    {
+        try
+        {
+            long companyId = ParamUtil.getLong(req, "companyId", 0);
+            String logoFileName = ParamUtil.getString(req, "logoFileName", "logo-light.png");
+            logger.info("Processing logo removal for company " + companyId + " - fileName: " + logoFileName);
+            // Use LogoUploadUtil to handle the removal
+            Map<String, Object> removeResult = LogoUploadUtil.removeLogo(companyId, logoFileName);
+            if ((Boolean) removeResult.get("success"))
+            {
+                return new ActionResponseClass(0, (String) removeResult.get("message"), null);
+            }
+            else
+            {
+                return new ActionResponseClass(1, (String) removeResult.get("errorMessage"), null);
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error removing logo", e);
+            throw new AlepoCustomException("removeLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                    "Failed to remove logo: " + e.getMessage());
+        }
+    }
+
+
+    /**
+     * Checks if a logo exists for the specified company using LogoUploadUtil.
+     *
+     * @param req The action request containing the company ID and logo filename
+     * @return ActionResponseClass with the result of the operation
+     * @throws Exception If an error occurs during logo check
+     */
+    private ActionResponseClass checkLogo(ActionRequest req) throws Exception
+    {
+        try
+        {
+            long companyId = ParamUtil.getLong(req, "companyId", 0);
+            String logoFileName = ParamUtil.getString(req, "logoFileName", "logo-light.png");
+            logger.info("Processing logo check for company " + companyId + " - fileName: " + logoFileName);
+            // Use LogoUploadUtil to handle the check
+            Map<String, Object> checkResult = LogoUploadUtil.checkLogo(companyId, logoFileName);
+            if ((Boolean) checkResult.get("success"))
+            {
+                Map<String, Object> responseData = new HashMap<>();
+                responseData.put("hasLogo", checkResult.get("hasLogo"));
+                responseData.put("logoPath", checkResult.get("logoPath"));
+                responseData.put("logoUrl", checkResult.get("logoUrl"));
+                return new ActionResponseClass(0, (String) checkResult.get("message"), responseData);
+            }
+            else
+            {
+                throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                        (String) checkResult.get("errorMessage"));
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error checking logo", e);
+            throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                    "Failed to check logo: " + e.getMessage());
+        }
     }
 
 
@@ -185,6 +315,7 @@ public class CompanyAction extends GenericCRUDPortlet
             Company company = CompanyLocalServiceUtil.getCompany(companyId);
             updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
             updateSystemConfigurationSettings(companyId, dateFormat, timeFormat, currencyFormat, currency);
+            updateColorScheme(companyId, ParamUtil.getString(req, "colorScheme"));
             updateCustomFields(company, req);
             updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "UTC"));
             return new ActionResponseClass(0, "Tenant Updated Successfully", company);
@@ -193,6 +324,47 @@ public class CompanyAction extends GenericCRUDPortlet
         {
             logger.error("Failed to update company: " + ex.getMessage(), ex);
             throw new AlepoCustomException("updateTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPDATE_TENANT, webId);
+        }
+    }
+
+
+    private void updateColorScheme(long companyId, String updatedColorScheme)
+    {
+        long originalCompanyId = CompanyThreadLocal.getCompanyId();
+        CompanyThreadLocal.setCompanyId(companyId);
+        try
+        {
+            String colorScheme = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.get("colorScheme"), "");
+            if (StringUtils.isBlank(colorScheme) && StringUtils.isBlank(updatedColorScheme))
+            {
+                return;
+            }
+            SystemConfigurationsPK configPK = new SystemConfigurationsPK();
+            configPK.setConfigGroup(MISC_GROUP);
+            configPK.setConfigKey("colorScheme");
+            configPK.setSubSystemIndex(ADMIN_SUBSYSTEM_IDx);
+            if (StringUtils.isBlank(colorScheme) && !StringUtils.isBlank(updatedColorScheme))
+            {
+                SystemConfigurations systemConfig = SystemConfigurationsLocalServiceUtil.getSystemConfigurations(configPK);
+                systemConfig.setConfigValue(updatedColorScheme);
+                SystemConfigurationsLocalServiceUtil.addSystemConfigurations(systemConfig);
+            }
+            else if (!StringUtils.isBlank(colorScheme) && StringUtils.isBlank(updatedColorScheme))
+            {
+                SystemConfigurationsLocalServiceUtil.deleteSystemConfigurations(configPK);
+            }
+            else
+            {
+                updateSystemConfiguration(MISC_GROUP, "colorScheme", updatedColorScheme);
+            }
+        }
+        catch (PortalException e)
+        {
+            logger.error("Error occurred while setting the colorScheme : " + e.getMessage());
+        }
+        finally
+        {
+            CompanyThreadLocal.setCompanyId(originalCompanyId);
         }
     }
 
