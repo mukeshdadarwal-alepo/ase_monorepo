@@ -154,13 +154,6 @@ public class CompanyAction extends GenericCRUDPortlet
                 Map<String, Object> responseData = new HashMap<>();
                 responseData.put("logoPath", uploadResult.get("logoPath"));
                 responseData.put("absolutePath", uploadResult.get("absolutePath"));
-                responseData.put("fileEntryId", uploadResult.get("fileEntryId"));
-                responseData.put("documentLibraryUrl", uploadResult.get("documentLibraryUrl"));
-                responseData.put("dmlSuccess", uploadResult.get("dmlSuccess"));
-                if (uploadResult.containsKey("dmlWarning"))
-                {
-                    responseData.put("dmlWarning", uploadResult.get("dmlWarning"));
-                }
                 return new ActionResponseClass(0, "Logo uploaded successfully to both file system and Document and Media", responseData);
             }
             else
@@ -181,7 +174,7 @@ public class CompanyAction extends GenericCRUDPortlet
     /**
      * Removes the logo for the specified company using LogoUploadUtil.
      *
-     * @param req The action request containing the company ID
+     * @param req The action request containing the company ID and logo filename
      * @return ActionResponseClass with the result of the operation
      * @throws Exception If an error occurs during logo removal
      */
@@ -190,8 +183,10 @@ public class CompanyAction extends GenericCRUDPortlet
         try
         {
             long companyId = ParamUtil.getLong(req, "companyId", 0);
+            String logoFileName = ParamUtil.getString(req, "logoFileName", "logo-light.png");
+            logger.info("Processing logo removal for company " + companyId + " - fileName: " + logoFileName);
             // Use LogoUploadUtil to handle the removal
-            Map<String, Object> removeResult = LogoUploadUtil.removeLogo(companyId);
+            Map<String, Object> removeResult = LogoUploadUtil.removeLogo(companyId, logoFileName);
             if ((Boolean) removeResult.get("success"))
             {
                 return new ActionResponseClass(0, (String) removeResult.get("message"), null);
@@ -213,7 +208,7 @@ public class CompanyAction extends GenericCRUDPortlet
     /**
      * Checks if a logo exists for the specified company using LogoUploadUtil.
      *
-     * @param req The action request containing the company ID
+     * @param req The action request containing the company ID and logo filename
      * @return ActionResponseClass with the result of the operation
      * @throws Exception If an error occurs during logo check
      */
@@ -222,8 +217,10 @@ public class CompanyAction extends GenericCRUDPortlet
         try
         {
             long companyId = ParamUtil.getLong(req, "companyId", 0);
+            String logoFileName = ParamUtil.getString(req, "logoFileName", "logo-light.png");
+            logger.info("Processing logo check for company " + companyId + " - fileName: " + logoFileName);
             // Use LogoUploadUtil to handle the check
-            Map<String, Object> checkResult = LogoUploadUtil.checkLogo(companyId);
+            Map<String, Object> checkResult = LogoUploadUtil.checkLogo(companyId, logoFileName);
             if ((Boolean) checkResult.get("success"))
             {
                 Map<String, Object> responseData = new HashMap<>();
