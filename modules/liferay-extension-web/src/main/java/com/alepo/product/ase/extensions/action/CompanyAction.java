@@ -75,6 +75,7 @@ public class CompanyAction extends GenericCRUDPortlet
     private static final List<String> CUSTOM_FIELDS = Arrays.asList("primaryEmail", "contactName", "addressLine1", "addressLine2", "city", "zipCode",
             "countryId", "regionId", "phone", "timeZone");
 
+
     /**
      * Processes a specific action request for a given entity and constructs a response
      * with a URL for redirection. This method handles custom logic based on the type of
@@ -108,7 +109,6 @@ public class CompanyAction extends GenericCRUDPortlet
             {
                 return checkLogo(req);
             }
-            // Handle tenant operations
             else if (cmd.equalsIgnoreCase("addTenant"))
             {
                 return createCompany(req);
