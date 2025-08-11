@@ -130,7 +130,7 @@
         
         <!-- Color Scheme Section -->
         <div class="row px-4 taglib-search-iterator">
-            <alepo-core:div dependson="colorScheme" class="col-md-12 pb-2">
+            <alepo-core:div dependson="colorScheme" class="col-md-6 pb-2">
                 <div class="row">
                     <alepo-core:span class="colorScheme">
                         <label class="field-label"><alepo-core:message key="COLOR_SCHEME"/></label>
@@ -140,7 +140,7 @@
                     <div class="col-12">
                         <div class="input-group">
                             <textarea name="colorScheme" id="colorScheme" rows="4" class="form-control" 
-                                placeholder="Enter your color scheme values here...&#10;&#10;Examples:&#10;Primary: #007bff&#10;Secondary: #6c757d&#10;Success: #28a745&#10;Danger: #dc3545&#10;Warning: #ffc107&#10;Info: #17a2b8" 
+                                placeholder="Enter your color scheme values here..." 
                                 style="resize: vertical; min-height: 100px;"><%=request.getAttribute("colorScheme") != null ? request.getAttribute("colorScheme") : ""%></textarea>
                             <div class="input-group-append">
                                 <button type="button" class="btn btn-outline-secondary" id="txtUploadBtn" title="Upload .txt file">
@@ -221,9 +221,8 @@
         setupDragAndDrop('lightLogoUploadContainer', 'light');
         setupDragAndDrop('darkLogoUploadContainer', 'dark');
         
-        // Show upload interface for both themes on page load (no automatic logo checking)
-        showUploadInterface('light');
-        showUploadInterface('dark');
+        // Check for existing logos on page load
+        checkExistingLogos();
     });
     
     function setupDragAndDrop(containerId, theme) {
@@ -376,7 +375,7 @@
                 $('#' + theme + 'LogoUploadContainer').hide().css('display', 'none');
             }).on('error', function(e) {
                 console.error('Failed to load ' + theme + ' theme logo image:', e);
-                //showMessage('error', 'Failed to load logo preview - invalid image data', theme);
+                // Silently fall back to upload interface instead of showing error message
                 showUploadInterface(theme);
             });
             
@@ -520,11 +519,48 @@
         }, 5000);
     }
     
-    // Check for existing logos
-    // Removed automatic logo checking on page load to prevent "Failed to load logo preview" errors
-    // Users can manually upload logos as needed
+    function checkExistingLogos() {
+        checkExistingLogo('light');
+        checkExistingLogo('dark');
+    }
     
-    // Removed checkExistingLogo function - no longer needed since we don't auto-check for existing logos
+    function checkExistingLogo(theme) {
+        if (!logoCheckURL) {
+            showUploadInterface(theme);
+            return;
+        }
+        
+        console.log('Checking for existing ' + theme + ' theme logo...');
+        
+        var namespace = '<portlet:namespace/>';
+        var formData = {};
+        formData[namespace + 'CMD'] = 'checkLogo';
+        formData[namespace + 'companyId'] = '${recordId}';
+        formData[namespace + 'logoFileName'] = 'logo-' + theme + '.png';
+        
+        $.ajax({
+            url: logoCheckURL,
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function(response) {
+                console.log(theme + ' theme check logo response:', response);
+                
+                if (response && response.entity && response.entity.hasLogo && response.entity.logoUrl && 
+                    response.entity.logoUrl.trim() !== '' && response.entity.logoUrl !== 'undefined' && response.entity.logoUrl !== 'null') {
+                    console.log('Existing ' + theme + ' theme logo found, showing preview');
+                    showPreview(response.entity.logoUrl, null, theme);
+                } else {
+                    console.log('No existing ' + theme + ' theme logo found, showing upload interface');
+                    showUploadInterface(theme);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.log('Could not check for existing ' + theme + ' theme logo, showing upload interface:', error);
+                showUploadInterface(theme);
+            }
+        });
+    }
     
     function showUploadInterface(theme) {
         console.log('Showing ' + theme + ' theme upload interface');
@@ -533,8 +569,5 @@
         $('#' + theme + 'LogoUploadContainer').show().css('display', 'block').removeClass('d-none');
         $('#' + theme + 'LogoFileInput').val('');
     }
-    
-    // Check for existing logos on load
-    checkExistingLogos();
 })();
 </script>

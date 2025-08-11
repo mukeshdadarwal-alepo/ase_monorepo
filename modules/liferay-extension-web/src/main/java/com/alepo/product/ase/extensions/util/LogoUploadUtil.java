@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
 /**
  * Utility class for handling logo upload operations including file system storage and
  * Document and Media library integration.
- *
+ * 
  * @author mukesh.dadarwal
  */
 public final class LogoUploadUtil
@@ -56,7 +56,6 @@ public final class LogoUploadUtil
     private static final String HAS_LOGO_KEY = "hasLogo";
     private static final String LOGO_URL_KEY = "logoUrl";
 
-
     /**
      * Private constructor to prevent instantiation of utility class.
      */
@@ -69,7 +68,7 @@ public final class LogoUploadUtil
     /**
      * Uploads a logo for the specified company to both file system and Document and Media
      * library.
-     *
+     * 
      * @param uploadPortletRequest The upload request containing logo data
      * @param companyId The company ID for which to upload the logo
      * @param logoData Base64 encoded logo data
@@ -129,7 +128,7 @@ public final class LogoUploadUtil
     /**
      * Removes the logo for the specified company from both file system and Document and
      * Media library.
-     *
+     * 
      * @param companyId The company ID
      * @param logoFileName The filename of the logo to remove
      * @return Map with success status and message

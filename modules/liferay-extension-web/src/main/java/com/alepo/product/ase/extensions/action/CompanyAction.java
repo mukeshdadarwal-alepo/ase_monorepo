@@ -48,6 +48,8 @@ import java.util.Map;
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
+import org.apache.commons.lang.StringUtils;
+
 
 /**
  * The CompanyAction class extends the GenericCRUDPortlet to provide CRUD (Create, Read,
@@ -313,6 +315,7 @@ public class CompanyAction extends GenericCRUDPortlet
             Company company = CompanyLocalServiceUtil.getCompany(companyId);
             updateCompanyProperties(company, virtualHost, mx, maxUsers, active);
             updateSystemConfigurationSettings(companyId, dateFormat, timeFormat, currencyFormat, currency);
+            updateColorScheme(companyId, ParamUtil.getString(req, "colorScheme"));
             updateCustomFields(company, req);
             updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "UTC"));
             return new ActionResponseClass(0, "Tenant Updated Successfully", company);
@@ -321,6 +324,47 @@ public class CompanyAction extends GenericCRUDPortlet
         {
             logger.error("Failed to update company: " + ex.getMessage(), ex);
             throw new AlepoCustomException("updateTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPDATE_TENANT, webId);
+        }
+    }
+
+
+    private void updateColorScheme(long companyId, String updatedColorScheme)
+    {
+        long originalCompanyId = CompanyThreadLocal.getCompanyId();
+        CompanyThreadLocal.setCompanyId(companyId);
+        try
+        {
+            String colorScheme = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.get("colorScheme"), "");
+            if (StringUtils.isBlank(colorScheme) && StringUtils.isBlank(updatedColorScheme))
+            {
+                return;
+            }
+            SystemConfigurationsPK configPK = new SystemConfigurationsPK();
+            configPK.setConfigGroup(MISC_GROUP);
+            configPK.setConfigKey("colorScheme");
+            configPK.setSubSystemIndex(ADMIN_SUBSYSTEM_IDx);
+            if (StringUtils.isBlank(colorScheme) && !StringUtils.isBlank(updatedColorScheme))
+            {
+                SystemConfigurations systemConfig = SystemConfigurationsLocalServiceUtil.getSystemConfigurations(configPK);
+                systemConfig.setConfigValue(updatedColorScheme);
+                SystemConfigurationsLocalServiceUtil.addSystemConfigurations(systemConfig);
+            }
+            else if (!StringUtils.isBlank(colorScheme) && StringUtils.isBlank(updatedColorScheme))
+            {
+                SystemConfigurationsLocalServiceUtil.deleteSystemConfigurations(configPK);
+            }
+            else
+            {
+                updateSystemConfiguration(MISC_GROUP, "colorScheme", updatedColorScheme);
+            }
+        }
+        catch (PortalException e)
+        {
+            logger.error("Error occurred while setting the colorScheme : " + e.getMessage());
+        }
+        finally
+        {
+            CompanyThreadLocal.setCompanyId(originalCompanyId);
         }
     }
 
