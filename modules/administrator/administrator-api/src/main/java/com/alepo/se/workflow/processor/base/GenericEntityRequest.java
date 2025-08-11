@@ -36,7 +36,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 /**
  * The class GenericEntityRequest extends a request processor abstract class to process,
  * add, update and delete the generic entity data.
- * 
+ *
  */
 @Component(service = RequestProcessorAbstract.class)
 public abstract class GenericEntityRequest extends RequestProcessorAbstract
@@ -60,7 +60,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Instantiates a new generic entity request.
-     * 
+     *
      * @throws Exception the exception
      */
     public GenericEntityRequest() throws Exception
@@ -107,7 +107,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Creates the process.
-     * 
+     *
      * @param ctx the ctx
      * @param entity the entity
      * @return the delegate response
@@ -122,7 +122,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Updates the process.
-     * 
+     *
      * @param ctx the ctx
      * @param entityClass_ the entity class_
      * @return the delegate response
@@ -154,7 +154,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Processes the unique check.
-     * 
+     *
      * @param ctx the ctx
      * @param entity the entity
      * @throws Exception the exception
@@ -187,7 +187,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Adds the entity data.
-     * 
+     *
      * @param ctx the ctx
      * @param entity the entity
      * @param generatePrimaryKey the generate primary key
@@ -301,7 +301,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Sets old or new values for provided entity.
-     * 
+     *
      * @param ctx the ctx
      * @param entity the entity
      * @return the delegate response
@@ -363,6 +363,10 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
         catch (AlepoCustomException customException)
         {
             logger_.trace(customException);
+            if (customException.getErrorKey() != null && customException.getErrorKey().equals(AdminErrorCodes.KEY_OBJECT_NOT_FOUND))
+            {
+                throw customException;
+            }
             throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_DATABASE_ERROR, customException, customException.getMessage());
         }
         catch (InvocationTargetException invoTargetExcep)
@@ -393,7 +397,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Updates the data.
-     * 
+     *
      * @param ctx the ctx
      * @param entity the entity
      * @return the delegate response
@@ -459,6 +463,10 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
         catch (AlepoCustomException customException)
         {
             logger_.trace(customException);
+            if (customException.getErrorKey() != null && customException.getErrorKey().equals(AdminErrorCodes.KEY_OBJECT_NOT_FOUND))
+            {
+                throw customException;
+            }
             throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_DATABASE_ERROR, customException, customException.getMessage());
         }
         catch (InvocationTargetException invoTargetExcep)
@@ -497,7 +505,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Deletes the data.
-     * 
+     *
      * @param ctx the ctx
      * @param entity the entity
      * @return the delegate response
@@ -571,7 +579,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Returns the actual impl object.
-     * 
+     *
      * @param ctx the ctx
      * @param entity the entity
      * @param entityImplObj the entity impl obj
@@ -582,11 +590,12 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
     {
         Method getMethod = null;
         Object actualImplObj = null;
+        Object objParameter = null;
         try
         {
             Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
             Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
-            Object objParameter = methods.get("primaryKey").invoke(entityImplObj);
+            objParameter = methods.get("primaryKey").invoke(entityImplObj);
             if (objParameter != null && !(objParameter instanceof Number && ((Number) objParameter).longValue() == 0))
             {
                 logger_.debug("Primary key found in context : " + objParameter);
@@ -631,30 +640,41 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
                     getMethod = entityUtilClass.getMethod(finderMethods.get(keyName).getName(), methods.get(keyName).getReturnType());
                 }
             }
-            try
-            {
-                actualImplObj = getMethod.invoke(null, objParameter);
-                logger_.debug("Option retrieved by method invocation " + actualImplObj);
-            }
-            catch (InvocationTargetException e)
-            {
-                actualImplObj = null;
-                logger_.trace("No record found or method defination not found or unable to process." + e.getMessage());
-                throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_OBJECT_NOT_FOUND, e, e.getMessage());
-            }
+        }
+        catch (AlepoCustomException alepoException)
+        {
+            throw alepoException;
         }
         catch (Exception e)
         {
             logger_.trace("Unable to process." + e);
             throw new AlepoCustomException(AdminErrorCodes.KEY_UNKNOWN_ERROR);
         }
+
+        try
+        {
+            actualImplObj = getMethod.invoke(null, objParameter);
+            logger_.debug("Option retrieved by method invocation " + actualImplObj);
+        }
+        catch (InvocationTargetException e)
+        {
+            actualImplObj = null;
+            logger_.trace("No record found or method defination not found or unable to process." + e.getMessage());
+            throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_OBJECT_NOT_FOUND, e, e.getMessage());
+        }
+        catch (Exception e)
+        {
+            logger_.trace("Error invoking method: " + e);
+            throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_UNKNOWN_ERROR, e);
+        }
+
         return actualImplObj;
     }
 
 
     /**
      * Returns the entity class.
-     * 
+     *
      * @return the entity class
      */
     protected Class<?> getEntityClass()
@@ -665,7 +685,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Checks whether it generates the primary key.
-     * 
+     *
      * @return true, if is generate primary key
      */
     protected boolean isGeneratePrimaryKey()
@@ -676,7 +696,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Returns the finder key.
-     * 
+     *
      * @return the finder keys
      */
     protected String getFinderKeys()
@@ -687,7 +707,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Sets the finder key.
-     * 
+     *
      * @param finderKeys the new finder keys
      */
     private void setFinderKeys(String finderKeys)
@@ -698,7 +718,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Returns the operation command.
-     * 
+     *
      * @return the operation command
      */
     protected String getOperationCommand()
@@ -709,7 +729,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Checks the dependent entity.
-     * 
+     *
      * @param pkey the pkey
      * @return the delegate response
      */
@@ -723,7 +743,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
 
     /**
      * Returns the unique check column.
-     * 
+     *
      * @param ctx the ctx
      * @return the unique check columns
      */
