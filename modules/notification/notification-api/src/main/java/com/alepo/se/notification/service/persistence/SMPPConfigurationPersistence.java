@@ -211,63 +211,56 @@ public interface SMPPConfigurationPersistence extends BasePersistence<SMPPConfig
 
 
     /**
-     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or throws
-     * a <code>NoSuchSMPPConfigurationException</code> if it could not be found.
+     * Returns the smpp configuration where recId = &#63; or throws a
+     * <code>NoSuchSMPPConfigurationException</code> if it could not be found.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the matching smpp configuration
      * @throws NoSuchSMPPConfigurationException if a matching smpp configuration could not
      *             be found
      */
-    public SMPPConfiguration findByRecIdAndCompanyId(int recId, long companyId) throws NoSuchSMPPConfigurationException;
+    public SMPPConfiguration findByRecId(int recId) throws NoSuchSMPPConfigurationException;
 
 
     /**
-     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the smpp configuration where recId = &#63; or returns <code>null</code> if
+     * it could not be found. Uses the finder cache.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the matching smpp configuration, or <code>null</code> if a matching smpp
      *         configuration could not be found
      */
-    public SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId);
+    public SMPPConfiguration fetchByRecId(int recId);
 
 
     /**
-     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the smpp configuration where recId = &#63; or returns <code>null</code> if
+     * it could not be found, optionally using the finder cache.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching smpp configuration, or <code>null</code> if a matching smpp
      *         configuration could not be found
      */
-    public SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId, boolean useFinderCache);
+    public SMPPConfiguration fetchByRecId(int recId, boolean useFinderCache);
 
 
     /**
-     * Removes the smpp configuration where recId = &#63; and companyId = &#63; from the
-     * database.
+     * Removes the smpp configuration where recId = &#63; from the database.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the smpp configuration that was removed
      */
-    public SMPPConfiguration removeByRecIdAndCompanyId(int recId, long companyId) throws NoSuchSMPPConfigurationException;
+    public SMPPConfiguration removeByRecId(int recId) throws NoSuchSMPPConfigurationException;
 
 
     /**
-     * Returns the number of smpp configurations where recId = &#63; and companyId =
-     * &#63;.
+     * Returns the number of smpp configurations where recId = &#63;.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the number of matching smpp configurations
      */
-    public int countByRecIdAndCompanyId(int recId, long companyId);
+    public int countByRecId(int recId);
 
 
     /**
