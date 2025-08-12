@@ -141,9 +141,16 @@
 </style>
 
 <%
-	Log logger=LogFactoryUtil.getLog(ActionLog.class);
+	Log logger=LogFactoryUtil.getLog("TenantForm");
     actionURL.setParameter("ENTITY", Company.class.getName());
-    long recId = ParamUtil.getLong(request, "recId", 0);
+    boolean formTenantConfiguration = request.getAttribute("formTenantConfiguration") != null ? (Boolean) request.getAttribute("formTenantConfiguration") : false;
+    long recId=0;
+    if (formTenantConfiguration) {
+         recId = CompanyThreadLocal.getCompanyId();
+    }else{
+         recId = ParamUtil.getLong(request, "recId", 0);
+    }
+    logger.info("recId: " + recId);
     request.setAttribute("recordId", recId);
     
     PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
@@ -646,7 +653,13 @@
                         <alepo-core:submit id="update-button" languageKey='UPDATE' dependson="update" iconClass="fa-solid fa-floppy-disk btn-icon"/>
                     </c:otherwise>
                 </c:choose>
-                <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
+                <%
+                    if (!formTenantConfiguration) {
+                %>
+                    <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="navigateToListPage()" iconClass="fa-solid fa-xmark btn-outline-icon"/>
+                <%
+                    }
+                %>
             </div>
         </form>
     </div>

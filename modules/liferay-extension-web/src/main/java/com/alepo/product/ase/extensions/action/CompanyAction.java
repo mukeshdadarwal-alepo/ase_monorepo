@@ -98,7 +98,6 @@ public class CompanyAction extends GenericCRUDPortlet
         String cmd = ParamUtil.getString(req, "CMD", "");
         try
         {
-            // Handle logo-specific operations
             if (cmd.equalsIgnoreCase("uploadLogo"))
             {
                 return uploadLogo(req);
@@ -345,13 +344,14 @@ public class CompanyAction extends GenericCRUDPortlet
             configPK.setSubSystemIndex(ADMIN_SUBSYSTEM_IDx);
             if (StringUtils.isBlank(colorScheme) && !StringUtils.isBlank(updatedColorScheme))
             {
-                SystemConfigurations systemConfig = SystemConfigurationsLocalServiceUtil.getSystemConfigurations(configPK);
+                SystemConfigurations systemConfig = SystemConfigurationsLocalServiceUtil.createSystemConfigurations(configPK);
                 systemConfig.setConfigValue(updatedColorScheme);
                 SystemConfigurationsLocalServiceUtil.addSystemConfigurations(systemConfig);
             }
             else if (!StringUtils.isBlank(colorScheme) && StringUtils.isBlank(updatedColorScheme))
             {
                 SystemConfigurationsLocalServiceUtil.deleteSystemConfigurations(configPK);
+                SystemConfigurationsLocalServiceUtil.clearCache();
             }
             else
             {
@@ -642,10 +642,6 @@ public class CompanyAction extends GenericCRUDPortlet
             {
                 systemConfig.setConfigValue(value);
                 SystemConfigurationsLocalServiceUtil.updateSystemConfigurations(systemConfig);
-                if (logger.isDebugEnabled())
-                {
-                    logger.debug("Updated system configuration: group=" + group + ", key=" + key + ", value=" + value);
-                }
             }
         }
         catch (Exception e)
