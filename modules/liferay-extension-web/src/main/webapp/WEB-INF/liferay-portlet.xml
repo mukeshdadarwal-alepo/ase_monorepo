@@ -65,6 +65,14 @@
 		<css-class-wrapper>tenant aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
+		<portlet-name>tenantconfiguration</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>tenantconfiguration aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
 		<portlet-name>permissions</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>

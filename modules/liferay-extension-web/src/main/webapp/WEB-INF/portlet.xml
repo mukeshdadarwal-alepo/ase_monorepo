@@ -309,6 +309,45 @@
 		</security-role-ref>
 	</portlet>
 	<portlet>
+		<portlet-name>tenantconfiguration</portlet-name>
+		<display-name>Tenant Configuration</display-name>
+		<portlet-class>com.alepo.product.ase.extensions.action.CompanyAction</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/tenantconfiguration/tenantconfiguration.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Tenant Configuration</title>
+			<short-title>Tenant Configuration</short-title>
+			<keywords>Tenant Configuration</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
 		<portlet-name>permissions</portlet-name>
 		<display-name>permissions</display-name>
 		<portlet-class>com.alepo.se.extension.web.portlet.FieldPermissionPortlet</portlet-class>
