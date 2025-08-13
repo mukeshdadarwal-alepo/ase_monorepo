@@ -12,7 +12,6 @@ import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
-import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.text.SimpleDateFormat;
@@ -20,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.regex.Matcher;
 
 import javax.servlet.http.HttpServletRequest;
@@ -284,17 +282,24 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
                     }
                     else
                     {
-                        ja.put(valueToDisplay(entityAttr, String.valueOf(values[resultArrayIndex])));
+                        String value = String.valueOf(values[resultArrayIndex]);
+                        if (entityAttr.startsWith("[d]table."))
+                        {
+                            String date = AjaxHelper.getTenantDateTime(value, AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT);
+                            ja.put(date);
+                        }
+                        else
+                        {
+                            ja.put(valueToDisplay(entityAttr, value));
+                        }
                     }
                     resultArrayIndex++;
                 }
                 else
                 {
-                    if (entityAttr.equalsIgnoreCase("currentTime"))
+                    if (entityAttr.equalsIgnoreCase("currentTime") || entityAttr.equalsIgnoreCase("currentDate"))
                     {
-                        Date dt = new Date();
-                        String currentDate = DateUtil.getDate(dt, "dd MMM yyyy HH:mm:ss", Locale.getDefault());
-                        ja.put(currentDate);
+                        ja.put(AjaxHelper.getCurrentDateTimeAsString());
                     }
                     else
                     {

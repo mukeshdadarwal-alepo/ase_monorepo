@@ -4,8 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.administrator.security.SecurityHelper;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.administrator.utils.CommonUtils;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -418,11 +417,11 @@ public final class LicenseValidator implements Runnable
     private String getUsersCountQuery()
     {
         logger.trace("Compatibility Mode (Use for user count) : " + downwardCompatibilityMode);
-        String usersQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.LICENSEVALIDATIONUSERCOUNT.GET_USER_COUNT");
+        String usersQuery = "select userCount from LICENSEVALIDATIONUSERCOUNT where companyId=${CompanyId} and licensevalidationindex = 1";
         if (downwardCompatibilityMode == 1)
         {
             logger.trace("Count only active user because Compatibility Mode is 1.");
-            usersQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.LICENSEVALIDATIONUSERCOUNT.GET_ACTIVE_USER_COUNT");
+            usersQuery = "select activeUserCount from LICENSEVALIDATIONUSERCOUNT where companyId=${CompanyId} and licensevalidationindex = 1";
         }
         logger.trace("User count query : " + usersQuery);
         return usersQuery;
@@ -751,7 +750,7 @@ public final class LicenseValidator implements Runnable
                 {
                     String islicenseValid = licenseobj.get("LicenseValid").toString();
                     Date expirationDate = getExpirationDate();
-                    if (!islicenseValid.equalsIgnoreCase("Yes") || expirationDate.before(new Date()))
+                    if (!islicenseValid.equalsIgnoreCase("Yes") || expirationDate.before(AjaxHelper.getCurrentDateTime()))
                     {
                         throw new LicenseValidationException("License Invalid - The license is not valid");
                     }
@@ -802,7 +801,7 @@ public final class LicenseValidator implements Runnable
         catch (LicenseValidationException e)
         {
             Date newExpirationDate = calaculateDate();
-            if (newExpirationDate.after(new Date()))
+            if (newExpirationDate.after(AjaxHelper.getCurrentDateTime()))
             {
                 return;
             }
@@ -1066,22 +1065,12 @@ public final class LicenseValidator implements Runnable
     {
         if (isExternalLicenseServer)
         {
-            Date expirationDate = null;
-            String str = licenseobj.get("expirationDate").toString();
-            if (str != null)
+            Date expirationDate = AjaxHelper.getTenantDateTimeAsDate(licenseobj.get("expirationDate").toString(), "yyyy-MM-dd");
+            if (expirationDate != null)
             {
-                SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
-                try
-                {
-                    expirationDate = format.parse(str);
-                    expirationDate.setHours(23);
-                    expirationDate.setMinutes(59);
-                    expirationDate.setSeconds(59);
-                }
-                catch (Exception e)
-                {
-                    logger.error("Error occurred: " + e.getMessage());
-                }
+                expirationDate.setHours(23);
+                expirationDate.setMinutes(59);
+                expirationDate.setSeconds(59);
             }
             return expirationDate;
         }

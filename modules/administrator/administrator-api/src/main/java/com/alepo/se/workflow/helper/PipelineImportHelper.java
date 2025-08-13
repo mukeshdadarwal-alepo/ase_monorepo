@@ -9,10 +9,10 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.service.PipelineWorkflowUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
@@ -23,11 +23,9 @@ import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
-import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
@@ -287,8 +285,8 @@ public class PipelineImportHelper
     private void moveFile(File srcFile, String importedpipeline)
     {
         DateFormat dateFormat = new SimpleDateFormat("yyyyMMdd");
-        FileUtil.move(srcFile,
-                new File(importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__" + dateFormat.format(new Date()) + ".txt"));
+        FileUtil.move(srcFile, new File(importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__"
+                + AjaxHelper.getCurrentDateTimeAsString("yyyyMMdd") + ".txt"));
         _log.fatal(srcFile.getName() + " file imported successfully!");
     }
 

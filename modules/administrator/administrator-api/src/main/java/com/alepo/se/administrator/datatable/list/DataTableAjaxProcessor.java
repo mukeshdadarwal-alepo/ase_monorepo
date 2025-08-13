@@ -12,7 +12,6 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
@@ -20,11 +19,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
-import java.util.StringJoiner;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -392,7 +389,19 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
                     }
                     else
                     {
-                        jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, String.valueOf(values[resultArrayIndex])));
+                        String value = String.valueOf(values[resultArrayIndex]);
+                        if (entityAttr.startsWith("[d]table."))
+                        {
+                            logger.info("entityAttr name" + entityAttr);
+                            logger.info("db received value " + value + " for " + dataColumnName.get(i));
+                            String strDate = AjaxHelper.getTenantDateTime(value, AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT);
+                            logger.info("AjaxHelper.getTenantDateTime value " + strDate + " for " + dataColumnName.get(i));
+                            jsonObject.put(dataColumnName.get(i), strDate);
+                        }
+                        else
+                        {
+                            jsonObject.put(dataColumnName.get(i), valueToDisplay(entityAttr, String.valueOf(values[resultArrayIndex])));
+                        }
                     }
                     resultArrayIndex++;
                 }
@@ -400,9 +409,7 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
                 {
                     if (entityAttr.equalsIgnoreCase("currentTime"))
                     {
-                        Date dt = new Date();
-                        String currentDate = DateUtil.getDate(dt, "dd MMM yyyy HH:mm:ss", Locale.getDefault());
-                        jsonObject.put(dataColumnName.get(i), currentDate);
+                        jsonObject.put(dataColumnName.get(i), AjaxHelper.getCurrentDateTime());
                     }
                     else
                     {
