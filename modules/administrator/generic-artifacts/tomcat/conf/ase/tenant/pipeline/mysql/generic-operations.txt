@@ -36,7 +36,7 @@ Operation@|@clearQueries
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.NotificationObj","command":"delete"}
 
 [updateSMPPConfiguration][This operation is used to update the SMPP configurations]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.SMPPConfiguration","command":"update","finderKeys":"recId,companyId"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.SMPPConfiguration","command":"update","finderKeys":"recId"}
 
 [addOperationEvent][This processor deletes the sub category attached to a category in trouble ticket.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.OperationsEvent","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"commandName"}
