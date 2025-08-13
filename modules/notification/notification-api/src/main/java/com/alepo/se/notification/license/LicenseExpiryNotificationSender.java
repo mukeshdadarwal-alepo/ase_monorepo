@@ -8,6 +8,7 @@ import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.DateUtil;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.workflow.license.LicenseValidator;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
@@ -265,7 +266,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
      */
     private String getEmailToString()
     {
-        String query = "select emailAddress from user_ Join users_roles on users_roles.userid = user_.userid and users_roles.companyId = user_.companyId join role_ on role_.roleid = users_roles.roleid and role_.companyId = users_roles.companyId where user_.companyId=${companyId} and role_.name=\"Co-Admin\" and role_.subtype=\"System Admin\"";
+        String query = SqlQueriesUtil.getInstance().getQuery("NOTIFICATION.USER_ROLES.SELECT_COADMIN_EMAILS");
         String emailString = StringPool.BLANK;
         try
         {
