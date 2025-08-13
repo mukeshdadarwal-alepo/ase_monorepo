@@ -1,5 +1,3 @@
-<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
-<%@page import="com.liferay.portal.kernel.util.PropsUtil"%>
 <%@ include file="../init.jsp" %>
 
 <script src="${pageContext.request.contextPath}/js/taxtypes.js?"></script>
@@ -22,37 +20,24 @@
     Map<String, String> regionMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     request.setAttribute("stateName", regionMap);
 
-    // Check if it's legacy or multitenant mode
-    boolean legacyEnabled = GetterUtil.getBoolean(PropsUtil.get("legacy.application"), true);
-    List<Region> regions = new ArrayList<Region>();
+    // The RegionServiceWrapper automatically handles company-specific filtering
+    // In legacy mode, it returns all regions globally
+    // In multi-tenant mode, it returns only regions for the current company's countries
+    List<Region> regions = RegionServiceUtil.getRegions();
 
-    if (legacyEnabled) {
-        // Legacy mode: Get all regions globally (not just US)
-        regions = RegionServiceUtil.getRegions();
-    } else {
-        // Multitenant mode: Get current company ID to avoid cross-tenant data
+    // The wrapper already handles deduplication, but we can add additional filtering if needed
+    // For tax types, we might want to show only US regions or all available regions
+    // Uncomment the following if you want to limit to US regions only:
+    /*
+    boolean usOnly = true; // Set based on business requirement
+    if (usOnly && !GetterUtil.getBoolean(PropsUtil.get("legacy.application"), true)) {
         long currentCompanyId = CompanyThreadLocal.getCompanyId();
-
-        // Get US country for the current company
-        Country country = CountryLocalServiceUtil.getCountryByA2(currentCompanyId, "US");
-
-        // Get regions for the US country - this will be properly filtered by company
-        if (country != null) {
-            // Use the regions that belong to this specific country instance
-            regions = RegionServiceUtil.getRegions(country.getCountryId());
+        Country usCountry = CountryLocalServiceUtil.getCountryByA2(currentCompanyId, "US");
+        if (usCountry != null) {
+            regions = RegionServiceUtil.getRegions(usCountry.getCountryId());
         }
     }
-
-    // Deduplicate regions by name to handle any duplicate entries
-    Map<String, Region> uniqueRegions = new TreeMap<String, Region>(String.CASE_INSENSITIVE_ORDER);
-    for (Region r : regions) {
-        if (!uniqueRegions.containsKey(r.getName())) {
-            uniqueRegions.put(r.getName(), r);
-        }
-    }
-
-    // Convert back to list
-    regions = new ArrayList<Region>(uniqueRegions.values());
+    */
 
     request.setAttribute("regions", regions);
     Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
