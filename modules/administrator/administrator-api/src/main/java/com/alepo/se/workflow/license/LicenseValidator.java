@@ -417,11 +417,11 @@ public final class LicenseValidator implements Runnable
     private String getUsersCountQuery()
     {
         logger.trace("Compatibility Mode (Use for user count) : " + downwardCompatibilityMode);
-        String usersQuery = "select userCount from LICENSEVALIDATIONUSERCOUNT where companyId=${CompanyId} and licensevalidationindex = 1";
+        String usersQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.LICENSEVALIDATIONUSERCOUNT.GET_USER_COUNT");
         if (downwardCompatibilityMode == 1)
         {
             logger.trace("Count only active user because Compatibility Mode is 1.");
-            usersQuery = "select activeUserCount from LICENSEVALIDATIONUSERCOUNT where companyId=${CompanyId} and licensevalidationindex = 1";
+            usersQuery = SqlQueriesUtil.getInstance().getQuery("ADMIN.LICENSEVALIDATIONUSERCOUNT.GET_ACTIVE_USER_COUNT");
         }
         logger.trace("User count query : " + usersQuery);
         return usersQuery;
