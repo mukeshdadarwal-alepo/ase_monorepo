@@ -50,7 +50,7 @@
                                             <img id="lightLogoPreview" src="" alt="Light Logo" class="border rounded" style="height: 50px; width: auto; max-width: 120px; object-fit: contain;" />
                                         </div>
                                         <div class="flex-grow-1">
-                                            <div id="lightLogoFileName" class="text-dark font-weight-bold"/>
+                                            <div id="lightLogoFileName" />
                                             <div id="lightLogoFileInfo" class="text-muted small">PNG Image</div>
                                         </div>
                                         <div class="d-flex flex-column">
@@ -108,7 +108,7 @@
                                             <img id="darkLogoPreview" src="" alt="Dark Logo" class="border rounded" style="height: 50px; width: auto; max-width: 120px; object-fit: contain;" />
                                         </div>
                                         <div class="flex-grow-1">
-                                            <div id="darkLogoFileName" class="text-dark font-weight-bold"/>
+                                            <div id="darkLogoFileName" />
                                             <div id="darkLogoFileInfo" class="text-muted small">PNG Image</div>
                                         </div>
                                         <div class="d-flex flex-column">

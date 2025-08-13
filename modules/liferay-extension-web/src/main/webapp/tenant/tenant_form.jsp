@@ -322,10 +322,11 @@
     <div id="tenantForm">    
         <form id="alepo-tenant-fm" name="fm" action="${actionURL}" method="POST">
             <!-- Tenant Information Section -->
-            <h4 class="alepo-card-header generic-text-color">
+             
+            <h4 class="alepo-card-header generic-text-color <c:if test="${formTenantConfiguration}">d-none</c:if>">
                 <alepo-core:message key="TENANT_INFORMATION"/>
             </h4>
-            <div class="alepo-card-body border-bottom card-border-color">
+            <div class="alepo-card-body border-bottom card-border-color <c:if test="${formTenantConfiguration}">d-none</c:if>">
                 <div class="row px-4 taglib-search-iterator">
 
                    <c:if test="${recordId != 0}">
