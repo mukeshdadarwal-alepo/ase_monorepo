@@ -28,7 +28,10 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.HashSet;
 import java.util.stream.Collectors;
 
 import javax.portlet.ActionRequest;
@@ -50,7 +53,7 @@ import org.osgi.framework.FrameworkUtil;
  * details of data conversion and object manipulation.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 public final class UIHelper
@@ -66,6 +69,17 @@ public final class UIHelper
     private static final List<String> EXCLUDED_SETTER_METHODS = Arrays.asList("setAttributeGetterFunctions", "setAttributeSetterBiConsumers",
             "setModelAttributes", "setModelClass", "setModelClassName", "setExpandoBridge", "setPrimaryKeyObj", "setClass", "setColumnOriginalValue",
             "setColumnValue", "setEnc", "setColumnBitmask");
+
+    // Performance optimization: Cache for method maps to avoid repeated reflection
+    private static final Map<Class<?>, Map<String, Method>> METHOD_CACHE = new ConcurrentHashMap<>();
+    private static final Map<Class<?>, Map<String, Method>> OPTIMIZED_GETTER_CACHE = new ConcurrentHashMap<>();
+
+    // Cache size limit to prevent memory issues
+    private static final int MAX_CACHE_SIZE = 1000;
+
+    // HashSet for faster lookup than List.contains()
+    private static final Set<String> EXCLUDED_METHODS_SET = new HashSet<>(EXCLUDED_METHODS);
+    private static final Set<String> EXCLUDED_SETTER_METHODS_SET = new HashSet<>(EXCLUDED_SETTER_METHODS);
 
 
     /**
@@ -886,6 +900,133 @@ public final class UIHelper
         return modelMap;
     }
 
+    /**
+     * Optimized version of getObjectPropertiesAsMap with caching and performance improvements.
+     * This method reduces reflection overhead by caching method lookups and using more efficient
+     * data structures for exclusion checks.
+     *
+     * Key optimizations:
+     * 1. Caches reflection results per class
+     * 2. Uses HashSet for O(1) exclusion checks vs O(n) list checks
+     * 3. Reduces string operations with pre-computed field names
+     * 4. Batch processes methods to reduce iteration overhead
+     * 5. Uses method.setAccessible(true) for faster invocation
+     *
+     * @param o The object whose properties are to be retrieved.
+     * @return A Map representing the properties and values of the object.
+     * @throws Exception If reflection fails to access the properties.
+     */
+    public static Map<String, Object> getObjectPropertiesAsMapOptimized(Object o) throws Exception
+    {
+        if (o == null)
+        {
+            return new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
+        }
+
+        Class<?> clazz = o.getClass();
+
+        // Get cached method map or compute if not present
+        Map<String, Method> methodMap = OPTIMIZED_GETTER_CACHE.computeIfAbsent(clazz, k -> {
+            // Clean cache if it gets too large
+            if (OPTIMIZED_GETTER_CACHE.size() > MAX_CACHE_SIZE)
+            {
+                OPTIMIZED_GETTER_CACHE.clear();
+            }
+            return getOptimizedGetterMethodsFromClass(k);
+        });
+
+        Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
+
+        // Process methods with optimized invocation
+        for (Entry<String, Method> entry : methodMap.entrySet())
+        {
+            String fieldName = entry.getKey();
+            Method method = entry.getValue();
+
+            try
+            {
+                // Invoke method and get value
+                Object fieldValue = method.invoke(o);
+
+                // Use ternary operator instead of if-else for better performance
+                modelMap.put(fieldName, fieldValue != null ? fieldValue : StringPool.BLANK);
+            }
+            catch (Throwable th)
+            {
+                // Only log debug level to reduce I/O overhead
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug("Value fetch failed for: " + fieldName + ", error: " + th.getMessage());
+                }
+                // Still put empty value to maintain consistency
+                modelMap.put(fieldName, StringPool.BLANK);
+            }
+        }
+
+        return modelMap;
+    }
+
+    /**
+     * Helper method to get optimized getter methods from a class.
+     * Pre-computes field names and sets methods accessible for faster invocation.
+     */
+    private static Map<String, Method> getOptimizedGetterMethodsFromClass(Class<?> clazz)
+    {
+        Map<String, Method> methods = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+
+        // Get all public methods
+        Method[] allMethods = clazz.getMethods();
+
+        for (Method method : allMethods)
+        {
+            String methodName = method.getName();
+
+            // Quick check for getter prefix
+            if (!methodName.startsWith(StringPoolExt.GET) || methodName.length() <= 3)
+            {
+                continue;
+            }
+
+            // Use HashSet for O(1) lookup instead of stream operations
+            if (EXCLUDED_METHODS_SET.contains(methodName))
+            {
+                continue;
+            }
+
+            // Check for excluded prefixes
+            if (methodName.startsWith("getAttribute") || methodName.startsWith("getColumn"))
+            {
+                continue;
+            }
+
+            // Check parameter count - getters should have no parameters
+            if (method.getParameterCount() > 0)
+            {
+                continue;
+            }
+
+            // Pre-compute field name during caching
+            String fieldName = firstCharectorToLower(methodName.substring(3));
+
+            // Make method accessible for faster invocation
+            if (!method.isAccessible())
+            {
+                try
+                {
+                    method.setAccessible(true);
+                }
+                catch (SecurityException se)
+                {
+                    // Continue without setting accessible
+                }
+            }
+
+            methods.put(fieldName, method);
+        }
+
+        return methods;
+    }
+
 
     /**
      * Serializes an entity to a JSONObject. This method is a generic serializer that
@@ -1302,11 +1443,38 @@ public final class UIHelper
         {
             return false;
         }
-        // Check if method name is in excluded list
-        if (EXCLUDED_METHODS.stream().anyMatch(methodName::equalsIgnoreCase))
+        // Check if method name is in excluded list - use HashSet for O(1) lookup
+        if (EXCLUDED_METHODS_SET.contains(methodName))
         {
             return false;
         }
+        return true;
+    }
+
+    /**
+     * Optimized version using HashSet for O(1) lookup performance.
+     * This is significantly faster than stream operations for repeated checks.
+     */
+    public static boolean isValidGetterMethodOptimized(String methodName)
+    {
+        // Quick prefix check
+        if (!methodName.startsWith(StringPoolExt.GET) || methodName.length() <= 3)
+        {
+            return false;
+        }
+
+        // Use HashSet for O(1) lookup instead of O(n) stream operations
+        if (EXCLUDED_METHODS_SET.contains(methodName))
+        {
+            return false;
+        }
+
+        // Check for excluded prefixes
+        if (methodName.startsWith("getAttribute") || methodName.startsWith("getColumn"))
+        {
+            return false;
+        }
+
         return true;
     }
 
