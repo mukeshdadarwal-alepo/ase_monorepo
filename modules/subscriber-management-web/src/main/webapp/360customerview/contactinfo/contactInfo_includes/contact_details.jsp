@@ -22,7 +22,7 @@
 <script type="text/javascript">
       jQuery(
             function () {
-            	// Success callback for contact details update
+            	// Define success callback for contact details update
             	window.onContactDetailsUpdateSuccess = function(data) {
             		// Close the updateUsers popup if it's open
             		if (window.updateUsersPopup && window.updateUsersPopup.closeUpdateUsersPopup) {
@@ -42,34 +42,34 @@
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row"><label for="email"><alepo-core:message key="EMAIL" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="email" maxchars="128" id="email" name="email" value="${subscriberDetailOj.email}"> 
+                        <alepo-core:input type="text" class="email" maxchars="128" id="email" name="email" value="${subscriberDetailOj.email}">
                         </alepo-core:input>
-                    </alepo-core:div>   
+                    </alepo-core:div>
                     <alepo-core:div class="row"><label for="mobile"><alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="mobileUS" maxchars="20" id="mobile" name="mobile" value="${subscriberDetailOj.mobile}">
-                        </alepo-core:input>   
+                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="mobile" name="mobile" value="${subscriberDetailOj.mobile}">
+                        </alepo-core:input>
                     </alepo-core:div>
                     <alepo-core:div class="row"><label for="phoneHome"><alepo-core:message key="HOME_PSTN" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="mobileUS" maxchars="20" id="phoneHome" name="phoneHome" value="${subscriberDetailOj.phoneHome}">
+                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="phoneHome" name="phoneHome" value="${subscriberDetailOj.phoneHome}">
                         </alepo-core:input>
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row"><label for="phoneWork"><alepo-core:message key="OFFICE_PSTN" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="mobileUS" maxchars="20" id="phoneWork" name="phoneWork" value="${subscriberDetailOj.phoneWork}">
-                        </alepo-core:input>   
+                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="phoneWork" name="phoneWork" value="${subscriberDetailOj.phoneWork}">
+                        </alepo-core:input>
                     </alepo-core:div>
                     <alepo-core:div class="row"><label for="faxHome"><alepo-core:message  key="HOME_FAX" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="mobileUS" maxchars="20" id="faxHome" name="faxHome" value="${subscriberDetailOj.faxHome}">
-                        </alepo-core:input>                                
+                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="faxHome" name="faxHome" value="${subscriberDetailOj.faxHome}">
+                        </alepo-core:input>
                     </alepo-core:div>
                     <alepo-core:div class="row"><label for="phoneFax"><alepo-core:message key="OFFICE_FAX" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="mobileUS" maxchars="20" id="phoneFax" name="phoneFax" value="${subscriberDetailOj.phoneFax}">
+                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="phoneFax" name="phoneFax" value="${subscriberDetailOj.phoneFax}">
                         </alepo-core:input>                                  
                     </alepo-core:div>
                 </alepo-core:div>

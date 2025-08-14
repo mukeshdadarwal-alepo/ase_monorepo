@@ -1,5 +1,9 @@
 <jsp:directive.include file="../../init.jsp"/>
-<%	
+
+<!-- Include Phone Formatter CSS and JavaScript -->
+<link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/phone-formatter.css">
+<script src="<%=request.getContextPath()%>/js/phone-formatter.js"></script>
+<%
 	String recId = (String) request.getParameter("recId");
 	Subscriber	subscriberOj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
 	SubscriberDetail	subscriberDetailOj = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(recId));

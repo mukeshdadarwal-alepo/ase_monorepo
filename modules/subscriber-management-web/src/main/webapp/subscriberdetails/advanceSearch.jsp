@@ -4,6 +4,10 @@
 <%@page import="com.liferay.portal.kernel.service.CountryLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
+
+<!-- Include Phone Formatter CSS and JavaScript -->
+<link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/phone-formatter.css">
+<script src="<%=request.getContextPath()%>/js/phone-formatter.js"></script>
 <%
 	// Set the company context for the entire page
 	long currentCompanyId = themeDisplay.getCompanyId();
@@ -56,7 +60,7 @@
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#checkAffiliateIndexValue");
 	affListURL.setParameter("affiliateELEdisplay", "#checkAffiliateIndexName");
-	
+
 	// Fetch countries for the current company
 	List<Country> countries = CountryLocalServiceUtil.getCompanyCountries(currentCompanyId, true);
 %>
@@ -68,14 +72,14 @@
 		$('#<portlet:namespace/>country').on('change', function() {
 			var countryId = $(this).val();
 			var stateSelect = $('#<portlet:namespace/>state');
-			
+
 			// Update hidden field with country value
 			$('#countryValue').val(countryId);
-			
+
 			// Clear state dropdown
 			stateSelect.empty().append('<option value="">-- Select --</option>');
 			$('#stateValue').val('');
-			
+
 			if (countryId && countryId !== "") {
 				// Use Liferay's region service to get regions
 				Liferay.Service(
@@ -98,14 +102,14 @@
 				);
 			}
 		});
-		
+
 		// Handle state change to update hidden field
 		$('#<portlet:namespace/>state').on('change', function() {
 			$('#stateValue').val($(this).val());
 		});
 	});
-	
-	jQuery(document).ready(function() 
+
+	jQuery(document).ready(function()
 	{
 		// function to convert bytes to Mb
 		$('#input_fromUserKBBank').keyup(function()
@@ -191,6 +195,36 @@
 			}
 		});
 	    $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+
+	    // Initialize phone formatter for mobile search field
+	    setTimeout(function() {
+	    	$('#mobileSearch').phoneFormatter();
+	    }, 500);
+
+	    // Hook into the search process to use unformatted numbers
+	    // Override getValue for mobile field to return unformatted value
+	    var originalGetValue = $.fn.val;
+	    $.fn.val = function(value) {
+	    	if (arguments.length === 0 && this.attr('id') === 'mobileSearch' && this.attr('data-unformatted')) {
+	    		// Return unformatted value for search
+	    		return this.attr('data-unformatted');
+	    	}
+	    	return originalGetValue.apply(this, arguments);
+	    };
+
+	    // Alternative: intercept the search value extraction
+	    $(document).on('click', '.search-button, .dataTables_filter button', function() {
+	    	var $mobileField = $('#mobileSearch');
+	    	if ($mobileField.length > 0 && $mobileField.attr('data-unformatted')) {
+	    		// Temporarily set the actual value to unformatted for search
+	    		var formatted = $mobileField.val();
+	    		var unformatted = $mobileField.attr('data-unformatted');
+	    		$mobileField.val(unformatted);
+	    		setTimeout(function() {
+	    			$mobileField.val(formatted);
+	    		}, 100);
+	    	}
+	    });
 	});
 </script>
 
@@ -232,7 +266,7 @@
                         <option value="ne">Not Equals</option>
                      </select>
                   </div>
-                  <input class="search mobile" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile">
+                  <input class="search phone-format-us" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile" maxlength="14" id="mobileSearch">
                </div>
             </alepo-core:div>
             <alepo-core:div class="col-md-4" dependson="USERACTIVE">
