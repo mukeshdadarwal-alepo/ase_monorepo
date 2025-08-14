@@ -45,14 +45,14 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**
- * Generic Wallet Payment Processor for initiating mobile money payments
+ * Wallet Payment Processor for initiating mobile money payments
  * 
  * @author Alepo
  */
 @Component(service = RequestProcessorAbstract.class)
-public class GenericWalletPaymentProcessor extends RequestProcessorAbstract {
+public class WalletPaymentProcessor extends RequestProcessorAbstract {
     
-    public GenericWalletPaymentProcessor() throws Exception {
+    public WalletPaymentProcessor() throws Exception {
         super(null, false);
     }
     

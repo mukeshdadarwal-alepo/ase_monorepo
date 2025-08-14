@@ -27,14 +27,14 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**
- * Generic Wallet Callback Processor for handling payment callbacks
+ * Wallet Callback Processor for handling payment callbacks
  * 
  * @author Alepo
  */
 @Component(service = RequestProcessorAbstract.class)
-public class GenericWalletCallbackProcessor extends RequestProcessorAbstract {
+public class WalletCallbackProcessor extends RequestProcessorAbstract {
     
-    public GenericWalletCallbackProcessor() throws Exception {
+    public WalletCallbackProcessor() throws Exception {
         super(null, false);
     }
     

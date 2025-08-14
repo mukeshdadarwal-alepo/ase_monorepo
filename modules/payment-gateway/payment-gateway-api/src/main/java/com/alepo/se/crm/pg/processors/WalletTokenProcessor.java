@@ -25,14 +25,14 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**
- * Generic Wallet Token Processor for generating authentication tokens
+ * Wallet Token Processor for generating authentication tokens
  * 
  * @author Alepo
  */
 @Component(service = RequestProcessorAbstract.class)
-public class GenericWalletTokenProcessor extends RequestProcessorAbstract {
+public class WalletTokenProcessor extends RequestProcessorAbstract {
     
-    public GenericWalletTokenProcessor() throws Exception {
+    public WalletTokenProcessor() throws Exception {
         super(null, false);
     }
     
