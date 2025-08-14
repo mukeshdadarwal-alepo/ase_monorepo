@@ -1072,6 +1072,8 @@ JavaProcessor@|@com.alepo.se.crm.rc.processor.ActivateDeActivateBankProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.rc.model.ZoneRateNames","command":"delete"}
 
 [updateBillingPolicy][This operation is used to update BillingPolicy]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@billingPolicyIndex
+JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@billingPolicyIndex:POSITIVE
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.TaxTypes","sourceColumn":"name","sourceKey" : "taxTypeName", "destinationColumn":"taxTypeIndex","destinationKey" : "taxPolicyIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.BillingPolicy","command":"update"}
 
