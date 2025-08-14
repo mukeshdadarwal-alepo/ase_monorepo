@@ -3,6 +3,7 @@
  */
 package com.alepo.se.crm.pg.web.portlet;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
@@ -23,12 +24,16 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -207,14 +212,16 @@ public class PaymentGatewayAction extends GenericCRUDPortlet
     private void addRequestParameters(ActionResponseClass response, ActionRequest req) throws Exception
     {
         int paramCounter = ParamUtil.getInteger(req, "parameterCounter");
+        long paymentGatewayParametersCounter = GetterUtil
+                .getLong(ConfUtil.getInstance().getKeyValue("Misc", "PaymentGatewayParametersCounter", StringPool.BLANK), 5000);
         for (int i = 1; i <= paramCounter; i++)
         {
             String paramName = ParamUtil.getString(req, "parameterName_" + i);
             if (!StringUtils.isEmpty(paramName))
             {
                 String paramValue = ParamUtil.getString(req, "parameterValue_" + i, StringPool.BLANK);
-                PaymentGatewayParameters paramObj = PaymentGatewayParametersLocalServiceUtil
-                        .createPaymentGatewayParameters(CounterLocalServiceUtil.increment(PaymentGatewayParameters.class.getName()));
+                PaymentGatewayParameters paramObj = PaymentGatewayParametersLocalServiceUtil.createPaymentGatewayParameters(
+                        paymentGatewayParametersCounter + CounterLocalServiceUtil.increment(PaymentGatewayParameters.class.getName()));
                 paramObj.setGatewayIndex(((PaymentGatewayConfig) response.getEntity()).getGatewayIndex());
                 paramObj.setParameterName(paramName);
                 paramObj.setParameterValue(paramValue);
@@ -259,6 +266,39 @@ public class PaymentGatewayAction extends GenericCRUDPortlet
         else
         {
             return response;
+        }
+    }
+
+
+    public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws AlepoCustomException
+    {
+        processUniqueCheck(req, entity);
+        try
+        {
+            Object entityImplObj = UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));
+            Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
+            if (ParamUtil.get(req, "generatePrimaryKey", false))
+            {
+                long paymentGatewayConfigCounter = GetterUtil.getLong(ConfUtil.getInstance().getKeyValue("Misc", "PaymentGatewayConfigCounter", ""),
+                        5000);
+                logger.debug("generatePrimaryKey is set to true using counterLocalService");
+                Map<String, Method> methods = AjaxHelper.getSetterMethods(entity);
+                Method pkMethod = methods.get(StringPoolExt.PRIMARYKEY);
+                pkMethod.invoke(entityImplObj, paymentGatewayConfigCounter + CounterLocalServiceUtil.increment(entity.getName()));
+            }
+            Method method = entityUtilClass.getMethod(StringPoolExt.ADD + entity.getSimpleName(), entity);
+            logger.debug("Adding New Entry: " + entityImplObj);
+            method.invoke(null, entityImplObj);
+            AlepoCustomException ae = new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_SUCCESS);
+            return new ActionResponseClass(ae.getErrorCode(), ae.getErrorMessage(), entityImplObj);
+        }
+        catch (AlepoCustomException exception)
+        {
+            throw exception;
+        }
+        catch (Exception exception)
+        {
+            throw new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_UNKNOWN_ERROR, exception);
         }
     }
 
