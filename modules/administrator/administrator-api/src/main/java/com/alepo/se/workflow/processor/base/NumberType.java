@@ -21,6 +21,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
  * @author jitendra.jaware
  */
 public enum NumberType {
+
     POSITIVE {
 
         @Override
@@ -81,6 +82,30 @@ public enum NumberType {
                 response.setStatusKey("", KEY_SUCCESS);
             }
             else
+            {
+                response.setStatusKey("", KEY_INVALID_PARAMETER_VALUE, number, ctxParamType);
+            }
+            return response;
+        }
+    },
+    POSITIVE_NONZERO {
+
+        @Override
+        public DelegateResponse validateNumber(String ctxParamType, String number, DelegateResponse response) throws AlepoCustomException
+        {
+            try
+            {
+                double value = Double.parseDouble(number);
+                if (value > 0)
+                {
+                    response.setStatusKey("", KEY_SUCCESS);
+                }
+                else
+                {
+                    response.setStatusKey("", KEY_INVALID_PARAMETER_VALUE, number, ctxParamType);
+                }
+            }
+            catch (NumberFormatException e)
             {
                 response.setStatusKey("", KEY_INVALID_PARAMETER_VALUE, number, ctxParamType);
             }
