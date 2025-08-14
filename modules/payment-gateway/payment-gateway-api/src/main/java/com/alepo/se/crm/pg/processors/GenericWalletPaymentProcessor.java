@@ -20,7 +20,6 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
-import com.alepo.se.crm.pg.util.PaymentSecurityUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -35,11 +34,9 @@ import com.alepo.se.crm.subscriber.enums.SubscriberState;
 
 import java.util.Date;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -55,18 +52,6 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class GenericWalletPaymentProcessor extends RequestProcessorAbstract {
     
-    // Security: Whitelist of headers that are safe to log (non-sensitive)
-    private static final Set<String> SAFE_HEADERS_TO_LOG = new HashSet<>();
-    static {
-        SAFE_HEADERS_TO_LOG.add("content-type");
-        SAFE_HEADERS_TO_LOG.add("accept");
-        SAFE_HEADERS_TO_LOG.add("accept-language");
-        SAFE_HEADERS_TO_LOG.add("user-agent");
-        SAFE_HEADERS_TO_LOG.add("cache-control");
-        SAFE_HEADERS_TO_LOG.add("content-length");
-        // Explicitly exclude: x-access-tokens, authorization, x-api-key, etc.
-    }
-    
     public GenericWalletPaymentProcessor() throws Exception {
         super(null, false);
     }
@@ -76,51 +61,12 @@ public class GenericWalletPaymentProcessor extends RequestProcessorAbstract {
         DelegateResponse response = new DelegateResponse();
         
         try {
-            // Get required parameters with security validation
+            // Get required parameters
             String subscriberId = ctx.getStringValue("subscriberId");
             String mobileNumber = ctx.getStringValue("mobileNumber");
             String amount = ctx.getStringValue("amount");
             String token = ctx.getStringValue("token");
             
-            // Input validation - Subscriber ID
-            if (StringUtils.isEmpty(subscriberId)) {
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_SUBSCRIBER_ID_REQUIRED);
-                return response;
-            }
-            if (!PaymentSecurityUtil.isValidSubscriberId(subscriberId)) {
-                logger_.error("Invalid subscriber ID format: " + PaymentSecurityUtil.maskSensitiveData(subscriberId));
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_SUBSCRIBER_NOT_FOUND);
-                return response;
-            }
-            
-            // Input validation - Mobile Number
-            if (StringUtils.isEmpty(mobileNumber)) {
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_MOBILE_NUMBER_REQUIRED);
-                return response;
-            }
-            if (!PaymentSecurityUtil.isValidMobileNumber(mobileNumber)) {
-                logger_.error("Invalid mobile number format: " + PaymentSecurityUtil.maskSensitiveData(mobileNumber));
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_MOBILE_NUMBER_REQUIRED);
-                return response;
-            }
-            
-            // Input validation - Amount
-            if (StringUtils.isEmpty(amount)) {
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_AMOUNT_INVALID);
-                return response;
-            }
-            if (!PaymentSecurityUtil.isValidAmount(amount)) {
-                logger_.error("Invalid amount format or value out of range: " + amount);
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_AMOUNT_INVALID);
-                return response;
-            }
-            
-            // Input validation - Token (if provided)
-            if (StringUtils.isNotEmpty(token) && !PaymentSecurityUtil.isValidToken(token)) {
-                logger_.error("Invalid token format detected");
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_TOKEN_RETRIEVAL_FAILED);
-                return response;
-            }
             
             // Get subscriber details
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
@@ -135,17 +81,10 @@ public class GenericWalletPaymentProcessor extends RequestProcessorAbstract {
                 return response;
             }
             
-            // Get gateway configuration with validation
+            // Get gateway configuration
             String gatewayIdentifier = ctx.getStringValue("gatewayIdentifier");
             if (StringUtils.isEmpty(gatewayIdentifier)) {
                 gatewayIdentifier = "WALLETPAY";
-            }
-            
-            // Validate gateway identifier format
-            if (!PaymentSecurityUtil.isValidGatewayIdentifier(gatewayIdentifier)) {
-                logger_.error("Invalid gateway identifier format: " + gatewayIdentifier);
-                response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE);
-                return response;
             }
             
             long companyId = GetterUtil.getLong(ctx.getKeyparamMap().get("companyId"));
@@ -322,17 +261,7 @@ public class GenericWalletPaymentProcessor extends RequestProcessorAbstract {
         
         logger_.info("Initiating generic wallet payment with URL: " + url);
         logger_.debug("Payment request body: " + requestBody.toString());
-        // Mask sensitive headers in logs
-        Map<String, String> safeHeaders = new HashMap<>();
-        for (Map.Entry<String, String> header : headers.entrySet()) {
-            String headerKey = header.getKey().toLowerCase();
-            if (SAFE_HEADERS_TO_LOG.contains(headerKey)) {
-                safeHeaders.put(header.getKey(), header.getValue());
-            } else {
-                safeHeaders.put(header.getKey(), "***MASKED***");
-            }
-        }
-        logger_.info("Payment request headers: " + safeHeaders.toString());
+        logger_.info("Payment request headers: " + headers.toString());
         
         JSONObject response = RestHttpClient.invokeRestAPI(url, requestBody.toString(), "POST", headers);
         
@@ -343,29 +272,9 @@ public class GenericWalletPaymentProcessor extends RequestProcessorAbstract {
         logger_.debug("Payment initiation response body: " + responseBody);
         //handle the case is resposebody returns the value like sample response  <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN"><title>500 Internal Server Error</title><h1>Internal Server Error</h1><p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
         if (responseBody.contains("<!DOCTYPE HTML PUBLIC")) {
-            // Safely extract error message from HTML response with proper bounds checking and sanitization
-            String message = "Server Error";
-            try {
-                int titleStart = responseBody.indexOf("<title>");
-                int titleEnd = responseBody.indexOf("</title>");
-                if (titleStart != -1 && titleEnd != -1 && titleEnd > titleStart + 7) {
-                    message = responseBody.substring(titleStart + 7, titleEnd);
-                    // Sanitize the message to prevent JSON injection using Liferay's utilities
-                    message = com.liferay.portal.kernel.util.HtmlUtil.escape(message);
-                    // Additional safety: limit message length
-                    if (message.length() > 100) {
-                        message = message.substring(0, 100);
-                    }
-                }
-            } catch (Exception e) {
-                logger_.error("Error parsing HTML error response", e);
-                message = "Server Error";
-            }
-            // Use JSONFactoryUtil to properly create JSON response instead of string concatenation
-            JSONObject errorResponse = JSONFactoryUtil.createJSONObject();
-            errorResponse.put("httpResponseCode", statusCode);
-            errorResponse.put("msg", message);
-            responseBody = errorResponse.toString();
+            // insted of hard code use statuscode and read message from response html
+            String message = responseBody.substring(responseBody.indexOf("<title>") + 7, responseBody.indexOf("</title>"));
+            responseBody = "{\"httpResponseCode\":500,\"msg\":\"" + message + "\"}";
         }
         else{
             responseBody = response.getString("responseBody");
@@ -525,16 +434,11 @@ public class GenericWalletPaymentProcessor extends RequestProcessorAbstract {
                          key, valueStr);
             }
             
-            // Save only whitelisted headers to prevent sensitive data exposure
+            // Save relevant headers (excluding sensitive auth token)
             for (Map.Entry<String, String> header : headers.entrySet()) {
-                String headerKey = header.getKey().toLowerCase();
-                if (SAFE_HEADERS_TO_LOG.contains(headerKey)) {
+                if (!"x-access-tokens".equalsIgnoreCase(header.getKey())) {
                     saveRequestParam(paymentLog.getPaymentLogIndex(), paymentLog.getCompanyId(), 
                             "header_" + header.getKey(), header.getValue());
-                } else {
-                    // Log that a header was masked but don't log its value
-                    saveRequestParam(paymentLog.getPaymentLogIndex(), paymentLog.getCompanyId(), 
-                            "header_" + header.getKey() + "_masked", "***SENSITIVE***");
                 }
             }
             
