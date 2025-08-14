@@ -3146,3 +3146,11 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [getTroubleTicketCategory]
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"tttype:troubleticketcategory.tttype:eq","response":"troubleticketcategory.ttcategoryindex:ttcategoryindex;troubleticketcategory.tttype:tttype;troubleticketcategory.ttcategoryname:ttcategoryname;troubleticketcategory.ttcategorydescription:ttcategorydescription;troubleticketcategory.ttApplicableFor:ttApplicableFor","query":"GETTTCATEGORYLIST","maxresultset":"","orderby":"ASC"}
+
+[handleWalletPayCallback][Process callback from WalletPay payment gateway]
+JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletCallbackProcessor@|@
+
+[initiateWalletPayPayment][Initiate mobile money payment through WalletPay]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,mobileNumber,amount
+JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletTokenProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletPaymentProcessor@|@
