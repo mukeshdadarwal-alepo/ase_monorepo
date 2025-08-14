@@ -1123,24 +1123,24 @@ DELETE FROM `systemconfigurations` WHERE companyId = 0 AND CONFIGKEY IN (
     <comment>Insert Avalara-related gltranstypemap entries (from INSERT.sql lines 2518-2548) with INSERT IGNORE INTO</comment>
     <sql><![CDATA[
 INSERT IGNORE INTO `gltranstypemap` (`id`, `glCode`, `feeName`, `companyId`, `taxEngine`, `transTypeCode`, `description`, `createdAt`, `updatedAt`) VALUES
-(16, 510, 'Wireless Recurring Fee - Avalara', 1001, 'avalara', '13-6', 'Avalara: Recurring wireless service', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(17, 511, 'Wireless Setup Fee - Avalara', 1001, 'avalara', '4-8', 'Avalara: Wireless setup charge', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(18, 518, 'Wireless Deposit Fee - Avalara', 1001, 'avalara', '0-0', 'Avalara: Non-refundable wireless deposit', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(19, 515, 'Wireless Discount - Avalara', 1001, 'avalara', '0-0', 'Avalara: Wireless service discount', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(20, 520, 'Wireless Plan Change - Avalara', 1001, 'avalara', '7-85', 'Avalara: Wireless plan change fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(21, 610, 'Broadband Recurring Fee - Avalara', 1001, 'avalara', '5-6', 'Avalara: Recurring broadband service', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(22, 611, 'Broadband Setup Fee - Avalara', 1001, 'avalara', '5-8', 'Avalara: Broadband setup charge', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(23, 618, 'Broadband Deposit Fee - Avalara', 1001, 'avalara', '5-11', 'Avalara: Non-refundable broadband deposit', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(24, 615, 'Broadband Discount - Avalara', 1001, 'avalara', '5-65', 'Avalara: Broadband service discount', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(25, 536, 'Wireless Recurring Fee 2 - Avalara', 1001, 'avalara', '13-6', 'Avalara: Recurring wireless service', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(26, 537, 'Wireless Setup Fee 2 - Avalara', 1001, 'avalara', '4-8', 'Avalara: Wireless setup charge', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(27, 538, 'Wireless Deposit Fee 2 - Avalara', 1001, 'avalara', '0-0', 'Avalara: Non-refundable wireless deposit', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(28, 508, 'Wireless Plan Change 2 - Avalara', 1001, 'avalara', '7-85', 'Avalara: Wireless plan change fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(29, 504, 'Wireless Debit - Avalara', 1001, 'avalara', '10-565', 'Avalara: Wireless debit fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
-(30, 503, 'Wireless Credit - Avalara', 1001, 'avalara', '10-65', 'Avalara: Wireless credit fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03');
+(16, 510, 'Wireless Recurring Fee - Avalara', 0, 'avalara', '13-6', 'Avalara: Recurring wireless service', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(17, 511, 'Wireless Setup Fee - Avalara', 0, 'avalara', '4-8', 'Avalara: Wireless setup charge', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(18, 518, 'Wireless Deposit Fee - Avalara', 0, 'avalara', '0-0', 'Avalara: Non-refundable wireless deposit', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(19, 515, 'Wireless Discount - Avalara', 0, 'avalara', '0-0', 'Avalara: Wireless service discount', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(20, 520, 'Wireless Plan Change - Avalara', 0, 'avalara', '7-85', 'Avalara: Wireless plan change fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(21, 610, 'Broadband Recurring Fee - Avalara', 0, 'avalara', '5-6', 'Avalara: Recurring broadband service', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(22, 611, 'Broadband Setup Fee - Avalara', 0, 'avalara', '5-8', 'Avalara: Broadband setup charge', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(23, 618, 'Broadband Deposit Fee - Avalara', 0, 'avalara', '5-11', 'Avalara: Non-refundable broadband deposit', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(24, 615, 'Broadband Discount - Avalara', 0, 'avalara', '5-65', 'Avalara: Broadband service discount', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(25, 536, 'Wireless Recurring Fee 2 - Avalara', 0, 'avalara', '13-6', 'Avalara: Recurring wireless service', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(26, 537, 'Wireless Setup Fee 2 - Avalara', 0, 'avalara', '4-8', 'Avalara: Wireless setup charge', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(27, 538, 'Wireless Deposit Fee 2 - Avalara', 0, 'avalara', '0-0', 'Avalara: Non-refundable wireless deposit', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(28, 508, 'Wireless Plan Change 2 - Avalara', 0, 'avalara', '7-85', 'Avalara: Wireless plan change fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(29, 504, 'Wireless Debit - Avalara', 0, 'avalara', '10-565', 'Avalara: Wireless debit fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03'),
+(30, 503, 'Wireless Credit - Avalara', 0, 'avalara', '10-65', 'Avalara: Wireless credit fee', '2025-04-15 17:42:03', '2025-04-15 17:42:03');
     ]]></sql>
     <rollback>
-        DELETE FROM `gltranstypemap` WHERE `id` IN (16,17,18,19,20,21,22,23,24,25,26,27,28,29,30) AND `companyId` = 1001;
+        DELETE FROM `gltranstypemap` WHERE `id` IN (16,17,18,19,20,21,22,23,24,25,26,27,28,29,30) AND `companyId` = 0;
     </rollback>
 </changeSet>
 
