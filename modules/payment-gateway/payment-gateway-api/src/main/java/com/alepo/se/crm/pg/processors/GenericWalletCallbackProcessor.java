@@ -105,12 +105,37 @@ public class GenericWalletCallbackProcessor extends RequestProcessorAbstract {
                 return response;
             }
             
+            // Security: Check for duplicate callback processing (idempotency)
+            if (paymentLog.getPaymentStatus() == 2) {
+                // Payment already processed successfully - prevent duplicate processing
+                logger_.warn("Duplicate callback received for already successful payment: " + transactionId);
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+                response.setValue("message", "Payment already processed");
+                response.setValue("transactionId", transactionId);
+                response.setValue("duplicate", "true");
+                return response;
+            }
+            
             // Process the callback based on status
             if (isSuccessfulStatus(status)) {
-                paymentLog.setPaymentStatus(2); // SUCCESS
-                WebPaymentLogsLocalServiceUtil.updateWebPaymentLogs(paymentLog);
-                
-                processSuccessfulPayment(paymentLog, gatewayConfig, GetterUtil.getDouble(amount));
+                // Use synchronized block to prevent race conditions in payment processing
+                synchronized(("payment_" + transactionId).intern()) {
+                    // Re-check status after acquiring lock to prevent duplicate processing
+                    paymentLog = WebPaymentLogsLocalServiceUtil.getWebPaymentLogs(paymentLog.getPaymentLogIndex());
+                    if (paymentLog.getPaymentStatus() == 2) {
+                        logger_.warn("Payment already processed during lock acquisition: " + transactionId);
+                        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+                        response.setValue("message", "Payment already processed");
+                        response.setValue("transactionId", transactionId);
+                        return response;
+                    }
+                    
+                    paymentLog.setPaymentStatus(2); // SUCCESS
+                    paymentLog.setModifiedDate(new Date());
+                    WebPaymentLogsLocalServiceUtil.updateWebPaymentLogs(paymentLog);
+                    
+                    processSuccessfulPayment(paymentLog, gatewayConfig, GetterUtil.getDouble(amount));
+                }
                 
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
                 response.setValue("message", "Payment processed successfully");
