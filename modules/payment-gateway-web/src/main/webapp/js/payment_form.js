@@ -86,6 +86,8 @@ function makeGatewayForm(namespace, sysconfigURL) {
             $("#server2serverPanel").hide();
             $("#hostedPanel").show();
 
+            // Show credit card panel for hosted type
+            $("#" + namespace + "showCreditCardPanel").closest(".row").show();
             $("#" + namespace + "showCreditCardPanel").removeAttr("disabled");
             $("#" + namespace + "showCreditCardPanel").removeAttr("checked");
             $("[name=" + namespace + "showCreditCardPanel]").val("false");
@@ -94,7 +96,7 @@ function makeGatewayForm(namespace, sysconfigURL) {
 
             $("[name=" + namespace + "paymentFailedNotifications]", $("#hostedPanel")).removeAttr("disabled");
             $("[name=" + namespace + "paymentSuccessNotifications]", $("#hostedPanel")).removeAttr("disabled");
-        } else {
+        } else if ($(this).val() == 2) {
             $("#server2serverPanel").show();
             $("#hostedPanel").hide();
             editor3.refresh();
@@ -109,6 +111,21 @@ function makeGatewayForm(namespace, sysconfigURL) {
             $("[name=" + namespace + "paymentSuccessNotifications]", $("#server2serverPanel")).removeAttr("disabled");
 
             $("[name=" + namespace + "showCreditCardPanel]").val("true");
+        } else if ($(this).val() == 3) {
+            // Wallet type - same interface as hosted but hide credit card option
+            $("#server2serverPanel").hide();
+            $("#hostedPanel").show();
+
+            // Hide credit card panel for wallet type
+            $("#" + namespace + "showCreditCardPanel").closest(".row").hide();
+            $("#" + namespace + "showCreditCardPanel").removeAttr("checked");
+            $("[name=" + namespace + "showCreditCardPanel]").val("false");
+            
+            $("[name=" + namespace + "paymentFailedNotifications]", $("#server2serverPanel")).attr("disabled", "disabled");
+            $("[name=" + namespace + "paymentSuccessNotifications]", $("#server2serverPanel")).attr("disabled", "disabled");
+
+            $("[name=" + namespace + "paymentFailedNotifications]", $("#hostedPanel")).removeAttr("disabled");
+            $("[name=" + namespace + "paymentSuccessNotifications]", $("#hostedPanel")).removeAttr("disabled");
         }
     });
 
@@ -116,6 +133,9 @@ function makeGatewayForm(namespace, sysconfigURL) {
 
         $("#server2serverPanel").hide();
         $("#hostedPanel").show();
+        
+        // Show credit card panel for hosted type
+        $("#" + namespace + "showCreditCardPanel").closest(".row").show();
         $("#" + namespace + "showCreditCardPanel").removeAttr("disabled");
         //$("#"+namespace+"showCreditCardPanel").removeAttr("checked");			
         //$("[name="+namespace+"showCreditCardPanel]").val("false");
@@ -125,7 +145,7 @@ function makeGatewayForm(namespace, sysconfigURL) {
 
         $("[name=" + namespace + "paymentFailedNotifications]", $("#hostedPanel")).removeAttr("disabled");
         $("[name=" + namespace + "paymentSuccessNotifications]", $("#hostedPanel")).removeAttr("disabled");
-    } else {
+    } else if ($("[name=" + namespace + "gatewayType]").val() == 2) {
         $("#server2serverPanel").show();
         $("#hostedPanel").hide();
 
@@ -138,6 +158,21 @@ function makeGatewayForm(namespace, sysconfigURL) {
         $("#" + namespace + "showCreditCardPanel").attr("checked", "checked");
         $("#" + namespace + "showCreditCardPanel").attr("disabled", "disabled");
         $("[name=" + namespace + "showCreditCardPanel]").val("true");
+    } else if ($("[name=" + namespace + "gatewayType]").val() == 3) {
+        // Wallet type initialization - same interface as hosted but hide credit card option
+        $("#server2serverPanel").hide();
+        $("#hostedPanel").show();
+        
+        // Hide credit card panel for wallet type
+        $("#" + namespace + "showCreditCardPanel").closest(".row").hide();
+        $("#" + namespace + "showCreditCardPanel").removeAttr("checked");
+        $("[name=" + namespace + "showCreditCardPanel]").val("false");
+
+        $("[name=" + namespace + "paymentFailedNotifications]", $("#server2serverPanel")).attr("disabled", "disabled");
+        $("[name=" + namespace + "paymentSuccessNotifications]", $("#server2serverPanel")).attr("disabled", "disabled");
+
+        $("[name=" + namespace + "paymentFailedNotifications]", $("#hostedPanel")).removeAttr("disabled");
+        $("[name=" + namespace + "paymentSuccessNotifications]", $("#hostedPanel")).removeAttr("disabled");
     }
 
     $("[name=" + namespace + "gatewayName]").blur(function () {
@@ -378,9 +413,16 @@ function setGatewayTypeValidations(namespace) {
         setHashEnabledValidations(namespace);
         setResponseValidationEnableValidation(namespace);
         setRetryProcessingEnabledValidation(namespace);
-    } else {
+    } else if ($("[name=" + namespace + "gatewayType]").val() == 2) {
         removeRequiredFromPanel("#hostedPanel");
         addRequiredToPanel("#server2serverPanel");
+    } else if ($("[name=" + namespace + "gatewayType]").val() == 3) {
+        // Wallet type validation - similar to hosted but with wallet-specific requirements
+        removeRequiredFromPanel("#server2serverPanel");
+        addRequiredToPanel("#hostedPanel");
+        setHashEnabledValidations(namespace);
+        setResponseValidationEnableValidation(namespace);
+        setRetryProcessingEnabledValidation(namespace);
     }
 }
 

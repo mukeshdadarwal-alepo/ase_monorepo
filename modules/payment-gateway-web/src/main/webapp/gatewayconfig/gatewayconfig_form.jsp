@@ -75,7 +75,7 @@
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 %>
 
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/payment_form.js?111></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/payment_form.js?114"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.dynotable.js"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/codemirror.js?212211222"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/formatting.js?212211222"></script>
@@ -149,6 +149,9 @@
 										</option>
 										<option value="2" <%=pgconfig.getGatewayType()== 2?"selected=selected":"" %>>
 											<liferay-ui:message key="PaymentGatewayConfig_ServerToServer"/>
+										</option>
+										<option value="3" <%=pgconfig.getGatewayType()== 3?"selected=selected":"" %>>
+											<liferay-ui:message key="PaymentGatewayConfig_Wallet"/>
 										</option>
 									</select>
 								</alepo-core:div>
