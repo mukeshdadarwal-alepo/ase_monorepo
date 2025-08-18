@@ -21,8 +21,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
+import com.rits.cloning.Cloner;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -85,6 +85,7 @@ public class EventMessageProducer
             service = SystemConfigurationsLocalService.class, cardinality = ReferenceCardinality.MANDATORY, policy = ReferencePolicy.STATIC,
             policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
     private volatile SystemConfigurationsLocalService systemConfigurationsLocalService;
+
 
     protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
     {
@@ -375,59 +376,6 @@ public class EventMessageProducer
 
 
     /**
-     * Filter webhooks based on service tags configured in webhook filter. If no service
-     * tags filter is configured, webhook triggers for all services. If service tags
-     * filter is configured, webhook only triggers if any of the service's tags match.
-     *
-     * @param webhooks List of webhooks to filter
-     * @param eventMessage Event message containing service information
-     * @return Filtered list of webhooks
-     */
-    private List<WebhookConfig> filterWebhooksByServiceTags(List<WebhookConfig> webhooks, EventMessage eventMessage)
-    {
-        List<WebhookConfig> filteredWebhooks = new ArrayList<>();
-        for (WebhookConfig webhook : webhooks)
-        {
-            try
-            {
-                // If no service tags filter configured, include webhook
-                if (Validator.isNull(webhook.getServiceTags()) || webhook.getServiceTags().trim().isEmpty())
-                {
-                    filteredWebhooks.add(webhook);
-                    continue;
-                }
-                // Parse webhook service tags filter (comma-separated)
-                Set<String> webhookTags = parseServiceTags(webhook.getServiceTags());
-                if (webhookTags.isEmpty())
-                {
-                    filteredWebhooks.add(webhook);
-                    continue;
-                }
-                // Get service tags from event message
-                Set<String> eventServiceTags = getEventServiceTags(eventMessage);
-                // Check if any webhook tag matches any service tag
-                if (eventServiceTags.stream().anyMatch(webhookTags::contains))
-                {
-                    filteredWebhooks.add(webhook);
-                    _log.debug("Webhook " + webhook.getName() + " matches service tags: " + eventServiceTags);
-                }
-                else
-                {
-                    _log.debug("Webhook " + webhook.getName() + " does not match service tags. Webhook tags: " + webhookTags + ", Service tags: "
-                            + eventServiceTags);
-                }
-            }
-            catch (Exception e)
-            {
-                // If error in filtering, include webhook to avoid missing notifications
-                _log.error("Error filtering webhook " + webhook.getName() + " by service tags: " + e.getMessage(), e);
-                filteredWebhooks.add(webhook);
-            }
-        }
-        return filteredWebhooks;
-    }
-
-    /**
      * Parse comma-separated service tags from webhook configuration.
      *
      * @param serviceTagsStr Comma-separated service tags string
@@ -439,43 +387,10 @@ public class EventMessageProducer
         {
             return new HashSet<>();
         }
-        return Arrays.stream(StringUtil.split(serviceTagsStr.trim(), ','))
-                .map(String::trim)
-                .filter(tag -> !tag.isEmpty())
+        return Arrays.stream(StringUtil.split(serviceTagsStr.trim(), ',')).map(String::trim).filter(tag -> !tag.isEmpty())
                 .collect(Collectors.toSet());
     }
 
-    /**
-     * Extract service tags from event message for service-related events.
-     *
-     * @param eventMessage Event message
-     * @return Set of service tags associated with the event
-     */
-    private Set<String> getEventServiceTags(EventMessage eventMessage)
-    {
-        Set<String> serviceTags = new HashSet<>();
-        try
-        {
-            // Check if this is a service-related event
-            if (!isServiceRelatedEvent(eventMessage.getEventType()))
-            {
-                return serviceTags;
-            }
-            // Extract service indexes from event data
-            Set<Long> serviceIndexes = extractServiceIndexes(eventMessage);
-            // Get tags for each service
-            for (Long serviceIndex : serviceIndexes)
-            {
-                List<String> tags = getServiceTags(serviceIndex);
-                serviceTags.addAll(tags);
-            }
-        }
-        catch (Exception e)
-        {
-            _log.error("Error extracting service tags from event: " + e.getMessage(), e);
-        }
-        return serviceTags;
-    }
 
     /**
      * Check if the event type is service-related.
@@ -483,16 +398,20 @@ public class EventMessageProducer
      * @param eventType Event type string
      * @return true if service-related event
      */
-    private boolean isServiceRelatedEvent(String eventType)
+    private boolean isServiceRelatedEvent(Map<String, Object> modelData)
     {
-        return eventType != null && eventType.startsWith("servicetransaction.");
+        return modelData.containsKey("serviceMap");
     }
 
+
     /**
-     * Extract service indexes from event message model data.
+     * Extracts service indexes from event message model data using legacy fallback
+     * methods. This method checks for direct serviceIndex fields and
+     * serviceTransactionIndex fields in the model data as a fallback when modern service
+     * map extraction fails.
      *
-     * @param eventMessage Event message
-     * @return Set of service indexes
+     * @param eventMessage Event message containing model data
+     * @return Set of service indexes found in model data
      */
     private Set<Long> extractServiceIndexes(EventMessage eventMessage)
     {
@@ -502,91 +421,105 @@ public class EventMessageProducer
         {
             return serviceIndexes;
         }
-        // Check for direct serviceIndex in model data
-        if (modelData.containsKey("serviceIndex"))
-        {
-            long serviceIndex = GetterUtil.getLong(modelData.get("serviceIndex"));
-            if (serviceIndex > 0)
-            {
-                serviceIndexes.add(serviceIndex);
-            }
-        }
-        // Check for serviceTransactionIndex and get serviceIndex from it
-        if (modelData.containsKey("serviceTransactionIndex"))
-        {
-            try
-            {
-                long serviceTransactionIndex = GetterUtil.getLong(modelData.get("serviceTransactionIndex"));
-                ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
-                if (serviceTransaction != null && serviceTransaction.getServiceIndex() > 0)
-                {
-                    serviceIndexes.add((long) serviceTransaction.getServiceIndex());
-                }
-            }
-            catch (Exception e)
-            {
-                _log.error("Error getting service index from service transaction: " + e.getMessage(), e);
-            }
-        }
-        
-        // Check for service1, service2, etc. (format used by WebhookExecutorListener)
-        for (String key : modelData.keySet())
-        {
-            if (key.startsWith("service") && key.length() > 7)
-            {
-                String suffix = key.substring(7);
-                if (suffix.matches("\\d+"))
-                {
-                    try
-                    {
-                        long serviceTransactionIndex = GetterUtil.getLong(modelData.get(key));
-                        if (serviceTransactionIndex > 0)
-                        {
-                            ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
-                            if (serviceTransaction != null && serviceTransaction.getServiceIndex() > 0)
-                            {
-                                serviceIndexes.add((long) serviceTransaction.getServiceIndex());
-                            }
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        _log.error("Error getting service index from " + key + ": " + e.getMessage(), e);
-                    }
-                }
-            }
-        }
-        
+        // Extract from direct serviceIndex field
+        extractDirectServiceIndex(modelData, serviceIndexes);
+        // Extract from serviceTransactionIndex field (requires database lookup)
+        extractServiceIndexFromTransaction(modelData, serviceIndexes);
         return serviceIndexes;
     }
 
+
     /**
-     * Get service tags from tagsandtokens table for a given service index.
+     * Extracts service index directly from model data if present.
      *
-     * @param serviceIndex Service index
-     * @return List of service tags
+     * @param modelData The model data map
+     * @param serviceIndexes Set to add found service indexes to
      */
-    private List<String> getServiceTags(Long serviceIndex)
+    private void extractDirectServiceIndex(Map<String, Object> modelData, Set<Long> serviceIndexes)
     {
-        List<String> tags = new ArrayList<>();
+        if (!modelData.containsKey("serviceIndex"))
+        {
+            return;
+        }
+        long serviceIndex = GetterUtil.getLong(modelData.get("serviceIndex"));
+        if (serviceIndex > 0)
+        {
+            serviceIndexes.add(serviceIndex);
+        }
+    }
+
+
+    /**
+     * Extracts service index from serviceTransactionIndex by performing database lookup.
+     * This is a legacy fallback method that requires a database call.
+     *
+     * @param modelData The model data map
+     * @param serviceIndexes Set to add found service indexes to
+     */
+    private void extractServiceIndexFromTransaction(Map<String, Object> modelData, Set<Long> serviceIndexes)
+    {
+        if (!modelData.containsKey("serviceTransactionIndex"))
+        {
+            return;
+        }
         try
         {
+            long serviceTransactionIndex = GetterUtil.getLong(modelData.get("serviceTransactionIndex"));
+            ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+            if (serviceTransaction != null && serviceTransaction.getServiceIndex() > 0)
+            {
+                serviceIndexes.add((long) serviceTransaction.getServiceIndex());
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error getting service index from service transaction: " + e.getMessage(), e);
+        }
+    }
+
+
+    /**
+     * Retrieves service tags from the tagsandtokens table for a given service index.
+     * Returns an empty set if no tags are found or if an error occurs.
+     *
+     * @param serviceIndex The service index to retrieve tags for
+     * @return Set of service tags, empty if none found or error occurs
+     */
+    private Set<String> getServiceTags(Long serviceIndex)
+    {
+        if (serviceIndex == null || serviceIndex <= 0)
+        {
+            _log.debug("Invalid serviceIndex provided: " + serviceIndex);
+            return new HashSet<>();
+        }
+        Set<String> tags = new HashSet<>();
+        try
+        {
+            // Build query with service index placeholder replacement
             String query = SqlQueriesUtil.getInstance().getQuery("PROVISIONING.TAGSANDTOKENS.GET_SERVICE_TAGS");
             query = query.replace("${ENTITYINDEX}", String.valueOf(serviceIndex));
-            List<Object> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, Integer.MAX_VALUE);
-            for (Object result : results)
+            // Execute query to get raw results
+            List<Object> queryResults = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, Integer.MAX_VALUE);
+            // Extract tags from query results
+            for (Object result : queryResults)
             {
+                if (result == null)
+                {
+                    continue;
+                }
+                String tag;
                 if (result instanceof Object[])
                 {
                     Object[] row = (Object[]) result;
-                    if (row.length > 0 && row[0] != null)
-                    {
-                        tags.add(row[0].toString());
-                    }
+                    tag = (row.length > 0 && row[0] != null) ? row[0].toString() : null;
                 }
-                else if (result != null)
+                else
                 {
-                    tags.add(result.toString());
+                    tag = result.toString();
+                }
+                if (tag != null && !tag.trim().isEmpty())
+                {
+                    tags.add(tag.trim());
                 }
             }
         }
@@ -598,82 +531,248 @@ public class EventMessageProducer
     }
 
     /**
-     * Publishes an event message to the ActiveMQ topic.
-     *
-     * @param eventMessage The event message to publish
-     * @return true if published successfully, false otherwise
+     * Data structure to hold both service indexes and service number to index mapping
+     * extracted from the service map in a single pass.
      */
-    public boolean publishMessage(EventMessage eventMessage)
+    private static class ServiceMappingResult
+    {
+
+        private final Set<Long> serviceIndexes;
+        private final Map<Integer, Long> serviceNumToIndexMap;
+
+
+        public ServiceMappingResult(Set<Long> serviceIndexes, Map<Integer, Long> serviceNumToIndexMap)
+        {
+            this.serviceIndexes = serviceIndexes;
+            this.serviceNumToIndexMap = serviceNumToIndexMap;
+        }
+
+
+        public Set<Long> getServiceIndexes()
+        {
+            return serviceIndexes;
+        }
+
+
+        public Map<Integer, Long> getServiceNumToIndexMap()
+        {
+            return serviceNumToIndexMap;
+        }
+    }
+
+
+    /**
+     * Extracts both service indexes and service number to index mapping from service map
+     * in a single iteration to avoid code duplication and improve performance.
+     *
+     * @param eventMessage The event message containing service map
+     * @return ServiceMappingResult containing both extracted data structures
+     */
+    private ServiceMappingResult extractServiceMappings(EventMessage eventMessage)
+    {
+        Set<Long> serviceIndexes = new HashSet<>();
+        Map<Integer, Long> serviceNumToIndexMap = new HashMap<>();
+        @SuppressWarnings("unchecked")
+        Map<String, Object> serviceMap = (Map<String, Object>) eventMessage.getModelData().get("serviceMap");
+        // Extract both service indexes and mapping in single iteration
+        for (Map.Entry<String, Object> entry : serviceMap.entrySet())
+        {
+            String key = entry.getKey();
+            Object value = entry.getValue();
+            // Check if this is a valid service entry
+            if (!key.startsWith("service") || !(value instanceof String))
+            {
+                continue;
+            }
+            String serviceValue = (String) value;
+            // Parse serviceIndex from "serviceTransactionIndex_serviceIndex" format
+            if (serviceValue.contains("_"))
+            {
+                String[] parts = serviceValue.split("_");
+                if (parts.length == 2)
+                {
+                    try
+                    {
+                        Long serviceIndex = Long.parseLong(parts[1]);
+                        serviceIndexes.add(serviceIndex);
+                        // Also extract service number for mapping (e.g., "service1" -> 1)
+                        if (key.length() > 7)
+                        {
+                            String suffix = key.substring(7);
+                            if (suffix.matches("\\d+"))
+                            {
+                                int serviceNum = Integer.parseInt(suffix);
+                                serviceNumToIndexMap.put(serviceNum, serviceIndex);
+                            }
+                        }
+                    }
+                    catch (NumberFormatException e)
+                    {
+                        _log.warn("Error parsing service mapping for key " + key + " and value " + serviceValue + ": " + e.getMessage(), e);
+                    }
+                }
+            }
+        }
+        return new ServiceMappingResult(serviceIndexes, serviceNumToIndexMap);
+    }
+
+
+    /**
+     * Builds a map of service indexes to their associated tags from a given set of
+     * service indexes. Only includes service indexes that have tags associated with them.
+     *
+     * @param serviceIndexes Set of service indexes to retrieve tags for
+     * @return Map where key is serviceIndex and value is set of service tags (only
+     *         includes services with tags)
+     */
+    private Map<Long, Set<String>> buildServiceTagsMapFromIndexes(Set<Long> serviceIndexes)
+    {
+        Map<Long, Set<String>> serviceTagsMap = new HashMap<>();
+        for (Long serviceIndex : serviceIndexes)
+        {
+            Set<String> tags = getServiceTags(serviceIndex);
+            if (!tags.isEmpty())
+            {
+                serviceTagsMap.put(serviceIndex, tags);
+            }
+        }
+        return serviceTagsMap;
+    }
+
+
+    /**
+     * Filters the event message for a specific webhook based on service tag matching.
+     * Universal webhooks (no tags) process all services. Tagged webhooks only process
+     * services with matching tags. If no services match, the webhook is skipped.
+     *
+     * @param webhook The webhook configuration to filter for
+     * @param eventMessage The event message to filter (modified in-place)
+     * @param serviceTagsMap Pre-built map of service indexes to their tags
+     * @param serviceNumToIndexMap Pre-built map of service numbers to service indexes
+     * @return true to continue processing this webhook, false to skip this webhook
+     */
+    private boolean filterEventForWebhook(WebhookConfig webhook, EventMessage eventMessage, Map<Long, Set<String>> serviceTagsMap,
+            Map<Integer, Long> serviceNumToIndexMap)
     {
         try
         {
-            // Get active webhooks for this event type to log pending executions
-            List<WebhookConfig> webhooks = WebhookConfigLocalServiceUtil.getActiveWebhookConfigsByEventType(eventMessage.getEventType(),
-                    eventMessage.getCompanyId());
-            if (webhooks == null || webhooks.isEmpty())
+            Set<String> webhookTags = parseServiceTags(webhook.getServiceTags());
+            // Universal webhook (no tags) - process all services
+            if (webhookTags.isEmpty())
             {
-                _log.debug("No active webhooks found for event type: " + eventMessage.getEventType());
-                return true; // No webhooks to process, consider it successful
+                _log.debug("Webhook " + webhook.getName() + " is universal - processing all services");
+                return true;
             }
-            
-            // Filter webhooks based on service tags
-            webhooks = filterWebhooksByServiceTags(webhooks, eventMessage);
-            if (webhooks.isEmpty())
+            // Check if service mapping is available
+            if (serviceNumToIndexMap.isEmpty())
             {
-                _log.debug("No webhooks match the service tags for event type: " + eventMessage.getEventType());
-                return true; // No matching webhooks, consider it successful
+                _log.warn("No service mapping found for webhook " + webhook.getName() + " - processing without filtering");
+                return true;
             }
-            // Create context and pending result
-            Map<String, Object> context = WebhookCommonUtil.createTemplateContext(eventMessage);
-            WebhookResult pendingResult = WebhookCommonUtil.createPendingResult("Pending execution - Message queued");
-            // Log pending execution for each webhook
-            for (WebhookConfig webhook : webhooks)
+            // Find services that match webhook tags
+            Set<Integer> matchingServiceNums = findMatchingServices(serviceNumToIndexMap, serviceTagsMap, webhookTags, webhook.getName());
+            // If no services match, skip this webhook
+            if (matchingServiceNums.isEmpty())
             {
-                WebhookExecutionLog executionlog = null;
-                try
-                {
-                    // Process templates
-                    // WebhookCommonUtil.ProcessedWebhookData processedData =
-                    // WebhookCommonUtil.processWebhookTemplates(webhook, context);
-                    // Log pending execution
-                    executionlog = WebhookUtil.logWebhookExecution(webhook, pendingResult, eventMessage, webhook.getUrl(), webhook.getHttpBody());
-                    if (executionlog != null)
-                    {
-                        eventMessage.getModelData().put("webhooklogId", executionlog.getExecutionLogId());
-                        eventMessage.getModelData().put("webhookId", webhook.getWebhookConfigId());
-                        eventMessage.setModelData(eventMessage.getModelData());
-                    }
-                }
-                catch (Exception e)
-                {
-                    _log.error("Error logging pending webhook execution for webhook " + webhook.getWebhookConfigId() + ": " + e.getMessage(), e);
-                }
-                // Ensure producer is initialized before publishing message
-                if (!ensureProducerInitialized())
-                {
-                    _log.warn("Failed to initialize producer. Checking if direct processing is possible.");
-                    return processDirectly(eventMessage);
-                }
-                // Get the producer for the default queue
-                MessageProducer producer = getProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
-                if (producer == null)
-                {
-                    _log.warn("Failed to get producer for queue. Checking if direct processing is possible.");
-                    return processDirectly(eventMessage);
-                }
-                // Create and send text message with JSON content
-                TextMessage message = session.createTextMessage(eventMessage.toString());
-                message.setStringProperty("eventType", eventMessage.getEventType());
-                message.setLongProperty("companyId", eventMessage.getCompanyId());
-                message.setStringProperty("modelName", eventMessage.getModelName());
-                if (executionlog != null)
-                {
-                    message.setLongProperty("webhooklogId", executionlog.getExecutionLogId());
-                }
-                producer.send(message);
-                _log.debug("Published message: " + eventMessage.toString());
+                _log.debug("Webhook " + webhook.getName() + " has no matching services - skipping webhook execution");
+                return false;
             }
+            // Apply filtering result for matching services
+            applyServiceFiltering(eventMessage, matchingServiceNums, webhook.getName());
             return true;
+        }
+        catch (Exception e)
+        {
+            _log.error("Error filtering services for webhook " + webhook.getName() + ": " + e.getMessage() + ". Processing with all services.", e);
+            return false;
+        }
+    }
+
+
+    /**
+     * Finds service numbers that match the webhook tags.
+     *
+     * @param serviceNumToIndexMap Mapping of service numbers to service indexes
+     * @param serviceTagsMap Mapping of service indexes to their tags
+     * @param webhookTags Set of webhook tags to match against
+     * @param webhookName Webhook name for logging
+     * @return Set of matching service numbers
+     */
+    private Set<Integer> findMatchingServices(Map<Integer, Long> serviceNumToIndexMap, Map<Long, Set<String>> serviceTagsMap, Set<String> webhookTags,
+            String webhookName)
+    {
+        Set<Integer> matchingServiceNums = new HashSet<>();
+        for (Map.Entry<Integer, Long> entry : serviceNumToIndexMap.entrySet())
+        {
+            Integer serviceNum = entry.getKey();
+            Long serviceIndex = entry.getValue();
+            Set<String> serviceTags = serviceTagsMap.get(serviceIndex);
+            if (serviceTags != null && serviceTags.stream().anyMatch(webhookTags::contains))
+            {
+                matchingServiceNums.add(serviceNum);
+                _log.debug("Service" + serviceNum + " (index: " + serviceIndex + ") matches webhook " + webhookName + " tags");
+            }
+        }
+        return matchingServiceNums;
+    }
+
+
+    /**
+     * Applies service filtering to the event message based on matching services. Assumes
+     * that matchingServiceNums is not empty (empty case is handled by caller).
+     *
+     * @param eventMessage The event message to modify
+     * @param matchingServiceNums Set of service numbers that matched (must not be empty)
+     * @param webhookName Webhook name for logging
+     */
+    private void applyServiceFiltering(EventMessage eventMessage, Set<Integer> matchingServiceNums, String webhookName)
+    {
+        // Filter service map to only include matching services
+        Object serviceMapObj = eventMessage.getModelData().get("serviceMap");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> serviceMap = (Map<String, Object>) serviceMapObj;
+        Map<String, Object> filteredServiceMap = new HashMap<>();
+        for (Integer serviceNum : matchingServiceNums)
+        {
+            String serviceKey = "service" + serviceNum;
+            if (serviceMap.containsKey(serviceKey))
+            {
+                filteredServiceMap.put(serviceKey, serviceMap.get(serviceKey));
+            }
+        }
+        // Update event with filtered services
+        eventMessage.getModelData().put("serviceMap", filteredServiceMap);
+        _log.debug("Webhook " + webhookName + " filtered to " + filteredServiceMap.size() + " matching services");
+    }
+
+
+    /**
+     * Processes webhook execution by logging pending execution and sending message to
+     * queue. This method handles the core webhook processing logic including execution
+     * logging, message creation, and JMS queue publishing.
+     *
+     * @param webhook The webhook configuration to process
+     * @param eventMessage The event message to send
+     * @param pendingResult The pending result object for webhook execution logging
+     * @throws Exception if there's an error during webhook processing
+     */
+    private boolean processWebhookExecution(WebhookConfig webhook, EventMessage eventMessage, WebhookResult pendingResult)
+    {
+        EventMessage deepClonedEventMessage = deepCloneEventMessage(eventMessage);
+        try
+        {
+            // Log pending webhook execution
+            WebhookExecutionLog executionLog = logPendingWebhookExecution(webhook, eventMessage, pendingResult);
+            // Ensure JMS infrastructure is ready
+            if (!ensureJMSInfrastructure())
+            {
+                return processDirectly(deepClonedEventMessage);
+            }
+            else
+            {
+                // Create and publish JMS message
+                return publishWebhookMessage(webhook, eventMessage, executionLog);
+            }
         }
         catch (JMSException e)
         {
@@ -682,13 +781,316 @@ public class EventMessageProducer
             doCleanup();
             checkAndInitializeProducers();
             // Try to send to dead letter queue or process directly as fallback
-            return handleFailedMessage(eventMessage, "JMS Error: " + e.getMessage());
+            return handleFailedMessage(eventMessage, deepClonedEventMessage, "JMS Error: " + e.getMessage());
         }
         catch (Exception e)
         {
             _log.error("Unexpected error publishing message: " + e.getMessage(), e);
             // Try to send to dead letter queue or process directly as fallback
-            return handleFailedMessage(eventMessage, "Unexpected Error: " + e.getMessage());
+            return handleFailedMessage(eventMessage, deepClonedEventMessage, "Unexpected Error: " + e.getMessage());
+        }
+    }
+
+
+    /**
+     * Creates a deep clone of the EventMessage object to ensure thread safety. Uses the
+     * robust-it cloning library for comprehensive deep cloning.
+     *
+     * @param original The original EventMessage to clone
+     * @return A deep copy of the EventMessage
+     */
+    private EventMessage deepCloneEventMessage(EventMessage originalEventMsg)
+    {
+        if (originalEventMsg == null)
+        {
+            return null;
+        }
+        Cloner cloner = new Cloner();
+        return cloner.deepClone(originalEventMsg);
+    }
+
+
+    /**
+     * Logs pending webhook execution and updates event message with execution details.
+     *
+     * @param webhook The webhook configuration
+     * @param eventMessage The event message to update
+     * @param pendingResult The pending result for logging
+     * @return WebhookExecutionLog if successful, null otherwise
+     */
+    private WebhookExecutionLog logPendingWebhookExecution(WebhookConfig webhook, EventMessage eventMessage, WebhookResult pendingResult)
+    {
+        try
+        {
+            WebhookExecutionLog executionLog = WebhookUtil.logWebhookExecution(webhook, pendingResult, eventMessage, webhook.getUrl(),
+                    webhook.getHttpBody());
+            if (executionLog != null)
+            {
+                Map<String, Object> modelData = eventMessage.getModelData();
+                modelData.put("webhooklogId", executionLog.getExecutionLogId());
+                modelData.put("webhookId", webhook.getWebhookConfigId());
+                eventMessage.setModelData(modelData);
+            }
+            return executionLog;
+        }
+        catch (Exception e)
+        {
+            _log.error("Error logging pending webhook execution for webhook " + webhook.getWebhookConfigId() + ": " + e.getMessage(), e);
+            return null;
+        }
+    }
+
+
+    /**
+     * Ensures JMS infrastructure (producer and session) is ready for message publishing.
+     *
+     * @return true if infrastructure is ready, false otherwise
+     */
+    private boolean ensureJMSInfrastructure()
+    {
+        if (!ensureProducerInitialized())
+        {
+            _log.warn("Failed to initialize producer. Will attempt direct processing.");
+            return false;
+        }
+        try
+        {
+            MessageProducer producer = getProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
+            if (producer == null)
+            {
+                _log.warn("Failed to get producer for queue. Will attempt direct processing.");
+                return false;
+            }
+        }
+        catch (Exception e)
+        {
+            _log.warn("Error accessing message producer: " + e.getMessage() + ". Will attempt direct processing.");
+            return false;
+        }
+        return true;
+    }
+
+
+    /**
+     * Creates and publishes JMS message for webhook processing.
+     *
+     * @param webhook The webhook configuration
+     * @param eventMessage The event message
+     * @param executionLog The execution log (can be null)
+     * @throws Exception if message publishing fails
+     */
+    private boolean publishWebhookMessage(WebhookConfig webhook, EventMessage eventMessage, WebhookExecutionLog executionLog) throws Exception
+    {
+        MessageProducer producer = getProducer(WebhookConstants.DEFAULT_QUEUE_NAME);
+        // Create JMS text message
+        TextMessage message = session.createTextMessage(eventMessage.toString());
+        // Set message properties
+        setMessageProperties(message, eventMessage, executionLog);
+        // Send message to queue
+        producer.send(message);
+        _log.debug("Published message for webhook " + webhook.getName() + ": " + eventMessage.toString());
+        return true;
+    }
+
+
+    /**
+     * Sets standard properties on JMS message.
+     *
+     * @param message The JMS message
+     * @param eventMessage The event message
+     * @param executionLog The execution log (can be null)
+     * @throws Exception if setting properties fails
+     */
+    private void setMessageProperties(TextMessage message, EventMessage eventMessage, WebhookExecutionLog executionLog) throws Exception
+    {
+        message.setStringProperty("eventType", eventMessage.getEventType());
+        message.setLongProperty("companyId", eventMessage.getCompanyId());
+        message.setStringProperty("modelName", eventMessage.getModelName());
+        if (executionLog != null)
+        {
+            message.setLongProperty("webhooklogId", executionLog.getExecutionLogId());
+        }
+    }
+
+
+    /**
+     * Processes webhooks for non-service-related events. All webhooks are executed
+     * without any service filtering since there are no services to filter on.
+     *
+     * @param webhooks List of active webhooks to process
+     * @param eventMessage The event message to process
+     * @return true if all webhooks processed successfully
+     * @throws Exception if there's an error during webhook processing
+     */
+    private boolean processNonServiceRelatedEvent(List<WebhookConfig> webhooks, EventMessage eventMessage)
+    {
+        _log.debug("Processing " + webhooks.size() + " webhooks for non-service-related event");
+        WebhookResult pendingResult = createPendingWebhookResult();
+        boolean allSuccessful = true;
+        for (WebhookConfig webhook : webhooks)
+        {
+            boolean success = processWebhookExecution(webhook, eventMessage, pendingResult);
+            if (!success)
+            {
+                allSuccessful = false;
+                _log.error("Webhook execution failed for webhook: " + webhook.getName());
+            }
+        }
+        return allSuccessful;
+    }
+
+
+    /**
+     * Processes webhooks for service-related events with service tag filtering. Each
+     * webhook is filtered to only process services that match its configured tags.
+     *
+     * @param webhooks List of active webhooks to process
+     * @param eventMessage The event message to process
+     * @return true if all webhooks processed successfully
+     * @throws Exception if there's an error during webhook processing
+     */
+    private boolean processServiceRelatedEvent(List<WebhookConfig> webhooks, EventMessage eventMessage)
+    {
+        _log.debug("Processing " + webhooks.size() + " webhooks for service-related event with filtering");
+        // Extract service mappings once for all webhooks (performance optimization)
+        ServiceMappingResult mappingResult = extractServiceMappings(eventMessage);
+        Set<Long> serviceIndexes = mappingResult.getServiceIndexes();
+        Map<Integer, Long> serviceNumToIndexMap = mappingResult.getServiceNumToIndexMap();
+        // Fallback to legacy method if modern extraction yields no results
+        if (serviceIndexes.isEmpty())
+        {
+            serviceIndexes = extractServiceIndexes(eventMessage);
+            _log.debug("Using legacy service index extraction for " + serviceIndexes.size() + " services");
+        }
+        // Build service tags map from extracted service indexes
+        Map<Long, Set<String>> serviceTagsMap = buildServiceTagsMapFromIndexes(serviceIndexes);
+        // Clone original service map for restoration after each webhook processing
+        Map<String, Object> originalServiceMap = cloneOriginalServiceMap(eventMessage);
+        WebhookResult pendingResult = createPendingWebhookResult();
+        boolean allSuccessful = true;
+        try
+        {
+            for (WebhookConfig webhook : webhooks)
+            {
+                boolean success = processWebhookWithServiceFiltering(webhook, eventMessage, serviceTagsMap, serviceNumToIndexMap, originalServiceMap,
+                        pendingResult);
+                if (!success)
+                {
+                    allSuccessful = false;
+                    _log.error("Webhook execution failed for webhook: " + webhook.getName());
+                }
+            }
+            return allSuccessful;
+        }
+        finally
+        {
+            // Always restore original service map after all webhooks processed
+            restoreOriginalServiceMap(eventMessage, originalServiceMap);
+        }
+    }
+
+
+    /**
+     * Creates a standard pending webhook result for execution logging.
+     *
+     * @return WebhookResult with pending status
+     */
+    private WebhookResult createPendingWebhookResult()
+    {
+        return WebhookCommonUtil.createPendingResult("Pending execution - Message queued");
+    }
+
+
+    /**
+     * Processes a webhook with service filtering applied.
+     *
+     * @param webhook The webhook to process
+     * @param eventMessage The event message
+     * @param serviceTagsMap Pre-built service tags mapping
+     * @param serviceNumToIndexMap Pre-built service number to index mapping
+     * @param originalServiceMap Original service map for restoration
+     * @param pendingResult The pending result for logging
+     * @return
+     * @throws JMSException if JMS-related error occurs during processing
+     */
+    private boolean processWebhookWithServiceFiltering(WebhookConfig webhook, EventMessage eventMessage, Map<Long, Set<String>> serviceTagsMap,
+            Map<Integer, Long> serviceNumToIndexMap, Map<String, Object> originalServiceMap, WebhookResult pendingResult)
+    {
+        // Restore original service map for this webhook iteration
+        restoreOriginalServiceMap(eventMessage, originalServiceMap);
+        // Apply service filtering for this specific webhook
+        boolean shouldProcessWebhook = filterEventForWebhook(webhook, eventMessage, serviceTagsMap, serviceNumToIndexMap);
+        if (shouldProcessWebhook)
+        {
+            // Process webhook with filtered services
+            return processWebhookExecution(webhook, eventMessage, pendingResult);
+        }
+        else
+        {
+            _log.debug("Skipping webhook " + webhook.getName() + " - no matching services found");
+            return true;
+        }
+    }
+
+
+    /**
+     * Clones the original service map from the event message for later restoration.
+     *
+     * @param eventMessage The event message containing the service map
+     * @return Cloned service map or null if no service map exists
+     */
+    private Map<String, Object> cloneOriginalServiceMap(EventMessage eventMessage)
+    {
+        Object serviceMapObj = eventMessage.getModelData().get("serviceMap");
+        if (serviceMapObj instanceof Map)
+        {
+            @SuppressWarnings("unchecked")
+            Map<String, Object> tempServiceMap = (Map<String, Object>) serviceMapObj;
+            return new HashMap<>(tempServiceMap);
+        }
+        return null;
+    }
+
+
+    /**
+     * Restores the original service map to the event message.
+     *
+     * @param eventMessage The event message to restore
+     * @param originalServiceMap The original service map to restore
+     */
+    private void restoreOriginalServiceMap(EventMessage eventMessage, Map<String, Object> originalServiceMap)
+    {
+        if (originalServiceMap != null)
+        {
+            eventMessage.getModelData().put("serviceMap", new HashMap<>(originalServiceMap));
+        }
+    }
+
+
+    /**
+     * Publishes an event message to the ActiveMQ topic.
+     *
+     * @param eventMessage The event message to publish
+     * @return true if published successfully, false otherwise
+     */
+    public boolean publishMessage(EventMessage eventMessage)
+    {
+        // Get active webhooks for this event type
+        List<WebhookConfig> webhooks = WebhookConfigLocalServiceUtil.getActiveWebhookConfigsByEventType(eventMessage.getEventType(),
+                eventMessage.getCompanyId());
+        if (webhooks == null || webhooks.isEmpty())
+        {
+            _log.debug("No active webhooks found for event type: " + eventMessage.getEventType());
+            return true; // No webhooks to process, consider it successful
+        }
+        // Route to appropriate processing method based on event type
+        if (isServiceRelatedEvent(eventMessage.getModelData()))
+        {
+            return processServiceRelatedEvent(webhooks, eventMessage);
+        }
+        else
+        {
+            return processNonServiceRelatedEvent(webhooks, eventMessage);
         }
     }
 
@@ -698,10 +1100,11 @@ public class EventMessageProducer
      * processing it directly if the dead letter queue is unavailable
      *
      * @param eventMessage The original event message that failed
+     * @param deepClonedEventMessage
      * @param errorMessage The error message describing the failure
      * @return true if the message was handled successfully, false otherwise
      */
-    private boolean handleFailedMessage(EventMessage eventMessage, String errorMessage)
+    private boolean handleFailedMessage(EventMessage eventMessage, EventMessage deepClonedEventMessage, String errorMessage)
     {
         if (enableDeadLetterQueue)
         {
@@ -715,7 +1118,7 @@ public class EventMessageProducer
             }
         }
         // If dead letter queue is disabled or sending to it failed, try direct processing
-        return processDirectly(eventMessage);
+        return processDirectly(deepClonedEventMessage);
     }
 
 

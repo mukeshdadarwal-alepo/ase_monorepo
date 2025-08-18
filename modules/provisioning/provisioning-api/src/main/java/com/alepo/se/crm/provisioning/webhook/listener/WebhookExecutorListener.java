@@ -1,13 +1,12 @@
 package com.alepo.se.crm.provisioning.webhook.listener;
 
 import com.alepo.se.administrator.utils.Result;
+import com.alepo.se.crm.provisioning.webhook.WebhookUtil;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.producer.EventMessageProducer;
-import com.alepo.se.crm.subscriber.constants.ProvisioningConstants;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -20,10 +19,12 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -40,6 +41,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     private EventMessageProducer eventMessageProducer;
     @Reference
     private DelegateHandlerService _delegateHandlerService;
+
 
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
@@ -59,115 +61,93 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
         }
         try
         {
-            logger.info("Subscriber created: ");
-            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            Map<String, Object> modelData = new HashMap<String, Object>();
-            String eventName = "";
-            String className = "";
-            Map<String, String> webhooksList = new HashMap<>();
-            if (ctx.getOperationCode().equalsIgnoreCase("addSubscriber"))
-            {
-                eventName = "subscriber.created";
-                className = Subscriber.class.getName();
-                webhooksList = processWebhooksList(webhooksList, eventName, className);
-            }
-            else if (ctx.getOperationCode().equalsIgnoreCase("deleteSubscriber"))
-            {
-                eventName = "subscriber.deleted";
-                className = Subscriber.class.getName();
-                webhooksList = processWebhooksList(webhooksList, eventName, className);
-            }
-            else if (ctx.containsKey("event.update") && ctx.getStringValue("event.update") == StringPoolExt.TRUE)
-            {
-                eventName = "subscriber.updated";
-                className = Subscriber.class.getName();
-                webhooksList = processWebhooksList(webhooksList, eventName, className);
-            }
-            if (ctx.containsKey("event.create.service"))
-            {
-                eventName = "servicetransaction.purchased";
-                className = "com.alepo.se.crm.subscriber.model.Service";
-                webhooksList = processWebhooksList(webhooksList, eventName, className);
-            }
-            else if (ctx.containsKey("event.update.service"))
-            {
-                if (ctx.getStringValue("event.update.service").equalsIgnoreCase(ProvisioningConstants.SERVICESONUPDATECOMMAND))
-                {
-                    eventName = "servicetransaction.updated";
-                }
-                else
-                {
-                    eventName = "servicetransaction.cancelled";
-                }
-                className = "com.alepo.se.crm.subscriber.model.Service";
-                webhooksList = processWebhooksList(webhooksList, eventName, className);
-            }
-            if (eventName.isBlank())
+            if (!WebhookUtil.isWebhookOperationSupported(ctx.getOperationCode()))
             {
                 return;
             }
-            if (className.equalsIgnoreCase(Subscriber.class.getName()))
+            logger.info("Processing webhook event for operation: " + ctx.getOperationCode());
+            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+            Map<String, Object> modelData = new HashMap<String, Object>();
+            String eventName = ctx.getOperationCode();
+            String modelName = StringUtils.EMPTY;
+            if (ctx.containsKey("event.update"))
             {
+                modelName = Subscriber.class.getName();
                 Map<String, Result> detailedCompareResult = (Map<String, Result>) ctx.getValue("detailedCompareResult");
                 if (detailedCompareResult != null)
                 {
-                    modelData.putAll(detailedCompareResult);
+                    modelData.put("detailedCompareResult", detailedCompareResult);
                 }
             }
-            if (ctx.containsKey(ServicesTransactions.class.getName()))
+            if (ctx.containsKey("event.update.service") || ctx.containsKey("event.create.service"))
             {
-                Object servicesTransactionsValue = ctx.getValue(ServicesTransactions.class.getName());
-                List<ServicesTransactions> servicesTransactionsList = new ArrayList<>();
-                if (servicesTransactionsValue instanceof List)
+                modelName = "com.alepo.se.crm.subscriber.model.Service";
+                if (ctx.containsKey(ServicesTransactions.class.getName()))
                 {
-                    List<ServicesTransactions> tempList = (List<ServicesTransactions>) servicesTransactionsValue;
-                    servicesTransactionsList.addAll(tempList);
-                }
-                else if (servicesTransactionsValue instanceof ServicesTransactions)
-                {
-                    servicesTransactionsList.add((ServicesTransactions) servicesTransactionsValue);
-                }
-                else
-                {
-                    logger.warn("Unexpected type for ServicesTransactions: " + servicesTransactionsValue.getClass().getName());
-                }
-                if (!servicesTransactionsList.isEmpty())
-                {
-                    int idx = 1;
-                    for (ServicesTransactions servicesTransactions : servicesTransactionsList)
+                    Object servicesTransactionsValue = ctx.getValue(ServicesTransactions.class.getName());
+                    List<ServicesTransactions> servicesTransactionsList = new ArrayList<>();
+                    if (servicesTransactionsValue instanceof List)
                     {
-                        modelData.put("service" + idx, Long.valueOf(servicesTransactions.getServiceTransactionIndex()));
-                        idx++;
+                        servicesTransactionsList.addAll((List<ServicesTransactions>) servicesTransactionsValue);
                     }
-                    try
+                    else if (servicesTransactionsValue instanceof ServicesTransactions)
                     {
-                        subscriber = SubscriberLocalServiceUtil
-                                .getSubscriber(((ServicesTransactions) servicesTransactionsList.get(0)).getUserIndex());
+                        servicesTransactionsList.add((ServicesTransactions) servicesTransactionsValue);
                     }
-                    catch (Exception e)
+                    else
                     {
+                        logger.warn("Unexpected type for ServicesTransactions: " + servicesTransactionsValue.getClass().getName());
+                    }
+                    if (!servicesTransactionsList.isEmpty())
+                    {
+                        Map<String, Object> serviceMap = new HashMap<String, Object>();
+                        int idx = 1;
+                        for (ServicesTransactions servicesTransactions : servicesTransactionsList)
+                        {
+                            // Store value as "serviceTransactionIndex_serviceIndex"
+                            // format
+                            String serviceValue = servicesTransactions.getServiceTransactionIndex() + "_" + servicesTransactions.getServiceIndex();
+                            serviceMap.put("service" + idx, serviceValue);
+                            idx++;
+                        }
+                        modelData.put("serviceMap", serviceMap);
+                        try
+                        {
+                            if (subscriber == null)
+                            {
+                                subscriber = SubscriberLocalServiceUtil
+                                        .getSubscriber(((ServicesTransactions) servicesTransactionsList.get(0)).getUserIndex());
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            logger.error("Failed to fetch subscriber from servicesTransaction");
+                        }
                     }
                 }
             }
-            logger.info("Subscriber created: " + subscriber.getSubscriberId());
-            Map<String, Object> subscriberAttributes = extractModelData(subscriber);
-            modelData.putAll(subscriberAttributes);
-            webhooksList.entrySet().forEach(entry -> {
-                publishEvent(entry.getKey(), entry.getValue(), modelData, Long.valueOf(String.valueOf(subscriberAttributes.get("companyId"))));
-            });
+            if (subscriber != null)
+            {
+                modelData.put("subscriberIndex", subscriber.getSubscriberIndex());
+            }
+            addOperationDetails(ctx, modelData);
+            publishEvent(eventName, modelName, modelData, subscriber.getCompanyId());
         }
         catch (Exception e)
         {
-            logger.error("Error publishing subscriber.created event: " + e.getMessage(), e);
+            logger.error("Error publishing webhook event: " + e.getMessage(), e);
             throw new ModelListenerException(e);
         }
     }
 
 
-    protected Map<String, String> processWebhooksList(Map<String, String> webhooksList, String eventName, String className)
+    private void addOperationDetails(DelegateContext ctx, Map<String, Object> modelData)
     {
-        webhooksList.put(eventName, className);
-        return webhooksList;
+        Map<String, Object> operationDetails = new HashMap<>();
+        operationDetails.put("operationComment", ctx.getStringValue("operationComment"));
+        operationDetails.put("operationTimeStamp", new Date());
+        operationDetails.put("operatorId", ctx.getPerformedBy());
+        modelData.put("operationDetails", operationDetails);
     }
 
 
@@ -185,7 +165,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             boolean published = eventMessageProducer.publishMessage(eventMessage);
             if (!published)
             {
-                logger.info("Failed to publish " + eventType + " event for model: " + modelName);
+                logger.error("Failed to execute some or all webhooks for event " + eventType);
             }
             return published;
         }
@@ -194,15 +174,6 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             logger.error("Error publishing event: " + e.getMessage(), e);
             return false;
         }
-    }
-
-
-    protected Map<String, Object> extractModelData(Subscriber subscriber)
-    {
-        Map<String, Object> subscriberObject = subscriber.getModelAttributes();
-        subscriberObject.put("password", subscriber.getPassword());
-        subscriberObject.put("productName", subscriber.getProductName());
-        return subscriberObject;
     }
 
 
@@ -221,10 +192,11 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
         try
         {
             _delegateHandlerService.registerPostListener(this);
+            logger.info("Webhook PostListener activated successfully");
         }
         catch (Exception ex)
         {
-            logger.error("Error in executing post response: " + ex.getMessage());
+            logger.error("Error in activating webhook post listener: " + ex.getMessage(), ex);
         }
     }
 }

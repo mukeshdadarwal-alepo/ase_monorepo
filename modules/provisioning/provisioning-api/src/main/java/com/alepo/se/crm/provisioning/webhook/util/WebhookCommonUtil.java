@@ -38,12 +38,8 @@ public class WebhookCommonUtil
 
         // Core patterns - configure these based on your needs
         public static final String TEMPLATE_PLACEHOLDER_PATTERN = "\\{\\{([^}]+)\\}\\}";
-        public static final String SUBSCRIPTION_FIELD_NAME = "subscriptionType"; // Change
-                                                                                 // this
-                                                                                 // for
-                                                                                 // different
-                                                                                 // subscription
-                                                                                 // fields
+        // Change this for different subscription fields
+        public static final String SUBSCRIPTION_FIELD_NAME = "subscriptionType";
         public static final String SUBSCRIBER_ID_FIELD_NAME = "subscriberId";
         public static final String SERVICE_TRANSACTION_FIELD_NAME = "serviceTransactionIndex";
         // Service detection pattern
@@ -67,6 +63,7 @@ public class WebhookCommonUtil
                 "subscriptionIndex", "SubscriptionIndex"};
         public static final String[] SUBSCRIBER_ID_FIELD_VARIATIONS = {"subscriberId", "SubscriberId", "subscriber_id"};
 
+
         // Dynamic pattern builders
         public static String getSubscriptionBlockPattern()
         {
@@ -83,13 +80,26 @@ public class WebhookCommonUtil
 
         public static String getSubscriberIdPattern()
         {
-            return "\"" + SUBSCRIBER_ID_FIELD_NAME + "\"\\s*:\\s*\"([^\"]*{{[^}]+}}[^\"]*(?:,{{[^}]+}}[^\"]*)*?)\"";
+            return "\"" + SUBSCRIBER_ID_FIELD_NAME + "\"\\s*:\\s*\"([^\"]*\\{\\{[^}]+\\}\\}[^\"]*(?:,\\{\\{[^}]+\\}\\}[^\"]*)*?)\"";
         }
 
 
         public static String getServiceReferencePattern(String fieldName)
         {
             return "\\{\\{(service\\d*)\\." + fieldName + "\\}\\}";
+        }
+
+
+        public static String getServicesBlockPattern()
+        {
+            if (USE_ARRAY_STRUCTURE)
+            {
+                return "\"services\"\\s*:\\s*\\[";
+            }
+            else
+            {
+                return "\"services\"\\s*:\\s*\\{";
+            }
         }
 
 
@@ -108,28 +118,20 @@ public class WebhookCommonUtil
 
     private static final Pattern TEMPLATE_PATTERN = Pattern.compile(GlobalConfig.TEMPLATE_PLACEHOLDER_PATTERN);
 
+
     /**
      * Creates a context map for template processing from an event message
      */
     public static Map<String, Object> createTemplateContext(EventMessage eventMessage)
     {
         Map<String, Object> context = new HashMap<>();
-        try
+        context.put("eventType", eventMessage.getEventType());
+        context.put("eventTime", eventMessage.getEventTime());
+        context.put("companyId", eventMessage.getCompanyId());
+        // Add all modelData key-value mappings to context
+        if (eventMessage.getModelData() != null)
         {
-            JSONObject modelJson = JSONFactoryUtil.createJSONObject();
-            for (Map.Entry<String, Object> entry : eventMessage.getModelData().entrySet())
-            {
-                modelJson.put(entry.getKey(), String.valueOf(entry.getValue()));
-            }
-            String modelKey = eventMessage.getModelName().substring(eventMessage.getModelName().lastIndexOf(".") + 1).toLowerCase();
-            context.put(modelKey, modelJson);
-            context.put("eventType", eventMessage.getEventType());
-            context.put("eventTime", eventMessage.getEventTime());
-            context.put("companyId", eventMessage.getCompanyId());
-        }
-        catch (Exception e)
-        {
-            _log.error("Error creating template context: " + e.getMessage(), e);
+            context.putAll(eventMessage.getModelData());
         }
         return context;
     }
@@ -281,6 +283,64 @@ public class WebhookCommonUtil
 
 
     /**
+     * Process services fallback when no subscription grouping is needed
+     */
+    private static String processServicesFallback(String template, Map<String, Object> serviceMap)
+    {
+        _log.debug("Processing services fallback for services: " + serviceMap.keySet());
+        try
+        {
+            if (serviceMap.isEmpty())
+            {
+                _log.debug("No services found for fallback processing");
+                return template;
+            }
+            // Find the services block pattern (case-insensitive)
+            Pattern servicesPattern = Pattern.compile(GlobalConfig.getServicesBlockPattern(), Pattern.CASE_INSENSITIVE);
+            Matcher matcher = servicesPattern.matcher(template);
+            if (!matcher.find())
+            {
+                _log.debug("No services block found in template, checking for single service pattern");
+                // Third fallback: Check for "service." pattern for single service case
+                return template;
+            }
+            // Extract the services block
+            int blockStart = matcher.start();
+            int blockEnd;
+            if (GlobalConfig.USE_ARRAY_STRUCTURE)
+            {
+                blockEnd = findMatchingBracket(template, matcher.end() - 1);
+            }
+            else
+            {
+                blockEnd = findMatchingBrace(template, matcher.end() - 1);
+            }
+            if (blockEnd == -1)
+            {
+                _log.warn("Could not find matching bracket/brace for services block");
+                return template;
+            }
+            String servicesBlock = template.substring(blockStart, blockEnd + 1);
+            _log.debug("Found services block: " + servicesBlock.replaceAll("\\s+", " "));
+            // Process services without grouping - treat all services as one group
+            Set<String> allServices = new HashSet<>(serviceMap.keySet());
+            String processedBlock = processSubscriptionGroup(servicesBlock, allServices);
+            // Replace the original block
+            String before = template.substring(0, blockStart);
+            String after = template.substring(blockEnd + 1);
+            String result = before + processedBlock + after;
+            _log.debug("Final processed services template: " + result.replaceAll("\\s+", " "));
+            return result;
+        }
+        catch (Exception e)
+        {
+            _log.error("Error processing services fallback: " + e.getMessage(), e);
+            return template;
+        }
+    }
+
+
+    /**
      * Main service block processing method
      */
     private static String processServiceBlocks(String template, Map<String, Object> serviceMap)
@@ -288,6 +348,15 @@ public class WebhookCommonUtil
         _log.debug("Processing service blocks for services: " + serviceMap.keySet());
         try
         {
+            // Find the subscription block pattern
+            Pattern subscriptionPattern = Pattern.compile(GlobalConfig.getSubscriptionBlockPattern());
+            Matcher matcher = subscriptionPattern.matcher(template);
+            if (!matcher.find())
+            {
+                _log.debug("No subscription block found in template, checking for services fallback");
+                // Fallback: Check for "services" anchor pattern
+                return processServicesFallback(template, serviceMap);
+            }
             // Group services by subscription type
             Map<String, Set<String>> subscriptionGroups = groupServicesBySubscriptionType(serviceMap);
             _log.debug("Subscription groups: " + subscriptionGroups);
@@ -295,14 +364,6 @@ public class WebhookCommonUtil
             {
                 _log.warn("No valid subscription groups found");
                 return removeServiceBlocks(template);
-            }
-            // Find the subscription block pattern
-            Pattern subscriptionPattern = Pattern.compile(GlobalConfig.getSubscriptionBlockPattern());
-            Matcher matcher = subscriptionPattern.matcher(template);
-            if (!matcher.find())
-            {
-                _log.debug("No subscription block found in template");
-                return template;
             }
             // Extract the subscription block
             int blockStart = matcher.start();
@@ -848,6 +909,7 @@ public class WebhookCommonUtil
 
         private String processedUrl;
         private String processedBody;
+
 
         public String getProcessedUrl()
         {
