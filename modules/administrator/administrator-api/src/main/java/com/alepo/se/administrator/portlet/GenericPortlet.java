@@ -99,48 +99,48 @@ public class GenericPortlet extends MVCPortlet
     public void processAction(ActionRequest actionRequest, ActionResponse actionResponse) throws IOException, PortletException
     {
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
-        parameterMap.putAll(actionRequest.getParameterMap());
-        PortalUtil.getHttpServletResponse(actionResponse).setContentType("application/json");
-        PortalUtil.getHttpServletResponse(actionResponse).setHeader("Cache-Control", "no-store");
-        PrintWriter pw = PortalUtil.getHttpServletResponse(actionResponse).getWriter();
-        JSONObject obj = JSONFactoryUtil.createJSONObject();
-        PortletURL url = actionResponse.createRedirectURL(Copy.ALL);
-        String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
-        try
-        {
-            Class<?> entityClass = getEntityClass(actionRequest);
-            ActionResponseClass actionResponseClass = new ActionResponseClass();
-            actionResponseClass = processSpecific(actionRequest, url, entityClass);
-            obj.put(StringPoolExt.STATUS_CODE, actionResponseClass.getStatusCode());
-            obj.put(StringPoolExt.STATUS_TEXT, actionResponseClass.getStatusText());
-            setJsonResponseEntity(actionResponseClass, obj);
-            setJsonResponseAdditionalAttributes(actionResponseClass, obj);
-            AuditTrailPostListener.genericActionAudit(cmd, parameterMap, actionResponseClass);
-            actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
-        }
-        catch (InvocationTargetException ie)
-        {
-            Exception ex = (Exception) ie.getTargetException();
-            if (ex.getCause() != null)
+            parameterMap.putAll(actionRequest.getParameterMap());
+            PortalUtil.getHttpServletResponse(actionResponse).setContentType("application/json");
+            PortalUtil.getHttpServletResponse(actionResponse).setHeader("Cache-Control", "no-store");
+            PrintWriter pw = PortalUtil.getHttpServletResponse(actionResponse).getWriter();
+            JSONObject obj = JSONFactoryUtil.createJSONObject();
+            PortletURL url = actionResponse.createRedirectURL(Copy.ALL);
+            String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
+            try
             {
-                ex = (Exception) ex.getCause();
+                Class<?> entityClass = getEntityClass(actionRequest);
+                ActionResponseClass actionResponseClass = new ActionResponseClass();
+                actionResponseClass = processSpecific(actionRequest, url, entityClass);
+                obj.put(StringPoolExt.STATUS_CODE, actionResponseClass.getStatusCode());
+                obj.put(StringPoolExt.STATUS_TEXT, actionResponseClass.getStatusText());
+                setJsonResponseEntity(actionResponseClass, obj);
+                setJsonResponseAdditionalAttributes(actionResponseClass, obj);
+                AuditTrailPostListener.genericActionAudit(cmd, parameterMap, actionResponseClass);
+                actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
             }
-            setErrorMessageToResponse(obj, ex);
-        }
-        catch (AlepoCustomException ex)
-        {
-            setAlepoErrorMessageToResponse(obj, ex);
-        }
-        catch (AlepoRollBackException ex)
-        {
-            setAlepoErrorMessageToResponse(obj, ex);
-        }
-        catch (Exception ex)
-        {
-            setErrorMessageToResponse(obj, ex);
-        }
-        pw.write(obj.toString());
-        pw.close();
+            catch (InvocationTargetException ie)
+            {
+                Exception ex = (Exception) ie.getTargetException();
+                if (ex.getCause() != null)
+                {
+                    ex = (Exception) ex.getCause();
+                }
+                setErrorMessageToResponse(obj, ex);
+            }
+            catch (AlepoCustomException ex)
+            {
+                setAlepoErrorMessageToResponse(obj, ex);
+            }
+            catch (AlepoRollBackException ex)
+            {
+                setAlepoErrorMessageToResponse(obj, ex);
+            }
+            catch (Exception ex)
+            {
+                setErrorMessageToResponse(obj, ex);
+            }
+            pw.write(obj.toString());
+            pw.close();
     }
 
 
@@ -458,8 +458,8 @@ public class GenericPortlet extends MVCPortlet
     {
         super.render(request, response);
     }
-
-
+    
+    
     /**
      * Sets an error message into the JSON response object when an exception occurs. This
      * method ensures that the client-side can understand and handle errors gracefully.

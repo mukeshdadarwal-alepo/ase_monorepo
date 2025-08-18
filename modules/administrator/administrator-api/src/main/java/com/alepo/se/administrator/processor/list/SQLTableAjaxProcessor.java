@@ -6,6 +6,7 @@ import com.alepo.se.administrator.datatable.list.QueryBuilderHepler;
 import com.alepo.se.administrator.datatable.list.TableAjaxProcessor;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
+import com.alepo.se.administrator.utils.TimezoneHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.context.QueryContextImpl;
@@ -90,6 +91,9 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request, String queryId)
     {
+        logger.info("[SQL-TABLE-PROCESSOR] Processing DataTable request - queryId: " + queryId + 
+                  ", timezone context active: " + TimezoneHelper.hasTimezoneContext());
+        
         JSONObject result = new JSONObject();
         try
         {

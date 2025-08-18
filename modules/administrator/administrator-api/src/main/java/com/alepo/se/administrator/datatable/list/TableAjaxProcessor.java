@@ -5,16 +5,23 @@ import static com.alepo.se.utils.constants.StringPoolExt.*;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.administrator.utils.TimezoneHelper;
+import com.alepo.se.administrator.utils.TimezoneUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
+import java.text.SimpleDateFormat;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 
 import javax.servlet.http.HttpServletRequest;
@@ -433,8 +440,45 @@ public abstract class TableAjaxProcessor
     {
         String[] values = valueToSearch.split("&&");
         columnName = columnName.replace("table.", BLANK);
-        String whereCondition = columnName + " BETWEEN '" + valueToSearch(columnName, values[0]) + "' AND '" + valueToSearch(columnName, values[1])
-                + APOSTROPHE;
+        
+        // Process start and end dates with timezone conversion
+        String startDateStr = valueToSearch(columnName, values[0]);
+        String endDateStr = valueToSearch(columnName, values[1]);
+        
+        // If timezone context is active and these are date values, adjust the range
+        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
+        if (userTZ != null && values[0].contains("[dib]"))
+        {
+            try
+            {
+                
+                // Parse the dates from the converted strings
+                String cleanStartDate = values[0].replace("[dib]", BLANK).trim();
+                String cleanEndDate = values[1].replace("[dib]", BLANK).trim();
+                
+                Date startDate = AjaxHelper.convertStringToDate(cleanStartDate);
+                Date endDate = AjaxHelper.convertStringToDate(cleanEndDate);
+                
+                // Get start of day in UTC for start date
+                Date utcStartOfDay = TimezoneUtil.getStartOfDayUTC(startDate, userTZ);
+                // Get end of day in UTC for end date
+                Date utcEndOfDay = TimezoneUtil.getEndOfDayUTC(endDate, userTZ);
+                
+                startDateStr = APOSTROPHE + AjaxHelper.getSQLdbDateFormate(utcStartOfDay) + APOSTROPHE;
+                endDateStr = APOSTROPHE + AjaxHelper.getSQLdbDateFormate(utcEndOfDay) + APOSTROPHE;
+                
+                logger.info("[SEARCH-DATE-RANGE-TO-UTC] Date range converted: " + 
+                          cleanStartDate + " - " + cleanEndDate + " [" + userTZ.getID() + 
+                          "] -> " + utcStartOfDay + " - " + utcEndOfDay + " [UTC]");
+            }
+            catch (Exception e)
+            {
+                logger.warn("Failed to convert date range with timezone, using original values", e);
+                // Keep the original converted values
+            }
+        }
+        
+        String whereCondition = columnName + " BETWEEN " + startDateStr + " AND " + endDateStr;
         return whereCondition;
     }
 
@@ -458,16 +502,88 @@ public abstract class TableAjaxProcessor
         if (resultValue.trim().startsWith("[d]"))
         {
             resultValue = resultValue.replace("[d]", BLANK).trim();
+            
+            // Convert date to UTC if timezone context is active
+            TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
+            if (userTZ != null)
+            {
+                try
+                {
+                    DateParserHelper dateParser = DateParserHelper.getInstance();
+                    // Parse date in user timezone and convert to UTC
+                    Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
+                    String dbFormat = AjaxHelper.getSQLdbDateFormate(parsedDate);
+                    
+                    logger.info("Converting search date: '" + resultValue + 
+                              "' [" + userTZ.getID() + "] -> '" + dbFormat + "' [UTC]");
+                    
+                    // Quote the date string to prevent Hibernate from interpreting colons as parameters
+                    return "'" + dbFormat + "'";
+                }
+                catch (Exception e)
+                {
+                    logger.warn("Failed to parse date with timezone conversion: " + resultValue, e);
+                    // Fallback to original behavior
+                    return AjaxHelper.getDbDateFormat(resultValue);
+                }
+            }
+            else
+            {
+                logger.debug("No timezone context - using date as-is: " + resultValue);
+            }
+            
             return AjaxHelper.getDbDateFormat(resultValue);
         }
         if (resultValue.trim().startsWith("[dib]"))
         {
             resultValue = resultValue.replace("[dib]", BLANK).trim();
+            
+            // Convert date to UTC if timezone context is active
+            TimeZone userTZ2 = TimezoneHelper.getCurrentUserTimezone();
+            if (userTZ2 != null)
+            {
+                try
+                {
+                    Date convertedDate = AjaxHelper.convertStringToDate(resultValue);
+                    // The date is in user timezone, convert to UTC
+                    Date utcDate = TimezoneUtil.toUTC(convertedDate, userTZ2);
+                    // Quote the date string to prevent Hibernate from interpreting colons as parameters
+                    return "'" + AjaxHelper.getSQLdbDateFormate(utcDate) + "'";
+                }
+                catch (Exception e)
+                {
+                    logger.warn("Failed to convert date with timezone: " + resultValue, e);
+                    // Fallback to original behavior
+                    return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
+                }
+            }
+            
             return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
         }
         if (resultValue.trim().startsWith("[ms]"))
         {
             resultValue = resultValue.replace("[ms]", BLANK).trim();
+            
+            // Convert milliseconds date to UTC if timezone context is active
+            TimeZone userTZ3 = TimezoneHelper.getCurrentUserTimezone();
+            if (userTZ3 != null)
+            {
+                try
+                {
+                    DateParserHelper dateParser = DateParserHelper.getInstance();
+                    // Parse date in user timezone and convert to UTC
+                    Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
+                    // Format back to DB format string
+                    return AjaxHelper.getSQLdbDateFormate(parsedDate);
+                }
+                catch (Exception e)
+                {
+                    logger.warn("[MS-DATE-ERROR] Failed to parse milliseconds date with timezone conversion: " + resultValue, e);
+                    // Fallback to original behavior
+                    return AjaxHelper.getDbDateFormat(resultValue);
+                }
+            }
+            
             return AjaxHelper.getDbDateFormat(resultValue);
         }
         if (resultValue.trim().startsWith("[ip]"))
@@ -540,6 +656,70 @@ public abstract class TableAjaxProcessor
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
                 {
                     resultValue = AjaxHelper.convertMStoStringDate(resultValue);
+                }
+                else
+                {
+                    resultValue = BLANK;
+                }
+            }
+            // Handle date columns marked with [d] prefix - convert from UTC to user timezone
+            if (resulrKey.startsWith("[d]"))
+            {
+                logger.trace("key=" + resulrKey + ", value=" + resultValue);
+                if (!StringUtils.isEmpty(resultValue) && null != resultValue)
+                {
+                    TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
+                    if (userTZ != null)
+                    {
+                        try
+                        {
+                            Date utcDate = null;
+                            
+                            // Try to parse the date using different formats
+                            try {
+                                // First try: Parse using configured date format
+                                SimpleDateFormat configFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
+                                configFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+                                utcDate = configFormat.parse(resultValue);
+                            } catch (Exception e1) {
+                                try {
+                                    // Second try: Parse using database date format
+                                    SimpleDateFormat dbFormat = new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT);
+                                    dbFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+                                    utcDate = dbFormat.parse(resultValue);
+                                } catch (Exception e2) {
+                                    try {
+                                        // Third try: Parse using Oracle to MariaDB format
+                                        SimpleDateFormat oracleFormat = new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT);
+                                        oracleFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+                                        utcDate = oracleFormat.parse(resultValue);
+                                    } catch (Exception e3) {
+                                        // Final fallback: Use AjaxHelper's convertStringToDate
+                                        utcDate = AjaxHelper.convertStringToDate(resultValue);
+                                    }
+                                }
+                            }
+                            
+                            if (utcDate != null) {
+                                // Convert from UTC to user's timezone for display
+                                Date localDate = TimezoneUtil.fromUTC(utcDate, userTZ);
+                                // Format for display using configured format
+                                resultValue = AjaxHelper.formatDate(localDate);
+                                
+                                logger.debug("Converting display date: '" + value + 
+                                          "' [UTC] -> '" + resultValue + "' [" + userTZ.getID() + "]");
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            logger.warn("Failed to convert date from UTC: " + resultValue, e);
+                            // Keep original value if conversion fails
+                        }
+                    }
+                    else
+                    {
+                        logger.trace("No timezone context - displaying UTC date as-is: " + resultValue);
+                    }
                 }
                 else
                 {
