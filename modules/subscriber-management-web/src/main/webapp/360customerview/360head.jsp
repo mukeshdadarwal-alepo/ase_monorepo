@@ -5,6 +5,13 @@
 <%@page import="com.liferay.portal.kernel.util.Base64" %>
 <%@page import="java.nio.charset.StandardCharsets" %>
 
+<!-- Include Tenant Country Configuration -->
+<%@ include file="../tenant-country-config.jsp" %>
+
+<!-- Include Phone Formatter JavaScript -->
+<script src="<%=request.getContextPath()%>/js/phone-formats-config.js"></script>
+<script src="<%=request.getContextPath()%>/js/phone-formatter-generic.js"></script>
+
 <%
 	String dir="documents"+File.separator;
 	request.setAttribute("dir", dir);
@@ -12,9 +19,9 @@
 	String recordId = new String(Base64.decode(request.getParameter("recId")), StandardCharsets.UTF_8);
 	Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recordId));
 	SubscriberState subCurrentState = subscriberObj.getState();
-	
+
 	PortletRequest downloadPhotoReq=  (PortletRequest) request.getAttribute("javax.portlet.request");
-	PortletURL downloadPhotoURL = PortletURLFactoryUtil.create(downloadPhotoReq, themeDisplay.getPortletDisplay().getId(), 
+	PortletURL downloadPhotoURL = PortletURLFactoryUtil.create(downloadPhotoReq, themeDisplay.getPortletDisplay().getId(),
 	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
 	downloadPhotoURL.setParameter("dir", dir+subscriberObj.getSubscriberId());
 	downloadPhotoURL.setParameter("downloadRequest", "downloadRequest");
@@ -30,6 +37,17 @@
 
         if(subscriberState === 'FINALIZED') {
             $("#reload-account-summary").addClass("ml-10");
+        }
+
+        // Format the mobile number in the header if PhoneFormatter is available
+        if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.format) {
+            var mobileElement = document.getElementById('header-mobile-display');
+            if (mobileElement && mobileElement.textContent) {
+                var formattedNumber = PhoneFormatter.format(mobileElement.textContent.trim());
+                if (formattedNumber) {
+                    mobileElement.textContent = formattedNumber;
+                }
+            }
         }
     });
 </script>
@@ -59,7 +77,7 @@
                                 <label title="${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}">${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</label>
                             </div>
                             <div class="profile-number mr-2">
-                                ${cusPojo.subscriberDetail.mobile}
+                                <span id="header-mobile-display">${cusPojo.subscriberDetail.mobile}</span>
                             </div>
                             <div class="profile-email text-truncate">
                                 <a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />', '${sendMailUrl}&CMD=sendemail','800','800');" title="${cusPojo.subscriberDetail.email}">${cusPojo.subscriberDetail.email}</a>
