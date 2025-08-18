@@ -38,6 +38,11 @@ import java.util.TreeMap;
 public class DateParserHelper
 {
     private static final Log logger = LogFactoryUtil.getLog(DateParserHelper.class);
+    
+    // Singleton instance with lazy initialization
+    private static volatile DateParserHelper instance;
+    private static volatile long lastInitTime = 0;
+    private static final long CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
     private String globalDateFormat;
     private String globalTimeFormat;
@@ -57,7 +62,16 @@ public class DateParserHelper
 
     public static DateParserHelper getInstance()
     {
-        return new DateParserHelper();
+        // Double-checked locking for thread-safe singleton
+        if (instance == null || (System.currentTimeMillis() - lastInitTime) > CACHE_DURATION) {
+            synchronized (DateParserHelper.class) {
+                if (instance == null || (System.currentTimeMillis() - lastInitTime) > CACHE_DURATION) {
+                    instance = new DateParserHelper();
+                    lastInitTime = System.currentTimeMillis();
+                }
+            }
+        }
+        return instance;
     }
 
 
@@ -96,64 +110,66 @@ public class DateParserHelper
      */
     public Date parseDate(String actualValue, String columnCondition, String columnName) throws AlepoCustomException
     {
-        Date dateValue;
-        // Remove any leading or trailing whitespace
-        actualValue = actualValue.trim();
-        // Try parsing with GLOBAL format first, then API format
-        try
-        {
-            if (actualValue.contains(":"))
-            {
-                dateValue = parseWithFormat(actualValue, globalDateTimeFormat);
-            }
-            else
-            {
-                dateValue = parseWithFormat(actualValue, globalDateOnlyFormat);
-                dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
-            }
+        // Early exit for null/empty
+        if (actualValue == null || actualValue.trim().isEmpty()) {
+            return null;
         }
-        catch (ParseException e)
-        {
-            try
-            {
-                if (actualValue.contains(":"))
-                {
-                    dateValue = parseWithFormat(actualValue, apiDateTimeFormat);
-                }
-                else
-                {
-                    dateValue = parseWithFormat(actualValue, apiDateOnlyFormat);
+        
+        actualValue = actualValue.trim();
+        
+        // Get user's timezone if available
+        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
+        
+        // Determine format type once
+        boolean hasTime = actualValue.contains(":");
+        Date dateValue;
+        
+        // Try parsing with GLOBAL format first
+        SimpleDateFormat primaryFormat = hasTime ? globalDateTimeFormat : globalDateOnlyFormat;
+        SimpleDateFormat fallbackFormat = hasTime ? apiDateTimeFormat : apiDateOnlyFormat;
+        
+        synchronized (primaryFormat) {
+            // Set timezone if needed
+            TimeZone originalTz = null;
+            if (userTZ != null) {
+                originalTz = primaryFormat.getTimeZone();
+                primaryFormat.setTimeZone(userTZ);
+            }
+            
+            try {
+                dateValue = primaryFormat.parse(actualValue);
+                if (!hasTime) {
                     dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
                 }
-            }
-            catch (ParseException e2)
-            {
-                throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT, columnName);
+            } catch (ParseException e) {
+                // Try fallback format
+                synchronized (fallbackFormat) {
+                    if (userTZ != null) {
+                        fallbackFormat.setTimeZone(userTZ);
+                    }
+                    try {
+                        dateValue = fallbackFormat.parse(actualValue);
+                        if (!hasTime) {
+                            dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
+                        }
+                    } catch (ParseException e2) {
+                        throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT, columnName);
+                    } finally {
+                        if (userTZ != null) {
+                            fallbackFormat.setTimeZone(originalTz);
+                        }
+                    }
+                }
+            } finally {
+                // Restore original timezone
+                if (originalTz != null) {
+                    primaryFormat.setTimeZone(originalTz);
+                }
             }
         }
         
-        // Convert to UTC if timezone context is active (for storage)
-        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-        if (userTZ != null)
-        {
-            Date originalDate = dateValue;
-            try
-            {
-                dateValue = TimezoneUtil.toUTC(dateValue, userTZ);
-                logger.info("Converting to UTC for storage: '" + actualValue + 
-                          "' parsed as " + originalDate + " [" + userTZ.getID() + 
-                          "] -> " + dateValue + " [UTC]");
-            }
-            catch (Exception e)
-            {
-                logger.error("Failed to convert date to UTC: " + originalDate, e);
-                // Keep original date on conversion failure
-            }
-        }
-        else
-        {
-            logger.debug("No timezone context - using date as-is: '" + actualValue + "' -> " + dateValue);
-        }
+        // Date is already correct - parsed with user timezone gives us the right moment
+        // No conversion needed - Java Date objects are timezone-agnostic
         
         return dateValue;
     }
@@ -173,38 +189,20 @@ public class DateParserHelper
             return "";
         }
         
-        // Convert from UTC to user timezone if context is active (for display)
-        Date displayDate = date;
-        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-        if (userTZ != null)
+        synchronized (globalDateOnlyFormat)
         {
             try
             {
-                displayDate = TimezoneUtil.fromUTC(date, userTZ);
-                logger.info("[DATE-FORMAT-FROM-UTC] Converting from UTC for display: " + 
-                          date + " [UTC] -> " + displayDate + " [" + userTZ.getID() + "]");
+                return globalDateOnlyFormat.format(date);
             }
             catch (Exception e)
             {
-                logger.error("[DATE-FORMAT-ERROR] Failed to convert date from UTC: " + date, e);
-                // Keep original date on conversion failure
+                synchronized (apiDateOnlyFormat)
+                {
+                    return apiDateOnlyFormat.format(date);
+                }
             }
         }
-        else
-        {
-            logger.debug("[DATE-FORMAT] No timezone context - formatting date as-is: " + date);
-        }
-        
-        String formattedDate;
-        try
-        {
-            formattedDate = globalDateOnlyFormat.format(displayDate);
-        }
-        catch (Exception e)
-        {
-            formattedDate = apiDateOnlyFormat.format(displayDate);
-        }
-        return formattedDate;
     }
 
 
@@ -222,35 +220,19 @@ public class DateParserHelper
             return "";
         }
         
-        // Convert from UTC to user timezone if context is active (for display)
-        Date displayDate = date;
-        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-        if (userTZ != null)
+        synchronized (globalDateTimeFormat)
         {
             try
             {
-                displayDate = TimezoneUtil.fromUTC(date, userTZ);
-                logger.info("[DATETIME-FORMAT-FROM-UTC] Converting from UTC for display: " + 
-                          date + " [UTC] -> " + displayDate + " [" + userTZ.getID() + "]");
+                return globalDateTimeFormat.format(date);
             }
             catch (Exception e)
             {
-                logger.error("[DATETIME-FORMAT-ERROR] Failed to convert datetime from UTC: " + date, e);
-                // Keep original date on conversion failure
+                synchronized (apiDateTimeFormat)
+                {
+                    return apiDateTimeFormat.format(date);
+                }
             }
-        }
-        else
-        {
-            logger.debug("[DATETIME-FORMAT] No timezone context - formatting datetime as-is: " + date);
-        }
-        
-        try
-        {
-            return globalDateTimeFormat.format(displayDate);
-        }
-        catch (Exception e)
-        {
-            return apiDateTimeFormat.format(displayDate);
         }
     }
 
@@ -340,7 +322,7 @@ public class DateParserHelper
             }
             catch (Exception e)
             {
-                logger.error("[DATE-START-TIME-ERROR] Failed to convert date for start time: " + date, e);
+                logger.error("Failed to convert date for start time", e);
                 // Fallback to original behavior
             }
         }
@@ -379,7 +361,7 @@ public class DateParserHelper
             }
             catch (Exception e)
             {
-                logger.error("[DATE-END-TIME-ERROR] Failed to convert date for end time: " + date, e);
+                logger.error("Failed to convert date for end time", e);
                 // Fallback to original behavior
             }
         }
