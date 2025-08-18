@@ -5,8 +5,12 @@
 <%@page import="com.liferay.portal.kernel.util.Base64" %>
 <%@page import="java.nio.charset.StandardCharsets" %>
 
+<!-- Include Tenant Country Configuration -->
+<%@ include file="../tenant-country-config.jsp" %>
+
 <!-- Include Phone Formatter JavaScript -->
-<script src="<%=request.getContextPath()%>/js/phone-formatter.js"></script>
+<script src="<%=request.getContextPath()%>/js/phone-formats-config.js"></script>
+<script src="<%=request.getContextPath()%>/js/phone-formatter-generic.js"></script>
 
 <%
 	String dir="documents"+File.separator;

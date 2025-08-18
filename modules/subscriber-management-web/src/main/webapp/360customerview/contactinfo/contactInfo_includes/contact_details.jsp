@@ -45,31 +45,31 @@
                         <alepo-core:input type="text" class="email" maxchars="128" id="email" name="email" value="${subscriberDetailOj.email}">
                         </alepo-core:input>
                     </alepo-core:div>
-                    <alepo-core:div class="row"><label for="mobile"><alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /></label></alepo-core:div>
+                    <alepo-core:div class="row"><label for="mobile"><alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /> (Mobile Phone)</label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="mobile" name="mobile" value="${subscriberDetailOj.mobile}">
+                        <alepo-core:input type="text" class="mobileUS phone-format" maxchars="14" id="mobile" name="mobile" value="${subscriberDetailOj.mobile}">
                         </alepo-core:input>
                     </alepo-core:div>
-                    <alepo-core:div class="row"><label for="phoneHome"><alepo-core:message key="HOME_PSTN" /></label></alepo-core:div>
+                    <alepo-core:div class="row"><label for="phoneHome"><alepo-core:message key="HOME_PSTN" /> (Home Phone)</label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="phoneHome" name="phoneHome" value="${subscriberDetailOj.phoneHome}">
+                        <alepo-core:input type="text" class="mobileUS phone-format" maxchars="14" id="phoneHome" name="phoneHome" value="${subscriberDetailOj.phoneHome}">
                         </alepo-core:input>
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row"><label for="phoneWork"><alepo-core:message key="OFFICE_PSTN" /></label></alepo-core:div>
+                    <alepo-core:div class="row"><label for="phoneWork"><alepo-core:message key="OFFICE_PSTN" /> (Office Phone)</label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="phoneWork" name="phoneWork" value="${subscriberDetailOj.phoneWork}">
+                        <alepo-core:input type="text" class="mobileUS phone-format" maxchars="14" id="phoneWork" name="phoneWork" value="${subscriberDetailOj.phoneWork}">
                         </alepo-core:input>
                     </alepo-core:div>
                     <alepo-core:div class="row"><label for="faxHome"><alepo-core:message  key="HOME_FAX" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="faxHome" name="faxHome" value="${subscriberDetailOj.faxHome}">
+                        <alepo-core:input type="text" class="mobileUS phone-format" maxchars="14" id="faxHome" name="faxHome" value="${subscriberDetailOj.faxHome}">
                         </alepo-core:input>
                     </alepo-core:div>
                     <alepo-core:div class="row"><label for="phoneFax"><alepo-core:message key="OFFICE_FAX" /></label></alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:input type="text" class="phone-format-us mobileUS" maxchars="14" id="phoneFax" name="phoneFax" value="${subscriberDetailOj.phoneFax}">
+                        <alepo-core:input type="text" class="mobileUS phone-format" maxchars="14" id="phoneFax" name="phoneFax" value="${subscriberDetailOj.phoneFax}">
                         </alepo-core:input>                                  
                     </alepo-core:div>
                 </alepo-core:div>

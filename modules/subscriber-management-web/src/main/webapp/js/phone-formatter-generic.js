@@ -1,30 +1,96 @@
 /**
- * Phone Number Formatter for USA format (XXX) XXX-XXXX
- * Provides real-time formatting, validation, and input masking
+ * Generic Phone Number Formatter
+ * Supports multiple country formats based on tenant configuration
  */
 (function($) {
     'use strict';
 
     /**
-     * Format phone number to (XXX) XXX-XXXX format
+     * Get the country configuration for phone formatting
      */
-    function formatPhoneNumber(value) {
-        // Remove all non-digit characters
-        const cleaned = value.replace(/\D/g, '');
+    function getCountryConfig() {
+        // Try to get country ISO code from various sources
+        var countryISO = null;
 
-        // Limit to 10 digits
-        const limited = cleaned.substring(0, 10);
-
-        // Apply formatting
-        if (limited.length === 0) {
-            return '';
-        } else if (limited.length <= 3) {
-            return '(' + limited;
-        } else if (limited.length <= 6) {
-            return '(' + limited.substring(0, 3) + ') ' + limited.substring(3);
-        } else {
-            return '(' + limited.substring(0, 3) + ') ' + limited.substring(3, 6) + '-' + limited.substring(6);
+        // Method 1: Check if ISO code is set as a global variable (preferred)
+        if (typeof window.tenantCountryISO !== 'undefined' && window.tenantCountryISO) {
+            countryISO = window.tenantCountryISO;
         }
+
+        // Method 2: Check hidden input field with id="tenantCountryISO"
+        if (!countryISO) {
+            var $hiddenCountryISO = $('#tenantCountryISO');
+            if ($hiddenCountryISO.length > 0) {
+                countryISO = $hiddenCountryISO.val();
+            }
+        }
+
+        // Method 3: Check meta tag for ISO code
+        if (!countryISO) {
+            var $metaCountryISO = $('meta[name="tenant-country-iso"]');
+            if ($metaCountryISO.length > 0) {
+                countryISO = $metaCountryISO.attr('content');
+            }
+        }
+
+        // Method 4: Check if it's in a data attribute on the page
+        if (!countryISO) {
+            var $tenantData = $('#tenantData');
+            if ($tenantData.length > 0) {
+                countryISO = $tenantData.data('country-iso');
+            }
+        }
+
+        // Debug logging
+        if (typeof console !== 'undefined' && console.log) {
+            console.log('Phone Formatter - Country ISO Code detected: ' + countryISO);
+        }
+
+        // Get configuration based on country ISO code
+        if (typeof getPhoneFormatConfig === 'function') {
+            var config = getPhoneFormatConfig(countryISO);
+            if (typeof console !== 'undefined' && console.log) {
+                console.log('Phone Formatter - Using format for: ' + (config ? config.countryName : 'Default (US)'));
+            }
+            return config;
+        }
+
+        // Default to US format if configuration not available
+        return {
+            countryCode: 'US',
+            countryName: 'United States',
+            format: '(XXX) XXX-XXXX',
+            placeholder: '(555) 123-4567',
+            length: 10,
+            regex: /^\d{10}$/,
+            formatFunction: function(value) {
+                var cleaned = value.replace(/\D/g, '');
+                cleaned = cleaned.substring(0, 10);
+                if (cleaned.length === 0) {
+                    return '';
+                } else if (cleaned.length <= 3) {
+                    return '(' + cleaned;
+                } else if (cleaned.length <= 6) {
+                    return '(' + cleaned.slice(0, 3) + ') ' + cleaned.slice(3);
+                } else {
+                    return '(' + cleaned.slice(0, 3) + ') ' + cleaned.slice(3, 6) + '-' + cleaned.slice(6, 10);
+                }
+            }
+        };
+    }
+
+    /**
+     * Format phone number based on country configuration
+     */
+    function formatPhoneNumber(value, config) {
+        config = config || getCountryConfig();
+
+        if (config && config.formatFunction) {
+            return config.formatFunction(value);
+        }
+
+        // Default formatting (just clean digits)
+        return value.replace(/\D/g, '');
     }
 
     /**
@@ -52,11 +118,24 @@
     }
 
     /**
-     * Validate phone number (must be exactly 10 digits)
+     * Validate phone number based on country configuration
      */
-    function validatePhoneNumber(value) {
-        const cleaned = value.replace(/\D/g, '');
-        return cleaned.length === 10;
+    function validatePhoneNumber(value, config) {
+        config = config || getCountryConfig();
+        var cleaned = value.replace(/\D/g, '');
+
+        if (config) {
+            if (config.length > 0) {
+                // Specific length requirement
+                return cleaned.length === config.length;
+            } else if (config.regex) {
+                // Use regex validation
+                return config.regex.test(cleaned);
+            }
+        }
+
+        // Default validation (at least 7 digits for most countries)
+        return cleaned.length >= 7;
     }
 
     /**
@@ -74,8 +153,18 @@
             // Mark as initialized
             $input.data('phone-formatter-initialized', true);
 
-            // Add placeholder
-            $input.attr('placeholder', '(XXX) XXX-XXXX');
+            // Get country configuration
+            const config = getCountryConfig();
+
+            // Add placeholder based on country
+            if (config && config.placeholder) {
+                $input.attr('placeholder', config.placeholder);
+            } else {
+                $input.attr('placeholder', 'Enter phone number');
+            }
+
+            // Store config for this input
+            $input.data('phone-config', config);
 
             // Check if already wrapped
             if ($input.parent().hasClass('phone-input-wrapper')) {
@@ -101,7 +190,6 @@
                 $input.attr('data-original-name', originalName);
             } else {
                 // For search fields, keep the original name and don't create hidden field
-                // The search will use the unformatted value directly
                 $input.attr('data-original-name', originalName);
             }
 
@@ -110,7 +198,7 @@
             let $wrapper;
 
             if ($inputGroup.length > 0) {
-                // If part of input group, don't wrap the input, use the input group as wrapper
+                // If part of input group, don't wrap the input
                 $wrapper = $inputGroup;
                 $wrapper.addClass('phone-input-wrapper');
                 $wrapper.css('position', 'relative');
@@ -120,12 +208,11 @@
             }
 
             // Add character counter element (initially hidden)
-            // Different positioning for input groups vs standalone inputs
             const $counter = $('<span class="phone-char-counter"></span>');
 
             // Apply inline styles based on whether it's in an input group or not
             if ($inputGroup.length > 0) {
-                // For input groups: right: 3%, top: 32%
+                // For input groups
                 $counter.css({
                     'position': 'absolute',
                     'right': '3%',
@@ -135,11 +222,12 @@
                     'color': '#999',
                     'display': 'none',
                     'pointer-events': 'none',
+                    'background': 'white',
                     'padding': '0 3px',
                     'z-index': '10'
                 });
             } else {
-                // For standalone inputs: right: 9%
+                // For standalone inputs
                 $counter.css({
                     'position': 'absolute',
                     'right': '9%',
@@ -149,10 +237,12 @@
                     'color': '#999',
                     'display': 'none',
                     'pointer-events': 'none',
+                    'background': 'white',
                     'padding': '0 3px',
                     'z-index': '10'
                 });
             }
+
             $wrapper.append($counter);
             if ($hiddenInput) {
                 $wrapper.append($hiddenInput);
@@ -164,14 +254,15 @@
             // Update counter
             function updateCounter() {
                 const cleaned = $input.val().replace(/\D/g, '');
+                const maxLength = config && config.length > 0 ? config.length : 10;
 
                 // Only show counter if user has interacted
                 if (hasUserInteracted) {
-                    $counter.text(cleaned.length + '/10');
+                    $counter.text(cleaned.length + '/' + maxLength);
                     $counter.show();
 
                     // Update counter color based on validity
-                    if (cleaned.length === 10) {
+                    if (validatePhoneNumber($input.val(), config)) {
                         $counter.css('color', '#28a745'); // Green for valid
                     } else if (cleaned.length > 0) {
                         $counter.css('color', '#ffc107'); // Yellow for incomplete
@@ -187,7 +278,9 @@
             $input.on('focus', function() {
                 // Show placeholder but not validation until they type
                 if (!hasUserInteracted && $input.val().length === 0) {
-                    $input.attr('placeholder', '(XXX) XXX-XXXX');
+                    if (config && config.placeholder) {
+                        $input.attr('placeholder', config.placeholder);
+                    }
                 }
             });
 
@@ -211,7 +304,7 @@
                 const cursorPos = e.target.selectionStart;
 
                 // Format the value
-                const newValue = formatPhoneNumber(oldValue);
+                const newValue = formatPhoneNumber(oldValue, config);
 
                 // Update input value
                 e.target.value = newValue;
@@ -244,7 +337,7 @@
                 hasUserInteracted = true;
 
                 const pastedText = (e.originalEvent.clipboardData || window.clipboardData).getData('text');
-                const formatted = formatPhoneNumber(pastedText);
+                const formatted = formatPhoneNumber(pastedText, config);
                 $(this).val(formatted);
 
                 // Update hidden input with unformatted value
@@ -288,7 +381,7 @@
                     return;
                 }
 
-                const isValid = validatePhoneNumber($input.val());
+                const isValid = validatePhoneNumber($input.val(), config);
 
                 if ($input.val().length === 0) {
                     // Empty field - remove validation classes
@@ -305,7 +398,12 @@
                         ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
                         : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
 
-                    $wrapper.append('<span class="validation-feedback text-success" style="' + validationStyle + '">✓ Valid phone number</span>');
+                    // Country-specific success message
+                    const successMsg = config && config.countryName
+                        ? '✓ Valid ' + config.countryName + ' phone number'
+                        : '✓ Valid phone number';
+
+                    $wrapper.append('<span class="validation-feedback text-success" style="' + validationStyle + '">' + successMsg + '</span>');
                     $wrapper.addClass('has-validation');
                 } else {
                     // Invalid phone number
@@ -317,14 +415,24 @@
                         ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
                         : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
 
-                    $wrapper.append('<span class="validation-feedback text-danger" style="' + validationStyle + '">Phone number must be 10 digits</span>');
+                    // Country-specific error message
+                    let errorMsg = 'Invalid phone number format';
+                    if (config) {
+                        if (config.length > 0) {
+                            errorMsg = 'Phone number must be ' + config.length + ' digits';
+                        } else if (config.format) {
+                            errorMsg = 'Format: ' + config.format;
+                        }
+                    }
+
+                    $wrapper.append('<span class="validation-feedback text-danger" style="' + validationStyle + '">' + errorMsg + '</span>');
                     $wrapper.addClass('has-validation');
                 }
             }
 
             // Format initial value if present (without showing validation)
             if ($input.val()) {
-                const formattedValue = formatPhoneNumber($input.val());
+                const formattedValue = formatPhoneNumber($input.val(), config);
                 $input.val(formattedValue);
 
                 // Set hidden input with unformatted value
@@ -335,8 +443,6 @@
                     // For search fields, store unformatted value in data attribute
                     $input.attr('data-unformatted', unformattedValue);
                 }
-
-                // Don't show counter or validation for pre-filled values
             }
         });
     }
@@ -348,9 +454,9 @@
         });
     };
 
-    // Auto-initialize on elements with class 'phone-format-us'
+    // Auto-initialize on elements with class 'phone-format', 'phone-format-us', or 'mobileUS'
     $(document).ready(function() {
-        $('.phone-format-us').phoneFormatter();
+        $('.phone-format, .phone-format-us, .mobileUS').phoneFormatter();
     });
 
     /**
@@ -365,7 +471,8 @@
         format: formatPhoneNumber,
         validate: validatePhoneNumber,
         init: initPhoneFormatter,
-        getUnformatted: getUnformattedValue
+        getUnformatted: getUnformattedValue,
+        getCountryConfig: getCountryConfig
     };
 
 })(jQuery);

@@ -1,8 +1,12 @@
 <jsp:directive.include file="../../init.jsp"/>
 
+<!-- Include Tenant Country Configuration -->
+<%@ include file="../../tenant-country-config.jsp" %>
+
 <!-- Include Phone Formatter CSS and JavaScript -->
 <link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/phone-formatter.css">
-<script src="<%=request.getContextPath()%>/js/phone-formatter.js"></script>
+<script src="<%=request.getContextPath()%>/js/phone-formats-config.js"></script>
+<script src="<%=request.getContextPath()%>/js/phone-formatter-generic.js"></script>
 <%
 	String recId = (String) request.getParameter("recId");
 	Subscriber	subscriberOj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
