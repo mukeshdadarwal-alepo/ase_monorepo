@@ -11,6 +11,7 @@
  */
 package com.alepo.se.notification.service.impl;
 
+import com.alepo.se.notification.exception.NoSuchSMPPConfigurationException;
 import com.alepo.se.notification.model.SMPPConfiguration;
 import com.alepo.se.notification.service.base.SMPPConfigurationLocalServiceBaseImpl;
 
@@ -88,7 +89,12 @@ public class SMPPConfigurationLocalServiceImpl extends SMPPConfigurationLocalSer
      */
     public SMPPConfiguration getSMPPConfigurationByRecIdAndCompanyId(int recId, long companyId) throws Exception
     {
-        return smppConfigurationPersistence.findByRecIdAndCompanyId(recId, companyId);
+        // First find by recId, then validate companyId
+        SMPPConfiguration config = smppConfigurationPersistence.findByRecId(recId);
+        if (config != null && config.getCompanyId() == companyId) {
+            return config;
+        }
+        throw new NoSuchSMPPConfigurationException("No SMPPConfiguration found with recId=" + recId + " and companyId=" + companyId);
     }
 
 

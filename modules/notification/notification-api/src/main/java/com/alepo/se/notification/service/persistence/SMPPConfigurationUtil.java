@@ -337,79 +337,70 @@ public class SMPPConfigurationUtil
 
 
     /**
-     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or throws
-     * a <code>NoSuchSMPPConfigurationException</code> if it could not be found.
+     * Returns the smpp configuration where recId = &#63; or throws a
+     * <code>NoSuchSMPPConfigurationException</code> if it could not be found.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the matching smpp configuration
      * @throws NoSuchSMPPConfigurationException if a matching smpp configuration could not
      *             be found
      */
-    public static SMPPConfiguration findByRecIdAndCompanyId(int recId, long companyId)
-            throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
+    public static SMPPConfiguration findByRecId(int recId) throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
     {
-        return getPersistence().findByRecIdAndCompanyId(recId, companyId);
+        return getPersistence().findByRecId(recId);
     }
 
 
     /**
-     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
+     * Returns the smpp configuration where recId = &#63; or returns <code>null</code> if
+     * it could not be found. Uses the finder cache.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the matching smpp configuration, or <code>null</code> if a matching smpp
      *         configuration could not be found
      */
-    public static SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId)
+    public static SMPPConfiguration fetchByRecId(int recId)
     {
-        return getPersistence().fetchByRecIdAndCompanyId(recId, companyId);
+        return getPersistence().fetchByRecId(recId);
     }
 
 
     /**
-     * Returns the smpp configuration where recId = &#63; and companyId = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
+     * Returns the smpp configuration where recId = &#63; or returns <code>null</code> if
+     * it could not be found, optionally using the finder cache.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @param useFinderCache whether to use the finder cache
      * @return the matching smpp configuration, or <code>null</code> if a matching smpp
      *         configuration could not be found
      */
-    public static SMPPConfiguration fetchByRecIdAndCompanyId(int recId, long companyId, boolean useFinderCache)
+    public static SMPPConfiguration fetchByRecId(int recId, boolean useFinderCache)
     {
-        return getPersistence().fetchByRecIdAndCompanyId(recId, companyId, useFinderCache);
+        return getPersistence().fetchByRecId(recId, useFinderCache);
     }
 
 
     /**
-     * Removes the smpp configuration where recId = &#63; and companyId = &#63; from the
-     * database.
+     * Removes the smpp configuration where recId = &#63; from the database.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the smpp configuration that was removed
      */
-    public static SMPPConfiguration removeByRecIdAndCompanyId(int recId, long companyId)
-            throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
+    public static SMPPConfiguration removeByRecId(int recId) throws com.alepo.se.notification.exception.NoSuchSMPPConfigurationException
     {
-        return getPersistence().removeByRecIdAndCompanyId(recId, companyId);
+        return getPersistence().removeByRecId(recId);
     }
 
 
     /**
-     * Returns the number of smpp configurations where recId = &#63; and companyId =
-     * &#63;.
+     * Returns the number of smpp configurations where recId = &#63;.
      *
      * @param recId the rec ID
-     * @param companyId the company ID
      * @return the number of matching smpp configurations
      */
-    public static int countByRecIdAndCompanyId(int recId, long companyId)
+    public static int countByRecId(int recId)
     {
-        return getPersistence().countByRecIdAndCompanyId(recId, companyId);
+        return getPersistence().countByRecId(recId);
     }
 
 
