@@ -91,9 +91,8 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request, String queryId)
     {
-        logger.info("[SQL-TABLE-PROCESSOR] Processing DataTable request - queryId: " + queryId + 
-                  ", timezone context active: " + TimezoneHelper.hasTimezoneContext());
-        
+        logger.info("[SQL-TABLE-PROCESSOR] Processing DataTable request - queryId: " + queryId + ", timezone context active: "
+                + TimezoneHelper.hasTimezoneContext());
         JSONObject result = new JSONObject();
         try
         {

@@ -432,11 +432,9 @@ public abstract class TableAjaxProcessor
     {
         String[] values = valueToSearch.split("&&");
         columnName = columnName.replace("table.", BLANK);
-        
         // Process start and end dates using valueToSearch which handles all conversion
         String startDateStr = valueToSearch(columnName, values[0]);
         String endDateStr = valueToSearch(columnName, values[1]);
-        
         String whereCondition = columnName + " BETWEEN " + startDateStr + " AND " + endDateStr;
         return whereCondition;
     }
@@ -461,14 +459,13 @@ public abstract class TableAjaxProcessor
         if (resultValue.trim().startsWith("[d]"))
         {
             resultValue = resultValue.replace("[d]", BLANK).trim();
-            
             try
             {
                 // DateParserHelper handles timezone conversion if needed
                 DateParserHelper dateParser = DateParserHelper.getInstance();
                 Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
-                
-                // Quote the date string to prevent Hibernate from interpreting colons as parameters
+                // Quote the date string to prevent Hibernate from interpreting colons as
+                // parameters
                 return "'" + AjaxHelper.getSQLdbDateFormate(parsedDate) + "'";
             }
             catch (AlepoCustomException ace)
@@ -486,13 +483,13 @@ public abstract class TableAjaxProcessor
         if (resultValue.trim().startsWith("[dib]"))
         {
             resultValue = resultValue.replace("[dib]", BLANK).trim();
-            
             // DateParserHelper will handle timezone conversion if needed
             try
             {
                 DateParserHelper dateParser = DateParserHelper.getInstance();
                 Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
-                // Quote the date string to prevent Hibernate from interpreting colons as parameters
+                // Quote the date string to prevent Hibernate from interpreting colons as
+                // parameters
                 return "'" + AjaxHelper.getSQLdbDateFormate(parsedDate) + "'";
             }
             catch (Exception e)
@@ -505,13 +502,11 @@ public abstract class TableAjaxProcessor
         if (resultValue.trim().startsWith("[ms]"))
         {
             resultValue = resultValue.replace("[ms]", BLANK).trim();
-            
             try
             {
                 // DateParserHelper handles timezone conversion if needed
                 DateParserHelper dateParser = DateParserHelper.getInstance();
                 Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
-                
                 // Quote the result to prevent Hibernate issues
                 return "'" + AjaxHelper.getSQLdbDateFormate(parsedDate) + "'";
             }
@@ -601,7 +596,8 @@ public abstract class TableAjaxProcessor
                     resultValue = BLANK;
                 }
             }
-            // Handle date columns marked with [d] prefix - convert from System to User timezone
+            // Handle date columns marked with [d] prefix - convert from System to User
+            // timezone
             if (resulrKey.startsWith("[d]"))
             {
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
@@ -612,40 +608,48 @@ public abstract class TableAjaxProcessor
                         try
                         {
                             Date date = null;
-                            
                             // Try to parse the date using different formats
-                            try {
-                                // First try: MySQL DATE_FORMAT pattern '%M %d, %Y %H:%i:%s'
+                            try
+                            {
+                                // First try: MySQL DATE_FORMAT pattern '%M %d, %Y
+                                // %H:%i:%s'
                                 SimpleDateFormat mysqlFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss", Locale.ENGLISH);
                                 mysqlFormat.setTimeZone(TimeZone.getDefault());
                                 date = mysqlFormat.parse(resultValue);
-                            } catch (Exception e1) {
-                                try {
+                            }
+                            catch (Exception e1)
+                            {
+                                try
+                                {
                                     // Second try: Parse using configured date format
                                     SimpleDateFormat configFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
                                     configFormat.setTimeZone(TimeZone.getDefault());
                                     date = configFormat.parse(resultValue);
-                                } catch (Exception e2) {
-                                    try {
+                                }
+                                catch (Exception e2)
+                                {
+                                    try
+                                    {
                                         // Third try: Parse using database date format
                                         SimpleDateFormat dbFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
                                         dbFormat.setTimeZone(TimeZone.getDefault());
                                         date = dbFormat.parse(resultValue);
-                                    } catch (Exception e3) {
-                                        // Final fallback: Use AjaxHelper's convertStringToDate
+                                    }
+                                    catch (Exception e3)
+                                    {
+                                        // Final fallback: Use AjaxHelper's
+                                        // convertStringToDate
                                         date = AjaxHelper.convertStringToDate(resultValue);
                                     }
                                 }
                             }
-                            
-                            if (date != null) {
+                            if (date != null)
+                            {
                                 // Format for display using user's timezone
                                 SimpleDateFormat displayFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
                                 displayFormat.setTimeZone(userTZ);
                                 resultValue = displayFormat.format(date);
-                                
-                                logger.info("Date display conversion: '" + value + 
-                                          "' [System TZ] -> '" + resultValue + "' [" + userTZ.getID() + "]");
+                                logger.info("Date display conversion: '" + value + "' [System TZ] -> '" + resultValue + "' [" + userTZ.getID() + "]");
                             }
                         }
                         catch (Exception e)
@@ -727,10 +731,7 @@ public abstract class TableAjaxProcessor
         }
         return resultCoumnName;
     }
-
-
     // Thread-local date formats for display conversion - parse in System TZ
-    
 
 
     /**
