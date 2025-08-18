@@ -257,7 +257,7 @@
             </alepo-core:div>
             <alepo-core:div class="col-md-4" dependson="MOBILE">
                <label>
-                  <liferay-ui:message key="MOBILE" />
+                  <liferay-ui:message key="MOBILE" /> (Mobile Phone)
                </label>
                <br>
                <div class="form-group search-field-group input-group ">
@@ -270,7 +270,7 @@
                         <option value="ne">Not Equals</option>
                      </select>
                   </div>
-                  <input class="search mobile mobileUS phone-format" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile" maxlength="14" id="mobileSearch">
+                  <input class="search mobile phoneTenant phone-format" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile" maxlength="14" id="mobileSearch">
                </div>
             </alepo-core:div>
             <alepo-core:div class="col-md-4" dependson="USERACTIVE">

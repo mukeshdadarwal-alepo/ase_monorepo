@@ -216,7 +216,7 @@
                 $counter.css({
                     'position': 'absolute',
                     'right': '3%',
-                    'top': '32%',
+                    'top': '30%',
                     'transform': 'translateY(-50%)',
                     'font-size': '12px',
                     'color': '#999',
@@ -261,6 +261,20 @@
                     $counter.text(cleaned.length + '/' + maxLength);
                     $counter.show();
 
+                    // Adjust position based on jQuery Validate error presence
+                    const hasJQueryValidateError = $input.hasClass('error') ||
+                                                  $input.attr('aria-invalid') === 'true' ||
+                                                  $input.closest('.form-group').find('label.error').length > 0;
+
+                    // For standalone inputs, adjust top position when error is shown
+                    if (!$inputGroup.length) {
+                        if (hasJQueryValidateError) {
+                            $counter.css('top', '30%'); // Move up when error is shown
+                        } else {
+                            $counter.css('top', '48%'); // Normal position
+                        }
+                    }
+
                     // Update counter color based on validity
                     if (validatePhoneNumber($input.val(), config)) {
                         $counter.css('color', '#28a745'); // Green for valid
@@ -286,8 +300,33 @@
 
             // Handle blur event
             $input.on('blur', function() {
-                // Hide counter if field is empty and user hasn't typed
-                if (!hasUserInteracted || $input.val().length === 0) {
+                // If field is empty, reset everything
+                if ($input.val().length === 0) {
+                    // Reset interaction state if empty
+                    hasUserInteracted = false;
+
+                    // Hide counter
+                    $counter.hide();
+                    $counter.text('0/' + (config && config.length > 0 ? config.length : 10));
+                    $counter.css('color', '#999');
+
+                    // Remove validation states
+                    $wrapper.find('.validation-feedback').remove();
+                    $wrapper.removeClass('has-validation');
+                    $input.removeClass('is-valid is-invalid error');
+                    $input.removeAttr('aria-invalid');
+
+                    // Reset counter position to default
+                    if (!$inputGroup.length) {
+                        $counter.css('top', '48%');
+                    }
+
+                    // Reset hidden input
+                    if ($hiddenInput) {
+                        $hiddenInput.val('');
+                    }
+                } else if (!hasUserInteracted) {
+                    // Hide counter if user hasn't interacted but field has value
                     $counter.hide();
                     $wrapper.find('.validation-feedback').remove();
                     $wrapper.removeClass('has-validation');
@@ -302,6 +341,9 @@
 
                 const oldValue = e.target.value;
                 const cursorPos = e.target.selectionStart;
+
+                // Get the raw digit count before formatting
+                const oldDigitCount = oldValue.replace(/\D/g, '').length;
 
                 // Format the value
                 const newValue = formatPhoneNumber(oldValue, config);
@@ -325,8 +367,22 @@
                 // Update counter
                 updateCounter();
 
-                // Update validation state
-                updateValidationState();
+                // Check if we just reached the required length
+                const requiredLength = config && config.length > 0 ? config.length : 10;
+                const previousDigitCount = oldDigitCount > requiredLength ? requiredLength : oldDigitCount;
+
+                // If we just reached the exact required length, force validation update with a small delay
+                if (unformattedValue.length === requiredLength && previousDigitCount < requiredLength) {
+                    // Use setTimeout to ensure DOM is updated and validation runs after formatting
+                    setTimeout(function() {
+                        updateValidationState();
+                        // Trigger a change event to ensure jQuery Validate also updates
+                        $input.trigger('change');
+                    }, 10);
+                } else {
+                    // Normal validation update
+                    updateValidationState();
+                }
             });
 
             // Handle paste event
@@ -349,8 +405,13 @@
                     $input.attr('data-unformatted', unformattedValue);
                 }
 
+                // Update counter and validation immediately
                 updateCounter();
-                updateValidationState();
+
+                // Force immediate validation for pasted content
+                setTimeout(function() {
+                    updateValidationState();
+                }, 10);
             });
 
             // Prevent non-numeric input
@@ -371,11 +432,39 @@
                 }
             });
 
+            // Additional keyup handler to catch when 10th digit is typed
+            $input.on('keyup', function(e) {
+                // Only check on number keys
+                if ((e.keyCode >= 48 && e.keyCode <= 57) || (e.keyCode >= 96 && e.keyCode <= 105)) {
+                    const unformattedValue = $input.val().replace(/\D/g, '');
+                    const requiredLength = config && config.length > 0 ? config.length : 10;
+
+                    // If we have exactly the required length, ensure validation shows
+                    if (unformattedValue.length === requiredLength) {
+                        setTimeout(function() {
+                            updateValidationState();
+                        }, 50);
+                    }
+                }
+            });
+
             // Update validation state
             function updateValidationState() {
                 // Only show validation if user has interacted
                 if (!hasUserInteracted) {
                     $input.removeClass('is-valid is-invalid');
+                    $wrapper.find('.validation-feedback').remove();
+                    $wrapper.removeClass('has-validation');
+                    return;
+                }
+
+                // Check if jQuery Validate is showing an error for this field
+                const hasJQueryValidateError = $input.hasClass('error') ||
+                                              $input.attr('aria-invalid') === 'true' ||
+                                              $input.closest('.form-group').find('label.error').length > 0;
+
+                // If jQuery Validate is showing an error, don't show inline validation
+                if (hasJQueryValidateError) {
                     $wrapper.find('.validation-feedback').remove();
                     $wrapper.removeClass('has-validation');
                     return;
@@ -393,40 +482,51 @@
                     $input.removeClass('is-invalid').addClass('is-valid');
                     $wrapper.find('.validation-feedback').remove();
 
-                    // Different positioning for input groups
-                    const validationStyle = $inputGroup.length > 0
-                        ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
-                        : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
+                    // Don't show inline success if jQuery Validate will handle it
+                    if (!$input.hasClass('phoneTenant') || !hasJQueryValidateError) {
+                        // Different positioning for input groups
+                        const validationStyle = $inputGroup.length > 0
+                            ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
+                            : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
 
-                    // Country-specific success message
-                    const successMsg = config && config.countryName
-                        ? '✓ Valid ' + config.countryName + ' phone number'
-                        : '✓ Valid phone number';
+                        // Country-specific success message
+                        const successMsg = config && config.countryName
+                            ? '✓ Valid ' + config.countryName + ' phone number'
+                            : '✓ Valid phone number';
 
-                    $wrapper.append('<span class="validation-feedback text-success" style="' + validationStyle + '">' + successMsg + '</span>');
-                    $wrapper.addClass('has-validation');
-                } else {
-                    // Invalid phone number
-                    $input.removeClass('is-valid').addClass('is-invalid');
-                    $wrapper.find('.validation-feedback').remove();
-
-                    // Different positioning for input groups
-                    const validationStyle = $inputGroup.length > 0
-                        ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
-                        : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
-
-                    // Country-specific error message
-                    let errorMsg = 'Invalid phone number format';
-                    if (config) {
-                        if (config.length > 0) {
-                            errorMsg = 'Phone number must be ' + config.length + ' digits';
-                        } else if (config.format) {
-                            errorMsg = 'Format: ' + config.format;
-                        }
+                        $wrapper.append('<span class="validation-feedback text-success" style="' + validationStyle + '">' + successMsg + '</span>');
+                        $wrapper.addClass('has-validation');
                     }
+                } else {
+                    // Don't show inline error if jQuery Validate will handle it
+                    if ($input.hasClass('phoneTenant')) {
+                        // jQuery Validate will show the error, so just remove inline feedback
+                        $input.removeClass('is-valid');
+                        $wrapper.find('.validation-feedback').remove();
+                        $wrapper.removeClass('has-validation');
+                    } else {
+                        // Show inline error for non-validated fields
+                        $input.removeClass('is-valid').addClass('is-invalid');
+                        $wrapper.find('.validation-feedback').remove();
 
-                    $wrapper.append('<span class="validation-feedback text-danger" style="' + validationStyle + '">' + errorMsg + '</span>');
-                    $wrapper.addClass('has-validation');
+                        // Different positioning for input groups
+                        const validationStyle = $inputGroup.length > 0
+                            ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
+                            : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
+
+                        // Country-specific error message
+                        let errorMsg = 'Invalid phone number format';
+                        if (config) {
+                            if (config.length > 0) {
+                                errorMsg = 'Phone number must be ' + config.length + ' digits';
+                            } else if (config.format) {
+                                errorMsg = 'Format: ' + config.format;
+                            }
+                        }
+
+                        $wrapper.append('<span class="validation-feedback text-danger" style="' + validationStyle + '">' + errorMsg + '</span>');
+                        $wrapper.addClass('has-validation');
+                    }
                 }
             }
 
@@ -444,6 +544,77 @@
                     $input.attr('data-unformatted', unformattedValue);
                 }
             }
+
+            // Handle form reset
+            const $form = $input.closest('form');
+            if ($form.length > 0) {
+                // Listen for form reset events
+                $form.on('reset', function() {
+                    // Small delay to let the form reset complete
+                    setTimeout(function() {
+                        // Reset the input value
+                        $input.val('');
+
+                        // Reset hidden input
+                        if ($hiddenInput) {
+                            $hiddenInput.val('');
+                        }
+
+                        // Reset interaction state
+                        hasUserInteracted = false;
+
+                        // Remove all validation classes
+                        $input.removeClass('is-valid is-invalid error');
+                        $input.removeAttr('aria-invalid');
+
+                        // Remove validation feedback
+                        $wrapper.find('.validation-feedback').remove();
+                        $wrapper.removeClass('has-validation');
+
+                        // Hide and reset counter
+                        $counter.hide();
+                        $counter.text('0/' + (config && config.length > 0 ? config.length : 10));
+                        $counter.css('color', '#999');
+
+                        // Reset counter position to default
+                        if (!$inputGroup.length) {
+                            $counter.css('top', '48%');
+                        }
+
+                        // Remove any jQuery Validate error labels
+                        $wrapper.find('label.error').remove();
+                        $input.parent().find('label.error').remove();
+                    }, 50);
+                });
+            }
+
+            // Watch for jQuery Validate error changes to adjust counter position
+            if (typeof $.validator !== 'undefined') {
+                // Listen for validation events on the input
+                $input.on('focusout.validate keyup.validate', function() {
+                    // Small delay to let jQuery Validate update the DOM
+                    setTimeout(function() {
+                        updateCounter();
+                    }, 50);
+                });
+
+                // Also watch the form's validate event
+                if ($form.length && $form.data('validator')) {
+                    const originalShowLabel = $form.data('validator').showLabel;
+                    if (originalShowLabel) {
+                        $form.data('validator').showLabel = function(element, message) {
+                            const result = originalShowLabel.apply(this, arguments);
+                            // Update counter position after validation label is shown
+                            if (element === $input[0]) {
+                                setTimeout(function() {
+                                    updateCounter();
+                                }, 50);
+                            }
+                            return result;
+                        };
+                    }
+                }
+            }
         });
     }
 
@@ -454,9 +625,9 @@
         });
     };
 
-    // Auto-initialize on elements with class 'phone-format', 'phone-format-us', or 'mobileUS'
+    // Auto-initialize on elements with class 'phone-format', 'phone-format-us', or 'phoneTenant'
     $(document).ready(function() {
-        $('.phone-format, .phone-format-us, .mobileUS').phoneFormatter();
+        $('.phone-format, .phone-format-us, .phoneTenant').phoneFormatter();
     });
 
     /**
@@ -474,5 +645,80 @@
         getUnformatted: getUnformattedValue,
         getCountryConfig: getCountryConfig
     };
+
+    // jQuery Validate Integration for Tenant-Based Phone Validation
+    $(document).ready(function() {
+        if (typeof $.validator !== 'undefined') {
+
+            // Create tenant-based phone validator
+            $.validator.addMethod("phoneTenant", function(value, element) {
+                // Allow empty values for non-required fields
+                if (!value || value.trim() === '') {
+                    // If field is not required, empty is valid
+                    if (!$(element).hasClass('required') &&
+                        $(element).attr('required') !== 'required' &&
+                        $(element).prop('required') !== true) {
+                        return true;
+                    }
+                }
+
+                // If value is present, validate it
+                if (value && value.trim() !== '') {
+                    // Get tenant's country configuration
+                    var config = getCountryConfig();
+
+                    // Validate using country-specific rules
+                    return validatePhoneNumber(value, config);
+                }
+
+                // Empty value for required field will be handled by required validator
+                return true;
+
+            }, function(params, element) {
+                // Dynamic error message based on country
+                var config = getCountryConfig();
+
+                if (config && config.countryName) {
+                    return "Please enter a valid " + config.countryName + " phone number";
+                }
+
+                return "Please enter a valid phone number";
+            });
+
+            // Auto-apply validation rules to phone fields
+            setTimeout(function() {
+                $('.phoneTenant, .phone-format').each(function() {
+                    var $input = $(this);
+                    var $form = $input.closest('form');
+
+                    // Only add rules if form has validator initialized
+                    if ($form.length > 0 && $form.data('validator')) {
+                        // Check if field should be required - only if explicitly marked as required
+                        var isRequired = $input.hasClass('required') ||
+                                       $input.attr('required') === 'required' ||
+                                       $input.prop('required') === true ||
+                                       $input.attr('data-required') === 'true';
+
+                        try {
+                            // Only add phoneTenant validation, not required validation
+                            var rules = {
+                                phoneTenant: true
+                            };
+
+                            // Only add required rule if field is explicitly marked as required
+                            if (isRequired) {
+                                rules.required = true;
+                            }
+
+                            $input.rules('add', rules);
+                        } catch(e) {
+                            // Form validator might not be initialized yet
+                            console.log('Could not add validation rule to', $input.attr('name'));
+                        }
+                    }
+                });
+            }, 500); // Small delay to ensure forms are initialized
+        }
+    });
 
 })(jQuery);
