@@ -11,12 +11,14 @@
  */
 package com.alepo.se.crm.provisioning.webhook;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
 import com.alepo.se.crm.provisioning.model.WebhookExecutionLog;
 import com.alepo.se.crm.provisioning.service.WebhookExecutionLogLocalServiceUtil;
 import com.alepo.se.crm.provisioning.webhook.consumer.WebhookResult;
 import com.alepo.se.crm.provisioning.webhook.model.DeadLetterMessage;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -25,14 +27,13 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.KeyValuePair;
 import com.liferay.portal.kernel.util.StringUtil;
+import com.liferay.portal.kernel.util.Validator;
 
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
@@ -47,33 +48,46 @@ public class WebhookUtil
 {
 
     private static final Log _log = LogFactoryUtil.getLog(WebhookUtil.class);
-    // Pattern to match template variables in a string: {{variable.name}}
-    private static final Pattern TEMPLATE_PATTERN = Pattern.compile("\\{\\{([^}]+)\\}\\}");
-    // Thread pool for asynchronous webhook execution
-    private static final ExecutorService _executorService = Executors.newFixedThreadPool(5);
+
 
     /**
-     * Returns the list of available event types for webhooks
+     * Returns the list of available event types for webhooks dynamically from system
+     * configuration. Fetches the WEBHOOK_OPERATIONS_LIST configuration from WebHook group
+     * and parses the JSON to create key-value pairs for operation names and their display
+     * names.
      *
      * @return list of key-value pairs where key is the event type code and value is the
-     *         display name
+     *         display name, or empty list if configuration is not available or error
+     *         occurs
      */
     public static List<KeyValuePair> getEventTypes()
     {
         List<KeyValuePair> eventTypes = new ArrayList<>();
-        // User-related events
-        eventTypes.add(new KeyValuePair("subscriber.created", "Subscriber Created"));
-        eventTypes.add(new KeyValuePair("subscriber.updated", "Subscriber Updated"));
-        eventTypes.add(new KeyValuePair("subscriber.deleted", "Subscriber Deleted"));
-        // Subscription-related events
-        eventTypes.add(new KeyValuePair("servicetransaction.purchased", "Service Purchased"));
-        eventTypes.add(new KeyValuePair("servicetransaction.updated", "Service Updated"));
-        eventTypes.add(new KeyValuePair("servicetransaction.cancelled", "Service Cancelled"));
-        eventTypes.add(new KeyValuePair("servicetransaction.expired", "Service Expired"));
-        // Payment-related events
-        eventTypes.add(new KeyValuePair("payment.success", "Payment Success"));
-        eventTypes.add(new KeyValuePair("payment.failed", "Payment Failed"));
-        eventTypes.add(new KeyValuePair("bill.generated", "Bill Generated"));
+        try
+        {
+            // Fetch webhook operations list from system configuration
+            String operationsListJson = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "WebHook",
+                    "WEBHOOK_OPERATIONS_LIST");
+            if (Validator.isNotNull(operationsListJson))
+            {
+                // Parse JSON configuration
+                JSONObject operationsJson = JSONFactoryUtil.createJSONObject(operationsListJson);
+                // Iterate through JSON keys and create KeyValuePair objects
+                for (String operationKey : operationsJson.keySet())
+                {
+                    String displayName = operationsJson.getString(operationKey);
+                    eventTypes.add(new KeyValuePair(operationKey, displayName));
+                }
+            }
+            else
+            {
+                _log.warn("WEBHOOK_OPERATIONS_LIST configuration not found. Returning empty list.");
+            }
+        }
+        catch (SystemException | JSONException e)
+        {
+            _log.error("Error fetching webhook operations from system configuration: " + e.getMessage(), e);
+        }
         return eventTypes;
     }
 
@@ -100,7 +114,22 @@ public class WebhookUtil
         Map<String, Object> modelData = new HashMap<>();
         for (String key : modelDataJson.keySet())
         {
-            modelData.put(key, modelDataJson.get(key));
+            Object value = modelDataJson.get(key);
+            if (value instanceof JSONObject)
+            {
+                // Convert JSONObject back to Map
+                JSONObject jsonValue = (JSONObject) value;
+                Map<String, Object> mapValue = new HashMap<>();
+                for (String mapKey : jsonValue.keySet())
+                {
+                    mapValue.put(mapKey, jsonValue.get(mapKey));
+                }
+                modelData.put(key, mapValue);
+            }
+            else
+            {
+                modelData.put(key, value);
+            }
         }
         eventMessage.setModelData(modelData);
         return eventMessage;
@@ -279,5 +308,42 @@ public class WebhookUtil
     public static void updateLogWebhookExecution(long webhooklogId, WebhookConfig webhook, WebhookResult result, String httpBody)
     {
         updateConfigExecutionlog(webhooklogId, webhook, result, null, httpBody);
+    }
+
+
+    /**
+     * Checks if a specific operation is supported for webhook execution in the current
+     * tenant. This method directly queries the tenant-specific system configuration using
+     * regex pattern matching to precisely match JSON keys while avoiding false positives
+     * from values.
+     * 
+     * @param operationCode the operation code to check
+     * @return true if the operation is supported for the current tenant, false otherwise
+     */
+    public static boolean isWebhookOperationSupported(String operationCode)
+    {
+        if (Validator.isNull(operationCode))
+        {
+            return false;
+        }
+        try
+        {
+            String operationsListJson = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "WebHook",
+                    "WEBHOOK_OPERATIONS_LIST");
+            if (Validator.isNotNull(operationsListJson))
+            {
+                // Use regex to match only JSON keys, not values
+                // Pattern matches: "operationCode" followed by optional whitespace and
+                // colon
+                String regexPattern = "\"" + Pattern.quote(operationCode) + "\"\\s*:";
+                Pattern pattern = Pattern.compile(regexPattern, Pattern.CASE_INSENSITIVE);
+                return pattern.matcher(operationsListJson).find();
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Error checking webhook operation support from system configuration: " + e.getMessage(), e);
+        }
+        return false;
     }
 }

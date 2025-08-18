@@ -25,6 +25,7 @@ public class EventMessage implements Serializable, JSONSerializable
     private Map<String, Object> modelData;
     private String modelName;
 
+
     public EventMessage()
     {
         this.eventTime = new Date();
@@ -103,7 +104,23 @@ public class EventMessage implements Serializable, JSONSerializable
         JSONObject modelDataJson = JSONFactoryUtil.createJSONObject();
         for (Map.Entry<String, Object> entry : modelData.entrySet())
         {
-            modelDataJson.put(entry.getKey(), String.valueOf(entry.getValue()));
+            Object value = entry.getValue();
+            if (value instanceof Map)
+            {
+                // Convert Map to JSONObject to preserve structure
+                JSONObject mapJson = JSONFactoryUtil.createJSONObject();
+                @SuppressWarnings("unchecked")
+                Map<String, Object> mapValue = (Map<String, Object>) value;
+                for (Map.Entry<String, Object> mapEntry : mapValue.entrySet())
+                {
+                    mapJson.put(mapEntry.getKey(), String.valueOf(mapEntry.getValue()));
+                }
+                modelDataJson.put(entry.getKey(), mapJson);
+            }
+            else
+            {
+                modelDataJson.put(entry.getKey(), String.valueOf(value));
+            }
         }
         jsonObject.put("modelData", modelDataJson);
         return jsonObject;
