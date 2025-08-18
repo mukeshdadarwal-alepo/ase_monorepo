@@ -233,7 +233,7 @@ $(document).ready(function() {
                     <alepo-core:div class="col-md-6 pb-2" dependson="mobile">
                         <alepo-core:div class="row" >
                             <label>
-                                <alepo-core:message key="CUSTOMER_DETAILS_MOBILE" dependson="mobile"/> (Mobile Phone)</label>
+                                <alepo-core:message key="CUSTOMER_DETAILS_MOBILE" dependson="mobile"/></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
                             <alepo-core:input  type="text" name="mobile"  id="mobile" maxchars="14" class="mobileUS phone-format" />
@@ -319,7 +319,7 @@ $(document).ready(function() {
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row">
 							<label>
-								<alepo-core:message key="HOME_PSTN" /> (Home Phone)</label>
+								<alepo-core:message key="HOME_PSTN" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
 							<alepo-core:input  type="text" name="phoneHome"  maxchars="14" id="phonehome" class="mobileUS phone-format" />
@@ -328,7 +328,7 @@ $(document).ready(function() {
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row">
 							<label>
-								<alepo-core:message key="OFFICE_PSTN" /> (Office Phone)</label>
+								<alepo-core:message key="OFFICE_PSTN" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
 							<alepo-core:input  type="text" name="phoneWork"  maxchars="14" id="phoneWork" class="mobileUS phone-format" />

@@ -257,7 +257,7 @@
             </alepo-core:div>
             <alepo-core:div class="col-md-4" dependson="MOBILE">
                <label>
-                  <liferay-ui:message key="MOBILE" /> (Mobile Phone)
+                  <liferay-ui:message key="MOBILE" />
                </label>
                <br>
                <div class="form-group search-field-group input-group ">
