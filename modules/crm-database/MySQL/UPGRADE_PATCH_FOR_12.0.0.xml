@@ -4355,4 +4355,22 @@
     <changeSet author='mukesh.dadarwal' id='04August2025_14:40:00_tag'>
         <tagDatabase tag='14.0.0_04August2025_14:40:00' />
     </changeSet>
+    <changeSet author='shubham.mahajan' id='19August2025_11:45:00'>
+        <comment>SBN-645: Added System Configuration for operations supporting webhook execution</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('WEBHOOK_OPERATIONS_LIST', '{"BlockSubscriber": "Block Account","blockSubscriberService": "Block Service","UnBlockSubscriber": "Unblock Account","unBlockSubscriberService": "Unblock Service"}', 'text', '1', 'WebHook', 'This is the operations list for which webhook execution is allowed', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'WebHook' AND CONFIGKEY = 'WEBHOOK_OPERATIONS_LIST' AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19August2025_11:45:00_tag'>
+        <tagDatabase tag='14.0.0_19August2025_11:45:00' />
+    </changeSet>
 </databaseChangeLog>
