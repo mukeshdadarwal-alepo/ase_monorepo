@@ -95,34 +95,36 @@ public class DateParserHelper
         Date dateValue;
         // Remove any leading or trailing whitespace
         actualValue = actualValue.trim();
-        
         // Get user's timezone if available for timezone conversion
         TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-        
         // Try parsing with GLOBAL format first, then API format
         try
         {
             if (actualValue.contains(":"))
             {
                 // Set user timezone if available
-                if (userTZ != null) {
+                if (userTZ != null)
+                {
                     globalDateTimeFormat.setTimeZone(userTZ);
                 }
                 dateValue = parseWithFormat(actualValue, globalDateTimeFormat);
                 // Reset to default timezone
-                if (userTZ != null) {
+                if (userTZ != null)
+                {
                     globalDateTimeFormat.setTimeZone(TimeZone.getDefault());
                 }
             }
             else
             {
                 // Set user timezone if available
-                if (userTZ != null) {
+                if (userTZ != null)
+                {
                     globalDateOnlyFormat.setTimeZone(userTZ);
                 }
                 dateValue = parseWithFormat(actualValue, globalDateOnlyFormat);
                 // Reset to default timezone
-                if (userTZ != null) {
+                if (userTZ != null)
+                {
                     globalDateOnlyFormat.setTimeZone(TimeZone.getDefault());
                 }
                 dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
@@ -135,24 +137,28 @@ public class DateParserHelper
                 if (actualValue.contains(":"))
                 {
                     // Set user timezone if available
-                    if (userTZ != null) {
+                    if (userTZ != null)
+                    {
                         apiDateTimeFormat.setTimeZone(userTZ);
                     }
                     dateValue = parseWithFormat(actualValue, apiDateTimeFormat);
                     // Reset to default timezone
-                    if (userTZ != null) {
+                    if (userTZ != null)
+                    {
                         apiDateTimeFormat.setTimeZone(TimeZone.getDefault());
                     }
                 }
                 else
                 {
                     // Set user timezone if available
-                    if (userTZ != null) {
+                    if (userTZ != null)
+                    {
                         apiDateOnlyFormat.setTimeZone(userTZ);
                     }
                     dateValue = parseWithFormat(actualValue, apiDateOnlyFormat);
                     // Reset to default timezone
-                    if (userTZ != null) {
+                    if (userTZ != null)
+                    {
                         apiDateOnlyFormat.setTimeZone(TimeZone.getDefault());
                     }
                     dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
@@ -328,8 +334,6 @@ public class DateParserHelper
         SimpleDateFormat sdf = new SimpleDateFormat(globalDateFormat + " HH:mm:ss");
         return sdf.format(date).substring(0, sdf.format(date).length() - 8) + time;
     }
-
-
     /**
      * Formats a given Date object into a date-time string using the specified timezone.
      * This method is used when timezone conversion is active.
