@@ -456,6 +456,7 @@ public final class ServiceBankFacade
         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
         if (subscriber.isPrepaid())
         {
+            logger.info("Creating new bank instance for bank name: " + refillBank.getBankName());
             bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
         }
         else
@@ -464,10 +465,12 @@ public final class ServiceBankFacade
                     refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
             if (activeBank != null)
             {
+                logger.info("Refilling existing bank - Index: " + activeBank.getBankInstanceIndex() + ", Bank Name: " + refillBank.getBankName());
                 bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, activeBank);
             }
             else
             {
+                logger.info("Creating new bank instance for bank name: " + refillBank.getBankName());
                 bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
             }
         }
