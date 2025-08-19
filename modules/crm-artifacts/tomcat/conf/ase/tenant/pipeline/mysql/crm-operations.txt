@@ -905,6 +905,8 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.SystemConfigValidateProcess
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberProcessor@|@
 
 [deleteSubscriberDocument][This operation is used for deleting the User document records]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@documentIndex
+JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@documentIndex:POSITIVE_NONZERO
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.DeleteSubscriberDocumentProcessor@|@
 
