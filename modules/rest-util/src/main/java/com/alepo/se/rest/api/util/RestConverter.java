@@ -194,6 +194,26 @@ public class RestConverter
     public static DelegateContext convertRequestToDelegateContext(String operation, MultivaluedMap<String, String> formParams)
             throws AlepoCustomException
     {
+        // Validate all form parameters for security threats before processing
+        for (Map.Entry<String, List<String>> entry : formParams.entrySet()) {
+            String key = entry.getKey();
+            List<String> values = entry.getValue();
+            if (values != null) {
+                for (String value : values) {
+                    if (value != null && !value.isEmpty()) {
+                        InputValidationUtil.ValidationResult validationResult = 
+                            InputValidationUtil.validateInput(value, key);
+                        if (!validationResult.isValid()) {
+                            logger_.error("Input validation failed for field: " + key + 
+                                        " - Reason: " + validationResult.getReason());
+                            throw new AlepoCustomException(operation, "400", 
+                                        "Invalid request parameters");
+                        }
+                    }
+                }
+            }
+        }
+        
         // Replace stream with traditional loop for better performance
         Map<String, Object> keyparamMap = new HashMap<>(formParams.size());
         for (Map.Entry<String, List<String>> entry : formParams.entrySet()) {
@@ -209,6 +229,26 @@ public class RestConverter
 
     public static DelegateContext convertRequestToDelegateContext(String operation, Map<String, String[]> parameterMap) throws AlepoCustomException
     {
+        // Validate all parameters for security threats before processing
+        for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
+            String key = entry.getKey();
+            String[] values = entry.getValue();
+            if (values != null) {
+                for (String value : values) {
+                    if (value != null && !value.isEmpty()) {
+                        InputValidationUtil.ValidationResult validationResult = 
+                            InputValidationUtil.validateInput(value, key);
+                        if (!validationResult.isValid()) {
+                            logger_.error("Input validation failed for field: " + key + 
+                                        " - Reason: " + validationResult.getReason());
+                            throw new AlepoCustomException(operation, "400", 
+                                        "Invalid request parameters");
+                        }
+                    }
+                }
+            }
+        }
+        
         // Replace stream with traditional loop for better performance
         Map<String, Object> keyparamMap = new HashMap<>(parameterMap.size());
         for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
