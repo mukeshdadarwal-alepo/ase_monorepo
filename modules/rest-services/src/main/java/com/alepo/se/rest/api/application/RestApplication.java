@@ -1,5 +1,6 @@
 package com.alepo.se.rest.api.application;
 
+import com.alepo.se.rest.api.filter.InputValidationSecurityFilter;
 import com.alepo.se.rest.api.filter.SecurityFilter;
 import com.alepo.se.rest.api.filter.SessionClearingFilter;
 import com.alepo.se.rest.api.mapper.CustomExceptionMapper;
@@ -64,6 +65,8 @@ public class RestApplication extends Application
     {
         Collections.<Object> singleton(this);
         Set<Object> singletons = new HashSet<Object>();
+        // Add InputValidationSecurityFilter first to validate all requests before authentication
+        singletons.add(new InputValidationSecurityFilter());
         singletons.add(new SecurityFilter());
         singletons.add(this);
         singletons.add(new SubscriberResource(this._restLocalService));
