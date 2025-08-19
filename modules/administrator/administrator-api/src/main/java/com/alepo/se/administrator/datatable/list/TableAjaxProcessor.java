@@ -437,11 +437,9 @@ public abstract class TableAjaxProcessor
     {
         String[] values = valueToSearch.split("&&");
         columnName = columnName.replace("table.", BLANK);
-        
         // Process start and end dates with timezone conversion
         String startDateStr = valueToSearch(columnName, values[0]);
         String endDateStr = valueToSearch(columnName, values[1]);
-        
         String whereCondition = columnName + " BETWEEN " + startDateStr + " AND " + endDateStr;
         return whereCondition;
     }
@@ -466,11 +464,12 @@ public abstract class TableAjaxProcessor
         if (resultValue.trim().startsWith("[d]"))
         {
             resultValue = resultValue.replace("[d]", BLANK).trim();
-            
             try
             {
-                // DateParserHelper parses the date in user timezone, creating a Date object
-                // that represents the correct moment in time. AjaxHelper then formats this
+                // DateParserHelper parses the date in user timezone, creating a Date
+                // object
+                // that represents the correct moment in time. AjaxHelper then formats
+                // this
                 // Date in system timezone for the database query.
                 DateParserHelper dateParser = DateParserHelper.getInstance();
                 Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
@@ -568,7 +567,8 @@ public abstract class TableAjaxProcessor
                     resultValue = BLANK;
                 }
             }
-            // Handle date columns marked with [d] prefix - convert from System to User timezone
+            // Handle date columns marked with [d] prefix - convert from System to User
+            // timezone
             if (resulrKey.startsWith("[d]"))
             {
                 logger.trace("key=" + resulrKey + ", value=" + resultValue);

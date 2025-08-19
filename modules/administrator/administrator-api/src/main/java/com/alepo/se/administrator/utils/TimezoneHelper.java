@@ -146,45 +146,51 @@ public class TimezoneHelper
 
 
     /**
-     * Convert a date string from System timezone to User timezone for display.
-     * This method handles multiple date formats including MySQL DATE_FORMAT.
+     * Convert a date string from System timezone to User timezone for display. This
+     * method handles multiple date formats including MySQL DATE_FORMAT.
      * 
      * @param dateStr The date string in system timezone
-     * @return The date string formatted for user's timezone, or original if conversion not needed/fails
+     * @return The date string formatted for user's timezone, or original if conversion
+     *         not needed/fails
      */
-    public static String convertToUserTimezone(String dateStr) {
-        if (StringUtils.isEmpty(dateStr)) {
+    public static String convertToUserTimezone(String dateStr)
+    {
+        if (StringUtils.isEmpty(dateStr))
+        {
             return dateStr;
         }
-        
         TimeZone userTZ = getCurrentUserTimezone();
-        if (userTZ == null) {
+        if (userTZ == null)
+        {
             return dateStr;
         }
-        
         Date date = null;
-        
         // Try to parse the date using different formats
-        try {
+        try
+        {
             // 1. MySQL DATE_FORMAT pattern: 'MMMM dd, yyyy HH:mm:ss'
             SimpleDateFormat mysqlFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss", Locale.ENGLISH);
             mysqlFormat.setTimeZone(TimeZone.getDefault()); // Parse as System timezone
             date = mysqlFormat.parse(dateStr);
-        } catch (Exception e) {
-            try {
+        }
+        catch (Exception e)
+        {
+            try
+            {
                 // 2. Use AjaxHelper to parse - it handles all standard formats
                 date = AjaxHelper.convertStringToDate(dateStr);
-            } catch (Exception e2) {
+            }
+            catch (Exception e2)
+            {
                 return dateStr;
             }
         }
-        
-        if (date != null) {
+        if (date != null)
+        {
             SimpleDateFormat displayFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
             displayFormat.setTimeZone(userTZ);
             return displayFormat.format(date);
         }
-        
         return dateStr;
     }
 }
