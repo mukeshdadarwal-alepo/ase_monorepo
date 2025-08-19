@@ -8,10 +8,14 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import org.apache.commons.lang.StringUtils;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
-import java.util.concurrent.ConcurrentHashMap;
 
 
 /**
@@ -32,13 +36,6 @@ public class TimezoneHelper
     private static final String CONFIG_KEY = "timezone.conversion.enabled";
     private static final String CONFIG_CATEGORY = "admin";
     private static final String CONFIG_SUBCATEGORY = "Misc";
-    // Cache for user timezones to avoid repeated lookups
-    // Key: userId, Value: TimeZone
-    private static final Map<Long, TimeZone> timezoneCache = new ConcurrentHashMap<>();
-    // Cache for configuration check (valid for 5 minutes)
-    private static volatile Boolean conversionEnabled = null;
-    private static volatile long configCheckTime = 0;
-    private static final long CONFIG_CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
 
     /**
@@ -51,46 +48,22 @@ public class TimezoneHelper
 
 
     /**
-     * Check if timezone conversion feature is enabled. Result is cached for 5 minutes to
-     * avoid repeated database lookups.
+     * Check if timezone conversion feature is enabled.
      * 
      * @return true if timezone conversion is enabled, false otherwise
      */
-    public static boolean isTimezoneConversionEnabled()
+    private static boolean isTimezoneConversionEnabled()
     {
-        // Fast path - check cached value first
-        if (conversionEnabled != null)
+        try
         {
-            long currentTime = System.currentTimeMillis();
-            if ((currentTime - configCheckTime) < CONFIG_CACHE_DURATION)
-            {
-                return conversionEnabled;
-            }
+            Map<String, String> config = SystemConfigurationsLocalServiceUtil.getConfiguration(CONFIG_CATEGORY, CONFIG_SUBCATEGORY);
+            String enabled = config.get(CONFIG_KEY);
+            return "true".equalsIgnoreCase(enabled);
         }
-        // Slow path - refresh cache
-        synchronized (TimezoneHelper.class)
+        catch (Exception e)
         {
-            // Double-check in case another thread just refreshed
-            long currentTime = System.currentTimeMillis();
-            if (conversionEnabled != null && (currentTime - configCheckTime) < CONFIG_CACHE_DURATION)
-            {
-                return conversionEnabled;
-            }
-            try
-            {
-                Map<String, String> config = SystemConfigurationsLocalServiceUtil.getConfiguration(CONFIG_CATEGORY, CONFIG_SUBCATEGORY);
-                String enabled = config.get(CONFIG_KEY);
-                conversionEnabled = "true".equalsIgnoreCase(enabled);
-                configCheckTime = currentTime;
-                return conversionEnabled;
-            }
-            catch (Exception e)
-            {
-                logger.warn("Could not read timezone configuration, defaulting to disabled", e);
-                conversionEnabled = false;
-                configCheckTime = currentTime;
-                return false;
-            }
+            logger.warn("Could not read timezone configuration, defaulting to disabled", e);
+            return false;
         }
     }
 
@@ -141,20 +114,6 @@ public class TimezoneHelper
             {
                 return null;
             }
-            // Check cache first
-            if (timezoneCache.containsKey(userId))
-            {
-                TimeZone cachedTz = timezoneCache.get(userId);
-                if (cachedTz == null)
-                {
-                    logger.trace("Cached: User timezone matches system - no conversion needed");
-                }
-                else
-                {
-                    logger.trace("Using cached timezone for userId: " + userId);
-                }
-                return cachedTz;
-            }
             // Get user if we don't have it yet
             if (user == null)
             {
@@ -175,13 +134,8 @@ public class TimezoneHelper
             TimeZone systemTz = TimeZone.getDefault();
             if (userTz.equals(systemTz) || userTz.getID().equals(systemTz.getID()))
             {
-                // Cache null to avoid repeated lookups for same-timezone users
-                timezoneCache.put(userId, null);
                 return null;
             }
-            // Cache the timezone
-            timezoneCache.put(userId, userTz);
-            logger.info("User timezone: " + userTz.getID() + " (System: " + systemTz.getID() + ")");
             return userTz;
         }
         catch (Exception e)
@@ -192,47 +146,45 @@ public class TimezoneHelper
 
 
     /**
-     * Check if timezone context is available.
+     * Convert a date string from System timezone to User timezone for display.
+     * This method handles multiple date formats including MySQL DATE_FORMAT.
      * 
-     * @return true if user timezone is available and conversion is enabled
+     * @param dateStr The date string in system timezone
+     * @return The date string formatted for user's timezone, or original if conversion not needed/fails
      */
-    public static boolean hasTimezoneContext()
-    {
-        return getCurrentUserTimezone() != null;
-    }
-
-
-    /**
-     * Clear the timezone cache. Useful when system timezone changes or for testing
-     * purposes.
-     */
-    public static void clearCache()
-    {
-        timezoneCache.clear();
-        conversionEnabled = null;
-        configCheckTime = 0;
-        logger.info("Timezone cache cleared");
-    }
-
-
-    /**
-     * Check if timezone conversion is needed for a specific timezone. Returns false if
-     * the timezone matches system timezone.
-     * 
-     * @param userTz User's timezone to check
-     * @return true if conversion is needed, false otherwise
-     */
-    public static boolean isConversionNeeded(TimeZone userTz)
-    {
-        if (userTz == null || !isTimezoneConversionEnabled())
-        {
-            return false;
+    public static String convertToUserTimezone(String dateStr) {
+        if (StringUtils.isEmpty(dateStr)) {
+            return dateStr;
         }
-        TimeZone systemTz = TimeZone.getDefault();
-        boolean needed = !userTz.equals(systemTz) && !userTz.getID().equals(systemTz.getID());
-        if (!needed)
-        {
+        
+        TimeZone userTZ = getCurrentUserTimezone();
+        if (userTZ == null) {
+            return dateStr;
         }
-        return needed;
+        
+        Date date = null;
+        
+        // Try to parse the date using different formats
+        try {
+            // 1. MySQL DATE_FORMAT pattern: 'MMMM dd, yyyy HH:mm:ss'
+            SimpleDateFormat mysqlFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss", Locale.ENGLISH);
+            mysqlFormat.setTimeZone(TimeZone.getDefault()); // Parse as System timezone
+            date = mysqlFormat.parse(dateStr);
+        } catch (Exception e) {
+            try {
+                // 2. Use AjaxHelper to parse - it handles all standard formats
+                date = AjaxHelper.convertStringToDate(dateStr);
+            } catch (Exception e2) {
+                return dateStr;
+            }
+        }
+        
+        if (date != null) {
+            SimpleDateFormat displayFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
+            displayFormat.setTimeZone(userTZ);
+            return displayFormat.format(date);
+        }
+        
+        return dateStr;
     }
 }

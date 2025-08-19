@@ -14,11 +14,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
-import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
@@ -181,6 +179,7 @@ public abstract class TableAjaxProcessor
                 {
                     value = keyValue[1];
                 }
+                logger.trace("replacing " + key + ", by: " + value);
                 resultQuery = resultQuery.replaceAll(AT + key + AT, value);
             }
         }
@@ -210,6 +209,7 @@ public abstract class TableAjaxProcessor
         String filter = ParamUtil.getString(request, APP_FILTER);
         if (StringUtils.isEmpty(filter))
         {
+            logger.trace("Application Filter Not Required.. Returning");
             return resultCriteria;
         }
         List<String> filterList = Arrays.asList(filter.split(COMMA));
@@ -235,6 +235,7 @@ public abstract class TableAjaxProcessor
                     }
                     // This code snippet taken from EMS - end
                     String value = valueToSearch(entityAttr, keyVal[1]);
+                    logger.trace("AppFilter Key Value key=" + keyVal[0] + ", value=" + value);
                     String condition = EQUALS_TO;
                     if (keyVal.length > 2)
                     {
@@ -301,6 +302,7 @@ public abstract class TableAjaxProcessor
         catch (NoSuchMethodException | SecurityException | ClassNotFoundException | IllegalAccessException | IllegalArgumentException
                 | InvocationTargetException e)
         {
+            logger.debug(e.getMessage());
         }
         return BLANK;
     }
@@ -334,6 +336,7 @@ public abstract class TableAjaxProcessor
         logger.info("searchColumns=" + searchColumns + "\n searchConditions=" + searchConditions + "\n" + "searchValues=" + searchValues);
         if (searchValues == null || searchValues.size() == 0)
         {
+            logger.trace("Advanced Search Not Required.. Returning");
             return resultCriteria;
         }
         for (int i = 0; i < searchColumns.size(); i++)
@@ -377,6 +380,7 @@ public abstract class TableAjaxProcessor
                     }
                     catch (SystemException e)
                     {
+                        logger.debug("error accour in fetching fileter");
                     }
                     if (!StringUtils.isEmpty(searchKeys))
                     {
@@ -386,6 +390,7 @@ public abstract class TableAjaxProcessor
                             StringBuilder phoneFilter = new StringBuilder(" ( ");
                             for (int k = 0; k < orKeys.length; k++)
                             {
+                                logger.debug("columnFilter : " + columnFilter);
                                 if (!phoneFilter.toString().equals(" ( "))
                                 {
                                     phoneFilter.append(OR);
@@ -409,6 +414,7 @@ public abstract class TableAjaxProcessor
         {
             resultCriteria = resultCriteria + " and (" + columnFilter + ")";
         }
+        logger.debug("Criteria ::" + resultCriteria);
         return resultCriteria;
     }
 
@@ -431,9 +437,11 @@ public abstract class TableAjaxProcessor
     {
         String[] values = valueToSearch.split("&&");
         columnName = columnName.replace("table.", BLANK);
-        // Process start and end dates using valueToSearch which handles all conversion
+        
+        // Process start and end dates with timezone conversion
         String startDateStr = valueToSearch(columnName, values[0]);
         String endDateStr = valueToSearch(columnName, values[1]);
+        
         String whereCondition = columnName + " BETWEEN " + startDateStr + " AND " + endDateStr;
         return whereCondition;
     }
@@ -458,68 +466,31 @@ public abstract class TableAjaxProcessor
         if (resultValue.trim().startsWith("[d]"))
         {
             resultValue = resultValue.replace("[d]", BLANK).trim();
+            
             try
             {
-                // DateParserHelper handles timezone conversion if needed
+                // DateParserHelper parses the date in user timezone, creating a Date object
+                // that represents the correct moment in time. AjaxHelper then formats this
+                // Date in system timezone for the database query.
                 DateParserHelper dateParser = DateParserHelper.getInstance();
                 Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
-                // Quote the date string to prevent Hibernate from interpreting colons as
-                // parameters
-                return "'" + AjaxHelper.getSQLdbDateFormate(parsedDate) + "'";
-            }
-            catch (AlepoCustomException ace)
-            {
-                // Re-throw custom exceptions
-                throw ace;
+                return AjaxHelper.getDbDateFormat(parsedDate);
             }
             catch (Exception e)
             {
-                logger.warn("Failed to parse date: " + resultValue, e);
-                // Fallback to original behavior
+                // Fallback to original behavior if parsing fails
                 return AjaxHelper.getDbDateFormat(resultValue);
             }
         }
         if (resultValue.trim().startsWith("[dib]"))
         {
             resultValue = resultValue.replace("[dib]", BLANK).trim();
-            // DateParserHelper will handle timezone conversion if needed
-            try
-            {
-                DateParserHelper dateParser = DateParserHelper.getInstance();
-                Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
-                // Quote the date string to prevent Hibernate from interpreting colons as
-                // parameters
-                return "'" + AjaxHelper.getSQLdbDateFormate(parsedDate) + "'";
-            }
-            catch (Exception e)
-            {
-                logger.warn("Failed to parse date: " + resultValue, e);
-                // Fallback to original behavior
-                return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
-            }
+            return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
         }
         if (resultValue.trim().startsWith("[ms]"))
         {
             resultValue = resultValue.replace("[ms]", BLANK).trim();
-            try
-            {
-                // DateParserHelper handles timezone conversion if needed
-                DateParserHelper dateParser = DateParserHelper.getInstance();
-                Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
-                // Quote the result to prevent Hibernate issues
-                return "'" + AjaxHelper.getSQLdbDateFormate(parsedDate) + "'";
-            }
-            catch (AlepoCustomException ace)
-            {
-                // Re-throw custom exceptions
-                throw ace;
-            }
-            catch (Exception e)
-            {
-                logger.warn("Failed to parse milliseconds date: " + resultValue, e);
-                // Fallback to original behavior
-                return AjaxHelper.getDbDateFormat(resultValue);
-            }
+            return AjaxHelper.getDbDateFormat(resultValue);
         }
         if (resultValue.trim().startsWith("[ip]"))
         {
@@ -575,6 +546,7 @@ public abstract class TableAjaxProcessor
         {
             if (resulrKey.startsWith("[ip]") || resulrKey.startsWith("[aip]"))
             {
+                logger.trace("key=" + resulrKey + ", value=" + resultValue);
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
                 {
                     resultValue = CommonUtils.getInstance().convertIpToString(Long.parseLong(resultValue));
@@ -586,6 +558,7 @@ public abstract class TableAjaxProcessor
             }
             if (resulrKey.startsWith("[ms]"))
             {
+                logger.trace("key=" + resulrKey + ", value=" + resultValue);
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
                 {
                     resultValue = AjaxHelper.convertMStoStringDate(resultValue);
@@ -595,72 +568,13 @@ public abstract class TableAjaxProcessor
                     resultValue = BLANK;
                 }
             }
-            // Handle date columns marked with [d] prefix - convert from System to User
-            // timezone
+            // Handle date columns marked with [d] prefix - convert from System to User timezone
             if (resulrKey.startsWith("[d]"))
             {
+                logger.trace("key=" + resulrKey + ", value=" + resultValue);
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
                 {
-                    TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-                    if (userTZ != null)
-                    {
-                        try
-                        {
-                            Date date = null;
-                            // Try to parse the date using different formats
-                            try
-                            {
-                                // First try: MySQL DATE_FORMAT pattern '%M %d, %Y
-                                // %H:%i:%s'
-                                SimpleDateFormat mysqlFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss", Locale.ENGLISH);
-                                mysqlFormat.setTimeZone(TimeZone.getDefault());
-                                date = mysqlFormat.parse(resultValue);
-                            }
-                            catch (Exception e1)
-                            {
-                                try
-                                {
-                                    // Second try: Parse using configured date format
-                                    SimpleDateFormat configFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
-                                    configFormat.setTimeZone(TimeZone.getDefault());
-                                    date = configFormat.parse(resultValue);
-                                }
-                                catch (Exception e2)
-                                {
-                                    try
-                                    {
-                                        // Third try: Parse using database date format
-                                        SimpleDateFormat dbFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                                        dbFormat.setTimeZone(TimeZone.getDefault());
-                                        date = dbFormat.parse(resultValue);
-                                    }
-                                    catch (Exception e3)
-                                    {
-                                        // Final fallback: Use AjaxHelper's
-                                        // convertStringToDate
-                                        date = AjaxHelper.convertStringToDate(resultValue);
-                                    }
-                                }
-                            }
-                            if (date != null)
-                            {
-                                // Format for display using user's timezone
-                                SimpleDateFormat displayFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
-                                displayFormat.setTimeZone(userTZ);
-                                resultValue = displayFormat.format(date);
-                                logger.info("Date display conversion: '" + value + "' [System TZ] -> '" + resultValue + "' [" + userTZ.getID() + "]");
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            logger.warn("Failed to convert date for display: " + resultValue, e);
-                            // Keep original value if conversion fails
-                        }
-                    }
-                    else
-                    {
-                        logger.trace("No timezone context - displaying date as-is: " + resultValue);
-                    }
+                    resultValue = TimezoneHelper.convertToUserTimezone(resultValue);
                 }
                 else
                 {
@@ -730,7 +644,6 @@ public abstract class TableAjaxProcessor
         }
         return resultCoumnName;
     }
-    // Thread-local date formats for display conversion - parse in System TZ
 
 
     /**
@@ -756,12 +669,16 @@ public abstract class TableAjaxProcessor
         }
         String sColumnList = request.getParameter("sColumns");
         List<String> sColumns = Arrays.asList(sColumnList.split(COMMA));
+        logger.trace("sCoumns=" + sColumns);
         String newQuery = buildQuery(request, sColumns, query, null);
+        logger.trace("newQuery=" + newQuery);
         if (newQuery != null)
         {
             query = newQuery;
+            logger.debug("ADD_NO_SELECT = " + request.getParameter("ADD_NO_SELECT"));
             if (request.getParameter("ADD_NO_SELECT") == null)
             {
+                logger.debug("Selected columns needs to be mofied..with one passed from datatable");
                 StringBuilder selectClause = new StringBuilder("Select ");
                 for (String entityAttr : sColumns)
                 {
@@ -773,6 +690,7 @@ public abstract class TableAjaxProcessor
                 query = query.replaceFirst("(?i)select", selectClause.toString());
                 query = query.replaceFirst("SELECT_CLAUSE", "1");
             }
+            logger.debug("Executing Query : " + query);
         }
         return query;
     }
