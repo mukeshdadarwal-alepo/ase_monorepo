@@ -461,12 +461,12 @@ public final class ServiceBankFacade
         }
         else
         {
-            BankInstances activeBank = BankInstancesLocalServiceUtil.getSubscriberBankByNameAndIndentifier(refillBank.getBankName(), subscriberIndex,
+            BankInstances existingBank = BankInstancesLocalServiceUtil.getSubscriberBankByNameAndIndentifier(refillBank.getBankName(), subscriberIndex,
                     refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
-            if (activeBank != null)
+            if (existingBank != null)
             {
-                logger.info("Refilling existing bank - Index: " + activeBank.getBankInstanceIndex() + ", Bank Name: " + refillBank.getBankName());
-                bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, activeBank);
+                logger.info("Refilling existing bank - Index: " + existingBank.getBankInstanceIndex() + ", Bank Name: " + refillBank.getBankName());
+                bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, existingBank);
             }
             else
             {
