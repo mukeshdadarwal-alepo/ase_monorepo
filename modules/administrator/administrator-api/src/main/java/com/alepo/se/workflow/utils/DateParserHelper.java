@@ -3,11 +3,8 @@ package com.alepo.se.workflow.utils;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.TimezoneHelper;
-import com.alepo.se.administrator.utils.TimezoneUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
@@ -38,11 +35,6 @@ import java.util.TreeMap;
 public class DateParserHelper
 {
 
-    private static final Log logger = LogFactoryUtil.getLog(DateParserHelper.class);
-    // Singleton instance with lazy initialization
-    private static volatile DateParserHelper instance;
-    private static volatile long lastInitTime = 0;
-    private static final long CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
     private String globalDateFormat;
     private String globalTimeFormat;
     private String apiDateFormat;
@@ -61,19 +53,7 @@ public class DateParserHelper
 
     public static DateParserHelper getInstance()
     {
-        // Double-checked locking for thread-safe singleton
-        if (instance == null || (System.currentTimeMillis() - lastInitTime) > CACHE_DURATION)
-        {
-            synchronized (DateParserHelper.class)
-            {
-                if (instance == null || (System.currentTimeMillis() - lastInitTime) > CACHE_DURATION)
-                {
-                    instance = new DateParserHelper();
-                    lastInitTime = System.currentTimeMillis();
-                }
-            }
-        }
-        return instance;
+        return new DateParserHelper();
     }
 
 
@@ -112,78 +92,77 @@ public class DateParserHelper
      */
     public Date parseDate(String actualValue, String columnCondition, String columnName) throws AlepoCustomException
     {
-        // Early exit for null/empty
-        if (actualValue == null || actualValue.trim().isEmpty())
-        {
-            return null;
-        }
-        actualValue = actualValue.trim();
-        // Get user's timezone if available
-        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-        // Determine format type once
-        boolean hasTime = actualValue.contains(":");
         Date dateValue;
-        // Try parsing with GLOBAL format first
-        SimpleDateFormat primaryFormat = hasTime ? globalDateTimeFormat : globalDateOnlyFormat;
-        SimpleDateFormat fallbackFormat = hasTime ? apiDateTimeFormat : apiDateOnlyFormat;
-        synchronized (primaryFormat)
+        // Remove any leading or trailing whitespace
+        actualValue = actualValue.trim();
+        
+        // Get user's timezone if available for timezone conversion
+        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
+        
+        // Try parsing with GLOBAL format first, then API format
+        try
         {
-            // Set timezone if needed
-            TimeZone originalTz = null;
-            if (userTZ != null)
+            if (actualValue.contains(":"))
             {
-                originalTz = primaryFormat.getTimeZone();
-                primaryFormat.setTimeZone(userTZ);
+                // Set user timezone if available
+                if (userTZ != null) {
+                    globalDateTimeFormat.setTimeZone(userTZ);
+                }
+                dateValue = parseWithFormat(actualValue, globalDateTimeFormat);
+                // Reset to default timezone
+                if (userTZ != null) {
+                    globalDateTimeFormat.setTimeZone(TimeZone.getDefault());
+                }
             }
+            else
+            {
+                // Set user timezone if available
+                if (userTZ != null) {
+                    globalDateOnlyFormat.setTimeZone(userTZ);
+                }
+                dateValue = parseWithFormat(actualValue, globalDateOnlyFormat);
+                // Reset to default timezone
+                if (userTZ != null) {
+                    globalDateOnlyFormat.setTimeZone(TimeZone.getDefault());
+                }
+                dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
+            }
+        }
+        catch (ParseException e)
+        {
             try
             {
-                dateValue = primaryFormat.parse(actualValue);
-                if (!hasTime)
+                if (actualValue.contains(":"))
                 {
+                    // Set user timezone if available
+                    if (userTZ != null) {
+                        apiDateTimeFormat.setTimeZone(userTZ);
+                    }
+                    dateValue = parseWithFormat(actualValue, apiDateTimeFormat);
+                    // Reset to default timezone
+                    if (userTZ != null) {
+                        apiDateTimeFormat.setTimeZone(TimeZone.getDefault());
+                    }
+                }
+                else
+                {
+                    // Set user timezone if available
+                    if (userTZ != null) {
+                        apiDateOnlyFormat.setTimeZone(userTZ);
+                    }
+                    dateValue = parseWithFormat(actualValue, apiDateOnlyFormat);
+                    // Reset to default timezone
+                    if (userTZ != null) {
+                        apiDateOnlyFormat.setTimeZone(TimeZone.getDefault());
+                    }
                     dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
                 }
             }
-            catch (ParseException e)
+            catch (ParseException e2)
             {
-                // Try fallback format
-                synchronized (fallbackFormat)
-                {
-                    if (userTZ != null)
-                    {
-                        fallbackFormat.setTimeZone(userTZ);
-                    }
-                    try
-                    {
-                        dateValue = fallbackFormat.parse(actualValue);
-                        if (!hasTime)
-                        {
-                            dateValue = adjustTimeBasedOnCondition(dateValue, columnCondition);
-                        }
-                    }
-                    catch (ParseException e2)
-                    {
-                        throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT, columnName);
-                    }
-                    finally
-                    {
-                        if (userTZ != null)
-                        {
-                            fallbackFormat.setTimeZone(originalTz);
-                        }
-                    }
-                }
-            }
-            finally
-            {
-                // Restore original timezone
-                if (originalTz != null)
-                {
-                    primaryFormat.setTimeZone(originalTz);
-                }
+                throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT, columnName);
             }
         }
-        // Date is already correct - parsed with user timezone gives us the right moment
-        // No conversion needed - Java Date objects are timezone-agnostic
         return dateValue;
     }
 
@@ -201,20 +180,16 @@ public class DateParserHelper
         {
             return "";
         }
-        synchronized (globalDateOnlyFormat)
+        String formattedDate;
+        try
         {
-            try
-            {
-                return globalDateOnlyFormat.format(date);
-            }
-            catch (Exception e)
-            {
-                synchronized (apiDateOnlyFormat)
-                {
-                    return apiDateOnlyFormat.format(date);
-                }
-            }
+            formattedDate = globalDateOnlyFormat.format(date);
         }
+        catch (Exception e)
+        {
+            formattedDate = apiDateOnlyFormat.format(date);
+        }
+        return formattedDate;
     }
 
 
@@ -231,19 +206,13 @@ public class DateParserHelper
         {
             return "";
         }
-        synchronized (globalDateTimeFormat)
+        try
         {
-            try
-            {
-                return globalDateTimeFormat.format(date);
-            }
-            catch (Exception e)
-            {
-                synchronized (apiDateTimeFormat)
-                {
-                    return apiDateTimeFormat.format(date);
-                }
-            }
+            return globalDateTimeFormat.format(date);
+        }
+        catch (Exception e)
+        {
+            return apiDateTimeFormat.format(date);
         }
     }
 
@@ -318,24 +287,7 @@ public class DateParserHelper
      */
     public String getDateWithStartTime(String dateString) throws AlepoCustomException
     {
-        // Parse date - will be converted to UTC if timezone context is active
         Date date = parseDate(dateString, StringPoolExt.GE, StringPoolExt.BLANK);
-        // If timezone context is active, we need to format in user timezone
-        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-        if (userTZ != null)
-        {
-            try
-            {
-                // Convert back to user timezone for formatting
-                Date userDate = TimezoneUtil.fromUTC(date, userTZ);
-                return formatDateWithTimeAndTimezone(userDate, "00:00:00", userTZ);
-            }
-            catch (Exception e)
-            {
-                logger.error("Failed to convert date for start time", e);
-                // Fallback to original behavior
-            }
-        }
         return formatDateWithTime(date, "00:00:00");
     }
 
@@ -355,24 +307,7 @@ public class DateParserHelper
      */
     public String getDateWithEndTime(String dateString) throws AlepoCustomException
     {
-        // Parse date - will be converted to UTC if timezone context is active
         Date date = parseDate(dateString, StringPoolExt.LE, StringPoolExt.BLANK);
-        // If timezone context is active, we need to format in user timezone
-        TimeZone userTZ = TimezoneHelper.getCurrentUserTimezone();
-        if (userTZ != null)
-        {
-            try
-            {
-                // Convert back to user timezone for formatting
-                Date userDate = TimezoneUtil.fromUTC(date, userTZ);
-                return formatDateWithTimeAndTimezone(userDate, "23:59:59", userTZ);
-            }
-            catch (Exception e)
-            {
-                logger.error("Failed to convert date for end time", e);
-                // Fallback to original behavior
-            }
-        }
         return formatDateWithTime(date, "23:59:59");
     }
 
@@ -404,10 +339,4 @@ public class DateParserHelper
      * @param timezone The timezone to use for formatting
      * @return A date-time string with the specified time appended
      */
-    private String formatDateWithTimeAndTimezone(Date date, String time, TimeZone timezone)
-    {
-        SimpleDateFormat sdf = new SimpleDateFormat(globalDateFormat + " HH:mm:ss");
-        sdf.setTimeZone(timezone);
-        return sdf.format(date).substring(0, sdf.format(date).length() - 8) + time;
-    }
 }

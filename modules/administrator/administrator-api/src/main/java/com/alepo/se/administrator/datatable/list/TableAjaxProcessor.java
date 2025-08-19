@@ -6,7 +6,6 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.TimezoneHelper;
-import com.alepo.se.administrator.utils.TimezoneUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
