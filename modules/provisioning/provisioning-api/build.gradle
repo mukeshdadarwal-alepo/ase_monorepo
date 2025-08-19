@@ -44,6 +44,7 @@ dependencies {
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
 	compileOnly group: 'com.google.guava', name: 'guava', version: '31.1-jre'
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileInclude group: 'uk.com.robust-it', name: 'cloning', version: '1.9.12'
 	compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
 	compileOnly 'com.sun.xml.ws:jaxws-rt:2.3.3'
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
