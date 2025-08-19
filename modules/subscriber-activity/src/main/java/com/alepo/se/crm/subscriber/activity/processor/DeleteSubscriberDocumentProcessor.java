@@ -1,6 +1,7 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.exception.NoSuchUserDocumentsException;
 import com.alepo.se.crm.subscriber.model.UserDocuments;
 import com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -84,6 +85,7 @@ public class DeleteSubscriberDocumentProcessor extends RequestProcessorAbstract
             {
                 deletedUserDocument = UserDocumentsLocalServiceUtil.getUserDocuments(Long.valueOf(ctx.getStringValue("primaryKey")));
             }
+
             ctx.setValue("DOCUMENT", deletedUserDocument.getDocument());
             ctx.setValue("DOCUMENTTYPE", deletedUserDocument.getDocumentType());
             ctx.setValue("VERIFIEDBY", deletedUserDocument.getVerifiedBy());
@@ -94,9 +96,14 @@ public class DeleteSubscriberDocumentProcessor extends RequestProcessorAbstract
             logger.info("Deleting this User Document object" + deletedUserDocument);
             UserDocumentsLocalServiceUtil.deleteUserDocuments(deletedUserDocument.getDocumentIndex());
         }
+        catch (NoSuchUserDocumentsException e)
+        {
+            logger.error("User document not found with the provided index: " + e.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_RECORD_NOT_FOUND);
+        }
         catch (PortalException | SystemException e)
         {
-            logger.error("Failed to delete the user document");
+            logger.error("Failed to delete the user document: " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_DELETE_USER_DOCUMENT);
         }
         return response;
