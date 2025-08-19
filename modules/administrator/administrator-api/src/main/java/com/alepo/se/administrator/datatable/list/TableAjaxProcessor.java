@@ -466,18 +466,13 @@ public abstract class TableAjaxProcessor
             resultValue = resultValue.replace("[d]", BLANK).trim();
             try
             {
-                // DateParserHelper parses the date in user timezone, creating a Date
-                // object
-                // that represents the correct moment in time. AjaxHelper then formats
-                // this
-                // Date in system timezone for the database query.
-                DateParserHelper dateParser = DateParserHelper.getInstance();
-                Date parsedDate = dateParser.parseDate(resultValue, "=", "searchDate");
-                return AjaxHelper.getDbDateFormat(parsedDate);
+                // Use TimezoneHelper to convert from user timezone to system timezone
+                String systemTimezoneDate = TimezoneHelper.convertToSystemTimezone(resultValue);
+                return AjaxHelper.getDbDateFormat(systemTimezoneDate);
             }
             catch (Exception e)
             {
-                // Fallback to original behavior if parsing fails
+                // Fallback to original behavior if conversion fails
                 return AjaxHelper.getDbDateFormat(resultValue);
             }
         }
