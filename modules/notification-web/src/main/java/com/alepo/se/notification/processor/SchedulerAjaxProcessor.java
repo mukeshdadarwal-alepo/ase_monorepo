@@ -3,7 +3,6 @@ package com.alepo.se.notification.processor;
 import static com.liferay.petra.string.StringPool.COMMA;
 
 import com.alepo.notification.processors.vo.SchedulerRequestNotification;
-// import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.datatable.list.DataTableColumnSpecs;
 import com.alepo.se.administrator.datatable.list.DataTableRequest;
@@ -14,7 +13,6 @@ import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-// import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
@@ -25,7 +23,6 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
-// import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.Predicate;
