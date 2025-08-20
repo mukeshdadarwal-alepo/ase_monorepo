@@ -318,7 +318,7 @@
             <div class="row px-4">
                 <div class="col-12 text-left">
                     <a href="javascript:void(0);" id="billingToggler" class="billing-toggler" onclick="toggleBillingContent();">
-                        <span class="toggler-text"><liferay-ui:message key="SHOW_MORE" /></span>
+                        <span class="toggler-text"><liferay-ui:message key="MORE_DETAILS" /></span>
                         <i class="fa fa-chevron-down ml-1"></i>
                     </a>
                 </div>
@@ -755,11 +755,11 @@
             
             if (hiddenContent.is(':visible')) {
                 hiddenContent.slideUp(400);
-                togglerText.html('<liferay-ui:message key="SHOW_MORE" />');
+                togglerText.html('<liferay-ui:message key="MORE_DETAILS" />');
                 togglerIcon.removeClass('fa-chevron-up').addClass('fa-chevron-down');
             } else {
                 hiddenContent.slideDown(400);
-                togglerText.html('<liferay-ui:message key="SHOW_LESS" />');
+                togglerText.html('<liferay-ui:message key="LESS_DETAILS" />');
                 togglerIcon.removeClass('fa-chevron-down').addClass('fa-chevron-up');
             }
         }
