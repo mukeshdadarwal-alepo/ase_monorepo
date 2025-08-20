@@ -59,6 +59,11 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         attributes.put("previousBalance", getPreviousBalance());
         attributes.put("recurringBalance", getRecurringBalance());
         attributes.put("reservedUnits", getReservedUnits());
+		attributes.put("priorityLevel", getPriorityLevel());
+		attributes.put("activationStatus", getActivationStatus());
+		attributes.put("validityDays", getValidityDays());
+		attributes.put("originalBal", getOriginalBal());
+		attributes.put("pcOfferName", getPcOfferName());
         return attributes;
     }
 
@@ -156,8 +161,27 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         {
             setReservedUnits(reservedUnits);
         }
-    }
-
+		Integer priorityLevel = (Integer) attributes.get("priorityLevel");
+		if (priorityLevel != null) {
+			setPriorityLevel(priorityLevel);
+		}
+		Integer activationStatus = (Integer) attributes.get("activationStatus");
+		if (activationStatus != null) {
+			setActivationStatus(activationStatus);
+		}
+		Integer validityDays = (Integer) attributes.get("validityDays");
+		if (validityDays != null) {
+			setValidityDays(validityDays);
+		}
+		Double originalBal = (Double) attributes.get("originalBal");
+		if (originalBal != null) {
+			setOriginalBal(originalBal);
+		}
+		String pcOfferName = (String) attributes.get("pcOfferName");
+		if (pcOfferName != null) {
+			setPcOfferName(pcOfferName);
+		}
+	}
 
     /**
      * Returns the accumulated usage of this bank instances.
@@ -170,6 +194,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         return model.getAccumulatedUsage();
     }
 
+	/**
+	 * Returns the activation status of this bank instances.
+	 *
+	 * @return the activation status of this bank instances
+	 */
+	@Override
+	public int getActivationStatus() {
+		return model.getActivationStatus();
+	}
 
     /**
      * Retrieves the user's actual balance including the unit of currency.
@@ -409,20 +442,38 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         return model.getIsUnlimitedBank();
     }
 
+	/**
+	 * Returns the original bal of this bank instances.
+	 *
+	 * @return the original bal of this bank instances
+	 */
+	@Override
+	public Double getOriginalBal() {
+		return model.getOriginalBal();
+	}
 
-    /**
-     * Calculates and returns the percentage usage of the bank instance's resources. This
-     * method computes the ratio of used resources to total resources and formats it as a
-     * percentage string for display purposes.
-     *
-     * @return The usage percentage of the bank instance's resources as a formatted
-     *         string. @AIGeneratedComment.
-     */
-    @Override
-    public String getPercentUsage()
-    {
-        return model.getPercentUsage();
-    }
+	/**
+	 * Returns the pc offer name of this bank instances.
+	 *
+	 * @return the pc offer name of this bank instances
+	 */
+	@Override
+	public String getPcOfferName() {
+		return model.getPcOfferName();
+	}
+
+	/**
+	 * Calculates and returns the percentage usage of the bank instance's resources.
+	 * This method computes the ratio of used resources to total resources and
+	 * formats it as a percentage string for display purposes.
+	 *
+	 * @return The usage percentage of the bank instance's resources as a formatted
+	 *         string. @AIGeneratedComment.
+	 */
+	@Override
+	public String getPercentUsage() {
+		return model.getPercentUsage();
+	}
 
 
     /**
@@ -448,6 +499,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         return model.getPrimaryKey();
     }
 
+	/**
+	 * Returns the priority level of this bank instances.
+	 *
+	 * @return the priority level of this bank instances
+	 */
+	@Override
+	public int getPriorityLevel() {
+		return model.getPriorityLevel();
+	}
 
     /**
      * Returns the recurring balance of this bank instances.
@@ -602,6 +662,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         return model.getValidityDateStringified();
     }
 
+	/**
+	 * Returns the validity days of this bank instances.
+	 *
+	 * @return the validity days of this bank instances
+	 */
+	@Override
+	public int getValidityDays() {
+		return model.getValidityDays();
+	}
 
     /**
      * Determines if the current bank instance represents the main wallet. This method may
@@ -654,6 +723,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         model.setAccumulatedUsage(accumulatedUsage);
     }
 
+	/**
+	 * Sets the activation status of this bank instances.
+	 *
+	 * @param activationStatus the activation status of this bank instances
+	 */
+	@Override
+	public void setActivationStatus(int activationStatus) {
+		model.setActivationStatus(activationStatus);
+	}
 
     /**
      * Sets the associated services of this bank instances.
@@ -774,17 +852,35 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         model.setIsUnlimitedBank(isUnlimitedBank);
     }
 
+	/**
+	 * Sets the original bal of this bank instances.
+	 *
+	 * @param originalBal the original bal of this bank instances
+	 */
+	@Override
+	public void setOriginalBal(Double originalBal) {
+		model.setOriginalBal(originalBal);
+	}
 
-    /**
-     * Sets the previous balance of this bank instances.
-     *
-     * @param previousBalance the previous balance of this bank instances
-     */
-    @Override
-    public void setPreviousBalance(Double previousBalance)
-    {
-        model.setPreviousBalance(previousBalance);
-    }
+	/**
+	 * Sets the pc offer name of this bank instances.
+	 *
+	 * @param pcOfferName the pc offer name of this bank instances
+	 */
+	@Override
+	public void setPcOfferName(String pcOfferName) {
+		model.setPcOfferName(pcOfferName);
+	}
+
+	/**
+	 * Sets the previous balance of this bank instances.
+	 *
+	 * @param previousBalance the previous balance of this bank instances
+	 */
+	@Override
+	public void setPreviousBalance(Double previousBalance) {
+		model.setPreviousBalance(previousBalance);
+	}
 
 
     /**
@@ -798,6 +894,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         model.setPrimaryKey(primaryKey);
     }
 
+	/**
+	 * Sets the priority level of this bank instances.
+	 *
+	 * @param priorityLevel the priority level of this bank instances
+	 */
+	@Override
+	public void setPriorityLevel(int priorityLevel) {
+		model.setPriorityLevel(priorityLevel);
+	}
 
     /**
      * Sets the recurring balance of this bank instances.
@@ -871,6 +976,15 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         model.setValidityDate(validityDate);
     }
 
+	/**
+	 * Sets the validity days of this bank instances.
+	 *
+	 * @param validityDays the validity days of this bank instances
+	 */
+	@Override
+	public void setValidityDays(int validityDays) {
+		model.setValidityDays(validityDays);
+	}
 
     @Override
     protected BankInstancesWrapper wrap(BankInstances bankInstances)

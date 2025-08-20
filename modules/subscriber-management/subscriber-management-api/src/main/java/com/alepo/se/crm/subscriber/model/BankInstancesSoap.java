@@ -30,29 +30,33 @@ import java.util.List;
 public class BankInstancesSoap implements Serializable
 {
 
-    public static BankInstancesSoap toSoapModel(BankInstances model)
-    {
-        BankInstancesSoap soapModel = new BankInstancesSoap();
-        soapModel.setCompanyId(model.getCompanyId());
-        soapModel.setBankInstanceIndex(model.getBankInstanceIndex());
-        soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
-        soapModel.setBankTypeIndex(model.getBankTypeIndex());
-        soapModel.setCrmSystemId(model.getCrmSystemId());
-        soapModel.setBalance(model.getBalance());
-        soapModel.setAccumulatedUsage(model.getAccumulatedUsage());
-        soapModel.setStartDate(model.getStartDate());
-        soapModel.setValidityDate(model.getValidityDate());
-        soapModel.setAssociatedServices(model.getAssociatedServices());
-        soapModel.setCreditLimit(model.getCreditLimit());
-        soapModel.setCreditLine(model.getCreditLine());
-        soapModel.setIsUnlimitedBank(model.getIsUnlimitedBank());
-        soapModel.setSubscriptionIdentifierIndex(model.getSubscriptionIdentifierIndex());
-        soapModel.setFeatures(model.getFeatures());
-        soapModel.setPreviousBalance(model.getPreviousBalance());
-        soapModel.setRecurringBalance(model.getRecurringBalance());
-        soapModel.setReservedUnits(model.getReservedUnits());
-        return soapModel;
-    }
+	public static BankInstancesSoap toSoapModel(BankInstances model) {
+		BankInstancesSoap soapModel = new BankInstancesSoap();
+		soapModel.setCompanyId(model.getCompanyId());
+		soapModel.setBankInstanceIndex(model.getBankInstanceIndex());
+		soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
+		soapModel.setBankTypeIndex(model.getBankTypeIndex());
+		soapModel.setCrmSystemId(model.getCrmSystemId());
+		soapModel.setBalance(model.getBalance());
+		soapModel.setAccumulatedUsage(model.getAccumulatedUsage());
+		soapModel.setStartDate(model.getStartDate());
+		soapModel.setValidityDate(model.getValidityDate());
+		soapModel.setAssociatedServices(model.getAssociatedServices());
+		soapModel.setCreditLimit(model.getCreditLimit());
+		soapModel.setCreditLine(model.getCreditLine());
+		soapModel.setIsUnlimitedBank(model.getIsUnlimitedBank());
+		soapModel.setSubscriptionIdentifierIndex(model.getSubscriptionIdentifierIndex());
+		soapModel.setFeatures(model.getFeatures());
+		soapModel.setPreviousBalance(model.getPreviousBalance());
+		soapModel.setRecurringBalance(model.getRecurringBalance());
+		soapModel.setReservedUnits(model.getReservedUnits());
+		soapModel.setPriorityLevel(model.getPriorityLevel());
+		soapModel.setActivationStatus(model.getActivationStatus());
+		soapModel.setValidityDays(model.getValidityDays());
+		soapModel.setOriginalBal(model.getOriginalBal());
+		soapModel.setPcOfferName(model.getPcOfferName());
+		return soapModel;
+	}
 
 
     public static BankInstancesSoap[] toSoapModels(BankInstances[] models)
@@ -322,28 +326,71 @@ public class BankInstancesSoap implements Serializable
         return _reservedUnits;
     }
 
+	public void setReservedUnits(Double reservedUnits) {
+		_reservedUnits = reservedUnits;
+	}
 
-    public void setReservedUnits(Double reservedUnits)
-    {
-        _reservedUnits = reservedUnits;
-    }
+	public int getPriorityLevel() {
+		return _priorityLevel;
+	}
 
-    private long _companyId;
-    private long _bankInstanceIndex;
-    private long _subscriptionIndex;
-    private long _bankTypeIndex;
-    private String _crmSystemId;
-    private Double _balance;
-    private double _accumulatedUsage;
-    private Date _startDate;
-    private Date _validityDate;
-    private String _associatedServices;
-    private Double _creditLimit;
-    private Double _creditLine;
-    private int _isUnlimitedBank;
-    private long _subscriptionIdentifierIndex;
-    private String _features;
-    private Double _previousBalance;
-    private Double _recurringBalance;
-    private Double _reservedUnits;
+	public void setPriorityLevel(int priorityLevel) {
+		_priorityLevel = priorityLevel;
+	}
+
+	public int getActivationStatus() {
+		return _activationStatus;
+	}
+
+	public void setActivationStatus(int activationStatus) {
+		_activationStatus = activationStatus;
+	}
+
+	public int getValidityDays() {
+		return _validityDays;
+	}
+
+	public void setValidityDays(int validityDays) {
+		_validityDays = validityDays;
+	}
+
+	public Double getOriginalBal() {
+		return _originalBal;
+	}
+
+	public void setOriginalBal(Double originalBal) {
+		_originalBal = originalBal;
+	}
+
+	public String getPcOfferName() {
+		return _pcOfferName;
+	}
+
+	public void setPcOfferName(String pcOfferName) {
+		_pcOfferName = pcOfferName;
+	}
+
+	private long _companyId;
+	private long _bankInstanceIndex;
+	private long _subscriptionIndex;
+	private long _bankTypeIndex;
+	private String _crmSystemId;
+	private Double _balance;
+	private double _accumulatedUsage;
+	private Date _startDate;
+	private Date _validityDate;
+	private String _associatedServices;
+	private Double _creditLimit;
+	private Double _creditLine;
+	private int _isUnlimitedBank;
+	private long _subscriptionIdentifierIndex;
+	private String _features;
+	private Double _previousBalance;
+	private Double _recurringBalance;
+	private Double _reservedUnits;
+	private int _priorityLevel;
+	private int _activationStatus;
+	private int _validityDays;
+	private Double _originalBal;
+	private String _pcOfferName;
 }

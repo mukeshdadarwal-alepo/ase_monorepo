@@ -14,6 +14,8 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.crm.pc.model.PromotionalOffer;
+import com.alepo.se.crm.pc.service.PromotionalOfferLocalServiceUtil;
 
 import java.text.ParseException;
 import java.util.ArrayList;
@@ -38,119 +40,131 @@ import org.apache.commons.lang.StringUtils;
 public class RefillSubscriberMultipleBankUtil
 {
 
-    private static final Log logger = LogFactoryUtil.getLog(RefillSubscriberMultipleBankUtil.class.getName());
-    private static final String BANK_PREFIX = "bank_";
-    private static final String VALIDITY_SUFIX = "_validity";
-    private static final String BALANCE_SUFIX = "_balance";
-    private static final String CREDIT_LIMIT_SUFIX = "_creditLimit";
-    private static final String FIXED_VALIDITY_DATE = "_fixedValidityDate";
-    private static final String FIXED_START_DATE = "_fixedStartDate";
-    private static final String FEATURES_SUFIX = "_features";
+	private static final Log logger = LogFactoryUtil.getLog(RefillSubscriberMultipleBankUtil.class.getName());
+	private static final String BANK_PREFIX = "bank_";
+	private static final String VALIDITY_SUFIX = "_validity";
+	private static final String BALANCE_SUFIX = "_balance";
+	private static final String CREDIT_LIMIT_SUFIX = "_creditLimit";
+	private static final String FIXED_VALIDITY_DATE = "_fixedValidityDate";
+	private static final String FIXED_START_DATE = "_fixedStartDate";
+	private static final String FEATURES_SUFIX = "_features";
+	private static final String PRIORITY_LEVEL_SUFIX = "_priorityLevel";
+	private static final String VALIDITY_STARTS = "_validityStarts";
 
+	/**
+	 * Processes the given delegate context to manage refill banks for a subscriber.
+	 * This method iterates through the banks in the context, applies business
+	 * logic, and returns a list of processed banks. It can throw custom exceptions
+	 * if issues are encountered during processing.
+	 *
+	 * @param ctx The delegate context containing the refill banks to be processed.
+	 * @return A list of RefillBank objects that have been processed according to
+	 *         business rules.
+	 * @throws AlepoRollBackException If a rollback is required during processing
+	 *                                due to business constraints.
+	 * @throws AlepoCustomException   If a custom business logic error occurs during
+	 *                                processing.
+	 *
+	 * @AIGeneratedComment.
+	 */
+	public static List<RefillBank> processContext(DelegateContext ctx)
+			throws AlepoRollBackException, AlepoCustomException {
+		DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
+		if (response.getStatusCode() != 0l) {
+			throw new AlepoCustomException(ctx.getOperationCode(), response.getStatusKey(),
+					response.getStatusMessage());
+		}
+		Map<String, Object> ctxRequestMap = ctx.getKeyparamMap();
+		List<RefillBank> refillBanks = new ArrayList<RefillBank>();
+		for (Entry<String, Object> entry : ctxRequestMap.entrySet()) {
+			if (PostCreditLineUtil.containsBankName(entry)) {
+				RefillBank refillBank = new RefillBank();
+				String bankName = StringUtils.replace(entry.getKey(), BANK_PREFIX, "");
+				refillBank.setBankName(bankName);
+				checkForUnlimitedBank(refillBank, entry, ctx);
+				processBankValidity(refillBank, ctx);
+				refillBank.setCreditLimit(getCreditLimit(bankName, ctx));
+				refillBank.setFeatures(getFeatures(bankName, ctx));
+				refillBank.setPriorityLevel(getPriorityLevel(bankName, ctx));
+				refillBank.setPcOfferName(getPcOfferName(bankName, ctx));
+				refillBanks.add(refillBank);
+			}
+		}
+		if (refillBanks.size() == 0) {
+			throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,
+					BANK_PREFIX);
+		}
+		return refillBanks;
+	}
 
-    /**
-     * Processes the given delegate context to manage refill banks for a subscriber. This
-     * method iterates through the banks in the context, applies business logic, and
-     * returns a list of processed banks. It can throw custom exceptions if issues are
-     * encountered during processing.
-     *
-     * @param ctx The delegate context containing the refill banks to be processed.
-     * @return A list of RefillBank objects that have been processed according to business
-     *         rules.
-     * @throws AlepoRollBackException If a rollback is required during processing due to
-     *             business constraints.
-     * @throws AlepoCustomException If a custom business logic error occurs during
-     *             processing.
-     *
-     * @AIGeneratedComment.
-     */
-    public static List<RefillBank> processContext(DelegateContext ctx) throws AlepoRollBackException, AlepoCustomException
-    {
-        DelegateResponse response = SubscriberUtil.addSubscriberInContext(ctx);
-        if (response.getStatusCode() != 0l)
-        {
-            throw new AlepoCustomException(ctx.getOperationCode(), response.getStatusKey(), response.getStatusMessage());
-        }
-        Map<String, Object> ctxRequestMap = ctx.getKeyparamMap();
-        List<RefillBank> refillBanks = new ArrayList<RefillBank>();
-        for (Entry<String, Object> entry : ctxRequestMap.entrySet())
-        {
-            if (PostCreditLineUtil.containsBankName(entry))
-            {
-                RefillBank refillBank = new RefillBank();
-                String bankName = StringUtils.replace(entry.getKey(), BANK_PREFIX, "");
-                refillBank.setBankName(bankName);
-                checkForUnlimitedBank(refillBank, entry, ctx);
-                processBankValidity(refillBank, ctx);
-                refillBank.setCreditLimit(getCreditLimit(bankName, ctx));
-                refillBank.setFeatures(getFeatures(bankName, ctx));
-                refillBanks.add(refillBank);
-            }
-        }
-        if (refillBanks.size() == 0)
-        {
-            throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, BANK_PREFIX);
-        }
-        return refillBanks;
-    }
-
-
-    /**
-     * Validates the validity of the given RefillBank object within the context. This
-     * involves checking if the bank is still valid for refills and has not expired. If
-     * the bank is found to be invalid, an exception is thrown.
-     *
-     * @param refillBank The RefillBank to be validated.
-     * @param ctx The delegate context that contains information about the bank's
-     *            validity.
-     * @throws AlepoRollBackException If the bank is determined to be invalid.
-     *
-     * @AIGeneratedComment.
-     */
-    private static void processBankValidity(RefillBank refillBank, DelegateContext ctx) throws AlepoRollBackException
-    {
-        String durationAndDurationUint = (String) ctx.getValue(refillBank.getBankName() + VALIDITY_SUFIX);
-        String durations[] = durationAndDurationUint.split(" ");
-        if (ctx.containsKey(refillBank.getBankName() + FIXED_START_DATE))
-        {
-            logger.debug("Fixed validity date passed in the request , it will override the validity duration parameters");
-            String fixedStart = StringPool.BLANK;
-            try
-            {
-                fixedStart = (String) ctx.getValue(refillBank.getBankName() + FIXED_START_DATE);
-                Date fixedStartDate = AjaxHelper.parseDate(fixedStart);
-                refillBank.setFixedStartDate(fixedStartDate);
-            }
-            catch (ParseException e)
-            {
-                throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVALID_DATE_FORMAT, fixedStart);
-            }
-        }
-        if (durations.length == 2)
-        {
-            refillBank.setValidity(Long.parseLong(durations[0]));
-            refillBank.setValidityUnit(durations[1]);
-            return;
-        }
-        else if (ctx.containsKey(refillBank.getBankName() + FIXED_VALIDITY_DATE))
-        {
-            logger.debug("Fixed validity date passed in the request , it will override the validity duration parameters");
-            String fixedValidity = StringPool.BLANK;
-            try
-            {
-                fixedValidity = (String) ctx.getValue(refillBank.getBankName() + FIXED_VALIDITY_DATE);
-                Date fixedValidityDate = AjaxHelper.parseDate(fixedValidity);
-                refillBank.setFixedValidityDate(fixedValidityDate);
-                return;
-            }
-            catch (ParseException e)
-            {
-                throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVALID_DATE_FORMAT, fixedValidity);
-            }
-        }
-        throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVALID_VALIDITY, durationAndDurationUint);
-    }
-
+	/**
+	 * Validates the validity of the given RefillBank object within the context.
+	 * This involves checking if the bank is still valid for refills and has not
+	 * expired. If the bank is found to be invalid, an exception is thrown.
+	 *
+	 * @param refillBank The RefillBank to be validated.
+	 * @param ctx        The delegate context that contains information about the
+	 *                   bank's validity.
+	 * @throws AlepoRollBackException If the bank is determined to be invalid.
+	 *
+	 * @AIGeneratedComment.
+	 */
+	private static void processBankValidity(RefillBank refillBank, DelegateContext ctx) throws AlepoRollBackException {
+		String validityStarts = (String) ctx.getValue(refillBank.getBankName() + VALIDITY_STARTS);
+		if (validityStarts != null && "dynamic".equalsIgnoreCase(validityStarts)) {
+			String durationAndDurationUint = (String) ctx.getValue(refillBank.getBankName() + VALIDITY_SUFIX);
+			if (durationAndDurationUint != null) {
+				String durations[] = durationAndDurationUint.split(" ");
+				if (durations.length == 2) {
+					refillBank.setValidityDays(Integer.parseInt(durations[0]));
+					return;
+				}
+			}
+		}
+		String durationAndDurationUint = (String) ctx.getValue(refillBank.getBankName() + VALIDITY_SUFIX);
+		if (durationAndDurationUint != null) {
+			String durations[] = durationAndDurationUint.split(" ");
+			if (durations.length == 2) {
+				refillBank.setValidity(Long.parseLong(durations[0]));
+				refillBank.setValidityUnit(durations[1]);
+				return;
+			}
+		}
+		// Check for fixed start date
+		if (ctx.containsKey(refillBank.getBankName() + FIXED_START_DATE)) {
+			logger.debug(
+					"Fixed validity date passed in the request , it will override the validity duration parameters");
+			String fixedStart = StringPool.BLANK;
+			try {
+				fixedStart = (String) ctx.getValue(refillBank.getBankName() + FIXED_START_DATE);
+				Date fixedStartDate = AjaxHelper.parseDate(fixedStart);
+				refillBank.setFixedStartDate(fixedStartDate);
+			} catch (ParseException e) {
+				throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVALID_DATE_FORMAT, fixedStart);
+			}
+		}
+		// Check for fixed validity date
+		if (ctx.containsKey(refillBank.getBankName() + FIXED_VALIDITY_DATE)) {
+			logger.debug(
+					"Fixed validity date passed in the request , it will override the validity duration parameters");
+			String fixedValidity = StringPool.BLANK;
+			try {
+				fixedValidity = (String) ctx.getValue(refillBank.getBankName() + FIXED_VALIDITY_DATE);
+				Date fixedValidityDate = AjaxHelper.parseDate(fixedValidity);
+				refillBank.setFixedValidityDate(fixedValidityDate);
+				return;
+			} catch (ParseException e) {
+				throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVALID_DATE_FORMAT, fixedValidity);
+			}
+		}
+		// If no valid validity parameters found
+		if (durationAndDurationUint != null) {
+			throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVALID_VALIDITY,
+					durationAndDurationUint);
+		} else {
+			throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "validity");
+		}
+	}
 
     /**
      * Checks if the provided RefillBank object represents an 'unlimited' bank and applies
@@ -242,4 +256,32 @@ public class RefillSubscriberMultipleBankUtil
     {
         return GetterUtil.getString(ctx.getValue(bankName + FEATURES_SUFIX, "").toString());
     }
+	/**
+	 * Retrieves the priority level for the specified bank from the delegate
+	 * context.
+	 *
+	 * @param bankName The name of the bank for which the priority level is
+	 *                 required.
+	 * @param ctx      The delegate context containing the priority level
+	 *                 information.
+	 * @return The priority level for the bank, or 0 if not set.
+	 */
+	private static int getPriorityLevel(String bankName, DelegateContext ctx) {
+		return GetterUtil.getInteger(String.valueOf(ctx.getValue(bankName + PRIORITY_LEVEL_SUFIX)));
+	}
+
+	/**
+	 * Retrieves the promotional offer name for the specified bank from the delegate
+	 * context.
+	 *
+	 * @param bankName The name of the bank for which the promotional offer name is
+	 *                 required.
+	 * @param ctx      The delegate context containing the promotional offer name
+	 *                 information.
+	 * @return The promotional offer name for the bank, or an empty string if not
+	 *         set.
+	 */
+	private static String getPcOfferName(String bankName, DelegateContext ctx) {
+		return GetterUtil.getString(ctx.getValue("pcOfferName", "").toString());
+	}
 }

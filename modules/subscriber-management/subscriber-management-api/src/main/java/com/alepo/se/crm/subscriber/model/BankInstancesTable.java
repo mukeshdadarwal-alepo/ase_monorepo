@@ -56,6 +56,16 @@ public class BankInstancesTable extends BaseTable<BankInstancesTable>
     public final Column<BankInstancesTable, Double> recurringBalance = createColumn("recurringBalance", Double.class, Types.DOUBLE,
             Column.FLAG_DEFAULT);
     public final Column<BankInstancesTable, Double> reservedUnits = createColumn("reservedUnits", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesTable, Integer> priorityLevel = createColumn("priorityLevel", Integer.class,
+			Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesTable, Integer> activationStatus = createColumn("activationStatus", Integer.class,
+			Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesTable, Integer> validityDays = createColumn("validityTime", Integer.class,
+			Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesTable, Double> originalBal = createColumn("originalBalance", Double.class,
+			Types.DOUBLE, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesTable, String> pcOfferName = createColumn("OfferName", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 
 
     private BankInstancesTable()

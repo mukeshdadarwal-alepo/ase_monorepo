@@ -53,6 +53,11 @@
 		<field name="previousBalance" type="Double" />
 		<field name="recurringBalance" type="Double" />
 		<field name="reservedUnits" type="Double" />
+		<field name="priorityLevel" type="int" />
+		<field name="activationStatus" type="int" />
+		<field name="validityDays" type="int" />
+		<field name="originalBal" type="Double" />
+		<field name="pcOfferName" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.BillingAllowancePromotion">
 		<field name="companyId" type="long" />

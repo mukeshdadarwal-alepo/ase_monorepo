@@ -616,6 +616,11 @@
 		<column name="previousBalance" type="Double" />
 		<column name="recurringBalance" type="Double" />
 		<column name="reservedUnits" type="Double" db-name="reservedUnits" />
+		<column name="priorityLevel" type="int" />
+		<column name="activationStatus" type="int" />
+		<column name="validityDays" type="int" db-name="validityTime" />
+		<column name="originalBal" type="Double" db-name="originalBalance" />
+		<column name="pcOfferName" type="String" db-name="OfferName" />
 		<finder return-type="Collection" name="SubscriberBanks">
 			<finder-column name="crmSystemId" />
 			<finder-column name="companyId" />
