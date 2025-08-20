@@ -5,6 +5,14 @@
 <%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 
+<!-- Include Tenant Country Configuration -->
+<%@ include file="../tenant-country-config.jsp" %>
+
+<!-- Include Phone Formatter CSS and JavaScript -->
+<link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/phone-formatter.css">
+<script src="<%=request.getContextPath()%>/js/phone-formats-config.js"></script>
+<script src="<%=request.getContextPath()%>/js/phone-formatter-generic.js"></script>
+
 <%
 	// Set the company context for the entire page
 	long currentCompanyId = themeDisplay.getCompanyId();
@@ -228,7 +236,7 @@ $(document).ready(function() {
                                 <alepo-core:message key="CUSTOMER_DETAILS_MOBILE" dependson="mobile"/></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
-                            <alepo-core:input  type="text" name="mobile"  id="mobile" maxchars="20" class="mobileUS " />
+                            <alepo-core:input  type="text" name="mobile"  id="mobile" maxchars="14" class="phoneTenant phone-format" />
                         </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2" dependson="email">
@@ -314,7 +322,7 @@ $(document).ready(function() {
 								<alepo-core:message key="HOME_PSTN" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input  type="text" name="phoneHome"  maxchars="20" id="phonehome" class="mobileUS " />
+							<alepo-core:input  type="text" name="phoneHome"  maxchars="14" id="phonehome" class="phoneTenant phone-format" />
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
@@ -323,7 +331,7 @@ $(document).ready(function() {
 								<alepo-core:message key="OFFICE_PSTN" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input  type="text" name="phoneWork"  maxchars="20" id="phoneWork" class="mobileUS " />
+							<alepo-core:input  type="text" name="phoneWork"  maxchars="14" id="phoneWork" class="phoneTenant phone-format" />
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2" dependson="address1">
@@ -439,7 +447,7 @@ $(document).ready(function() {
                         </div>
         </fieldset>
 </alepo-core:div>
-		</alepo-core:div>	
+		</alepo-core:div>
 <script>
 var availableGlobalTagsArray = [];
 <%

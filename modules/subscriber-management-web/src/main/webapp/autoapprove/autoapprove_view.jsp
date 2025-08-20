@@ -70,7 +70,7 @@ function renderURL(userId, userIndex){
               checkbox,
 	          table.users.userIndex,
 			  table.users.userId,
-		      table.userdetails.firstName,
+		      table.userDetails.firstName,
 			  table.userdetails.lastName,
 			  [d]table.userdetails.createDate,
 	          table.plans.planName,
@@ -80,6 +80,7 @@ function renderURL(userId, userIndex){
      searchColumns="
 	        table.users.userId,
 	        table.userdetails.firstName,
+	        table.userdetails.lastName,
 	        table.plans.planName,
 	        table.billingPolicies.billingPolicyName,
 	        table.users.accountStatus,
