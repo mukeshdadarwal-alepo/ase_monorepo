@@ -9,6 +9,7 @@ import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.utils.TimezoneHelper;
 import com.alepo.se.notification.processor.SchedulerAjaxProcessor;
 import com.alepo.se.notification.processors.factory.CustomScheduleEventProcessor;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
@@ -77,11 +78,13 @@ public class ScheduledEventPortlet extends GenericPortlet
             Date endDate = null;
             if (!startDateText.equalsIgnoreCase(""))
             {
-                startDate = AjaxHelper.parseDate(startDateText);
+                String systemTzStart = TimezoneHelper.convertToSystemTimezone(startDateText);
+                startDate = AjaxHelper.parseDate(systemTzStart);
             }
             if (!endDateText.equalsIgnoreCase(""))
             {
-                endDate = AjaxHelper.parseDate(endDateText);
+                String systemTzEnd = TimezoneHelper.convertToSystemTimezone(endDateText);
+                endDate = AjaxHelper.parseDate(systemTzEnd);
             }
             factory.scheduleEvent(eventName, cronText, startDate, endDate, EVENT_PROCESSING_CLASS);
             ActionResponseClass actionResponse = new ActionResponseClass();
