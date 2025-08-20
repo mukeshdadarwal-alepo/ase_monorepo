@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
+import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -28,6 +29,8 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
 
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
@@ -562,14 +565,25 @@ public abstract class TableAjaxProcessor
                     resultValue = BLANK;
                 }
             }
-            // Handle date columns marked with [d] prefix - convert from System to User
-            // timezone
             if (resulrKey.startsWith("[d]"))
             {
-                logger.trace("key=" + resulrKey + ", value=" + resultValue);
+                logger.info("key=" + resulrKey + ", value=" + resultValue);
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
                 {
-                    resultValue = TimezoneHelper.convertToUserTimezone(resultValue);
+                    if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
+                    {
+                        return TimezoneHelper.convertToUserTimezone(AjaxHelper
+                                .formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(resultValue))));
+                    }
+                    else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
+                    {
+                        return TimezoneHelper.convertToUserTimezone(AjaxHelper
+                                .formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(resultValue))));
+                    }
+                    else
+                    {
+                        return String.valueOf(resultValue);
+                    }
                 }
                 else
                 {

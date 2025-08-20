@@ -17,6 +17,7 @@ import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.SQLQueryPlaceHolderUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.administrator.utils.TimezoneHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
@@ -832,11 +833,13 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             {
                 if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
                 {
-                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(value)));
+                    return TimezoneHelper.convertToUserTimezone(
+                            AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(value))));
                 }
                 else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                 {
-                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(value)));
+                    return TimezoneHelper.convertToUserTimezone(
+                            AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(value))));
                 }
                 else
                 {

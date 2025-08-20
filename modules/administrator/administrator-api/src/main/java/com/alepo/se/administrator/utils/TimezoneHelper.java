@@ -37,10 +37,6 @@ public class TimezoneHelper
      */
     public static String convertToUserTimezone(String dateStr)
     {
-        if (StringUtils.isEmpty(dateStr))
-        {
-            return dateStr;
-        }
         TimeZone userTZ = getUserTimezone();
         if (userTZ == null)
         {
@@ -50,27 +46,19 @@ public class TimezoneHelper
         Date date = null;
         try
         {
-            SimpleDateFormat mysqlFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss", Locale.ENGLISH);
-            mysqlFormat.setTimeZone(TimeZone.getDefault());
-            date = mysqlFormat.parse(dateStr);
-            logger.debug("Successfully parsed date with MySQL format: " + dateStr);
+            // Parse the date string directly - it's already in the correct format from
+            // database
+            date = AjaxHelper.convertStringToDate(dateStr);
+            logger.debug("Successfully parsed date: " + dateStr);
         }
         catch (Exception e)
         {
-            try
-            {
-                date = AjaxHelper.convertStringToDate(dateStr);
-                logger.debug("Successfully parsed date with AjaxHelper: " + dateStr);
-            }
-            catch (Exception e2)
-            {
-                logger.info("Could not parse date: " + dateStr);
-                return dateStr;
-            }
+            logger.info("Could not parse date: " + dateStr);
+            return dateStr;
         }
         if (date != null)
         {
-            SimpleDateFormat displayFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat(), Locale.ENGLISH);
+            SimpleDateFormat displayFormat = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
             displayFormat.setTimeZone(userTZ);
             String convertedDate = displayFormat.format(date);
             logger.info("Converted date from system to user timezone: " + dateStr + " -> " + convertedDate + " (User TZ: " + userTZ.getID() + ")");
@@ -101,11 +89,11 @@ public class TimezoneHelper
         try
         {
             // Parse in user timezone
-            SimpleDateFormat userSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat(), Locale.ENGLISH);
+            SimpleDateFormat userSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
             userSdf.setTimeZone(userTZ);
             Date date = userSdf.parse(dateStr);
             // Format in system timezone
-            SimpleDateFormat systemSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat(), Locale.ENGLISH);
+            SimpleDateFormat systemSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
             systemSdf.setTimeZone(TimeZone.getDefault());
             String convertedDate = systemSdf.format(date);
             logger.info("Converted date from user to system timezone: " + dateStr + " -> " + convertedDate + " (User TZ: " + userTZ.getID()
