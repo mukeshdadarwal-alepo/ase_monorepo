@@ -4097,7 +4097,7 @@
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.CUSTOMER_VIEW_TABS.ACTIVATE', 'UPDATE customerviewtabs SET ACTIVE = 1 WHERE companyId = ${DEFAULT_COMPANY_ID}', 'ALL', 'Activate customer view tabs for a company', 0);
 
-			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.PORTLET_FIELDS.UPDATE_HIDDEN', 'UPDATE PORTLETFIELDSTABLE SET HIDDEN=0 WHERE companyId = ${CompanyId}', 'ALL', 'Update portlet fields to set hidden to 0', 0);
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.PORTLET_FIELDS.UPDATE_HIDDEN', 'UPDATE PORTLETFIELDSTABLE SET HIDDEN=0 ', 'ALL', 'Update portlet fields to set hidden to 0', 0);
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.PORTLET_FIELDS.UPDATE_MANDATORY', 'UPDATE PORTLETFIELDSTABLE SET MANDATORY = 0 , SYSTEMMANDATORY=0 WHERE companyId = ${CompanyId}', 'ALL', 'Update portlet fields to set mandatory to 0', 0);
 
@@ -4147,7 +4147,7 @@
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.INSERT_RATE_DATA', 'INSERT INTO ${TABLE_NAME} (${COLUMNS}) VALUES (${VALUES})', 'ALL', 'Insert rate data into reference table', 0);
 
-			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.CREATE_CONTENT_RATE_TABLE', 'CREATE TABLE ${TABLE_NAME} (SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT, CONTENTLABEL VARCHAR(100) NOT NULL, CATEGORY VARCHAR(100) NOT NULL, DESCRIPTION VARCHAR(400), RATE1 DOUBLE NOT NULL, RATE2 DOUBLE NOT NULL DEFAULT 0, RATE3 DOUBLE NOT NULL DEFAULT 0, companyId int(11) NOT NULL, PRIMARY KEY (SERVICECATEGORYINDEX), KEY IX_SQLQUERY_COMPANYID (companyId))', 'MYSQL', 'Create content rate table for MySQL/MariaDB', 0);
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.CREATE_CONTENT_RATE_TABLE', 'CREATE TABLE ${TABLE_NAME} (SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT, CONTENTLABEL VARCHAR(100) NOT NULL, CATEGORY VARCHAR(100) NOT NULL, DESCRIPTION VARCHAR(400), RATE1 DOUBLE NOT NULL, RATE2 DOUBLE NOT NULL DEFAULT 0, RATE3 DOUBLE NOT NULL DEFAULT 0, companyId int(11) NOT NULL, PRIMARY KEY (SERVICECATEGORYINDEX), KEY IX_SQLQUERY_COMPANYID (companyId))', 'MARIADB', 'Create content rate table for MariaDB', 0);
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('RATING_CHARGING.RATE_REFERENCE.CREATE_CONTENT_RATE_TABLE_ORACLE', 'CREATE TABLE ${TABLE_NAME} (SERVICECATEGORYINDEX NUMBER(10) NOT NULL, CONTENTLABEL VARCHAR2(100) NOT NULL, CATEGORY VARCHAR2(100) NOT NULL, DESCRIPTION VARCHAR2(400), RATE1 NUMBER (38, 6) NOT NULL, RATE2 NUMBER (38, 6) NOT NULL DEFAULT 0, RATE3 NUMBER (38, 6) NOT NULL DEFAULT 0, PRIMARY KEY (SERVICECATEGORYINDEX))', 'ORACLE', 'Create content rate table for Oracle', 0);
 
@@ -4239,9 +4239,9 @@
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('INVENTORY.REPOSITORY.COUNT_AVAILABLE_BY_TYPE_AND_LOCATION', 'SELECT COUNT(inventoryRepositoryIndex) FROM inventoryrepository inventoryrepository JOIN inventorytype inventorytype ON inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex AND inventoryrepository.companyId=inventorytype.companyId WHERE inventoryrepository.companyId=${CompanyId} AND inventoryrepository.status = ''0'' AND inventorytype.inventorytypename = ${INVENTORY_TYPE_NAME} AND inventoryrepository.location = ${AFFILIATE_NAME}', 'ALL', 'Count available inventory by type and location', 0);
 
-			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION', 'SELECT COUNT(*) as count FROM locationplanmappings WHERE PLANINDEX = ${PLAN_INDEX} AND (LOCATIONINDEX = ${LOCATION_INDEX} OR LOCATIONINDEX = 0) AND companyId = ${COMPANY_ID}', 'ALL', 'Count location plan mappings by plan and location', 0);
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION', 'SELECT COUNT(*) FROM locationplanmappings WHERE PLANINDEX = ${PLAN_INDEX} AND (LOCATIONINDEX = ${LOCATION_INDEX} OR LOCATIONINDEX = 0) AND companyId = ${COMPANY_ID}', 'ALL', 'Count location plan mappings by plan and location', 0);
 
-			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN', 'SELECT COUNT(*) FROM locationplanmappings WHERE PLANINDEX = ${PLAN_INDEX}', 'ALL', 'Count location plan mappings by plan', 0);
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN', 'SELECT COUNT(*) FROM locationplanmappings WHERE PLANINDEX = ${PLAN_INDEX} AND companyId = ${COMPANY_ID}', 'ALL', 'Count location plan mappings by plan', 0);
 
 			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.SELECT_DISTINCT_PLANS_BY_LOCATION', 'SELECT DISTINCT PLANINDEX FROM locationplanmappings WHERE (LOCATIONINDEX = ${LOCATION_INDEX} OR LOCATIONINDEX = 0) AND companyId = ${COMPANY_ID}', 'ALL', 'Select distinct plan indices available for location', 0);
 
@@ -4259,5 +4259,136 @@
 	</changeSet>
 	<changeSet author='mukesh.dadarwal' id='08July2025_17:30:00_tag'>
 		<tagDatabase tag='14.0.0_08July2025_17:30:00' />
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='24July2025_11:7:56'>
+		<comment>SBN-904 : Drop unused triggers from subscriber tables.</comment>
+		<sql>
+		<![CDATA[	
+			DROP TRIGGER TRIGGER_LICENSEVALIDATIONINSERTUSER;
+			DROP TRIGGER TRIGGER_LICENSEVALIDATIONUPDATEUSER;
+			CREATE INDEX idx_provisioningLogIndex ON provisioninglogs(PROVISIONINGLOGINDEX);
+			CREATE INDEX idx_company_subscriber ON REWARDPOINTSSTATEMENT(companyId, SUBSCRIBERINDEX);
+				
+		]]>
+		</sql>
+		<rollback>
+			<sql>
+			<![CDATA[
+			CREATE TRIGGER TRIGGER_LICENSEVALIDATIONINSERTUSER AFTER INSERT ON USERS 
+				FOR EACH ROW
+				BEGIN
+				IF NEW.userActive = 1 THEN 
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET userCount = userCount + 1, activeUserCount = activeUserCount + 1 WHERE LICENSEVALIDATIONINDEX = 1;
+				END IF;
+				IF NEW.userActive = 0 THEN
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET userCount = userCount + 1 WHERE LICENSEVALIDATIONINDEX = 1;
+				END IF;
+				END;
+			GO
+			CREATE TRIGGER TRIGGER_LICENSEVALIDATIONUPDATEUSER AFTER UPDATE ON USERS 
+				FOR EACH ROW
+				BEGIN
+				IF NEW.userActive != OLD.userActive AND NEW.userActive = 1 THEN 
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET activeUserCount = activeUserCount + 1 WHERE LICENSEVALIDATIONINDEX = 1;
+				END IF;
+				IF NEW.userActive != OLD.userActive AND NEW.userActive = 0 THEN 
+					UPDATE LICENSEVALIDATIONUSERCOUNT SET activeUserCount = activeUserCount - 1 WHERE LICENSEVALIDATIONINDEX = 1 AND activeUserCount > 0;	
+				END IF;
+				END;
+			GO
+
+			DROP INDEX idx_provisioningLogIndex;
+			DROP INDEX idx_company_subscriber;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='24July2025_11:7:56_tag'>
+		<tagDatabase tag='14.0.0_24July2025_11:7:56' />
+	</changeSet>
+    <changeSet author='adarsh.kotian' id='28July2025_11:45:00'>
+        <comment>SBN-881: Not able to update system parameter from GUI</comment>
+        <sql>
+            <![CDATA[
+			INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId)
+			VALUES (
+				'ADMINISTRATOR.SYSTEM_CONFIGURATIONS.SELECT_BY_CONFIG_GROUP',
+				'SELECT SubSystemIndex, ConfigGroup, ConfigKey, ConfigValue, ValueType, Description, ListValue, Disabled, WhoCanUpdate, tags FROM systemconfigurations WHERE companyId = ${CompanyId} AND ConfigGroup = ${ConfigGroup} AND Disabled = 0 ORDER BY SubSystemIndex',
+				'ALL',
+				'Select system configurations by config group for grouped configuration update',
+				0
+			);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+				DELETE FROM sqlquery
+				WHERE QUERYID = 'ADMINISTRATOR.SYSTEM_CONFIGURATIONS.SELECT_BY_CONFIG_GROUP'
+				AND companyId = 0;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='adarsh.kotian' id='28July2025_11:45:00_tag'>
+        <tagDatabase tag='14.0.0_28July2025_11:45:00' />
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='04August2025_14:40:00'>
+        <comment>SBN-960 : Incorporate the API and database changes shared by Jitendra</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans JOIN billingpolicies ON plans.companyId = billingpolicies.companyId AND plans.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX JOIN locationplanmappings ON plans.companyId = locationplanmappings.companyId AND plans.planIndex = locationplanmappings.planIndex JOIN systemconfigurations ON systemconfigurations.configGroup = \'allowedplanlocations\' AND systemconfigurations.CONFIGVALUE = locationplanmappings.LOCATIONINDEX AND systemconfigurations.companyId = locationplanmappings.companyId JOIN affiliatePlans ON plans.companyId = affiliatePlans.companyId AND plans.planIndex = affiliatePlans.planIndex LEFT JOIN discountpolicies dp ON billingpolicies.companyId = dp.companyId AND FIND_IN_SET(dp.DiscountPolicyIndex, billingpolicies.discountPolicyIndexes) > 0 WHERE 1=1 AND plans.active = 1 AND (plans.startDate IS NULL OR plans.endDate IS NULL OR NOW() BETWEEN plans.startDate AND plans.endDate) AND plans.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE QUERYID="products.list";
+				INSERT INTO operationsevent VALUES (0, 'resetPassword', 'Resets the subscriber password', 'password,passwordChangeDate,passwordExpiry,lastPasswordChange', 'com.alepo.se.crm.subscriber.model.Subscriber', 1, NULL, 0, '', 1, 0, 0);
+				INSERT INTO operationsevent VALUES (0, 'requestPassword', 'Requests password reset for subscriber', 'passwordResetToken,passwordResetDate,passwordResetExpiry', 'com.alepo.se.crm.subscriber.model.Subscriber', 1, NULL, 0, '', 1, 0, 0);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans JOIN billingpolicies ON plans.companyId = billingpolicies.companyId AND plans.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX JOIN locationplanmappings ON plans.companyId = locationplanmappings.companyId AND plans.planIndex = locationplanmappings.planIndex JOIN affiliatePlans ON plans.companyId = affiliatePlans.companyId AND plans.planIndex = affiliatePlans.planIndex LEFT JOIN discountpolicies dp ON billingpolicies.companyId = dp.companyId AND FIND_IN_SET(dp.DiscountPolicyIndex, billingpolicies.discountPolicyIndexes) > 0 WHERE 1=1 AND plans.active = 1 AND (plans.startDate IS NULL OR plans.endDate IS NULL OR NOW() BETWEEN plans.startDate AND plans.endDate) AND plans.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]' WHERE QUERYID="products.list";
+					DELETE FROM operationsevent WHERE COMMANDNAME="resetPassword";
+					DELETE FROM operationsevent WHERE COMMANDNAME="requestPassword";
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='04August2025_14:40:00_tag'>
+        <tagDatabase tag='14.0.0_04August2025_14:40:00' />
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19August2025_11:45:00'>
+        <comment>SBN-645: Added System Configuration for operations supporting webhook execution</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('WEBHOOK_OPERATIONS_LIST', '{"BlockSubscriber": "Block Account","blockSubscriberService": "Block Service","UnBlockSubscriber": "Unblock Account","unBlockSubscriberService": "Unblock Service"}', 'text', '1', 'WebHook', 'This is the operations list for which webhook execution is allowed', '0', '0');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM systemconfigurations WHERE CONFIGGROUP = 'WebHook' AND CONFIGKEY = 'WEBHOOK_OPERATIONS_LIST' AND SUBSYSTEMINDEX = '1';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19August2025_11:45:00_tag'>
+        <tagDatabase tag='14.0.0_19August2025_11:45:00' />
+    </changeSet>
+	<changeSet author='adarsh.kotian' id='19August2025_14:18:43'>
+		<comment>SBN-941 : For CRM and OCS integration, RATINGTOKENS value should be included in the system parameter config in ServiceTransactions key </comment>
+		<sql>
+			<![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'INPUTDATA1,INPUTDATA2,INPUTDATA3,INPUTDATA4,INPUTDATA5,INPUTDATA6,INPUTDATA7,INPUTDATA8,INPUTDATA9,INPUTDATA10,INPUTDATA11,INPUTDATA12,INPUTDATA13,INPUTDATA14,INPUTDATA15,INPUTDATA16,INPUTDATA17,INPUTDATA18,INPUTDATA19,INPUTDATA20,INPUTDATA21,INPUTDATA22,INPUTDATA23,INPUTDATA24,INPUTDATA25,INPUTDATA26,INPUTDATA27,INPUTDATA28,INPUTDATA29,INPUTDATA30,BARRINGSTATUS,STARTDATE,ENDDATE,SERVICETOKENS,ITEM,TaxExemptionCode,TaxSitusRule,RegulatoryCode,RATINGTOKENS' WHERE (CONFIGKEY = 'ServicesTransactions') AND (CONFIGGROUP = 'ServiceParameterDatasourceEntityColumn') AND (SUBSYSTEMINDEX = '1');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'INPUTDATA1,INPUTDATA2,INPUTDATA3,INPUTDATA4,INPUTDATA5,INPUTDATA6,INPUTDATA7,INPUTDATA8,INPUTDATA9,INPUTDATA10,INPUTDATA11,INPUTDATA12,INPUTDATA13,INPUTDATA14,INPUTDATA15,INPUTDATA16,INPUTDATA17,INPUTDATA18,INPUTDATA19,INPUTDATA20,INPUTDATA21,INPUTDATA22,INPUTDATA23,INPUTDATA24,INPUTDATA25,INPUTDATA26,INPUTDATA27,INPUTDATA28,INPUTDATA29,INPUTDATA30,BARRINGSTATUS,STARTDATE,ENDDATE,SERVICETOKENS,ITEM,TaxExemptionCode,TaxSitusRule,RegulatoryCode' WHERE (CONFIGKEY = 'ServicesTransactions') AND (CONFIGGROUP = 'ServiceParameterDatasourceEntityColumn') AND (SUBSYSTEMINDEX = '1');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='19August2025_14:18:43_tag'>
+		<tagDatabase tag='14.0.0_19August2025_14:18:43' />
 	</changeSet>
 </databaseChangeLog>
