@@ -7,7 +7,9 @@
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
 
-	List<CustomerViewTab> customerViewTabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabs(0, CustomerViewTabLocalServiceUtil.getCustomerViewTabsCount());
+	// Get current company ID from theme display for multi-tenant support
+	long currentCompanyId = themeDisplay.getCompanyId();
+	List<CustomerViewTab> customerViewTabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabsForCompany(currentCompanyId);
 
 %>
 

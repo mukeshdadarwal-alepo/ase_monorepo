@@ -87,6 +87,7 @@
 				.getSystemConfigurationValue("admin", "PrivacySettings", "EnableDocumentsUpload");
 
 			if(enableDocumentsUpload == null || enableDocumentsUpload.trim().isEmpty()){
+
 				return false; // Hidden by default for privacy
 			}
 
@@ -116,7 +117,10 @@
 			<alepo-core:div id="alepo-tabs" class="px-0">
 				<ul class="">
 					<%
-					List<CustomerViewTab> tabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabs(0, 20);
+					// Get current company ID from theme display
+					long currentCompanyId = themeDisplay.getCompanyId();
+					// Use the new multi-tenant aware method
+					List<CustomerViewTab> tabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabsForCompany(currentCompanyId);
 					Map<String,Integer> tabsMap = new HashMap<String,Integer>();
 					int tabindex=0;
 					for(CustomerViewTab tab :tabs){
