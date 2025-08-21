@@ -569,9 +569,9 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "customerViewTab.companyId = ?";
-    private FinderPath _finderPathWithPaginationFindByC_T;
-    private FinderPath _finderPathWithoutPaginationFindByC_T;
-    private FinderPath _finderPathCountByC_T;
+    private FinderPath _finderPathWithPaginationFindByCompanyIdAndTabName;
+    private FinderPath _finderPathWithoutPaginationFindByCompanyIdAndTabName;
+    private FinderPath _finderPathCountByCompanyIdAndTabName;
 
     /**
      * Returns all the customer view tabs where companyId = &#63; and tabName = &#63;.
@@ -581,9 +581,9 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      * @return the matching customer view tabs
      */
     @Override
-    public List<CustomerViewTab> findByC_T(long companyId, String tabName)
+    public List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName)
     {
-        return findByC_T(companyId, tabName, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByCompanyIdAndTabName(companyId, tabName, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
@@ -609,9 +609,9 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      * @return the range of matching customer view tabs
      */
     @Override
-    public List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end)
+    public List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end)
     {
-        return findByC_T(companyId, tabName, start, end, null);
+        return findByCompanyIdAndTabName(companyId, tabName, start, end, null);
     }
 
 
@@ -639,9 +639,10 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      * @return the ordered range of matching customer view tabs
      */
     @Override
-    public List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end, OrderByComparator<CustomerViewTab> orderByComparator)
+    public List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
+            OrderByComparator<CustomerViewTab> orderByComparator)
     {
-        return findByC_T(companyId, tabName, start, end, orderByComparator, true);
+        return findByCompanyIdAndTabName(companyId, tabName, start, end, orderByComparator, true);
     }
 
 
@@ -670,8 +671,8 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      * @return the ordered range of matching customer view tabs
      */
     @Override
-    public List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end, OrderByComparator<CustomerViewTab> orderByComparator,
-            boolean useFinderCache)
+    public List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
+            OrderByComparator<CustomerViewTab> orderByComparator, boolean useFinderCache)
     {
         tabName = Objects.toString(tabName, "");
         FinderPath finderPath = null;
@@ -680,13 +681,13 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
         {
             if (useFinderCache)
             {
-                finderPath = _finderPathWithoutPaginationFindByC_T;
+                finderPath = _finderPathWithoutPaginationFindByCompanyIdAndTabName;
                 finderArgs = new Object[]{companyId, tabName};
             }
         }
         else if (useFinderCache)
         {
-            finderPath = _finderPathWithPaginationFindByC_T;
+            finderPath = _finderPathWithPaginationFindByCompanyIdAndTabName;
             finderArgs = new Object[]{companyId, tabName, start, end, orderByComparator};
         }
         List<CustomerViewTab> list = null;
@@ -717,16 +718,16 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
                 sb = new StringBundler(4);
             }
             sb.append(_SQL_SELECT_CUSTOMERVIEWTAB_WHERE);
-            sb.append(_FINDER_COLUMN_C_T_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_COMPANYID_2);
             boolean bindTabName = false;
             if (tabName.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_T_TABNAME_3);
+                sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_3);
             }
             else
             {
                 bindTabName = true;
-                sb.append(_FINDER_COLUMN_C_T_TABNAME_2);
+                sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_2);
             }
             if (orderByComparator != null)
             {
@@ -781,10 +782,10 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      *             found
      */
     @Override
-    public CustomerViewTab findByC_T_First(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+    public CustomerViewTab findByCompanyIdAndTabName_First(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
             throws NoSuchCustomerViewTabException
     {
-        CustomerViewTab customerViewTab = fetchByC_T_First(companyId, tabName, orderByComparator);
+        CustomerViewTab customerViewTab = fetchByCompanyIdAndTabName_First(companyId, tabName, orderByComparator);
         if (customerViewTab != null)
         {
             return customerViewTab;
@@ -812,9 +813,9 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      *         customer view tab could not be found
      */
     @Override
-    public CustomerViewTab fetchByC_T_First(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+    public CustomerViewTab fetchByCompanyIdAndTabName_First(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
     {
-        List<CustomerViewTab> list = findByC_T(companyId, tabName, 0, 1, orderByComparator);
+        List<CustomerViewTab> list = findByCompanyIdAndTabName(companyId, tabName, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -836,10 +837,10 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      *             found
      */
     @Override
-    public CustomerViewTab findByC_T_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+    public CustomerViewTab findByCompanyIdAndTabName_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
             throws NoSuchCustomerViewTabException
     {
-        CustomerViewTab customerViewTab = fetchByC_T_Last(companyId, tabName, orderByComparator);
+        CustomerViewTab customerViewTab = fetchByCompanyIdAndTabName_Last(companyId, tabName, orderByComparator);
         if (customerViewTab != null)
         {
             return customerViewTab;
@@ -867,14 +868,14 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      *         customer view tab could not be found
      */
     @Override
-    public CustomerViewTab fetchByC_T_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+    public CustomerViewTab fetchByCompanyIdAndTabName_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
     {
-        int count = countByC_T(companyId, tabName);
+        int count = countByCompanyIdAndTabName(companyId, tabName);
         if (count == 0)
         {
             return null;
         }
-        List<CustomerViewTab> list = findByC_T(companyId, tabName, count - 1, count, orderByComparator);
+        List<CustomerViewTab> list = findByCompanyIdAndTabName(companyId, tabName, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -897,7 +898,7 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      *             could not be found
      */
     @Override
-    public CustomerViewTab[] findByC_T_PrevAndNext(long tabIndex, long companyId, String tabName,
+    public CustomerViewTab[] findByCompanyIdAndTabName_PrevAndNext(long tabIndex, long companyId, String tabName,
             OrderByComparator<CustomerViewTab> orderByComparator) throws NoSuchCustomerViewTabException
     {
         tabName = Objects.toString(tabName, "");
@@ -907,9 +908,9 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
         {
             session = openSession();
             CustomerViewTab[] array = new CustomerViewTabImpl[3];
-            array[0] = getByC_T_PrevAndNext(session, customerViewTab, companyId, tabName, orderByComparator, true);
+            array[0] = getByCompanyIdAndTabName_PrevAndNext(session, customerViewTab, companyId, tabName, orderByComparator, true);
             array[1] = customerViewTab;
-            array[2] = getByC_T_PrevAndNext(session, customerViewTab, companyId, tabName, orderByComparator, false);
+            array[2] = getByCompanyIdAndTabName_PrevAndNext(session, customerViewTab, companyId, tabName, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -923,7 +924,7 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
     }
 
 
-    protected CustomerViewTab getByC_T_PrevAndNext(Session session, CustomerViewTab customerViewTab, long companyId, String tabName,
+    protected CustomerViewTab getByCompanyIdAndTabName_PrevAndNext(Session session, CustomerViewTab customerViewTab, long companyId, String tabName,
             OrderByComparator<CustomerViewTab> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
@@ -937,16 +938,16 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
             sb = new StringBundler(4);
         }
         sb.append(_SQL_SELECT_CUSTOMERVIEWTAB_WHERE);
-        sb.append(_FINDER_COLUMN_C_T_COMPANYID_2);
+        sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_COMPANYID_2);
         boolean bindTabName = false;
         if (tabName.isEmpty())
         {
-            sb.append(_FINDER_COLUMN_C_T_TABNAME_3);
+            sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_3);
         }
         else
         {
             bindTabName = true;
-            sb.append(_FINDER_COLUMN_C_T_TABNAME_2);
+            sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_2);
         }
         if (orderByComparator != null)
         {
@@ -1053,9 +1054,9 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      * @param tabName the tab name
      */
     @Override
-    public void removeByC_T(long companyId, String tabName)
+    public void removeByCompanyIdAndTabName(long companyId, String tabName)
     {
-        for (CustomerViewTab customerViewTab : findByC_T(companyId, tabName, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (CustomerViewTab customerViewTab : findByCompanyIdAndTabName(companyId, tabName, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(customerViewTab);
         }
@@ -1071,26 +1072,26 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
      * @return the number of matching customer view tabs
      */
     @Override
-    public int countByC_T(long companyId, String tabName)
+    public int countByCompanyIdAndTabName(long companyId, String tabName)
     {
         tabName = Objects.toString(tabName, "");
-        FinderPath finderPath = _finderPathCountByC_T;
+        FinderPath finderPath = _finderPathCountByCompanyIdAndTabName;
         Object[] finderArgs = new Object[]{companyId, tabName};
         Long count = (Long) finderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
             StringBundler sb = new StringBundler(3);
             sb.append(_SQL_COUNT_CUSTOMERVIEWTAB_WHERE);
-            sb.append(_FINDER_COLUMN_C_T_COMPANYID_2);
+            sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_COMPANYID_2);
             boolean bindTabName = false;
             if (tabName.isEmpty())
             {
-                sb.append(_FINDER_COLUMN_C_T_TABNAME_3);
+                sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_3);
             }
             else
             {
                 bindTabName = true;
-                sb.append(_FINDER_COLUMN_C_T_TABNAME_2);
+                sb.append(_FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_2);
             }
             String sql = sb.toString();
             Session session = null;
@@ -1119,9 +1120,9 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
         return count.intValue();
     }
 
-    private static final String _FINDER_COLUMN_C_T_COMPANYID_2 = "customerViewTab.companyId = ? AND ";
-    private static final String _FINDER_COLUMN_C_T_TABNAME_2 = "customerViewTab.tabName = ?";
-    private static final String _FINDER_COLUMN_C_T_TABNAME_3 = "(customerViewTab.tabName IS NULL OR customerViewTab.tabName = '')";
+    private static final String _FINDER_COLUMN_COMPANYIDANDTABNAME_COMPANYID_2 = "customerViewTab.companyId = ? AND ";
+    private static final String _FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_2 = "customerViewTab.tabName = ?";
+    private static final String _FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_3 = "(customerViewTab.tabName IS NULL OR customerViewTab.tabName = '')";
 
     public CustomerViewTabPersistenceImpl()
     {
@@ -1668,13 +1669,13 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
                 new String[]{Long.class.getName()}, new String[]{"companyId"}, true);
         _finderPathCountByCompanyId = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyId",
                 new String[]{Long.class.getName()}, new String[]{"companyId"}, false);
-        _finderPathWithPaginationFindByC_T = new FinderPath(
-                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByC_T", new String[]{Long.class.getName(), String.class.getName(),
+        _finderPathWithPaginationFindByCompanyIdAndTabName = new FinderPath(
+                FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByCompanyIdAndTabName", new String[]{Long.class.getName(), String.class.getName(),
                         Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
                 new String[]{"companyId", "tabName"}, true);
-        _finderPathWithoutPaginationFindByC_T = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByC_T",
+        _finderPathWithoutPaginationFindByCompanyIdAndTabName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByCompanyIdAndTabName",
                 new String[]{Long.class.getName(), String.class.getName()}, new String[]{"companyId", "tabName"}, true);
-        _finderPathCountByC_T = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByC_T",
+        _finderPathCountByCompanyIdAndTabName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByCompanyIdAndTabName",
                 new String[]{Long.class.getName(), String.class.getName()}, new String[]{"companyId", "tabName"}, false);
     }
 

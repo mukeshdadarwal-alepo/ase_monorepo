@@ -216,7 +216,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @param tabName the tab name
      * @return the matching customer view tabs
      */
-    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName);
+    public java.util.List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName);
 
 
     /**
@@ -240,7 +240,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @param end the upper bound of the range of customer view tabs (not inclusive)
      * @return the range of matching customer view tabs
      */
-    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end);
+    public java.util.List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end);
 
 
     /**
@@ -266,7 +266,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      *            <code>null</code>)
      * @return the ordered range of matching customer view tabs
      */
-    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end,
+    public java.util.List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator);
 
 
@@ -294,7 +294,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching customer view tabs
      */
-    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end,
+    public java.util.List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
             com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator, boolean useFinderCache);
 
 
@@ -310,7 +310,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
      *             found
      */
-    public CustomerViewTab findByC_T_First(long companyId, String tabName,
+    public CustomerViewTab findByCompanyIdAndTabName_First(long companyId, String tabName,
             com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator) throws NoSuchCustomerViewTabException;
 
 
@@ -325,7 +325,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @return the first matching customer view tab, or <code>null</code> if a matching
      *         customer view tab could not be found
      */
-    public CustomerViewTab fetchByC_T_First(long companyId, String tabName,
+    public CustomerViewTab fetchByCompanyIdAndTabName_First(long companyId, String tabName,
             com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator);
 
 
@@ -341,7 +341,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
      *             found
      */
-    public CustomerViewTab findByC_T_Last(long companyId, String tabName,
+    public CustomerViewTab findByCompanyIdAndTabName_Last(long companyId, String tabName,
             com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator) throws NoSuchCustomerViewTabException;
 
 
@@ -356,7 +356,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @return the last matching customer view tab, or <code>null</code> if a matching
      *         customer view tab could not be found
      */
-    public CustomerViewTab fetchByC_T_Last(long companyId, String tabName,
+    public CustomerViewTab fetchByCompanyIdAndTabName_Last(long companyId, String tabName,
             com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator);
 
 
@@ -373,7 +373,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key
      *             could not be found
      */
-    public CustomerViewTab[] findByC_T_PrevAndNext(long tabIndex, long companyId, String tabName,
+    public CustomerViewTab[] findByCompanyIdAndTabName_PrevAndNext(long tabIndex, long companyId, String tabName,
             com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator) throws NoSuchCustomerViewTabException;
 
 
@@ -384,7 +384,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @param companyId the company ID
      * @param tabName the tab name
      */
-    public void removeByC_T(long companyId, String tabName);
+    public void removeByCompanyIdAndTabName(long companyId, String tabName);
 
 
     /**
@@ -395,7 +395,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @param tabName the tab name
      * @return the number of matching customer view tabs
      */
-    public int countByC_T(long companyId, String tabName);
+    public int countByCompanyIdAndTabName(long companyId, String tabName);
 
 
     /**

@@ -343,9 +343,9 @@ public class CustomerViewTabUtil
      * @param tabName the tab name
      * @return the matching customer view tabs
      */
-    public static List<CustomerViewTab> findByC_T(long companyId, String tabName)
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName)
     {
-        return getPersistence().findByC_T(companyId, tabName);
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName);
     }
 
 
@@ -370,9 +370,9 @@ public class CustomerViewTabUtil
      * @param end the upper bound of the range of customer view tabs (not inclusive)
      * @return the range of matching customer view tabs
      */
-    public static List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end)
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end)
     {
-        return getPersistence().findByC_T(companyId, tabName, start, end);
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName, start, end);
     }
 
 
@@ -399,10 +399,10 @@ public class CustomerViewTabUtil
      *            <code>null</code>)
      * @return the ordered range of matching customer view tabs
      */
-    public static List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end,
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
             OrderByComparator<CustomerViewTab> orderByComparator)
     {
-        return getPersistence().findByC_T(companyId, tabName, start, end, orderByComparator);
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName, start, end, orderByComparator);
     }
 
 
@@ -430,10 +430,10 @@ public class CustomerViewTabUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching customer view tabs
      */
-    public static List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end,
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
             OrderByComparator<CustomerViewTab> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByC_T(companyId, tabName, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName, start, end, orderByComparator, useFinderCache);
     }
 
 
@@ -449,10 +449,10 @@ public class CustomerViewTabUtil
      * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
      *             found
      */
-    public static CustomerViewTab findByC_T_First(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
-            throws com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException
+    public static CustomerViewTab findByCompanyIdAndTabName_First(long companyId, String tabName,
+            OrderByComparator<CustomerViewTab> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException
     {
-        return getPersistence().findByC_T_First(companyId, tabName, orderByComparator);
+        return getPersistence().findByCompanyIdAndTabName_First(companyId, tabName, orderByComparator);
     }
 
 
@@ -467,9 +467,10 @@ public class CustomerViewTabUtil
      * @return the first matching customer view tab, or <code>null</code> if a matching
      *         customer view tab could not be found
      */
-    public static CustomerViewTab fetchByC_T_First(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+    public static CustomerViewTab fetchByCompanyIdAndTabName_First(long companyId, String tabName,
+            OrderByComparator<CustomerViewTab> orderByComparator)
     {
-        return getPersistence().fetchByC_T_First(companyId, tabName, orderByComparator);
+        return getPersistence().fetchByCompanyIdAndTabName_First(companyId, tabName, orderByComparator);
     }
 
 
@@ -485,10 +486,10 @@ public class CustomerViewTabUtil
      * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
      *             found
      */
-    public static CustomerViewTab findByC_T_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+    public static CustomerViewTab findByCompanyIdAndTabName_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
             throws com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException
     {
-        return getPersistence().findByC_T_Last(companyId, tabName, orderByComparator);
+        return getPersistence().findByCompanyIdAndTabName_Last(companyId, tabName, orderByComparator);
     }
 
 
@@ -503,9 +504,10 @@ public class CustomerViewTabUtil
      * @return the last matching customer view tab, or <code>null</code> if a matching
      *         customer view tab could not be found
      */
-    public static CustomerViewTab fetchByC_T_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+    public static CustomerViewTab fetchByCompanyIdAndTabName_Last(long companyId, String tabName,
+            OrderByComparator<CustomerViewTab> orderByComparator)
     {
-        return getPersistence().fetchByC_T_Last(companyId, tabName, orderByComparator);
+        return getPersistence().fetchByCompanyIdAndTabName_Last(companyId, tabName, orderByComparator);
     }
 
 
@@ -522,10 +524,10 @@ public class CustomerViewTabUtil
      * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key
      *             could not be found
      */
-    public static CustomerViewTab[] findByC_T_PrevAndNext(long tabIndex, long companyId, String tabName,
+    public static CustomerViewTab[] findByCompanyIdAndTabName_PrevAndNext(long tabIndex, long companyId, String tabName,
             OrderByComparator<CustomerViewTab> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException
     {
-        return getPersistence().findByC_T_PrevAndNext(tabIndex, companyId, tabName, orderByComparator);
+        return getPersistence().findByCompanyIdAndTabName_PrevAndNext(tabIndex, companyId, tabName, orderByComparator);
     }
 
 
@@ -536,9 +538,9 @@ public class CustomerViewTabUtil
      * @param companyId the company ID
      * @param tabName the tab name
      */
-    public static void removeByC_T(long companyId, String tabName)
+    public static void removeByCompanyIdAndTabName(long companyId, String tabName)
     {
-        getPersistence().removeByC_T(companyId, tabName);
+        getPersistence().removeByCompanyIdAndTabName(companyId, tabName);
     }
 
 
@@ -550,9 +552,9 @@ public class CustomerViewTabUtil
      * @param tabName the tab name
      * @return the number of matching customer view tabs
      */
-    public static int countByC_T(long companyId, String tabName)
+    public static int countByCompanyIdAndTabName(long companyId, String tabName)
     {
-        return getPersistence().countByC_T(companyId, tabName);
+        return getPersistence().countByCompanyIdAndTabName(companyId, tabName);
     }
 
 
