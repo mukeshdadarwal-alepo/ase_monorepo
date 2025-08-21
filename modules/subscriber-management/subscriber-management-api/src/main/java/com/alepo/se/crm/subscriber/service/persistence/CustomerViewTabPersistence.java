@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomerViewTabPersistence extends BasePersistence<CustomerViewTab>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * CustomerViewTabUtil} to access the customer view tab persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the customer view tabs where companyId = &#63;.
      *
@@ -207,6 +207,195 @@ public interface CustomerViewTabPersistence extends BasePersistence<CustomerView
      * @return the number of matching customer view tabs
      */
     public int countByCompanyId(long companyId);
+
+
+    /**
+     * Returns all the customer view tabs where companyId = &#63; and tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @return the matching customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName);
+
+
+    /**
+     * Returns a range of all the customer view tabs where companyId = &#63; and tabName =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @return the range of matching customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the customer view tabs where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the customer view tabs where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findByC_T(long companyId, String tabName, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Returns the first customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching customer view tab
+     * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
+     *             found
+     */
+    public CustomerViewTab findByC_T_First(long companyId, String tabName,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator) throws NoSuchCustomerViewTabException;
+
+
+    /**
+     * Returns the first customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching customer view tab, or <code>null</code> if a matching
+     *         customer view tab could not be found
+     */
+    public CustomerViewTab fetchByC_T_First(long companyId, String tabName,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator);
+
+
+    /**
+     * Returns the last customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching customer view tab
+     * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
+     *             found
+     */
+    public CustomerViewTab findByC_T_Last(long companyId, String tabName,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator) throws NoSuchCustomerViewTabException;
+
+
+    /**
+     * Returns the last customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching customer view tab, or <code>null</code> if a matching
+     *         customer view tab could not be found
+     */
+    public CustomerViewTab fetchByC_T_Last(long companyId, String tabName,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator);
+
+
+    /**
+     * Returns the customer view tabs before and after the current customer view tab in
+     * the ordered set where companyId = &#63; and tabName = &#63;.
+     *
+     * @param tabIndex the primary key of the current customer view tab
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next customer view tab
+     * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key
+     *             could not be found
+     */
+    public CustomerViewTab[] findByC_T_PrevAndNext(long tabIndex, long companyId, String tabName,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator) throws NoSuchCustomerViewTabException;
+
+
+    /**
+     * Removes all the customer view tabs where companyId = &#63; and tabName = &#63; from
+     * the database.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     */
+    public void removeByC_T(long companyId, String tabName);
+
+
+    /**
+     * Returns the number of customer view tabs where companyId = &#63; and tabName =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @return the number of matching customer view tabs
+     */
+    public int countByC_T(long companyId, String tabName);
 
 
     /**
