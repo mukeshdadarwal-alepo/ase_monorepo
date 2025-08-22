@@ -368,20 +368,15 @@ jQuery(document).ready(function() {
 							
 							// Only process status=1 records
 							if(status == '1') {
-								// Parse due date
+								// Parse due date using the same approach as showStatus function
 								var dueDate = null;
 								if(dueDateStr) {
-									// Try to parse the date (format: "August 22, 2025 00:00:00")
-									dueDate = new Date(dueDateStr);
-									if(isNaN(dueDate.getTime())) {
-										// Try alternative parsing
-										var parts = dueDateStr.match(/(\w+)\s+(\d+),\s+(\d+)/);
-										if(parts) {
-											dueDate = new Date(parts[3], getMonthNumber(parts[1]), parseInt(parts[2]));
-										}
-									}
-									if(dueDate) {
+									// Strip any HTML tags and parse the date
+									dueDate = new Date(dueDateStr.replace(/<\/?[^>]+(>|$)/g, ''));
+									if(dueDate && !isNaN(dueDate.getTime())) {
 										dueDate.setHours(0,0,0,0);
+									} else {
+										dueDate = null;
 									}
 								}
 								
@@ -437,18 +432,6 @@ jQuery(document).ready(function() {
 		}
 	}, 500);
 	
-	// Helper function to convert month name to number
-	function getMonthNumber(monthName) {
-		var months = ['january', 'february', 'march', 'april', 'may', 'june',
-		              'july', 'august', 'september', 'october', 'november', 'december'];
-		var month = monthName.toLowerCase();
-		for(var i = 0; i < months.length; i++) {
-			if(months[i].indexOf(month) === 0) {
-				return i;
-			}
-		}
-		return 0;
-	}
 
 });
 
