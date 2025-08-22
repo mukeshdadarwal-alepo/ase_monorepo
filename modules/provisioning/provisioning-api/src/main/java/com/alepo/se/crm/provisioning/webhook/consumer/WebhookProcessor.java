@@ -1,10 +1,14 @@
 package com.alepo.se.crm.provisioning.webhook.consumer;
 
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.provisioning.custom.model.Tokens;
 import com.alepo.se.crm.provisioning.model.WebhookConfig;
 import com.alepo.se.crm.provisioning.model.WebhookParameter;
 import com.alepo.se.crm.provisioning.service.WebhookConfigLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.WebhookParameterLocalServiceUtil;
+import com.alepo.se.crm.provisioning.util.TokensProvisioningUtil;
 import com.alepo.se.crm.provisioning.webhook.WebhookUtil;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
 import com.alepo.se.crm.provisioning.webhook.service.WebhookDeadLetterService;
@@ -16,16 +20,21 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
@@ -46,7 +55,6 @@ public class WebhookProcessor
     // Thread pool for asynchronous webhook execution
     private ExecutorService executorService;
     private WebhookDeadLetterService deadLetterService;
-
 
     @Reference(unbind = "-")
     protected void setDeadLetterService(WebhookDeadLetterService deadLetterService)
@@ -155,11 +163,7 @@ public class WebhookProcessor
                                             // serviceTransactionIndex_serviceIndex
                                             String[] parts = ((String) value).split("_");
                                             long serviceTransactionIndex = GetterUtil.getLong(parts[0]);
-                                            ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil
-                                                    .getServicesTransactions(serviceTransactionIndex);
-                                            Map<String, Object> transactions = servicesTransactions.getModelAttributes();
-                                            transactions.put("subscriptionType", ServicesLocalServiceUtil
-                                                    .getServices(servicesTransactions.getServiceIndex()).getSubscriptionType());
+                                            Map<String, Object> transactions = buildServiceTransactionContext(serviceTransactionIndex);
                                             context.putAll(WebhookCommonUtil.addJSONContext(transactions, key));
                                         }
                                     }
@@ -204,6 +208,105 @@ public class WebhookProcessor
 
 
     /**
+     * Builds the service transaction context including service parameters, tokens, and
+     * their values. This method intelligently processes only the data stores that the
+     * service actually uses - it conditionally generates provisioning tokens (only if
+     * service has token-related parameters) and extracts service parameters (only if
+     * service has ServicesTransactions-based parameters). Service parameters can be
+     * accessed in webhook templates using {{service.parameter.PARAMETER_NAME}} and tokens
+     * using {{service.tokens.ratingTokens}}.
+     *
+     * @param serviceTransactionIndex The index of the service transaction to process
+     * @return A map containing transaction attributes with nested 'parameter' map (if
+     *         service has transaction-based parameters) and optionally 'tokens' map (if
+     *         service has token-related parameters)
+     */
+    private Map<String, Object> buildServiceTransactionContext(long serviceTransactionIndex)
+    {
+        try
+        {
+            ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+            Map<String, Object> transactions = servicesTransactions.getModelAttributes();
+            // Add subscription type
+            transactions.put("subscriptionType", ServicesLocalServiceUtil.getServices(servicesTransactions.getServiceIndex()).getSubscriptionType());
+            // Get ALL service parameters for this service
+            List<ServiceParameters> serviceParametersList = ServiceParametersLocalServiceUtil.getAllParameters(servicesTransactions.getServiceIndex(),
+                    servicesTransactions.getServiceOptionIndex());
+            // Check what types of data stores this service uses
+            Set<String> parameterStoreTypes = getServiceParameterStoreTypes(serviceParametersList);
+            // Only process regular parameters if this service has
+            // ServicesTransactions-based parameters
+            if (parameterStoreTypes.contains("ServicesTransactions"))
+            {
+                Map<String, String> parameterMap = new HashMap<>();
+                // Get service parameter map for regular parameter processing
+                Map<String, ServiceParameters> serviceParamMap = ServiceParametersLocalServiceUtil
+                        .getAllServiceParameter(servicesTransactions.getServiceIndex(), servicesTransactions.getServiceOptionIndex());
+                // Create parameter map for service parameters
+                // Iterate through service parameters and extract values from service
+                // transaction
+                if (serviceParamMap != null)
+                {
+                    for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
+                    {
+                        String parameterName = entry.getKey();
+                        ServiceParameters serviceParameter = entry.getValue();
+                        // Check if parameter has a service transaction column mapping
+                        if (StringUtils.isNotBlank(serviceParameter.getServiceTransactionColumn()))
+                        {
+                            String columnName = serviceParameter.getServiceTransactionColumn();
+                            String parameterValue = UIHelper.getValue(servicesTransactions, columnName);
+                            // Add parameter value to parameter map using parameter name
+                            // as key
+                            parameterMap.put(parameterName, parameterValue);
+                        }
+                    }
+                    transactions.put("parameters", parameterMap);
+                }
+            }
+            // Only generate tokens if this service has token-related parameters
+            if (parameterStoreTypes.contains("Tokens"))
+            {
+                // Add tokens for this service transaction (includes all related service
+                // tokens)
+                try
+                {
+                    Tokens tokens = TokensProvisioningUtil.getTokensForWebhook(servicesTransactions);
+                    if (tokens != null)
+                    {
+                        // Add tokens as a nested object
+                        Map<String, String> tokenMap = new HashMap<>();
+                        if (StringUtils.isNotBlank(tokens.getRatingTokens()))
+                        {
+                            tokenMap.put("ratingTokens", tokens.getRatingTokens());
+                        }
+                        if (StringUtils.isNotBlank(tokens.getSubscriptionTokens()))
+                        {
+                            tokenMap.put("subscriptionTokens", tokens.getSubscriptionTokens());
+                        }
+                        if (StringUtils.isNotBlank(tokens.getPriorityTokens()))
+                        {
+                            tokenMap.put("priorityTokens", tokens.getPriorityTokens());
+                        }
+                        transactions.put("tokens", tokenMap);
+                    }
+                }
+                catch (Exception e)
+                {
+                    _log.error("Failed to generate tokens for service transaction: " + serviceTransactionIndex, e);
+                }
+            }
+            return transactions;
+        }
+        catch (Exception e)
+        {
+            _log.error("Error building service transaction context for index " + serviceTransactionIndex + ": " + e.getMessage(), e);
+            return new HashMap<>();
+        }
+    }
+
+
+    /**
      * Creates a deep copy of an EventMessage to prevent concurrency issues when multiple
      * webhook threads access the same eventMessage object.
      *
@@ -216,5 +319,36 @@ public class WebhookProcessor
         subscriberObject.put("password", subscriber.getPassword());
         subscriberObject.put("productName", subscriber.getProductName());
         return subscriberObject;
+    }
+
+
+    /**
+     * Retrieves the types of data stores used by service parameters. This method analyzes
+     * service parameters to identify which data storage mechanisms they use (e.g.,
+     * Tokens, ServicesTransactions, SubscriberDetail). It also checks for parameters that
+     * store values directly in the ServicesTransactions table via
+     * serviceTransactionColumn mapping.
+     *
+     * @param serviceParametersList The list of service parameters to analyze
+     * @return A Set of strings representing the types of data stores used by the service
+     */
+    private Set<String> getServiceParameterStoreTypes(List<ServiceParameters> serviceParametersList)
+    {
+        Set<String> storeTypes = new HashSet<>();
+        for (ServiceParameters serviceParameter : serviceParametersList)
+        {
+            // Check if parameter stores value in a specific entity (e.g.,
+            // Tokens.RATINGTOKENS)
+            String storeValueIn = serviceParameter.getStoreValueIn();
+            if (StringUtils.isNotBlank(storeValueIn))
+            {
+                String[] valueArray = storeValueIn.split("\\.");
+                if (valueArray.length > 0 && StringUtils.isNotBlank(valueArray[0]))
+                {
+                    storeTypes.add(valueArray[0]);
+                }
+            }
+        }
+        return storeTypes;
     }
 }

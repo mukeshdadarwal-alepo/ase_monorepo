@@ -86,7 +86,6 @@ public class EventMessageProducer
             policyOption = ReferencePolicyOption.GREEDY, bind = "setSystemConfigurationsLocalService")
     private volatile SystemConfigurationsLocalService systemConfigurationsLocalService;
 
-
     protected void setSystemConfigurationsLocalService(SystemConfigurationsLocalService systemConfigurationsLocalService)
     {
         this.systemConfigurationsLocalService = systemConfigurationsLocalService;
@@ -540,7 +539,6 @@ public class EventMessageProducer
         private final Set<Long> serviceIndexes;
         private final Map<Integer, Long> serviceNumToIndexMap;
 
-
         public ServiceMappingResult(Set<Long> serviceIndexes, Map<Integer, Long> serviceNumToIndexMap)
         {
             this.serviceIndexes = serviceIndexes;
@@ -559,7 +557,6 @@ public class EventMessageProducer
             return serviceNumToIndexMap;
         }
     }
-
 
     /**
      * Extracts both service indexes and service number to index mapping from service map
@@ -762,7 +759,7 @@ public class EventMessageProducer
         try
         {
             // Log pending webhook execution
-            WebhookExecutionLog executionLog = logPendingWebhookExecution(webhook, eventMessage, pendingResult);
+            WebhookExecutionLog executionLog = logPendingWebhookExecution(webhook, deepClonedEventMessage, pendingResult);
             // Ensure JMS infrastructure is ready
             if (!ensureJMSInfrastructure())
             {
@@ -771,7 +768,7 @@ public class EventMessageProducer
             else
             {
                 // Create and publish JMS message
-                return publishWebhookMessage(webhook, eventMessage, executionLog);
+                return publishWebhookMessage(webhook, deepClonedEventMessage, executionLog);
             }
         }
         catch (JMSException e)

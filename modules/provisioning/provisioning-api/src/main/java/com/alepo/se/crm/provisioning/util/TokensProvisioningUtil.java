@@ -12,6 +12,8 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,7 +48,8 @@ public final class TokensProvisioningUtil
      * service transaction. This method is used when tokens are needed for a particular
      * service transaction during the provisioning process.
      *
-     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param provisioningTargetIndex The index of the provisioning target. Use -1 for
+     *            webhook mode to skip provisioning target mapping checks.
      * @param serviceTransaction The service transaction for which tokens are to be
      *            retrieved.
      * @return The Tokens object corresponding to the provided provisioning target index
@@ -77,12 +80,31 @@ public final class TokensProvisioningUtil
 
 
     /**
+     * Retrieves a Tokens object for webhook provisioning when legacy provisioning is
+     * disabled. This method uses the existing logic but skips provisioning target mapping
+     * validation for webhook-based provisioning systems.
+     *
+     * @param serviceTransaction The service transaction for which tokens are to be
+     *            retrieved.
+     * @return The Tokens object corresponding to the service transaction for webhook
+     *         provisioning.
+     */
+    public static Tokens getTokensForWebhook(ServicesTransactions serviceTransaction)
+    {
+        // Use a special value (-1) to indicate webhook mode (no provisioning target
+        // filtering)
+        return getTokens(-1, serviceTransaction);
+    }
+
+
+    /**
      * Calculates and constructs a Tokens object for a given provisioning target index
      * based on a map of service transactions. This private method is used internally to
      * generate token objects that are necessary for the provisioning process, using the
      * details of service transactions mapped by their identifiers.
      *
-     * @param provisioningTargetIndex The index of the provisioning target.
+     * @param provisioningTargetIndex The index of the provisioning target. Use -1 for
+     *            webhook mode.
      * @param transactionMap A map of service transaction identifiers to
      *            ServicesTransactions objects.
      * @return The calculated Tokens object.
@@ -92,11 +114,17 @@ public final class TokensProvisioningUtil
     private static Tokens calculateTokenObject(long provisioningTargetIndex, Map<String, ServicesTransactions> transactionMap)
     {
         logger.trace("Services transactions to provision tokens " + transactionMap);
-        //
+        // Check if this is webhook mode or legacy provisioning is disabled
+        boolean isWebhookMode = (provisioningTargetIndex == -1);
+        boolean provisioningLegacyEnabled = GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), false);
+        boolean legacyEnabled = GetterUtil.getBoolean(PropsUtil.get("legacy.application"), true);
+        // Skip provisioning target mapping check if:
+        // 1. It's webhook mode (provisioningTargetIndex == -1), AND
+        // 2. Legacy provisioning is disabled and legacy mode is disabled
+        boolean skipProvisioningTargetCheck = isWebhookMode && !provisioningLegacyEnabled && !legacyEnabled;
         StringBuilder priorityTokens = new StringBuilder();
         StringBuilder ratingTokens = new StringBuilder();
         StringBuilder subscriptionTokens = new StringBuilder();
-        //
         transactionMap.forEach((K, transaction) -> {
             List<String> provisionedTokenList = new ArrayList<String>();
             try
@@ -104,10 +132,19 @@ public final class TokensProvisioningUtil
                 List<ServiceParameters> serviceParametersList = ServiceParametersLocalServiceUtil.getAllParameters(transaction.getServiceIndex(),
                         transaction.getServiceOptionIndex());
                 List<String> provisionedToken = serviceParametersList.stream().filter(serviceParameter -> {
-                    return ((serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.PRIORITYTOKENS")
+                    boolean isTokenParameter = (serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.PRIORITYTOKENS")
                             || serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.RATINGTOKENS")
-                            || serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.SUBSCRIPTIONTOKENS"))
-                            && isTokenMappingExist(provisioningTargetIndex, serviceParameter));
+                            || serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.SUBSCRIPTIONTOKENS"));
+                    // Skip provisioning target mapping check for webhook mode or when
+                    // legacy provisioning is disabled
+                    if (skipProvisioningTargetCheck)
+                    {
+                        return isTokenParameter;
+                    }
+                    else
+                    {
+                        return isTokenParameter && isTokenMappingExist(provisioningTargetIndex, serviceParameter);
+                    }
                 }).map(mapper -> mapper.getStoreValueIn().replace("Tokens.", "")).collect(Collectors.toList());
                 provisionedTokenList.clear();
                 provisionedTokenList.addAll(provisionedToken);
