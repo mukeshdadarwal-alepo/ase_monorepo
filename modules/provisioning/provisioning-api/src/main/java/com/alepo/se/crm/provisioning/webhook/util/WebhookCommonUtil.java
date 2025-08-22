@@ -63,7 +63,6 @@ public class WebhookCommonUtil
                 "subscriptionIndex", "SubscriptionIndex"};
         public static final String[] SUBSCRIBER_ID_FIELD_VARIATIONS = {"subscriberId", "SubscriberId", "subscriber_id"};
 
-
         // Dynamic pattern builders
         public static String getSubscriptionBlockPattern()
         {
@@ -117,7 +116,6 @@ public class WebhookCommonUtil
     }
 
     private static final Pattern TEMPLATE_PATTERN = Pattern.compile(GlobalConfig.TEMPLATE_PLACEHOLDER_PATTERN);
-
 
     /**
      * Creates a context map for template processing from an event message
@@ -871,7 +869,22 @@ public class WebhookCommonUtil
             JSONObject modelJson = JSONFactoryUtil.createJSONObject();
             for (Map.Entry<String, Object> entry : modelObject.entrySet())
             {
-                modelJson.put(entry.getKey(), String.valueOf(entry.getValue()));
+                Object value = entry.getValue();
+                // Handle nested Maps properly (like tokens and parameters)
+                if (value instanceof Map)
+                {
+                    JSONObject nestedJson = JSONFactoryUtil.createJSONObject();
+                    Map<?, ?> nestedMap = (Map<?, ?>) value;
+                    for (Map.Entry<?, ?> nestedEntry : nestedMap.entrySet())
+                    {
+                        nestedJson.put(String.valueOf(nestedEntry.getKey()), String.valueOf(nestedEntry.getValue()));
+                    }
+                    modelJson.put(entry.getKey(), nestedJson);
+                }
+                else
+                {
+                    modelJson.put(entry.getKey(), String.valueOf(value));
+                }
             }
             context.put(modelName, modelJson);
         }
@@ -909,7 +922,6 @@ public class WebhookCommonUtil
 
         private String processedUrl;
         private String processedBody;
-
 
         public String getProcessedUrl()
         {
