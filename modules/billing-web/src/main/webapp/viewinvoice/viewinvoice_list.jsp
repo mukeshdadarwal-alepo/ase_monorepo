@@ -2,6 +2,7 @@
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 <%@page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"%>
+<%@page import="java.util.LinkedHashMap"%>
 
 
 <%
@@ -11,10 +12,14 @@
     String userIndex = ParamUtil.getString(request, "userIndex");
     String searchColumns = "";
     Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
-    Map<String, String> statusMap = new HashMap<String,String>();
+    Map<String, String> statusMap = new LinkedHashMap<String,String>();
     statusMap.put("0","Cancelled");
     statusMap.put("1","Others");
-    statusMap.put("2","Transferred");
+     .put("2","Transferred");
+    statusMap.put("pending","Pending");
+    statusMap.put("paid","Paid");
+    statusMap.put("partiallypaid","Partially Paid");
+    statusMap.put("overdue","Overdue");
     
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
         searchColumns = "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.status";
@@ -71,6 +76,161 @@ function pushFunctionInvoices(formId, data){
 	<%if(isFromCust360){%>
 		data['appFilter']= "table.b.userIndex:<%=userIndex%>";
 	<%}%>
+	
+	console.log('pushFunctionInvoices called with data:', data);
+	
+	// Handle custom status filtering - check both string and array formats
+	var columns = null;
+	var values = null;
+	
+	// Try to get columns and values - handle trailing commas
+	if(data['searchColumns']) {
+		if(typeof data['searchColumns'] === 'string') {
+			// Split by comma but handle date values that contain commas
+			var colStr = data['searchColumns'];
+			// Remove trailing comma if present
+			if(colStr.endsWith(',')) {
+				colStr = colStr.substring(0, colStr.length - 1);
+			}
+			columns = colStr.split(',');
+		} else if(Array.isArray(data['searchColumns'])) {
+			columns = data['searchColumns'];
+		}
+	}
+	
+	if(data['searchValues']) {
+		if(typeof data['searchValues'] === 'string') {
+			var valStr = data['searchValues'];
+			// Remove trailing comma if present
+			if(valStr.endsWith(',')) {
+				valStr = valStr.substring(0, valStr.length - 1);
+			}
+			// Split carefully to preserve date values with commas
+			values = [];
+			var tempVal = '';
+			var inDate = false;
+			for(var j = 0; j < valStr.length; j++) {
+				var char = valStr[j];
+				if(char === '[' && valStr[j+1] === 'd' && valStr[j+2] === ']') {
+					inDate = true;
+				}
+				if(char === ',' && !inDate) {
+					values.push(tempVal);
+					tempVal = '';
+				} else {
+					tempVal += char;
+					// Check if we're at the end of a date value
+					if(inDate && j > 2) {
+						// Look for the pattern of date ending (two digits after colon)
+						if(valStr[j-2] === ':' && !isNaN(valStr[j-1]) && !isNaN(valStr[j])) {
+							// Check if next char is comma or end of string
+							if(j === valStr.length - 1 || valStr[j+1] === ',') {
+								inDate = false;
+							}
+						}
+					}
+				}
+			}
+			if(tempVal) {
+				values.push(tempVal);
+			}
+		} else if(Array.isArray(data['searchValues'])) {
+			values = data['searchValues'];
+		}
+	}
+	
+	// Process the status values
+	console.log('Parsed columns:', columns);
+	console.log('Parsed values:', values);
+	
+	if(columns && values) {
+		for(var i = 0; i < columns.length; i++) {
+			var column = columns[i];
+			if(typeof column === 'string') {
+				column = column.trim();
+			}
+			
+			console.log('Checking column[' + i + ']:', column);
+			
+			if(column === 'table.a.status') {
+				var statusValue = values[i];
+				if(typeof statusValue === 'string') {
+					statusValue = statusValue.trim();
+				}
+				
+				console.log('Found status value at index ' + i + ':', statusValue);
+				
+				// Check if it's a custom status value
+				if(statusValue === 'pending' || statusValue === 'paid' || 
+				   statusValue === 'partiallypaid' || statusValue === 'overdue') {
+					
+					console.log('Custom status detected:', statusValue);
+					
+					// Store the original filter
+					sessionStorage.setItem('customInvoiceStatusFilter', statusValue);
+					
+					// Change to status=1 for database query
+					values[i] = '1';
+					console.log('Changed values[' + i + '] to 1');
+					
+					// Rebuild the searchValues string with trailing comma if original had it
+					var rebuiltValues = values.join(',');
+					if(data['searchValues'].endsWith(',')) {
+						rebuiltValues += ',';
+					}
+					data['searchValues'] = rebuiltValues;
+					console.log('Updated searchValues to:', data['searchValues']);
+					
+					// Add additional filter conditions based on the status type
+					var today = new Date();
+					var dd = String(today.getDate()).padStart(2, '0');
+					var mm = String(today.getMonth() + 1).padStart(2, '0');
+					var yyyy = today.getFullYear();
+					var todayStr = yyyy + '-' + mm + '-' + dd;
+					
+					var additionalFilter = '';
+					
+					switch(statusValue) {
+						case 'pending':
+							// Pending: unpaidAmount > 0 and dueDate >= today
+							additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE >= \'' + todayStr + '\'';
+							break;
+						case 'paid':
+							// Paid: unpaidAmount = 0
+							additionalFilter = ' AND a.unpaidAmount = 0';
+							break;
+						case 'partiallypaid':
+							// Partially Paid: unpaidAmount > 0 and < total
+							additionalFilter = ' AND a.unpaidAmount > 0 AND a.unpaidAmount < a.total';
+							break;
+						case 'overdue':
+							// Overdue: unpaidAmount > 0 and dueDate < today
+							additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE < \'' + todayStr + '\'';
+							break;
+					}
+					
+					console.log('Additional filter:', additionalFilter);
+					
+					// Append the filter
+					if(additionalFilter) {
+						if(data['appFilter']) {
+							data['appFilter'] += additionalFilter;
+						} else {
+							data['appFilter'] = additionalFilter.substring(5); // Remove leading ' AND '
+						}
+					}
+					
+					console.log('Modified appFilter:', data['appFilter']);
+				} else {
+					// Clear custom filter for standard status values
+					sessionStorage.removeItem('customInvoiceStatusFilter');
+				}
+				break;
+			}
+		}
+	}
+	
+	console.log('Final data being sent:', data);
 }
 
 jQuery(document).ready(function() {
@@ -81,6 +241,215 @@ jQuery(document).ready(function() {
     <%}else{%>
           $("[for='table.b.UserId']").parent().css("display", "");
     <%}%>
+	
+	// Override the DataTable's ajax.data to intercept and modify status values
+	setTimeout(function() {
+		if(typeof oTableInvoices !== 'undefined' && oTableInvoices.settings) {
+			var originalAjaxData = oTableInvoices.settings()[0].ajax.data;
+			
+			oTableInvoices.settings()[0].ajax.data = function(d) {
+				// Call original function if it exists
+				if(typeof originalAjaxData === 'function') {
+					originalAjaxData.call(this, d);
+				}
+				
+				console.log('Intercepting DataTable AJAX data:', d);
+				
+				// First check if status column is present
+				var hasStatusColumn = false;
+				var columns = d.searchColumns ? d.searchColumns.split(',') : [];
+				for(var i = 0; i < columns.length; i++) {
+					if(columns[i].trim() === 'table.a.status') {
+						hasStatusColumn = true;
+						break;
+					}
+				}
+				
+				// If no status column, clear the filter
+				if(!hasStatusColumn) {
+					console.log('No status column found, clearing custom filter');
+					sessionStorage.removeItem('customInvoiceStatusFilter');
+				}
+				
+				// Check if searchValues contains custom status
+				if(d.searchValues && typeof d.searchValues === 'string' && hasStatusColumn) {
+					// Parse the searchValues
+					var values = d.searchValues.split(',');
+					
+					// Find status column
+					for(var i = 0; i < columns.length; i++) {
+						if(columns[i].trim() === 'table.a.status') {
+							var statusValue = values[i] ? values[i].trim() : '';
+							console.log('Found status value in AJAX interceptor:', statusValue);
+							
+							// Check for custom status values
+							if(statusValue === 'pending' || statusValue === 'paid' || 
+							   statusValue === 'partiallypaid' || statusValue === 'overdue') {
+								
+								console.log('Custom status detected, changing to 1');
+								
+								// Store original value
+								sessionStorage.setItem('customInvoiceStatusFilter', statusValue);
+								
+								// Change to status=1
+								values[i] = '1';
+								d.searchValues = values.join(',');
+								
+								// Add SQL filter conditions
+								var today = new Date();
+								var todayStr = today.getFullYear() + '-' + 
+								              String(today.getMonth() + 1).padStart(2, '0') + '-' + 
+								              String(today.getDate()).padStart(2, '0');
+								
+								var additionalFilter = '';
+								switch(statusValue) {
+									case 'pending':
+										// Pending: unpaidAmount > 0 and not overdue
+										additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE >= \'' + todayStr + '\'';
+										break;
+									case 'paid':
+										// Paid: fully paid (unpaidAmount = 0)
+										additionalFilter = ' AND a.unpaidAmount = 0';
+										break;
+									case 'partiallypaid':
+										// Partially Paid: unpaidAmount > 0 but less than total, and NOT overdue
+										additionalFilter = ' AND a.unpaidAmount > 0 AND a.unpaidAmount < a.total AND a.DUEDATE >= \'' + todayStr + '\'';
+										break;
+									case 'overdue':
+										// Overdue: any unpaid amount (including partially paid) and past due date
+										additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE < \'' + todayStr + '\'';
+										break;
+								}
+								
+								if(additionalFilter) {
+									d.appFilter = d.appFilter ? d.appFilter + additionalFilter : additionalFilter.substring(5);
+									console.log('Added appFilter:', d.appFilter);
+								}
+								
+								console.log('Modified searchValues:', d.searchValues);
+							} else {
+								// Clear filter for standard status values (0, 1, 2) or empty
+								console.log('Standard status value, clearing custom filter');
+								sessionStorage.removeItem('customInvoiceStatusFilter');
+							}
+							break;
+						}
+					}
+				}
+				
+				return d;
+			};
+			
+			console.log('DataTable AJAX interceptor installed');
+		}
+		
+		// Add draw callback for client-side filtering
+		if(typeof oTableInvoices !== 'undefined') {
+			oTableInvoices.on('draw.dt', function() {
+				var customFilter = sessionStorage.getItem('customInvoiceStatusFilter');
+				if(customFilter) {
+					console.log('Applying client-side filter for:', customFilter);
+					
+					// Get today's date for comparison
+					var today = new Date();
+					today.setHours(0,0,0,0);
+					
+					$('#oTableInvoices-table tbody tr').each(function() {
+						var $row = $(this);
+						var shouldShow = false;
+						
+						// Get the row data
+						var rowData = oTableInvoices.row(this).data();
+						if(rowData) {
+							// Get invoice details
+							var totalAmount = parseFloat(rowData['total@InvoiceAmount'] || rowData[6] || 0);
+							var unpaidAmount = parseFloat(rowData['unpaidAmount@UnpaidAmount'] || rowData[7] || 0);
+							var dueDateStr = rowData['DUEDATE'] || rowData[10] || '';
+							var status = rowData['status'] || rowData[11] || '';
+							
+							// Only process status=1 records
+							if(status == '1') {
+								// Parse due date
+								var dueDate = null;
+								if(dueDateStr) {
+									// Try to parse the date (format: "August 22, 2025 00:00:00")
+									dueDate = new Date(dueDateStr);
+									if(isNaN(dueDate.getTime())) {
+										// Try alternative parsing
+										var parts = dueDateStr.match(/(\w+)\s+(\d+),\s+(\d+)/);
+										if(parts) {
+											dueDate = new Date(parts[3], getMonthNumber(parts[1]), parseInt(parts[2]));
+										}
+									}
+									if(dueDate) {
+										dueDate.setHours(0,0,0,0);
+									}
+								}
+								
+								// Apply filter logic based on selected status
+								switch(customFilter) {
+									case 'pending':
+										// Pending: unpaidAmount > 0 and not overdue
+										shouldShow = unpaidAmount > 0 && dueDate && dueDate >= today;
+										break;
+									case 'paid':
+										// Paid: fully paid (unpaidAmount = 0)
+										shouldShow = unpaidAmount === 0;
+										break;
+									case 'partiallypaid':
+										// Partially Paid: unpaidAmount > 0 and < total, but NOT overdue
+										shouldShow = unpaidAmount > 0 && unpaidAmount < totalAmount && dueDate && dueDate >= today;
+										break;
+									case 'overdue':
+										// Overdue: any unpaid amount (including partially paid) and past due date
+										shouldShow = unpaidAmount > 0 && dueDate && dueDate < today;
+										break;
+									default:
+										shouldShow = true;
+								}
+							}
+						}
+						
+						// Show or hide the row
+						if(shouldShow) {
+							$row.show();
+						} else {
+							$row.hide();
+						}
+					});
+					
+					// Update the info text to show filtered count
+					var visibleRows = $('#oTableInvoices-table tbody tr:visible').length;
+					var totalRows = $('#oTableInvoices-table tbody tr').length;
+					if(visibleRows < totalRows) {
+						// Update the displayed entries count
+						var infoText = $('.dataTables_info').text();
+						// Replace the total count with visible count
+						var startEntry = 1;
+						var endEntry = Math.min(10, visibleRows); // Assuming 10 per page
+						if(visibleRows > 0) {
+							$('.dataTables_info').text('Showing ' + startEntry + ' to ' + endEntry + ' of ' + visibleRows + ' entries');
+						} else {
+							$('.dataTables_info').text('Showing 0 to 0 of 0 entries');
+						}
+					}
+				}
+			});
+		}
+	}, 500);
+	
+	// Helper function to convert month name to number
+	function getMonthNumber(monthName) {
+		var months = ['january', 'february', 'march', 'april', 'may', 'june',
+		              'july', 'august', 'september', 'october', 'november', 'december'];
+		var month = monthName.toLowerCase();
+		for(var i = 0; i < months.length; i++) {
+			if(months[i].indexOf(month) === 0) {
+				return i;
+			}
+		}
+		return 0;
+	}
 
 });
 
@@ -534,7 +903,7 @@ function openInvoicePopUp(billIndex, ele) {
 
     <searchColumnValues columnName="table.b.userIndex"><%=ParamUtil.getString(request,"userIndex") %>=<%=ParamUtil.getString(request,"userIndex")  %></searchColumnValues>
     <searchColumnValues columnName="table.a.status">
-     <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
+        <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
     </searchColumnValues>
      <searchColumnCriterias columnName="table.a.status">
     </searchColumnCriterias>
