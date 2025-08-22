@@ -14,8 +14,7 @@
     Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
     Map<String, String> statusMap = new LinkedHashMap<String,String>();
     statusMap.put("0","Cancelled");
-    statusMap.put("1","Others");
-     .put("2","Transferred");
+    statusMap.put("2","Transferred");
     statusMap.put("pending","Pending");
     statusMap.put("paid","Paid");
     statusMap.put("partiallypaid","Partially Paid");
