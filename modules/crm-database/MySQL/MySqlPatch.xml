@@ -13203,4 +13203,85 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 		<tagDatabase tag='11.3.6.13_16Apr2024_18:30:00' />
 	</changeSet>
 
+	<changeSet author='mangesh.sawant' id='16Jul2025_14:30:00'>
+		<comment>SA-1203: Database Schema Changes for OCS Datapass Queueing - Adding priority-based datapass queueing functionality</comment>
+		<sql>
+			<![CDATA[
+				-- Add new columns to BANKINSTANCES table for priority-based consumption
+				ALTER TABLE BANKINSTANCES ADD COLUMN PRIORITYLEVEL INT DEFAULT 5;
+				ALTER TABLE BANKINSTANCES ADD COLUMN ACTIVATIONSTATUS INT DEFAULT 1;
+				ALTER TABLE BANKINSTANCES ADD COLUMN VALIDITYTIME INT DEFAULT 0;
+				ALTER TABLE BANKINSTANCES ADD COLUMN ORIGINALBALANCE decimal(65,2) NOT NULL DEFAULT '0.00';
+				ALTER TABLE BANKINSTANCES ADD COLUMN OfferName varchar(255)  NULL DEFAULT '';
+				
+				-- Add same columns to BANKINSTANCESHISTORY table to keep tables in sync
+				ALTER TABLE BANKINSTANCESHISTORY ADD COLUMN PRIORITYLEVEL INT DEFAULT 5;
+				ALTER TABLE BANKINSTANCESHISTORY ADD COLUMN ACTIVATIONSTATUS INT DEFAULT 1;
+				ALTER TABLE BANKINSTANCESHISTORY ADD COLUMN VALIDITYTIME INT DEFAULT 0;
+				ALTER TABLE BANKINSTANCESHISTORY ADD COLUMN ORIGINALBALANCE decimal(65,2) NOT NULL DEFAULT '0.00';
+				ALTER TABLE BANKINSTANCESHISTORY ADD COLUMN OfferName varchar(255)  NULL DEFAULT '';
+				
+				-- Remove unique constraint to allow multiple instances per subscriber per bank type
+				ALTER TABLE BANKINSTANCES DROP INDEX IF EXISTS UK_SUBSCRIPTION_BANKTYPE;
+				
+				-- Add new indexes for performance optimization
+				CREATE INDEX IDX_PRIORITY_SEARCH ON BANKINSTANCES 
+					(SUBSCRIPTIONINDEX, ACTIVATIONSTATUS, BANKTYPEINDEX, PRIORITYLEVEL);
+				
+				-- Add index for expiration queries
+				CREATE INDEX IDX_EXPIRATION_CHECK ON BANKINSTANCES 
+					(ACTIVATIONSTATUS, VALIDITYDATE);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				-- Re-add unique constraint (only if no duplicates exist)
+				ALTER TABLE BANKINSTANCES 
+				ADD CONSTRAINT UK_SUBSCRIPTION_BANKTYPE 
+				UNIQUE (SUBSCRIPTIONINDEX, BANKTYPEINDEX);
+				
+				-- Drop performance indexes
+				DROP INDEX IF EXISTS IDX_PRIORITY_SEARCH ON BANKINSTANCES;
+				DROP INDEX IF EXISTS IDX_EXPIRATION_CHECK ON BANKINSTANCES;
+				
+				-- Remove added columns (data will be lost)
+				ALTER TABLE BANKINSTANCES DROP COLUMN PRIORITYLEVEL;
+				ALTER TABLE BANKINSTANCES DROP COLUMN ACTIVATIONSTATUS;
+				ALTER TABLE BANKINSTANCES DROP COLUMN VALIDITYTIME;
+				ALTER TABLE BANKINSTANCES DROP COLUMN ORIGINALBALANCE;
+				ALTER TABLE BANKINSTANCES DROP COLUMN OfferName;
+				
+				-- Remove added columns from BANKINSTANCESHISTORY table
+				ALTER TABLE BANKINSTANCESHISTORY DROP COLUMN PRIORITYLEVEL;
+				ALTER TABLE BANKINSTANCESHISTORY DROP COLUMN ACTIVATIONSTATUS;
+				ALTER TABLE BANKINSTANCESHISTORY DROP COLUMN VALIDITYTIME;
+				ALTER TABLE BANKINSTANCESHISTORY DROP COLUMN ORIGINALBALANCE;
+				ALTER TABLE BANKINSTANCESHISTORY DROP COLUMN OfferName;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mangesh.sawant' id='16Jul2025_14:30:00_tag'>
+		<tagDatabase tag='11.3.7.0_16Jul2025_14:30:00' />
+	</changeSet>
+
+	<changeSet author='mangesh.sawant' id='24Jul2025_12:00:00'>
+		<comment>SA-1228: Add missing FailedAcctLogEnable configuration for OCS</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) 
+				VALUES ('FailedAcctLogEnable','1','text',1,'Accounting','Enable/disable failed accounting log feature in OCS (0=disabled, 1=enabled)','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'FailedAcctLogEnable' AND CONFIGGROUP = 'Accounting';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mangesh.sawant' id='24Jul2025_12:00:00_tag'>
+		<tagDatabase tag='11.3.7.0_24Jul2025_12:00:00' />
+	</changeSet>
+
 </databaseChangeLog>
