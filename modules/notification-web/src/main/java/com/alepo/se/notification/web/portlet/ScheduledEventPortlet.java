@@ -8,8 +8,10 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.TimezoneHelper;
+import com.alepo.se.notification.Helper.CronConverterHelper;
 import com.alepo.se.notification.processor.SchedulerAjaxProcessor;
 import com.alepo.se.notification.processors.factory.CustomScheduleEventProcessor;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
@@ -21,6 +23,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -32,6 +35,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TimeZone;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletException;
@@ -86,7 +90,10 @@ public class ScheduledEventPortlet extends GenericPortlet
                 String systemTzEnd = TimezoneHelper.convertToSystemTimezone(endDateText);
                 endDate = AjaxHelper.parseDate(systemTzEnd);
             }
-            factory.scheduleEvent(eventName, cronText, startDate, endDate, EVENT_PROCESSING_CLASS);
+            TimeZone systemTimeZone = TimeZone.getDefault();
+            TimeZone userTimeZone = ServiceContextThreadLocal.getServiceContext().getTimeZone();
+            String cronForSystemTz = CronConverterHelper.convertCron(cronText, userTimeZone, systemTimeZone);
+            factory.scheduleEvent(eventName, cronForSystemTz, startDate, endDate, EVENT_PROCESSING_CLASS);
             ActionResponseClass actionResponse = new ActionResponseClass();
             actionResponse.setStatusCode(0);
             actionResponse.setStatusText("Event Scheduled Successfully");
