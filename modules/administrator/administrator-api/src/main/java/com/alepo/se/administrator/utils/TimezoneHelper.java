@@ -1,27 +1,28 @@
 package com.alepo.se.administrator.utils;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.alepo.se.utils.user.UserObjectThreadLocal;
-import com.alepo.se.workflow.utils.AjaxHelper;
-import org.apache.commons.lang.StringUtils;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Locale;
 import java.util.Map;
 import java.util.TimeZone;
+
+import org.apache.commons.lang.StringUtils;
 
 
 /**
  * Simple helper class for timezone date conversion.
  * 
- * @author ASE Development Team
+ * 
+ * @author mukesh.dadarwal
+ *
  */
 public class TimezoneHelper
 {
@@ -46,8 +47,6 @@ public class TimezoneHelper
         Date date = null;
         try
         {
-            // Parse the date string directly - it's already in the correct format from
-            // database
             date = AjaxHelper.convertStringToDate(dateStr);
             logger.debug("Successfully parsed date: " + dateStr);
         }
@@ -88,11 +87,9 @@ public class TimezoneHelper
         }
         try
         {
-            // Parse in user timezone
             SimpleDateFormat userSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
             userSdf.setTimeZone(userTZ);
             Date date = userSdf.parse(dateStr);
-            // Format in system timezone
             SimpleDateFormat systemSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
             systemSdf.setTimeZone(TimeZone.getDefault());
             String convertedDate = systemSdf.format(date);
@@ -114,19 +111,30 @@ public class TimezoneHelper
      */
     private static TimeZone getUserTimezone()
     {
-        // Check if timezone conversion is enabled
         if (!isTimezoneConversionEnabled())
         {
             return null;
         }
-        // Get user ID
-        long userId = getCurrentUserId();
-        if (userId <= 0)
+        TimeZone userTz = null;
+        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+        if (serviceContext != null)
+        {
+            userTz = serviceContext.getTimeZone();
+        }
+        else
+        {
+            User user = UserObjectThreadLocal.getObject().getUser();
+            if (user != null)
+            {
+                userTz = user.getTimeZone();
+            }
+        }
+        if (userTz == null)
         {
             return null;
         }
-        // Get user timezone
-        return getUserTimezoneById(userId);
+        TimeZone systemTz = TimeZone.getDefault();
+        return userTz.equals(systemTz) ? null : userTz;
     }
 
 
@@ -144,60 +152,6 @@ public class TimezoneHelper
         catch (Exception e)
         {
             return false;
-        }
-    }
-
-
-    /**
-     * Get current user ID.
-     */
-    private static long getCurrentUserId()
-    {
-        try
-        {
-            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-            if (serviceContext != null)
-            {
-                return serviceContext.getUserId();
-            }
-            User user = UserObjectThreadLocal.getObject().getUser();
-            if (user != null)
-            {
-                return user.getUserId();
-            }
-        }
-        catch (Exception e)
-        {
-            // Ignore exceptions
-        }
-        return 0;
-    }
-
-
-    /**
-     * Get user timezone by user ID.
-     */
-    private static TimeZone getUserTimezoneById(long userId)
-    {
-        try
-        {
-            User user = UserLocalServiceUtil.getUser(userId);
-            if (user == null)
-            {
-                return null;
-            }
-            TimeZone userTz = user.getTimeZone();
-            if (userTz == null)
-            {
-                userTz = TimeZone.getTimeZone("UTC");
-            }
-            // Return null if same as system timezone
-            TimeZone systemTz = TimeZone.getDefault();
-            return userTz.equals(systemTz) ? null : userTz;
-        }
-        catch (Exception e)
-        {
-            return null;
         }
     }
 }
