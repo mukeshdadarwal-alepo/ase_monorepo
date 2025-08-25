@@ -1,3 +1,4 @@
+<%@page import="com.alepo.se.administrator.utils.TimeZoneHelper"%>
 <%@ page import="org.apache.commons.lang3.StringEscapeUtils" %>
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
@@ -745,7 +746,7 @@
                             <label class="pull-text-right"><liferay-ui:message key="START_DATE" /></label>
                         </div>
                         <div class="col-lg-6 col-md-6 col-xs-6">
-                        	${cusPojo.subscriber.startDateString}
+                        	<%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(subscriber.getStartDate(), AjaxHelper.getGlobalDateFormat())%>
                         </div>
                     </div>
                 </alepo-core:div>
@@ -756,7 +757,7 @@
 	                        <label class="pull-text-right"><liferay-ui:message key="LAST_MODIFIED" /></label>
 	                    </div>
 	                    <div class="col-lg-6 col-md-6 col-xs-6 lastModified">
-	                        ${cusPojo.subscriber.lastModifyString}
+	                    	<%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(subscriber.getLastModifyString())%>
 	                    </div>
 	                </div>
                 			</alepo-core:div>

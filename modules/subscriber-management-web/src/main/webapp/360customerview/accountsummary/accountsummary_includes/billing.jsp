@@ -1,3 +1,4 @@
+<%@page import="com.alepo.se.administrator.utils.TimeZoneHelper"%>
 <%@ page import="com.liferay.portal.kernel.util.GetterUtil" %>
 <%@ page import="com.liferay.portal.kernel.util.PropsUtil" %>
 <%
@@ -404,7 +405,7 @@
 				                    <alepo-core:span currencyFormat="true" >${lastPaidAmount}</alepo-core:span>
 				                </c:otherwise>
 				            </c:choose>
-				            &nbsp;<alepo-core:span><% if(payment != null && payment.getCreateDateString() != null && !payment.getCreateDateString().isEmpty()) { %>( paid on <%=payment.getCreateDateString() %> )<% } %></alepo-core:span>
+				            &nbsp;<alepo-core:span><% if(payment != null && payment.getCreateDateString() != null && !payment.getCreateDateString().isEmpty()) { %>( paid on <%= TimeZoneHelper.convertDateToTenantPreferredTimeZone(payment.getCreateDate())%> )<% } %></alepo-core:span>
 				        </label>
 					</div>
 				</alepo-core:div>
