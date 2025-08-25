@@ -7,7 +7,7 @@ import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.datatable.list.DataTableColumnSpecs;
 import com.alepo.se.administrator.datatable.list.DataTableRequest;
 import com.alepo.se.administrator.datatable.list.PaginationCriteria;
-import com.alepo.se.administrator.utils.TimezoneHelper;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.notification.Helper.CronConverterHelper;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -253,7 +253,7 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
                 if (value instanceof Date)
                 {
                     String systemFormatted = AjaxHelper.formatDate((Date) value);
-                    calculateValue = TimezoneHelper.convertToUserTimezone(systemFormatted);
+                    calculateValue = TimeZoneHelper.convertDateToTenantPreferredTimeZone(systemFormatted);
                 }
                 else if (value.getClass().equals(Float.class) || value.getClass().equals(float.class))
                 {

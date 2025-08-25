@@ -1,19 +1,15 @@
 package com.alepo.se.notification.Helper;
 
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.constants.CronExpressionExt;
-import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.Map;
 import java.util.TimeZone;
 import java.util.stream.Collectors;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 
 /**
@@ -30,7 +26,7 @@ import org.slf4j.LoggerFactory;
 public class CronConverterHelper
 {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(CronConverterHelper.class);
+    private static final Log LOGGER = LogFactoryUtil.getLog(CronConverterHelper.class);
 
 
     /**
@@ -51,13 +47,6 @@ public class CronConverterHelper
      */
     public static String convertCron(String cronExpression, TimeZone currentTimeZone, TimeZone targetTimeZone)
     {
-        boolean enabled = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.get("timezone.conversion.enabled"));
-        if (!enabled)
-        {
-            return cronExpression;
-        }
-        LOGGER.info("Starting cron conversion: {} from {} to {}", cronExpression, currentTimeZone != null ? currentTimeZone.getID() : "null",
-                targetTimeZone != null ? targetTimeZone.getID() : "null");
         if (cronExpression == null || cronExpression.trim().isEmpty())
         {
             LOGGER.error("Cron expression is null or empty");
@@ -65,7 +54,7 @@ public class CronConverterHelper
         }
         if (currentTimeZone == null || targetTimeZone == null)
         {
-            LOGGER.error("Time zone is null: currentTimeZone={}, targetTimeZone={}", currentTimeZone, targetTimeZone);
+            LOGGER.error("Time zone is null: currentTimeZone=" + currentTimeZone + ", targetTimeZone=" + targetTimeZone);
             return cronExpression;
         }
         try
@@ -73,26 +62,26 @@ public class CronConverterHelper
             String[] parts = cronExpression.split(" ");
             if (parts.length != 6 && parts.length != 7)
             {
-                LOGGER.error("Invalid cron expression: expected 6 or 7 fields, found {}", parts.length);
+                LOGGER.error("Invalid cron expression: expected 6 or 7 fields, found " + parts.length);
                 return cronExpression;
             }
-            LOGGER.info("Input cron expression validated: {}", cronExpression);
+            LOGGER.info("Input cron expression validated: " + cronExpression);
             CronExpressionExt cron = new CronExpressionExt(cronExpression);
             cron.setTimeZone(currentTimeZone);
-            LOGGER.info("Cron expression parsed with time zone: {}", currentTimeZone.getID());
+            LOGGER.info("Cron expression parsed with time zone: " + currentTimeZone.getID());
             Date referenceDate = new Date();
             Date nextFireTime = cron.getNextValidTimeAfter(referenceDate);
             if (nextFireTime == null)
             {
-                LOGGER.error("No next fire time found for cron: {}", cronExpression);
+                LOGGER.error("No next fire time found for cron: " + cronExpression);
                 return cronExpression;
             }
-            LOGGER.info("Next fire time calculated: {}", nextFireTime);
+            LOGGER.info("Next fire time calculated: " + nextFireTime);
             ZoneId currentZoneId = currentTimeZone.toZoneId();
             ZoneId targetZoneId = targetTimeZone.toZoneId();
             ZonedDateTime sourceDateTime = ZonedDateTime.ofInstant(nextFireTime.toInstant(), currentZoneId);
             ZonedDateTime targetDateTime = sourceDateTime.withZoneSameInstant(targetZoneId);
-            LOGGER.info("Converted time from {} ({}) to {} ({})", sourceDateTime, currentZoneId, targetDateTime, targetZoneId);
+            LOGGER.info("Converted time from " + sourceDateTime + " (" + currentZoneId + ") to " + targetDateTime + " (" + targetZoneId + ")");
             String seconds = parts[0];
             String minute = parts[1];
             String hour = parts[2];
@@ -100,17 +89,17 @@ public class CronConverterHelper
             String month = parts[4];
             String dayOfWeek = parts[5];
             String year = parts.length == 7 ? parts[6] : "*";
-            LOGGER.info("Cron components extracted: seconds={}, minute={}, hour={}, dayOfMonth={}, month={}, dayOfWeek={}, year={}", seconds, minute,
-                    hour, dayOfMonth, month, dayOfWeek, year);
+            LOGGER.info("Cron components extracted: seconds=" + seconds + ", minute=" + minute + ", hour=" + hour + ", dayOfMonth=" + dayOfMonth
+                    + ", month=" + month + ", dayOfWeek=" + dayOfWeek + ", year=" + year + "");
             if (!minute.equals("*") && !minute.contains("/"))
             {
                 minute = String.valueOf(targetDateTime.getMinute());
-                LOGGER.info("Adjusted minute to: {}", minute);
+                LOGGER.info("Adjusted minute to: " + minute);
             }
             if (!hour.equals("*") && !hour.contains("/"))
             {
                 hour = String.valueOf(targetDateTime.getHour());
-                LOGGER.info("Adjusted hour to: {}", hour);
+                LOGGER.info("Adjusted hour to: " + hour);
             }
             if (!dayOfMonth.equals("*") && !dayOfMonth.equals("?") && !dayOfMonth.contains("/"))
             {
@@ -123,25 +112,25 @@ public class CronConverterHelper
                     start = Math.max(1, Math.min(31, start));
                     end = Math.max(1, Math.min(31, end));
                     dayOfMonth = start + "-" + end;
-                    LOGGER.info("Adjusted day-of-month range from {} to {}", parts[3], dayOfMonth);
+                    LOGGER.info("Adjusted day-of-month range from " + parts[3] + " to " + dayOfMonth);
                 }
                 else if (dayOfMonth.contains(","))
                 {
                     dayOfMonth = Arrays.stream(dayOfMonth.split(",")).mapToInt(Integer::parseInt)
                             .map(day -> Math.max(1, Math.min(31, day + dayShift))).distinct().sorted().mapToObj(String::valueOf)
                             .collect(Collectors.joining(","));
-                    LOGGER.info("Adjusted day-of-month list from {} to {}", parts[3], dayOfMonth);
+                    LOGGER.info("Adjusted day-of-month list from " + parts[3] + " to " + dayOfMonth);
                 }
                 else
                 {
                     dayOfMonth = String.valueOf(Math.max(1, Math.min(31, targetDateTime.getDayOfMonth())));
-                    LOGGER.info("Adjusted day-of-month to: {}", dayOfMonth);
+                    LOGGER.info("Adjusted day-of-month to: " + dayOfMonth);
                 }
             }
             if (!month.equals("*") && !month.contains("/"))
             {
                 month = String.valueOf(targetDateTime.getMonthValue());
-                LOGGER.info("Adjusted month to: {}", month);
+                LOGGER.info("Adjusted month to: " + month);
             }
             if (!dayOfWeek.equals("?") && !dayOfWeek.equals("*"))
             {
@@ -156,26 +145,26 @@ public class CronConverterHelper
                         String[] days = expandDayOfWeekRange(startDay, endDay);
                         dayOfWeek = Arrays.stream(days).map(day -> shiftDayOfWeek(day, dayShift)).distinct().sorted()
                                 .collect(Collectors.joining(","));
-                        LOGGER.info("Adjusted day-of-week range from {} to {}", parts[5], dayOfWeek);
+                        LOGGER.info("Adjusted day-of-week range from " + parts[5] + " to " + dayOfWeek);
                     }
                     else
                     {
                         String[] days = dayOfWeek.split(",");
                         dayOfWeek = Arrays.stream(days).map(day -> day.matches("\\d+") ? toDayName(Integer.parseInt(day)) : day)
                                 .map(day -> shiftDayOfWeek(day, dayShift)).distinct().sorted().collect(Collectors.joining(","));
-                        LOGGER.info("Adjusted day-of-week list from {} to {}", parts[5], dayOfWeek);
+                        LOGGER.info("Adjusted day-of-week list from " + parts[5] + " to " + dayOfWeek);
                     }
                 }
             }
             String result = parts.length == 7
                     ? String.format("%s %s %s %s %s %s %s", seconds, minute, hour, dayOfMonth, month, dayOfWeek, year)
                     : String.format("%s %s %s %s %s %s", seconds, minute, hour, dayOfMonth, month, dayOfWeek);
-            LOGGER.info("Cron conversion successful: {} -> {}", cronExpression, result);
+            LOGGER.info("Cron conversion successful: " + cronExpression + " -> " + result);
             return result;
         }
         catch (Throwable t)
         {
-            LOGGER.error("Unexpected error during cron conversion: {}", t.getMessage());
+            LOGGER.error("Unexpected error during cron conversion: " + t.getMessage());
             return cronExpression;
         }
     }
@@ -194,7 +183,7 @@ public class CronConverterHelper
         {
             return DAY_NAME_ARRAY[dayNumber];
         }
-        LOGGER.warn("Invalid day number: {}, defaulting to MON", dayNumber);
+        LOGGER.warn("Invalid day number: " + dayNumber + ", defaulting to MON");
         return "MON";
     }
 
@@ -211,7 +200,7 @@ public class CronConverterHelper
         int dayIndex = DAY_NAMES_CSV.indexOf(day) / 4;
         if (dayIndex == -1)
         {
-            LOGGER.warn("Invalid day of week: {}, defaulting to MON", day);
+            LOGGER.warn("Invalid day of week: " + day + ", defaulting to MON");
             return "MON";
         }
         int newDayIndex = (dayIndex + dayShift + 7) % 7;
@@ -233,7 +222,7 @@ public class CronConverterHelper
         int endIndex = DAY_NAMES_CSV.indexOf(endDay) / 4;
         if (startIndex == -1 || endIndex == -1)
         {
-            LOGGER.warn("Invalid day-of-week range: {}-{}, defaulting to MON", startDay, endDay);
+            LOGGER.warn("Invalid day-of-week range: " + startDay + "-" + endDay + ", defaulting to MON");
             return new String[]{"MON"};
         }
         if (endIndex < startIndex)

@@ -8,9 +8,8 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.administrator.utils.TimezoneHelper;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.notification.Helper.CronConverterHelper;
 import com.alepo.se.notification.processor.SchedulerAjaxProcessor;
 import com.alepo.se.notification.processors.factory.CustomScheduleEventProcessor;
@@ -82,12 +81,12 @@ public class ScheduledEventPortlet extends GenericPortlet
             Date endDate = null;
             if (!startDateText.equalsIgnoreCase(""))
             {
-                String systemTzStart = TimezoneHelper.convertToSystemTimezone(startDateText);
+                String systemTzStart = TimeZoneHelper.convertToSystemTimeZone(startDateText);
                 startDate = AjaxHelper.parseDate(systemTzStart);
             }
             if (!endDateText.equalsIgnoreCase(""))
             {
-                String systemTzEnd = TimezoneHelper.convertToSystemTimezone(endDateText);
+                String systemTzEnd = TimeZoneHelper.convertToSystemTimeZone(endDateText);
                 endDate = AjaxHelper.parseDate(systemTzEnd);
             }
             TimeZone systemTimeZone = TimeZone.getDefault();
