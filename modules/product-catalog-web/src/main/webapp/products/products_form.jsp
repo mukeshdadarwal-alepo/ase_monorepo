@@ -388,10 +388,10 @@
 					<legend><alepo-core:message key="PURCHASE_CUSTOM_OPTION" /></legend>
 					<alepo-core:div class="row px-4">
 				<%	if(autoregAccounts.getStartDate() != null) {
-						sd =TimezoneHelper.convertToUserTimezone(AjaxHelper.formatDate(autoregAccounts.getStartDate()));
+						sd =TimeZoneHelper.convertDateToTenantPreferredTimeZone(autoregAccounts.getStartDate());
 					}
 					if(autoregAccounts.getEndDate() != null) {
-						ed = TimezoneHelper.convertToUserTimezone(AjaxHelper.formatDate(autoregAccounts.getEndDate()));
+						ed = TimeZoneHelper.convertDateToTenantPreferredTimeZone(autoregAccounts.getEndDate());
 					}	%>
 						<alepo-core:div class="col-md-12 pb-2">
 							<alepo-core:div class="row">
