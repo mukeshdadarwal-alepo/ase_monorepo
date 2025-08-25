@@ -1,30 +1,65 @@
 <%@ include	file="../init.jsp"%>
 <!-- //TODO: List uplifiting required -->
+
+<!-- Security Notice Modal -->
+<div id="securityNoticeModal" style="display:none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
+  <div style="background-color: #fefefe; margin: 5% auto; padding: 0; border: 1px solid #888; width: 60%; max-width: 800px; border-radius: 5px;">
+    <div style="padding: 15px; border-bottom: 1px solid #e5e5e5;">
+      <h5 style="margin: 0;">
+        <i class="fa fa-exclamation-triangle" style="color: hsl(45, 100%, 51%);"></i>
+        <liferay-ui:message key="SECURITY_NOTICE_TITLE" /><liferay-ui:message key="PERSONAL_IDENTIFICATION_DOCUMENT_UPLOAD" /></strong>
+      </h5>
+    </div>
+    <div style="padding: 20px;">
+      <p><liferay-ui:message key="YOU_ARE_ABOUT_TO_UPLOAD_SENSITIVE_PII" /></p>
+      <ul>
+        <li><liferay-ui:message key="EXPLICIT_CUSTOMER_CONSENT_REQUIRED" /></li>
+        <li><liferay-ui:message key="DOCUMENT_NECESSARY_FOR_VERIFICATION" /></li>
+        <li><liferay-ui:message key="VERIFIED_CUSTOMER_IDENTITY" /></li>
+        <li><liferay-ui:message key="REDACT_UNNECESSARY_DETAILS" /></li>
+      </ul>
+      <div>
+        <p><strong><liferay-ui:message key="THIS_ACTION_WILL_BE_LOGGED" /></strong></p>
+        <p><liferay-ui:message key="UNAUTHORIZED_ACCESS_CONSEQUENCES" /></p>
+      </div>
+      <p class="mt-3"><strong><liferay-ui:message key="CONFIRM_COMPLIANCE_MESSAGE" /></strong></p>
+    </div>
+    <div style="padding: 15px; border-top: 1px solid #e5e5e5; text-align: right;">
+      <button type="button" class="cancel-button" onclick="window.history.back();" style="margin-right: 10px;">
+        <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+      </button>
+      <button type="button" class="save-button" onclick="acknowledgeSecurityNotice();">
+        <i class="fa-solid fa-check btn-icon"></i> <liferay-ui:message key="I_UNDERSTAND_PROCEED" />
+      </button>
+    </div>
+  </div>
+</div>
+
 <%
 
-	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
         themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     addURL.setParameter("mvcPath", "/userdocuments/userdocuments_form.jsp");
     addURL.setParameter("CMD", "form");
     addURL.setWindowState(LiferayWindowState.POP_UP);
-    
+
     String pName = "userdocuments_WAR_subscribermanagement";
     long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
     actionURL2 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
     actionURL2.setParameter("CMD", "delete");
 	actionURL2.setParameter("ENTITY", UserDocuments.class.getName());
-	
-    
+
+
     actionURL.setParameter("CMD", "delete");
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
-	
+
 	String userIndex = request.getParameter("recId");
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
-	
+
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
-	
+
 	renderURL.setParameter("mvcPath", "/userdocuments/userdocuments_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
@@ -36,7 +71,20 @@
 %>
 
 <script type="text/javascript">
+    // Security notice acknowledgment tracking
+    var securityNoticeAcknowledged = sessionStorage.getItem('userDocumentsSecurityAcknowledged');
+
+    function acknowledgeSecurityNotice() {
+        sessionStorage.setItem('userDocumentsSecurityAcknowledged', 'true');
+        document.getElementById('securityNoticeModal').style.display = 'none';
+    }
+
     $(document).ready(function() {
+        // Show security notice modal on page load if not already acknowledged in this session
+        if (!securityNoticeAcknowledged) {
+            document.getElementById('securityNoticeModal').style.display = 'block';
+        }
+
         // Add event listener for opening and closing details
         $('#oTableUserDocuments-table tbody').on('click', 'td.dt-control', function() {
             var tr = $(this).closest('tr');
