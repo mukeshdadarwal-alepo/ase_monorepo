@@ -45,13 +45,13 @@ import org.osgi.util.tracker.ServiceTracker;
  */
 public class CustomerViewTabUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify this class directly. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
      */
@@ -333,6 +333,228 @@ public class CustomerViewTabUtil
     public static int countByCompanyId(long companyId)
     {
         return getPersistence().countByCompanyId(companyId);
+    }
+
+
+    /**
+     * Returns all the customer view tabs where companyId = &#63; and tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @return the matching customer view tabs
+     */
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName)
+    {
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName);
+    }
+
+
+    /**
+     * Returns a range of all the customer view tabs where companyId = &#63; and tabName =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @return the range of matching customer view tabs
+     */
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end)
+    {
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName, start, end);
+    }
+
+
+    /**
+     * Returns an ordered range of all the customer view tabs where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching customer view tabs
+     */
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
+            OrderByComparator<CustomerViewTab> orderByComparator)
+    {
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName, start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the customer view tabs where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching customer view tabs
+     */
+    public static List<CustomerViewTab> findByCompanyIdAndTabName(long companyId, String tabName, int start, int end,
+            OrderByComparator<CustomerViewTab> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findByCompanyIdAndTabName(companyId, tabName, start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Returns the first customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching customer view tab
+     * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
+     *             found
+     */
+    public static CustomerViewTab findByCompanyIdAndTabName_First(long companyId, String tabName,
+            OrderByComparator<CustomerViewTab> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException
+    {
+        return getPersistence().findByCompanyIdAndTabName_First(companyId, tabName, orderByComparator);
+    }
+
+
+    /**
+     * Returns the first customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching customer view tab, or <code>null</code> if a matching
+     *         customer view tab could not be found
+     */
+    public static CustomerViewTab fetchByCompanyIdAndTabName_First(long companyId, String tabName,
+            OrderByComparator<CustomerViewTab> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyIdAndTabName_First(companyId, tabName, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching customer view tab
+     * @throws NoSuchCustomerViewTabException if a matching customer view tab could not be
+     *             found
+     */
+    public static CustomerViewTab findByCompanyIdAndTabName_Last(long companyId, String tabName, OrderByComparator<CustomerViewTab> orderByComparator)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException
+    {
+        return getPersistence().findByCompanyIdAndTabName_Last(companyId, tabName, orderByComparator);
+    }
+
+
+    /**
+     * Returns the last customer view tab in the ordered set where companyId = &#63; and
+     * tabName = &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching customer view tab, or <code>null</code> if a matching
+     *         customer view tab could not be found
+     */
+    public static CustomerViewTab fetchByCompanyIdAndTabName_Last(long companyId, String tabName,
+            OrderByComparator<CustomerViewTab> orderByComparator)
+    {
+        return getPersistence().fetchByCompanyIdAndTabName_Last(companyId, tabName, orderByComparator);
+    }
+
+
+    /**
+     * Returns the customer view tabs before and after the current customer view tab in
+     * the ordered set where companyId = &#63; and tabName = &#63;.
+     *
+     * @param tabIndex the primary key of the current customer view tab
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next customer view tab
+     * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key
+     *             could not be found
+     */
+    public static CustomerViewTab[] findByCompanyIdAndTabName_PrevAndNext(long tabIndex, long companyId, String tabName,
+            OrderByComparator<CustomerViewTab> orderByComparator) throws com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException
+    {
+        return getPersistence().findByCompanyIdAndTabName_PrevAndNext(tabIndex, companyId, tabName, orderByComparator);
+    }
+
+
+    /**
+     * Removes all the customer view tabs where companyId = &#63; and tabName = &#63; from
+     * the database.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     */
+    public static void removeByCompanyIdAndTabName(long companyId, String tabName)
+    {
+        getPersistence().removeByCompanyIdAndTabName(companyId, tabName);
+    }
+
+
+    /**
+     * Returns the number of customer view tabs where companyId = &#63; and tabName =
+     * &#63;.
+     *
+     * @param companyId the company ID
+     * @param tabName the tab name
+     * @return the number of matching customer view tabs
+     */
+    public static int countByCompanyIdAndTabName(long companyId, String tabName)
+    {
+        return getPersistence().countByCompanyIdAndTabName(companyId, tabName);
     }
 
 

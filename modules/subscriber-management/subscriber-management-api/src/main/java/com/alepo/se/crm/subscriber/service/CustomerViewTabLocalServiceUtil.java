@@ -16,6 +16,7 @@ import com.alepo.se.crm.subscriber.model.CustomerViewTab;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -38,7 +39,6 @@ import java.util.List;
  */
 public class CustomerViewTabLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +46,7 @@ public class CustomerViewTabLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.CustomerViewTabLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the customer view tab to the database. Also notifies the appropriate model
      * listeners.
@@ -299,6 +300,20 @@ public class CustomerViewTabLocalServiceUtil
     public static int getCustomerViewTabsCount()
     {
         return getService().getCustomerViewTabsCount();
+    }
+
+
+    /**
+     * Get customer view tabs for a specific company with multi-tenant support. If a tab
+     * exists for the current company, it takes precedence over the default (companyId=0).
+     *
+     * @param companyId The current company ID
+     * @return List of CustomerViewTab with tenant-specific overrides applied
+     * @throws SystemException
+     */
+    public static List<CustomerViewTab> getCustomerViewTabsForCompany(long companyId) throws SystemException
+    {
+        return getService().getCustomerViewTabsForCompany(companyId);
     }
 
 

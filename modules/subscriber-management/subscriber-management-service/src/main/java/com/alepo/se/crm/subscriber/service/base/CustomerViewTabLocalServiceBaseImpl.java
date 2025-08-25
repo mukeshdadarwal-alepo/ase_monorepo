@@ -116,7 +116,6 @@ public abstract class CustomerViewTabLocalServiceBaseImpl extends BaseLocalServi
             CustomerViewTabLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class CustomerViewTabLocalServiceBaseImpl extends BaseLocalServi
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>CustomerViewTabLocalServiceUtil</code>.
      */
+
     /**
      * Adds the customer view tab to the database. Also notifies the appropriate model
      * listeners.

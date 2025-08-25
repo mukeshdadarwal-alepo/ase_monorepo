@@ -35,7 +35,6 @@ public class CustomerViewTabTable extends BaseTable<CustomerViewTabTable>
     public final Column<CustomerViewTabTable, String> cmd = createColumn("cmd", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
     public final Column<CustomerViewTabTable, Boolean> active = createColumn("active", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 
-
     private CustomerViewTabTable()
     {
         super("customerviewtabs", CustomerViewTabTable::new);

@@ -310,6 +310,22 @@ public class CustomerViewTabLocalServiceWrapper implements CustomerViewTabLocalS
     }
 
 
+    /**
+     * Get customer view tabs for a specific company with multi-tenant support. If a tab
+     * exists for the current company, it takes precedence over the default (companyId=0).
+     *
+     * @param companyId The current company ID
+     * @return List of CustomerViewTab with tenant-specific overrides applied
+     * @throws SystemException
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.subscriber.model.CustomerViewTab> getCustomerViewTabsForCompany(long companyId)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _customerViewTabLocalService.getCustomerViewTabsForCompany(companyId);
+    }
+
+
     @Override
     public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
     {
