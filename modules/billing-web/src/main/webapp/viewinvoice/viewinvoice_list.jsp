@@ -76,7 +76,6 @@ function pushFunctionInvoices(formId, data){
 		data['appFilter']= "table.b.userIndex:<%=userIndex%>";
 	<%}%>
 	
-	console.log('pushFunctionInvoices called with data:', data);
 	
 	// Handle custom status filtering - check both string and array formats
 	var columns = null;
@@ -139,8 +138,6 @@ function pushFunctionInvoices(formId, data){
 	}
 	
 	// Process the status values
-	console.log('Parsed columns:', columns);
-	console.log('Parsed values:', values);
 	
 	if(columns && values) {
 		for(var i = 0; i < columns.length; i++) {
@@ -149,28 +146,21 @@ function pushFunctionInvoices(formId, data){
 				column = column.trim();
 			}
 			
-			console.log('Checking column[' + i + ']:', column);
-			
 			if(column === 'table.a.status') {
 				var statusValue = values[i];
 				if(typeof statusValue === 'string') {
 					statusValue = statusValue.trim();
 				}
 				
-				console.log('Found status value at index ' + i + ':', statusValue);
-				
 				// Check if it's a custom status value
 				if(statusValue === 'pending' || statusValue === 'paid' || 
 				   statusValue === 'partiallypaid' || statusValue === 'overdue') {
-					
-					console.log('Custom status detected:', statusValue);
 					
 					// Store the original filter
 					sessionStorage.setItem('customInvoiceStatusFilter', statusValue);
 					
 					// Change to status=1 for database query
 					values[i] = '1';
-					console.log('Changed values[' + i + '] to 1');
 					
 					// Rebuild the searchValues string with trailing comma if original had it
 					var rebuiltValues = values.join(',');
@@ -178,7 +168,6 @@ function pushFunctionInvoices(formId, data){
 						rebuiltValues += ',';
 					}
 					data['searchValues'] = rebuiltValues;
-					console.log('Updated searchValues to:', data['searchValues']);
 					
 					// Add additional filter conditions based on the status type
 					var today = new Date();
@@ -208,8 +197,6 @@ function pushFunctionInvoices(formId, data){
 							break;
 					}
 					
-					console.log('Additional filter:', additionalFilter);
-					
 					// Append the filter
 					if(additionalFilter) {
 						if(data['appFilter']) {
@@ -218,8 +205,6 @@ function pushFunctionInvoices(formId, data){
 							data['appFilter'] = additionalFilter.substring(5); // Remove leading ' AND '
 						}
 					}
-					
-					console.log('Modified appFilter:', data['appFilter']);
 				} else {
 					// Clear custom filter for standard status values
 					sessionStorage.removeItem('customInvoiceStatusFilter');
@@ -228,8 +213,6 @@ function pushFunctionInvoices(formId, data){
 			}
 		}
 	}
-	
-	console.log('Final data being sent:', data);
 }
 
 jQuery(document).ready(function() {
@@ -252,7 +235,6 @@ jQuery(document).ready(function() {
 					originalAjaxData.call(this, d);
 				}
 				
-				console.log('Intercepting DataTable AJAX data:', d);
 				
 				// First check if status column is present
 				var hasStatusColumn = false;
@@ -266,7 +248,6 @@ jQuery(document).ready(function() {
 				
 				// If no status column, clear the filter
 				if(!hasStatusColumn) {
-					console.log('No status column found, clearing custom filter');
 					sessionStorage.removeItem('customInvoiceStatusFilter');
 				}
 				
@@ -279,13 +260,10 @@ jQuery(document).ready(function() {
 					for(var i = 0; i < columns.length; i++) {
 						if(columns[i].trim() === 'table.a.status') {
 							var statusValue = values[i] ? values[i].trim() : '';
-							console.log('Found status value in AJAX interceptor:', statusValue);
 							
 							// Check for custom status values
 							if(statusValue === 'pending' || statusValue === 'paid' || 
 							   statusValue === 'partiallypaid' || statusValue === 'overdue') {
-								
-								console.log('Custom status detected, changing to 1');
 								
 								// Store original value
 								sessionStorage.setItem('customInvoiceStatusFilter', statusValue);
@@ -322,13 +300,9 @@ jQuery(document).ready(function() {
 								
 								if(additionalFilter) {
 									d.appFilter = d.appFilter ? d.appFilter + additionalFilter : additionalFilter.substring(5);
-									console.log('Added appFilter:', d.appFilter);
 								}
-								
-								console.log('Modified searchValues:', d.searchValues);
 							} else {
 								// Clear filter for standard status values (0, 1, 2) or empty
-								console.log('Standard status value, clearing custom filter');
 								sessionStorage.removeItem('customInvoiceStatusFilter');
 							}
 							break;
@@ -338,8 +312,6 @@ jQuery(document).ready(function() {
 				
 				return d;
 			};
-			
-			console.log('DataTable AJAX interceptor installed');
 		}
 		
 		// Add draw callback for client-side filtering
@@ -347,7 +319,6 @@ jQuery(document).ready(function() {
 			oTableInvoices.on('draw.dt', function() {
 				var customFilter = sessionStorage.getItem('customInvoiceStatusFilter');
 				if(customFilter) {
-					console.log('Applying client-side filter for:', customFilter);
 					
 					// Get today's date for comparison
 					var today = new Date();
@@ -440,7 +411,6 @@ function sendEmail(billIndex, ele) {
 	   var selectedBill;
        var renderUrl = "<%=sendEmailURL%>";
        var finalUrl;
-       console.log("parsedbilljsonrray",parsedBillsJsonArray);
        for (var i = 0; i < parsedBillsJsonArray.length; i++) {
            var bill = parsedBillsJsonArray[i];
            if(parseInt(bill.billIndex) == billIndex){
@@ -510,12 +480,10 @@ function openInvoicePopUp(billIndex, ele) {
         if(parseInt(bill.billIndex) == billIndex){
             selectedBill = bill;
             if (selectedBill.status) {
-                console.log("select bill is active");
                 finalUrl='<%=downloadURL%>'+'&templateName=invoice.rptdesign'+
                 '&billIndex='+billIndex;
             }
             else {
-                console.log("Selected bill is not active");
                 finalUrl='<%=downloadURL%>'+'&templateName=cancelledinvoice.rptdesign'+
                 '&billIndex='+billIndex;
             }
