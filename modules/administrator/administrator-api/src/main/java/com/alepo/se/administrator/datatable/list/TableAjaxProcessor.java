@@ -1,14 +1,28 @@
 package com.alepo.se.administrator.datatable.list;
 
-import static com.alepo.se.utils.constants.StringPoolExt.*;
+import static com.alepo.se.utils.constants.StringPoolExt.APP_FILTER;
+import static com.alepo.se.utils.constants.StringPoolExt.EQ;
+import static com.alepo.se.utils.constants.StringPoolExt.EQUALS_TO;
+import static com.alepo.se.utils.constants.StringPoolExt.IN;
+import static com.alepo.se.utils.constants.StringPoolExt.OR;
+import static com.liferay.petra.string.StringPool.APOSTROPHE;
+import static com.liferay.petra.string.StringPool.AT;
+import static com.liferay.petra.string.StringPool.BLANK;
+import static com.liferay.petra.string.StringPool.COLON;
+import static com.liferay.petra.string.StringPool.COMMA;
+import static com.liferay.petra.string.StringPool.EQUAL;
+import static com.liferay.petra.string.StringPool.SPACE;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
-import com.alepo.se.administrator.utils.TimezoneHelper;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
-import com.alepo.se.workflow.utils.DateParserHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
@@ -16,10 +30,8 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import java.lang.reflect.InvocationTargetException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.TimeZone;
 import java.util.concurrent.ConcurrentHashMap;
 
 import javax.servlet.http.HttpServletRequest;
@@ -27,11 +39,6 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
-
-import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.dao.db.DBManagerUtil;
-import com.liferay.portal.kernel.dao.db.DBType;
-import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
@@ -470,7 +477,7 @@ public abstract class TableAjaxProcessor
             try
             {
                 // Use TimezoneHelper to convert from user timezone to system timezone
-                String systemTimezoneDate = TimezoneHelper.convertToSystemTimezone(resultValue);
+                String systemTimezoneDate = TimeZoneHelper.convertToSystemTimeZone(resultValue);
                 return AjaxHelper.getDbDateFormat(systemTimezoneDate);
             }
             catch (Exception e)
@@ -572,13 +579,13 @@ public abstract class TableAjaxProcessor
                 {
                     if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
                     {
-                        return TimezoneHelper.convertToUserTimezone(AjaxHelper
-                                .formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(resultValue))));
+                        return TimeZoneHelper.convertDateToTenantPreferredTimeZone(
+                                (new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(resultValue))));
                     }
                     else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                     {
-                        return TimezoneHelper.convertToUserTimezone(AjaxHelper
-                                .formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(resultValue))));
+                        return TimeZoneHelper.convertDateToTenantPreferredTimeZone(
+                                new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(resultValue)));
                     }
                     else
                     {

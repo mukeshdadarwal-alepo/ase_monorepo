@@ -11,7 +11,7 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
-import com.alepo.se.administrator.utils.TimezoneHelper;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
@@ -616,7 +616,7 @@ public class GenericPortlet extends MVCPortlet
             String dateValue = ctx.getStringValue(key);
             if (StringUtils.isNotBlank(dateValue))
             {
-                String convertedDate = TimezoneHelper.convertToSystemTimezone(dateValue);
+                String convertedDate = TimeZoneHelper.convertToSystemTimeZone(dateValue);
                 ctx.setValue(key, convertedDate);
             }
         }
