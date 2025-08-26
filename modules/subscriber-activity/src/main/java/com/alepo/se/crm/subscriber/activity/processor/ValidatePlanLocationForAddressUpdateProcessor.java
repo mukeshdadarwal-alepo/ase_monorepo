@@ -225,6 +225,7 @@ public class ValidatePlanLocationForAddressUpdateProcessor extends RequestProces
             // First check if any location mappings exist for this plan
             String checkQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN");
             checkQuery = checkQuery.replace("${PLAN_INDEX}", String.valueOf(plan.getPlanIndex()));
+            checkQuery = checkQuery.replace("${COMPANY_ID}", String.valueOf(plan.getCompanyId()));
             List<?> checkResults = CustomQueryLocalServiceUtil.queryResultSet(checkQuery, null, null, null, 0, 1);
 
             int totalMappings = 0;

@@ -12,6 +12,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.Validator;
 
@@ -82,7 +83,7 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
             logger_.debug("Subscriber location index: " + subscriberLocationIndex);
 
             // Get company ID
-            Long companyId = GetterUtil.getLong(ctx.getValue("companyId"), 0);
+            Long companyId = CompanyThreadLocal.getCompanyId();
 
             // Filter plans based on location
             List<Map<String, String>> filteredPlans = new ArrayList<>();
@@ -125,7 +126,7 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
         try
         {
             String locationName = null;
-            
+
             // Check if NewCity is provided in context first
             String newCity = ctx.getStringValue("NewCity");
             if (StringUtils.isNotEmpty(newCity))
@@ -139,17 +140,17 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
                 SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
                 if (subscriberDetail == null)
                 {
-                    return 0;
+                    return -1; // Return -1 to indicate no location
                 }
 
                 // Get location name from city field
                 locationName = subscriberDetail.getCity();
                 logger_.debug("Using city from subscriber detail: " + locationName);
             }
-            
+
             if (Validator.isNull(locationName))
             {
-                return 0;
+                return -1; // Return -1 to indicate no location
             }
 
             // Get location index from configuration
@@ -158,14 +159,17 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
             {
                 return GetterUtil.getLong(allowedLocations.get(locationName), 0);
             }
-            return 0;
+
+            // City not configured in allowedplanlocations
+            logger_.debug("City '" + locationName + "' not found in allowedplanlocations configuration");
+            return -1; // Return -1 to indicate unconfigured location
         }
         catch (Exception e)
         {
             logger_.debug("Error getting subscriber location index: " + e.getMessage());
         }
 
-        return 0;
+        return -1; // Return -1 to indicate error/no location
     }
 
     /**
@@ -175,7 +179,53 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
     {
         try
         {
-            // Query to check if plan is mapped to the location or to location 0 (all locations)
+            // If locationIndex is -1 (unconfigured city), only check for All locations (0)
+            if (locationIndex == -1)
+            {
+                // Use the query to check for location 0 only
+                String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION");
+                query = query.replace("${PLAN_INDEX}", String.valueOf(planIndex));
+                query = query.replace("${LOCATION_INDEX}", "0"); // Only check for All locations
+                query = query.replace("${COMPANY_ID}", String.valueOf(companyId));
+
+                List<?> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 1);
+
+                if (results != null && !results.isEmpty())
+                {
+                    Object result = results.get(0);
+                    int count = 0;
+
+                    if (result instanceof Object[])
+                    {
+                        Object[] row = (Object[]) result;
+                        if (row != null && row.length > 0)
+                        {
+                            count = GetterUtil.getInteger(row[0], 0);
+                        }
+                    }
+                    else if (result instanceof Number)
+                    {
+                        count = GetterUtil.getInteger(result, 0);
+                    }
+
+                    if (count > 0)
+                    {
+                        if (logger_.isDebugEnabled())
+                        {
+                            logger_.debug("Plan " + planIndex + " is available for all locations (location = 0) - subscriber has unconfigured city");
+                        }
+                        return true;
+                    }
+                }
+
+                if (logger_.isDebugEnabled())
+                {
+                    logger_.debug("Plan " + planIndex + " is NOT available - subscriber has unconfigured city and plan is not for all locations");
+                }
+                return false;
+            }
+
+            // For configured locations, use the query that checks for both specific location and location 0
             String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN_AND_LOCATION");
             query = query.replace("${PLAN_INDEX}", String.valueOf(planIndex));
             query = query.replace("${LOCATION_INDEX}", String.valueOf(locationIndex));
@@ -201,40 +251,13 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
                     count = GetterUtil.getInteger(result, 0);
                 }
 
-                // If no mapping exists, allow the plan (backward compatibility)
-                if (count == 0)
+                boolean allowed = count > 0;
+                if (logger_.isDebugEnabled())
                 {
-                    // Check if ANY location mapping exists for this plan
-                    String checkQuery = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_ACTIVITY.LOCATION_PLAN_MAPPINGS.COUNT_BY_PLAN");
-                    checkQuery = checkQuery.replace("${PLAN_INDEX}", String.valueOf(planIndex));
-                    List<?> checkResults = CustomQueryLocalServiceUtil.queryResultSet(checkQuery, null, null, null, 0, 1);
-
-                    if (checkResults != null && !checkResults.isEmpty())
-                    {
-                        Object checkResult = checkResults.get(0);
-                        int mappingCount = 0;
-
-                        if (checkResult instanceof Object[])
-                        {
-                            Object[] row = (Object[]) checkResult;
-                            if (row != null && row.length > 0)
-                            {
-                                mappingCount = GetterUtil.getInteger(row[0], 0);
-                            }
-                        }
-                        else if (checkResult instanceof Number)
-                        {
-                            mappingCount = GetterUtil.getInteger(checkResult, 0);
-                        }
-
-                        // If no mappings exist at all, allow the plan
-                        return mappingCount == 0;
-                    }
-
-                    return true; // No mappings, allow by default
+                    logger_.debug("Plan " + planIndex + " for location " + locationIndex +
+                            " - Mapping count: " + count + ", Allowed: " + allowed);
                 }
-
-                return count > 0;
+                return allowed;
             }
         }
         catch (Exception e)
@@ -243,7 +266,7 @@ public class FilterPlansByLocationProcessor extends RequestProcessorAbstract
                     " and location: " + locationIndex, e);
         }
 
-        // On error, allow the plan
-        return true;
+        // Plan is not available for this location
+        return false;
     }
 }
