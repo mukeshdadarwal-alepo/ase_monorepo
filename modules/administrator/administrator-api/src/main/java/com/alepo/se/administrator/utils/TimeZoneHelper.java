@@ -148,12 +148,26 @@ public class TimeZoneHelper
      */
     public static String convertToSystemTimeZone(String dateStr)
     {
+        TimeZone userTZ = getUserTimeZone();
+        return convertToSystemTimeZone(dateStr, userTZ);
+    }
+
+
+    /**
+     * Converts a date string from user timezone to system timezone (UTC) for storage or
+     * search.
+     *
+     * @param dateStr the date string in user timezone
+     * @param tenantTimeZone the TimeZone of the Tenant
+     * @return the date string in system timezone, or original if conversion fails
+     */
+    public static String convertToSystemTimeZone(String dateStr, TimeZone tenantTimeZone)
+    {
         if (StringUtils.isEmpty(dateStr))
         {
             return dateStr;
         }
-        TimeZone userTZ = getUserTimeZone();
-        if (userTZ == null)
+        if (tenantTimeZone == null)
         {
             logger.info("Timezone conversion skipped - no user timezone available for date: " + dateStr);
             return dateStr;
@@ -161,12 +175,12 @@ public class TimeZoneHelper
         try
         {
             SimpleDateFormat userSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
-            userSdf.setTimeZone(userTZ);
+            userSdf.setTimeZone(tenantTimeZone);
             Date date = userSdf.parse(dateStr);
             SimpleDateFormat systemSdf = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
             systemSdf.setTimeZone(TimeZone.getDefault());
             String convertedDate = systemSdf.format(date);
-            logger.info("Converted date from user to system timezone: " + dateStr + " -> " + convertedDate + " (User TZ: " + userTZ.getID()
+            logger.info("Converted date from user to system timezone: " + dateStr + " -> " + convertedDate + " (Tenant TZ: " + tenantTimeZone.getID()
                     + " -> System TZ: " + TimeZone.getDefault().getID() + ")");
             return convertedDate;
         }
