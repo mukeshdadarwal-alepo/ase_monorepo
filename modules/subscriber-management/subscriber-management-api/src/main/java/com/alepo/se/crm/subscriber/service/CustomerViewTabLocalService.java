@@ -51,7 +51,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface CustomerViewTabLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -63,6 +62,7 @@ public interface CustomerViewTabLocalService extends BaseLocalService, Persisted
      * CustomerViewTabLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the customer view tab to the database. Also notifies the appropriate model
      * listeners.
@@ -280,6 +280,18 @@ public interface CustomerViewTabLocalService extends BaseLocalService, Persisted
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public int getCustomerViewTabsCount();
+
+
+    /**
+     * Get customer view tabs for a specific company with multi-tenant support. If a tab
+     * exists for the current company, it takes precedence over the default (companyId=0).
+     *
+     * @param companyId The current company ID
+     * @return List of CustomerViewTab with tenant-specific overrides applied
+     * @throws SystemException
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<CustomerViewTab> getCustomerViewTabsForCompany(long companyId) throws SystemException;
 
 
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)

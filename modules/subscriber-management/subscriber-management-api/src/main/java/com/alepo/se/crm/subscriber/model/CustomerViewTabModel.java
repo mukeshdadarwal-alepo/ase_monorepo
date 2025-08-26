@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomerViewTabModel extends BaseModel<CustomerViewTab>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface CustomerViewTabModel extends BaseModel<CustomerViewTab>, Sharde
      * customer view tab model instance should use the {@link CustomerViewTab} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this customer view tab.
      *
