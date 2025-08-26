@@ -74,6 +74,33 @@
 	    return flag;
 	}
 
+	public boolean isDocumentsUploadShowable(String tabName)
+	{
+		// Check if this is the Documents Upload tab
+		if(!"CUSTOMER_DETAILS_UPLOAD_DOCUMENT".equalsIgnoreCase(tabName)){
+			return true; // Allow all other tabs
+		}
+
+		// For Documents Upload tab, check system configuration
+		try{
+			String enableDocumentsUpload = SystemConfigurationsLocalServiceUtil
+				.getSystemConfigurationValue("admin", "PrivacySettings", "EnableDocumentsUpload");
+
+			if(enableDocumentsUpload == null || enableDocumentsUpload.trim().isEmpty()){
+
+				return false; // Hidden by default for privacy
+			}
+
+			boolean isEnabled = "true".equalsIgnoreCase(enableDocumentsUpload.trim()) || "1".equals(enableDocumentsUpload.trim());
+			return isEnabled;
+		}catch(Exception e){
+			// On any error, default to hidden for privacy
+			Log logger = LogFactoryUtil.getLog("customer_view.jsp");
+			logger.error("Error checking Documents Upload configuration: " + e.getMessage(), e);
+			return false;
+		}
+	}
+
 %>
 <liferay-portlet:renderURL plid="<%=plidsubscriberDetails%>"
 				portletName="subscriberdetails_WAR_subscribermanagement" windowState="pop_up" varImpl="sendMailUrl">
@@ -90,13 +117,16 @@
 			<alepo-core:div id="alepo-tabs" class="px-0">
 				<ul class="">
 					<%
-					List<CustomerViewTab> tabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabs(0, 20);
+					// Get current company ID from theme display
+					long currentCompanyId = themeDisplay.getCompanyId();
+					// Use the new multi-tenant aware method
+					List<CustomerViewTab> tabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabsForCompany(currentCompanyId);
 					Map<String,Integer> tabsMap = new HashMap<String,Integer>();
 					int tabindex=0;
 					for(CustomerViewTab tab :tabs){
 					   		int activeFlag = tab.getActive() ? 1 : 0;
-					    	if(activeFlag == 1 && isShowable(tab.getTabName()) && isEDRMenuShowable(tab.getTabName()) && 
-								isServiceOrderMenuShowable(tab.getTabName()))
+					    	if(activeFlag == 1 && isShowable(tab.getTabName()) && isEDRMenuShowable(tab.getTabName()) &&
+								isServiceOrderMenuShowable(tab.getTabName()) && isDocumentsUploadShowable(tab.getTabName()))
 					    	{
 						    	try{
 								long currentTime = System.currentTimeMillis();
