@@ -8,7 +8,6 @@ import com.alepo.se.administrator.datatable.list.DatatableUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
-import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -24,6 +23,7 @@ import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -832,13 +832,11 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             {
                 if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
                 {
-                    return TimeZoneHelper.convertDateToTenantPreferredTimeZone(
-                            new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(value)));
+                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(value)));
                 }
                 else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                 {
-                    return TimeZoneHelper.convertDateToTenantPreferredTimeZone(
-                            new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(value)));
+                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(value)));
                 }
                 else
                 {
