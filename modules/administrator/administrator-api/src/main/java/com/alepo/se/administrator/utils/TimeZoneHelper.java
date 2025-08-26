@@ -114,27 +114,55 @@ public class TimeZoneHelper
 
 
     /**
-     * Converts a Date object to a formatted string in the user's preferred timezone.
+     * Converts a Date object to a formatted string in the user's preferred timezone using
+     * the default system date format.
      *
      * @param date the Date object to convert
-     * @param format the desired date format pattern, or system default if null/blank
+     * @param tenantTimeZone the tenantTimeZone of the Tenant
+     * @return formatted date string in user's timezone, or empty string if date is null
+     */
+    public static String convertDateToTenantPreferredTimeZone(Date date, TimeZone tenantTimeZone)
+    {
+        String format = AjaxHelper.getConfigDateFormat();
+        return convertDateToTenantPreferredTimeZone(date, tenantTimeZone, format);
+    }
+
+
+    /**
+     * Converts a Date object to a formatted string in the user's preferred timezone using
+     * the default system date format.
+     *
+     * @param date the Date object to convert
+     * @param format the desired date format pattern, or system default
      * @return formatted date string in user's timezone, or empty string if date is null
      */
     public static String convertDateToTenantPreferredTimeZone(Date date, String format)
+    {
+        TimeZone userTZ = getUserTimeZone();
+        return convertDateToTenantPreferredTimeZone(date, userTZ, format);
+    }
+
+
+    /**
+     * Converts a Date object to a formatted string in the user's preferred timezone.
+     *
+     * @param date the Date object to convert
+     * @param format the desired date format pattern, or system default
+     * @return formatted date string in user's timezone, or empty string if date is null
+     */
+    public static String convertDateToTenantPreferredTimeZone(Date date, TimeZone tenantTimeZone, String format)
     {
         if (date == null)
         {
             return StringPoolExt.BLANK;
         }
-        String dateTimeFormat = StringUtils.isNotBlank(format) ? format : AjaxHelper.getConfigDateFormat();
-        SimpleDateFormat displayFormat = new SimpleDateFormat(dateTimeFormat);
-        TimeZone userTZ = getUserTimeZone();
-        if (userTZ != null)
+        SimpleDateFormat displayFormat = new SimpleDateFormat(format);
+        if (tenantTimeZone != null)
         {
-            displayFormat.setTimeZone(userTZ);
+            displayFormat.setTimeZone(tenantTimeZone);
         }
         String formattedDate = displayFormat.format(date);
-        logger.info("Formatted date: " + formattedDate + " (TZ: " + (userTZ != null ? userTZ.getID() : "system") + ")");
+        logger.info("Formatted date: " + formattedDate + " (TZ: " + (tenantTimeZone != null ? tenantTimeZone.getID() : "system") + ")");
         return formattedDate;
     }
 
