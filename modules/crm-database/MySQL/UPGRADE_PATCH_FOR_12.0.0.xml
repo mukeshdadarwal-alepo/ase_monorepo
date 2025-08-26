@@ -4414,7 +4414,6 @@
 		<sql>
 			<![CDATA[
 				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from billssections JOIN systemconfigurations ON billssections.glcode = systemconfigurations.configkey AND systemconfigurations.companyId = billssections.companyId WHERE billssections.companyId=${CompanyId} AND 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'BILLSECTIONS.CHILD.QUERY';
-	 
 				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON troubletickets.companyId = USERGROUP.companyId AND TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID LEFT JOIN troubleticketcategory ON troubletickets.companyId = troubleticketcategory.companyId AND troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX LEFT JOIN users ON troubletickets.companyId = users.companyId AND users.userindex = troubletickets.userindex LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.companyId = troubletickets.companyId AND TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON s.subSystemIndex = 1 AND s.configGroup = ''TTStatus'' AND s.configkey = troubletickets.status AND s.companyId = troubletickets.companyId LEFT JOIN affiliates affiliates ON troubletickets.companyId = affiliates.companyId AND affiliates.affiliateIndex = troubletickets.affiliateIndex where troubletickets.companyId = ${CompanyId} and 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETTROUBLETTICKETLIST';
 			]]>
 		</sql>
@@ -4422,6 +4421,7 @@
 			<sql>
 				<![CDATA[
 					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from billssections bs JOIN systemconfigurations sc ON bs.glcode = sc.configkey WHERE bs.companyId=${CompanyId} AND 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'BILLSECTIONS.CHILD.QUERY';
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] from troubletickets LEFT JOIN USERGROUP ON troubletickets.companyId = USERGROUP.companyId AND TROUBLETICKETS.USERGROUPINDEX = USERGROUP.USERGROUPID LEFT JOIN troubleticketcategory ON troubletickets.companyId = troubleticketcategory.companyId AND troubletickets.TTCATEGORYINDEX = troubleticketcategory.TTCATEGORYINDEX LEFT JOIN users ON troubletickets.companyId = users.companyId AND users.userindex = troubletickets.userindex LEFT JOIN TROUBLETICKETSUBCATEGORY ON TROUBLETICKETSUBCATEGORY.companyId = troubletickets.companyId AND TROUBLETICKETSUBCATEGORY.TTSUBCATEGORYINDEX = troubletickets.TTSUBCATEGORYINDEX LEFT JOIN SystemConfigurations s ON s.subSystemIndex = 1 AND s.configGroup = ''TTStatus'' AND s.configkey = troubletickets.status LEFT JOIN affiliates affiliates ON troubletickets.companyId = affiliates.companyId AND affiliates.affiliateIndex = troubletickets.affiliateIndex where troubletickets.companyId = ${CompanyId} and 1=1 [WHERE_CLAUSE] order by troubletickets.createDate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETTROUBLETTICKETLIST';
 				]]>
 			</sql>
 		</rollback>
