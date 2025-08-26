@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.apache.commons.lang.StringUtils;
+
 
 /**
  * The DatatableUtil class provides static utility methods for common data table
@@ -25,6 +27,15 @@ import java.util.regex.Pattern;
  */
 public class DatatableUtil
 {
+
+    private static final Pattern FROM_PATTERN = Pattern.compile("\\bfrom\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern UNION_PATTERN = Pattern.compile("\\bunion\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SELECT_DISTINCT_PATTERN = Pattern.compile("^\\s*select\\s+distinct\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern HAVING_PATTERN = Pattern.compile("\\bhaving\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern GROUP_BY_PATTERN = Pattern.compile("\\bgroup\\s+by\\s+(.*?)(?=\\s+having|\\s+order\\s+by|\\s+limit|$)",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern ORDER_BY_PATTERN = Pattern.compile("\\sorder\\s+by\\s+.*$", Pattern.CASE_INSENSITIVE);
+
 
     /**
      * Determines whether a given collection is empty. This utility method is used
@@ -86,52 +97,91 @@ public class DatatableUtil
      */
     public static String getCountQuery(String resultQuery)
     {
-        // Normalize the query string by replacing newline and carriage return
-        resultQuery = resultQuery.replace("\n", " ").replace("\r", " ");
-        // Pattern to match the SELECT clause up to the FROM clause.
-        Pattern selectClausePattern = Pattern.compile("select(.*?)from ", Pattern.CASE_INSENSITIVE);
-        Matcher selectClauseMatcher = selectClausePattern.matcher(resultQuery);
-        if (selectClauseMatcher.find())
+        String normalizedQuery = resultQuery.replace("\n", " ").replace("\r", " ");
+        // Case 1: Handle UNION queries by wrapping them. This is the only reliable
+        // method.
+        if (UNION_PATTERN.matcher(normalizedQuery).find())
         {
-            // Pattern to match the GROUP BY clause and optional subsequent clauses.
-            Pattern groupByPattern = Pattern.compile("group\\s+by(.*?)(order by|having|limit|$)", Pattern.CASE_INSENSITIVE);
-            Matcher groupByMatcher = groupByPattern.matcher(resultQuery);
-            // Pattern to match the UNION clause and optional subsequent clauses.
-            Pattern selectByColumns = Pattern.compile("UNION select(.*?)from ", Pattern.CASE_INSENSITIVE);
-            Matcher selectClauseByCoulmnsMatcher = selectByColumns.matcher(resultQuery);
-            if (selectClauseByCoulmnsMatcher.find())
+            return "SELECT COUNT(*) FROM (" + ORDER_BY_PATTERN.matcher(normalizedQuery).replaceFirst("") + ") AS subquery";
+        }
+        // Find the main FROM clause to separate SELECT from the rest of the query.
+        int fromIndex = findMainFromClause(normalizedQuery);
+        if (fromIndex == -1)
+        {
+            return normalizedQuery; // Not a valid SELECT query, return as-is.
+        }
+        // Case 2: Handle GROUP BY queries with special care.
+        Matcher groupByMatcher = GROUP_BY_PATTERN.matcher(normalizedQuery);
+        if (groupByMatcher.find())
+        {
+            // If a HAVING clause exists, we MUST wrap the query to get a correct count.
+            // Attempting to reconstruct it otherwise is not possible in valid SQL.
+            if (HAVING_PATTERN.matcher(normalizedQuery).find())
             {
-                String rowCountSubquery = "SELECT COUNT(*) FROM (" + resultQuery + ") AS subquery";
-                return rowCountSubquery;
+                return "SELECT COUNT(*) FROM (" + ORDER_BY_PATTERN.matcher(normalizedQuery).replaceFirst("") + ") AS subquery";
             }
-            if (groupByMatcher.find())
+            // For GROUP BY without HAVING, we can use the COUNT(DISTINCT...)
+            // optimization.
+            String groupByColumns = groupByMatcher.group(1).trim();
+            // We need the part of the query from FROM up to the start of the GROUP BY
+            // clause.
+            String fromWhereClause = normalizedQuery.substring(fromIndex, groupByMatcher.start());
+            return "SELECT COUNT(DISTINCT " + groupByColumns + ") " + fromWhereClause;
+        }
+        // Case 3: Handle SELECT DISTINCT (without GROUP BY) by wrapping.
+        if (SELECT_DISTINCT_PATTERN.matcher(normalizedQuery).find())
+        {
+            return "SELECT COUNT(*) FROM (" + ORDER_BY_PATTERN.matcher(normalizedQuery).replaceFirst("") + ") AS subquery";
+        }
+        // Case 4: Handle simple queries.
+        String fromClause = normalizedQuery.substring(fromIndex);
+        String cleanFromClause = ORDER_BY_PATTERN.matcher(fromClause).replaceFirst("");
+        return "SELECT COUNT(*) " + cleanFromClause;
+    }
+
+
+    /**
+     * Finds the index of the main "FROM" clause in a SQL query, skipping subqueries. This
+     * method is optimized to handle long queries efficiently. It uses a "fast path" for
+     * simple queries and an efficient "slow path" that iterates only over "from" clauses
+     * for complex queries.
+     *
+     * @param query The SQL query string to parse.
+     * @return The index of the main "FROM" clause, or -1 if not found.
+     */
+    private static int findMainFromClause(String query)
+    {
+        Matcher matcher = FROM_PATTERN.matcher(query);
+        // Fast path for simple queries (over 90% of cases). This check is very fast.
+        if (matcher.find())
+        {
+            int fromIndex = matcher.start();
+            // If no parenthesis appears before the first "from", it's the main clause.
+            if (query.substring(0, fromIndex).indexOf('(') == -1)
             {
-                // Extract the columns listed in the GROUP BY clause.
-                String groupByColumns = groupByMatcher.group(1).trim();
-                // Construct the count query by replacing the SELECT clause with
-                // COUNT(DISTINCT
-                // columns) and keeping the rest of the query.
-                String countQuery = resultQuery.substring(0, selectClauseMatcher.start(1)) + " COUNT(DISTINCT " + groupByColumns + ") "
-                        + resultQuery.substring(selectClauseMatcher.end(1));
-                // Remove the GROUP BY clause from the count query.
-                countQuery = countQuery.replaceFirst("(?i)group\\s+by.*?(order by|having|where|limit|$)", "$1").trim();
-                return countQuery;
+                return fromIndex;
             }
-            else
+            // If the fast path fails, reset the matcher to re-evaluate from the start for
+            // the slow path.
+            matcher.reset();
+        }
+        else
+        {
+            return -1; // No "from" clause in the query.
+        }
+        while (matcher.find())
+        {
+            int fromIndex = matcher.start();
+            String sub = query.substring(0, fromIndex);
+            // StringUtils.countMatches is an efficient way to check parenthesis balance.
+            int parenCount = StringUtils.countMatches(sub, "(") - StringUtils.countMatches(sub, ")");
+            if (parenCount == 0)
             {
-                // If no GROUP BY clause is found, replace the SELECT clause with
-                // COUNT(*).
-                if (resultQuery.toLowerCase().contains("select distinct"))
-                {
-                    return "SELECT COUNT(*) FROM (" + resultQuery + ") AS subquery";
-                }
-                else
-                {
-                    return selectClauseMatcher.replaceFirst("select count(*) from ");
-                }
+                // Found the first top-level "from" clause.
+                return fromIndex;
             }
         }
-        return resultQuery;
+        return -1; // Fallback if no main "from" clause is found.
     }
 
 
