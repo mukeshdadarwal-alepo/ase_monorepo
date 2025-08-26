@@ -453,26 +453,24 @@ public final class ServiceBankFacade
         logger.debug("Attempting credit line recovery for pending fee, if applicable");
         recoverCreditLineIfFeeRecoveryPending(refillBank, ctx);
         logger.debug("Retrieving existing bank details for subscriber ID: " + subscriberIndex);
-        logger.debug("Getting subscriber details for ID: " + subscriberIndex);
         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
         if (subscriber.isPrepaid())
         {
-            logger.info("Subscriber is prepaid - creating new bank instance");
+            logger.info("Creating new bank instance for bank name: " + refillBank.getBankName());
             bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
         }
         else
         {
-            logger.info("Subscriber is postpaid - checking for active bank instance");
-            BankInstances activeBank = BankInstancesLocalServiceUtil.getSubscriberBankByNameAndIndentifier(refillBank.getBankName(), subscriberIndex,
+            BankInstances existingBank = BankInstancesLocalServiceUtil.getSubscriberBankByNameAndIndentifier(refillBank.getBankName(), subscriberIndex,
                     refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
-            if (activeBank != null)
+            if (existingBank != null)
             {
-                logger.info("Active bank instance found - refilling existing bank");
-                bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, activeBank);
+                logger.info("Refilling existing bank - Index: " + existingBank.getBankInstanceIndex() + ", Bank Name: " + refillBank.getBankName());
+                bankInstance = BankInstancesLocalServiceUtil.refillExistingBank(subscriberIndex, refillBank, existingBank);
             }
             else
             {
-                logger.info("No active bank instance found - creating new bank");
+                logger.info("Creating new bank instance for bank name: " + refillBank.getBankName());
                 bankInstance = BankInstancesLocalServiceUtil.createNewBankFromRefill(subscriberIndex, refillBank);
             }
         }
