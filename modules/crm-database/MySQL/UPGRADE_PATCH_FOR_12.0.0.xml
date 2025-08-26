@@ -4391,6 +4391,24 @@
 	<changeSet author='adarsh.kotian' id='19August2025_14:18:43_tag'>
 		<tagDatabase tag='14.0.0_19August2025_14:18:43' />
 	</changeSet>
+	<changeSet author='adarsh.kotian' id='22August2025_10:35:45'>
+		<comment>SBN-1007 : Removing the document upload functionality from our default product Saas BSS</comment>
+		<sql>
+			<![CDATA[
+				UPDATE customerviewtabs SET active = 0 WHERE tabName = 'CUSTOMER_DETAILS_UPLOAD_DOCUMENT';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE customerviewtabs SET active = 1 WHERE tabName = 'CUSTOMER_DETAILS_UPLOAD_DOCUMENT';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='22August2025_10:35:45_tag'>
+		<tagDatabase tag='14.0.0_22August2025_10:35:45' />
+	</changeSet>
 	<changeSet author='adarsh.kotian' id='26August2025_10:26:16'>
 		<comment>SBN-1098 : Issue with getBillsdetaillist and getTroubleTicketList API returning multiple data for same entries</comment>
 		<sql>
