@@ -719,7 +719,7 @@
                         <label class="pull-text-right"><liferay-ui:message key="FIRST_LOGON" /></label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6 firstLogon">
-                        ${cusPojo.subscriber.firstLogonString}
+                        <%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(subscriber.getFirstLogon())%>
                     </div>
                 </alepo-core:div>
 
