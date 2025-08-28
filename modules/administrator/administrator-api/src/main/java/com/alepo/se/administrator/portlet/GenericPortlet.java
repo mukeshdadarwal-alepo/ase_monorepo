@@ -6,10 +6,12 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor;
 import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.utils.constants.AdminConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
@@ -43,6 +45,7 @@ import java.io.PrintWriter;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -585,7 +588,38 @@ public class GenericPortlet extends MVCPortlet
         String commandName = actionRequest.getParameter("CMD");
         ctx.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(actionRequest.getParameterMap()));
         ctx.setOperationCode(commandName);
+        convertDatesToSystemTimezone(ctx);
         return ctx;
+    }
+
+
+    /**
+     * Converts date values in the delegate context from their current timezone to the
+     * system timezone.
+     * 
+     * This method retrieves a list of date field keys from system configuration and
+     * processes each corresponding date value in the context. Only non-empty date values
+     * are converted and updated back into the context.
+     * 
+     * @param ctx the delegate context containing date values to be converted
+     */
+    private void convertDatesToSystemTimezone(DelegateContext ctx)
+    {
+        String dateKeysConfig = SystemConfigurationsLocalServiceUtil.get("dateKeys");
+        if (StringUtils.isBlank(dateKeysConfig))
+        {
+            return;
+        }
+        String[] keys = dateKeysConfig.split(StringPoolExt.COMMA);
+        for (String key : keys)
+        {
+            String dateValue = ctx.getStringValue(key);
+            if (StringUtils.isNotBlank(dateValue))
+            {
+                String convertedDate = TimeZoneHelper.convertToSystemTimeZone(dateValue);
+                ctx.setValue(key, convertedDate);
+            }
+        }
     }
 
 

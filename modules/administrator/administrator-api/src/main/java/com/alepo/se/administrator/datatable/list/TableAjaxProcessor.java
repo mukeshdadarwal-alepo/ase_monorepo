@@ -1,17 +1,34 @@
 package com.alepo.se.administrator.datatable.list;
 
-import static com.alepo.se.utils.constants.StringPoolExt.*;
+import static com.alepo.se.utils.constants.StringPoolExt.APP_FILTER;
+import static com.alepo.se.utils.constants.StringPoolExt.EQ;
+import static com.alepo.se.utils.constants.StringPoolExt.EQUALS_TO;
+import static com.alepo.se.utils.constants.StringPoolExt.IN;
+import static com.alepo.se.utils.constants.StringPoolExt.OR;
+import static com.liferay.petra.string.StringPool.APOSTROPHE;
+import static com.liferay.petra.string.StringPool.AT;
+import static com.liferay.petra.string.StringPool.BLANK;
+import static com.liferay.petra.string.StringPool.COLON;
+import static com.liferay.petra.string.StringPool.COMMA;
+import static com.liferay.petra.string.StringPool.EQUAL;
+import static com.liferay.petra.string.StringPool.SPACE;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
+import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -22,9 +39,6 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
-
-import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
@@ -433,8 +447,10 @@ public abstract class TableAjaxProcessor
     {
         String[] values = valueToSearch.split("&&");
         columnName = columnName.replace("table.", BLANK);
-        String whereCondition = columnName + " BETWEEN '" + valueToSearch(columnName, values[0]) + "' AND '" + valueToSearch(columnName, values[1])
-                + APOSTROPHE;
+        // Process start and end dates with timezone conversion
+        String startDateStr = valueToSearch(columnName, values[0]);
+        String endDateStr = valueToSearch(columnName, values[1]);
+        String whereCondition = columnName + " BETWEEN " + startDateStr + " AND " + endDateStr;
         return whereCondition;
     }
 
@@ -458,7 +474,17 @@ public abstract class TableAjaxProcessor
         if (resultValue.trim().startsWith("[d]"))
         {
             resultValue = resultValue.replace("[d]", BLANK).trim();
-            return AjaxHelper.getDbDateFormat(resultValue);
+            try
+            {
+                // Use TimezoneHelper to convert from user timezone to system timezone
+                String systemTimezoneDate = TimeZoneHelper.convertToSystemTimeZone(resultValue);
+                return AjaxHelper.getDbDateFormat(systemTimezoneDate);
+            }
+            catch (Exception e)
+            {
+                // Fallback to original behavior if conversion fails
+                return AjaxHelper.getDbDateFormat(resultValue);
+            }
         }
         if (resultValue.trim().startsWith("[dib]"))
         {
@@ -540,6 +566,31 @@ public abstract class TableAjaxProcessor
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
                 {
                     resultValue = AjaxHelper.convertMStoStringDate(resultValue);
+                }
+                else
+                {
+                    resultValue = BLANK;
+                }
+            }
+            if (resulrKey.startsWith("[d]"))
+            {
+                logger.info("key=" + resulrKey + ", value=" + resultValue);
+                if (!StringUtils.isEmpty(resultValue) && null != resultValue)
+                {
+                    if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
+                    {
+                        return TimeZoneHelper.convertDateToTenantPreferredTimeZone(
+                                (new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(resultValue))));
+                    }
+                    else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
+                    {
+                        return TimeZoneHelper.convertDateToTenantPreferredTimeZone(
+                                new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(resultValue)));
+                    }
+                    else
+                    {
+                        return String.valueOf(resultValue);
+                    }
                 }
                 else
                 {
