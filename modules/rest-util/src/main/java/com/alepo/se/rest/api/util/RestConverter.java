@@ -37,7 +37,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import java.util.TimeZone;
+import java.util.stream.Collectors;
 
 import javax.ws.rs.core.MultivaluedMap;
 
@@ -181,14 +183,14 @@ public class RestConverter
         restResponse.setErrorCode(responseObject.getErrorCode());
         restResponse.setErrorMessage(responseObject.getErrorMessage());
         KeyParam[] responseKeyParam = responseObject.getKeyParam();
-        // Set RestResponse Object values
-        List<String> dateKeysList = Arrays.asList(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(","));
+        Set<String> dateKeysSet = Arrays.stream(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(",")).map(String::toLowerCase)
+                .collect(Collectors.toSet());
         if (responseKeyParam != null)
         {
             JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
             for (KeyParam param : responseKeyParam)
             {
-                if (dateKeysList.contains(param.getKey()))
+                if (dateKeysSet.contains(param.getKey().toLowerCase()))
                 {
                     repObjKeyParam.put(param.getKey(), convertDateToTenantTimeZone(param.getValue(), tenantTimeZone));
                 }
@@ -210,7 +212,7 @@ public class RestConverter
                 JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
                 for (KeyParam param : responseKeyParam1)
                 {
-                    if (dateKeysList.contains(param.getKey()))
+                    if (dateKeysSet.contains(param.getKey().toLowerCase()))
                     {
                         repObjKeyParam.put(param.getKey(), convertDateToTenantTimeZone(param.getValue(), tenantTimeZone));
                     }
@@ -324,7 +326,7 @@ public class RestConverter
 
     private static void convertDatesToSystemTimeZone(DelegateContext context, TimeZone tenantTimeZone)
     {
-        List<String> dateKeysList = Arrays.asList(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(","));
+        List<String> dateKeysList = Arrays.asList(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(StringPoolExt.COMMA));
         for (String key : dateKeysList)
         {
             if (context.containsKey(key))
