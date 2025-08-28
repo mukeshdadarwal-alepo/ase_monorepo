@@ -247,7 +247,7 @@ public class RestConverter
         }
         catch (ParseException e)
         {
-            logger_.warn("Failed to normalize date: " + value + ", using adjusted string: " + value, e);
+            logger_.warn("Timezone conversion failed - unable to convert date value " + value + " to tenant timezone: " + e.getMessage());
         }
         return value;
     }
