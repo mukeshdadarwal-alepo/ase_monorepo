@@ -3,16 +3,18 @@ package com.alepo.se.notification.processor;
 import static com.liferay.petra.string.StringPool.COMMA;
 
 import com.alepo.notification.processors.vo.SchedulerRequestNotification;
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.datatable.list.DataTableColumnSpecs;
 import com.alepo.se.administrator.datatable.list.DataTableRequest;
 import com.alepo.se.administrator.datatable.list.PaginationCriteria;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
+import com.alepo.se.notification.Helper.CronConverterHelper;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.util.DateUtil;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
@@ -23,8 +25,8 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.TreeMap;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -247,14 +249,21 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
         {
             if (value != null)
             {
+                logger.info("Column Name : " + sColumn);
                 if (value instanceof Date)
                 {
-                    calculateValue = DateUtil.getDate((Date) value, ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"),
-                            Locale.getDefault());
+                    String systemFormatted = AjaxHelper.formatDate((Date) value);
+                    calculateValue = TimeZoneHelper.convertDateToTenantPreferredTimeZone(systemFormatted);
                 }
                 else if (value.getClass().equals(Float.class) || value.getClass().equals(float.class))
                 {
                     calculateValue = String.valueOf(String.format("%.2f", (Float) value));
+                }
+                else if ("cronText".equalsIgnoreCase(sColumn))
+                {
+                    TimeZone systemTimeZone = TimeZone.getDefault();
+                    TimeZone userTimeZone = ServiceContextThreadLocal.getServiceContext().getTimeZone();
+                    calculateValue = CronConverterHelper.convertCron(String.valueOf(value), systemTimeZone, userTimeZone);
                 }
                 else
                 {
