@@ -1,3 +1,4 @@
+<%@page import="com.alepo.se.administrator.utils.TimeZoneHelper"%>
 <%@ page import="com.liferay.portal.kernel.util.GetterUtil" %>
 <%@ page import="com.liferay.portal.kernel.util.PropsUtil" %>
 <%
@@ -299,15 +300,15 @@
 							<c:when test="${cusPojo.subscriber.isPrepaid}">
 									<c:choose>
 										<c:when test="${perpetualServiceAvailable}">
-											<label for="expiryDate" class="font-big">${perpetualExpirayDate}</label>
+											<label for="expiryDate" class="font-big"><%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(perpetualExpirayDate)%></label>
 										</c:when>
 										<c:otherwise>
-										 <label for="expiryDate" class="font-big">${cusPojo.subscriber.expiryDateString}</label>
+										 <label for="expiryDate" class="font-big"><%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(subscriberObj.getExpiryDate())%></label>
 										</c:otherwise>
 									</c:choose>
 							</c:when>
 							<c:otherwise>
-									<label class="font-big">${cusPojo.subscriber.expiryDateString}</label>
+									<label class="font-big"> <%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(subscriberObj.getExpiryDate())%></label>
 							</c:otherwise>
 						</c:choose>
 					</alepo-core:div>
@@ -404,7 +405,7 @@
 				                    <alepo-core:span currencyFormat="true" >${lastPaidAmount}</alepo-core:span>
 				                </c:otherwise>
 				            </c:choose>
-				            &nbsp;<alepo-core:span><% if(payment != null && payment.getCreateDateString() != null && !payment.getCreateDateString().isEmpty()) { %>( paid on <%=payment.getCreateDateString() %> )<% } %></alepo-core:span>
+				            &nbsp;<alepo-core:span><% if(payment != null && payment.getCreateDateString() != null && !payment.getCreateDateString().isEmpty()) { %>( paid on <%= TimeZoneHelper.convertDateToTenantPreferredTimeZone(payment.getCreateDate())%> )<% } %></alepo-core:span>
 				        </label>
 					</div>
 				</alepo-core:div>
@@ -481,7 +482,7 @@
 							<label class="pull-text-right"><liferay-ui:message key="SUSPEND_DATE"/></label>
 						</div>
 						<div class="col-4 pl-1">
-							<label for="suspendDate">${cusPojo.subscriber.suspendDateString}</label>
+							<label for="suspendDate"><%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(subscriberObj.getSuspendDate())%></label>
 						</div>
 					</alepo-core:div>
 
@@ -490,7 +491,7 @@
 							<label class="pull-text-right"><liferay-ui:message key="BLOCKED_DATE"/></label>
 						</div>
 						<div class="col-4 pl-1">
-							<label for="accountStatusDate">${cusPojo.subscriber.accountStatusDateString}</label>
+							<label for="accountStatusDate"><%=TimeZoneHelper.convertDateToTenantPreferredTimeZone(subscriberObj.getAccountStatusDate())%></label>
 						</div>
 					</alepo-core:div>
 				</c:if>
