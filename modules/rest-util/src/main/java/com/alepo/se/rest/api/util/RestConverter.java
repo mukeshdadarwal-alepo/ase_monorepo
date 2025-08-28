@@ -1,6 +1,8 @@
 package com.alepo.se.rest.api.util;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -25,15 +27,23 @@ import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
+import java.util.TimeZone;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.MultivaluedMap;
+
+import org.apache.commons.lang.StringUtils;
 
 
 public class RestConverter
@@ -97,13 +107,16 @@ public class RestConverter
     {
         // Use toArray() for better performance
         KeyParam[] keyParams = listKeyParam.toArray(new KeyParam[listKeyParam.size()]);
-        // This loop seems incorrect - it's trying to assign to keyParamArrays which might be null
+        // This loop seems incorrect - it's trying to assign to keyParamArrays which might
+        // be null
         // Keep the original logic but add null check
-        if (keyParamArrays != null && listKeyParamArray.size() > 0) {
+        if (keyParamArrays != null && listKeyParamArray.size() > 0)
+        {
             int count = 0;
             for (KeyParamArray keyParamArray : listKeyParamArray)
             {
-                if (count < keyParamArrays.length) {
+                if (count < keyParamArrays.length)
+                {
                     keyParamArrays[count++] = keyParamArray;
                 }
             }
@@ -155,18 +168,36 @@ public class RestConverter
         Response responseObject = RestConverter.createResponseObject(delegateResponse);
         //
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+        TimeZone tenantTimeZone = null;
+        try
+        {
+            User user = UserLocalServiceUtil.getUser(serviceContext.getUserId());
+            tenantTimeZone = user.getTimeZone();
+        }
+        catch (PortalException e)
+        {
+            logger_.error("Error Occured While fetching the Teant TimeZone : " + e.getMessage());
+        }
         String version = String.valueOf(serviceContext.getAttribute("version"));
         RestResponse restResponse = new RestResponse(version);
         restResponse.setErrorCode(responseObject.getErrorCode());
         restResponse.setErrorMessage(responseObject.getErrorMessage());
         KeyParam[] responseKeyParam = responseObject.getKeyParam();
-        // Set RestResponse Object values
+        Set<String> dateKeysSet = Arrays.stream(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(",")).map(String::toLowerCase)
+                .collect(Collectors.toSet());
         if (responseKeyParam != null)
         {
             JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
             for (KeyParam param : responseKeyParam)
             {
-                repObjKeyParam.put(param.getKey(), param.getValue());
+                if (dateKeysSet.contains(param.getKey().toLowerCase()))
+                {
+                    repObjKeyParam.put(param.getKey(), convertDateToTenantTimeZone(param.getValue(), tenantTimeZone));
+                }
+                else
+                {
+                    repObjKeyParam.put(param.getKey(), param.getValue());
+                }
             }
             restResponse.setKeyParam(repObjKeyParam);
         }
@@ -181,7 +212,14 @@ public class RestConverter
                 JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
                 for (KeyParam param : responseKeyParam1)
                 {
-                    repObjKeyParam.put(param.getKey(), param.getValue());
+                    if (dateKeysSet.contains(param.getKey().toLowerCase()))
+                    {
+                        repObjKeyParam.put(param.getKey(), convertDateToTenantTimeZone(param.getValue(), tenantTimeZone));
+                    }
+                    else
+                    {
+                        repObjKeyParam.put(param.getKey(), param.getValue());
+                    }
                 }
                 keyParamArray.put(repObjKeyParam);
             }
@@ -191,15 +229,41 @@ public class RestConverter
     }
 
 
+    private static String convertDateToTenantTimeZone(String value, TimeZone tenantTimeZone)
+    {
+        if (StringUtils.isBlank(value))
+        {
+            return value;
+        }
+        try
+        {
+            SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.S");
+            inputFormat.setTimeZone(TimeZone.getDefault());
+            Date date = inputFormat.parse(value);
+            if (tenantTimeZone != null)
+            {
+                return TimeZoneHelper.convertDateToTenantPreferredTimeZone(date, tenantTimeZone);
+            }
+        }
+        catch (ParseException e)
+        {
+            logger_.warn("Timezone conversion failed - unable to convert date value " + value + " to tenant timezone: " + e.getMessage());
+        }
+        return value;
+    }
+
+
     public static DelegateContext convertRequestToDelegateContext(String operation, MultivaluedMap<String, String> formParams)
             throws AlepoCustomException
     {
         // Replace stream with traditional loop for better performance
         Map<String, Object> keyparamMap = new HashMap<>(formParams.size());
-        for (Map.Entry<String, List<String>> entry : formParams.entrySet()) {
+        for (Map.Entry<String, List<String>> entry : formParams.entrySet())
+        {
             String key = entry.getKey();
             List<String> values = entry.getValue();
-            if (!StringPool.BLANK.equalsIgnoreCase(key) && values != null && !values.isEmpty() && values.get(0) != null) {
+            if (!StringPool.BLANK.equalsIgnoreCase(key) && values != null && !values.isEmpty() && values.get(0) != null)
+            {
                 keyparamMap.put(key, values.get(0));
             }
         }
@@ -211,10 +275,12 @@ public class RestConverter
     {
         // Replace stream with traditional loop for better performance
         Map<String, Object> keyparamMap = new HashMap<>(parameterMap.size());
-        for (Map.Entry<String, String[]> entry : parameterMap.entrySet()) {
+        for (Map.Entry<String, String[]> entry : parameterMap.entrySet())
+        {
             String key = entry.getKey();
             String[] values = entry.getValue();
-            if (!StringPool.BLANK.equalsIgnoreCase(key) && values != null && values.length > 0 && values[0] != null) {
+            if (!StringPool.BLANK.equalsIgnoreCase(key) && values != null && values.length > 0 && values[0] != null)
+            {
                 keyparamMap.put(key, values[0]);
             }
         }
@@ -238,7 +304,8 @@ public class RestConverter
             context.setUser(user);
             context.setPerformedBy(user.getUserId());
             context.setSource(getSource(user));
-            if (keyparamMap.containsKey("affiliateIndex")) {
+            if (keyparamMap.containsKey("affiliateIndex"))
+            {
                 context.setValue("raiseForAffiliateIndex", keyparamMap.get("affiliateIndex"));
             }
             long affiliateIndex = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId()).getAffiliateIndex();
@@ -247,12 +314,26 @@ public class RestConverter
                 context.setValue("affiliateIndex", affiliateIndex);
                 context.setValue("isMposRequest", Boolean.TRUE);
             }
+            convertDatesToSystemTimeZone(context, user.getTimeZone());
         }
         catch (PortalException e)
         {
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, e.getMessage());
         }
         return context;
+    }
+
+
+    private static void convertDatesToSystemTimeZone(DelegateContext context, TimeZone tenantTimeZone)
+    {
+        List<String> dateKeysList = Arrays.asList(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(StringPoolExt.COMMA));
+        for (String key : dateKeysList)
+        {
+            if (context.containsKey(key))
+            {
+                context.setValue(key, TimeZoneHelper.convertToSystemTimeZone(context.getStringValue(key), tenantTimeZone));
+            }
+        }
     }
 
 
@@ -280,42 +361,48 @@ public class RestConverter
         }
     }
 
-	/**
-	 * Converts a JSON input string to a DelegateContext
-	 *
-	 * @param operation  The operation name
-	 * @param jsonObject The JSON object containing parameters
-	 * @return DelegateContext with the operation and parameters set
-	 * @throws AlepoCustomException If there's an error during conversion
-	 *
-	 * @author aditi.sardeshpande
-	 */
-	public static DelegateContext convertJsonToDelegateContext(String operation, org.json.JSONObject jsonObject)
-			throws AlepoCustomException {
-		try {
-			// Pre-size map based on JSON object size
-			final Map<String, Object> keyparamMap = new HashMap<>(jsonObject.length());
-			// Extract all properties from the JSON object and put them in the map
-			Iterator<String> keys = jsonObject.keys();
-			while (keys.hasNext()) {
-				String key = keys.next();
-				Object value = jsonObject.opt(key);
 
-				// Handle different types of JSON values
-				if (value instanceof org.json.JSONObject || value instanceof org.json.JSONArray) {
-					// For nested objects and arrays, convert to string representation
-					keyparamMap.put(key, value.toString());
-				} else {
-					// For primitive types, add directly
-					keyparamMap.put(key, value);
-				}
-			}
-
-			logger_.debug("Converted JSON to keyparamMap with " + keyparamMap.size() + " entries");
-			return convertContextToDelegateContextFromMap(operation, keyparamMap);
-		} catch (AlepoCustomException e) {
-			logger_.error("Error converting JSON to DelegateContext: " + e.getMessage());
-			throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_JSON_RECEIVED);
-		}
-	}
+    /**
+     * Converts a JSON input string to a DelegateContext
+     *
+     * @param operation The operation name
+     * @param jsonObject The JSON object containing parameters
+     * @return DelegateContext with the operation and parameters set
+     * @throws AlepoCustomException If there's an error during conversion
+     *
+     * @author aditi.sardeshpande
+     */
+    public static DelegateContext convertJsonToDelegateContext(String operation, org.json.JSONObject jsonObject) throws AlepoCustomException
+    {
+        try
+        {
+            // Pre-size map based on JSON object size
+            final Map<String, Object> keyparamMap = new HashMap<>(jsonObject.length());
+            // Extract all properties from the JSON object and put them in the map
+            Iterator<String> keys = jsonObject.keys();
+            while (keys.hasNext())
+            {
+                String key = keys.next();
+                Object value = jsonObject.opt(key);
+                // Handle different types of JSON values
+                if (value instanceof org.json.JSONObject || value instanceof org.json.JSONArray)
+                {
+                    // For nested objects and arrays, convert to string representation
+                    keyparamMap.put(key, value.toString());
+                }
+                else
+                {
+                    // For primitive types, add directly
+                    keyparamMap.put(key, value);
+                }
+            }
+            logger_.debug("Converted JSON to keyparamMap with " + keyparamMap.size() + " entries");
+            return convertContextToDelegateContextFromMap(operation, keyparamMap);
+        }
+        catch (AlepoCustomException e)
+        {
+            logger_.error("Error converting JSON to DelegateContext: " + e.getMessage());
+            throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_JSON_RECEIVED);
+        }
+    }
 }
