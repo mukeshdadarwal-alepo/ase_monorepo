@@ -688,6 +688,9 @@ function toOnlyDateFormat(date){
 			return "--";
 		}
 		var d1=new Date(date);
+		if (isNaN(d1.getTime())) {
+            return date;
+		}
 		var dateConverted=getDisplayDateFormat().format(d1);
 		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
 	}
@@ -705,6 +708,9 @@ function toDateTimeFormat(date){
 			return "--";
 		}
 		var d1=new Date(date);
+		if (isNaN(d1.getTime())) {
+            return date;
+		}
 		var dateConverted=getSearchDateFormat().format(d1);
 		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
 	}
