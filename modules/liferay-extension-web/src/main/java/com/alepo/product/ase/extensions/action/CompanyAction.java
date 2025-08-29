@@ -371,23 +371,26 @@ public class CompanyAction extends GenericCRUDPortlet
 
     private void updateLanguageAndTimeZone(long companyId, String languageId, String timeZoneId)
     {
+        int companyUsersCount = UserLocalServiceUtil.getCompanyUsersCount(companyId);
+        List<User> userList = UserLocalServiceUtil.getCompanyUsers(companyId, 0, companyUsersCount);
+        for (User user : userList)
+        {
+            user.setLanguageId(languageId);
+            user.setTimeZoneId(timeZoneId);
+            UserLocalServiceUtil.updateUser(user);
+        }
         try
         {
-            User adminUser = UserLocalServiceUtil.getUserByScreenName(companyId,
-                    GetterUtil.getString(PropsUtil.get("default.admin.screen.name"), StringPool.BLANK));
-            adminUser.setLanguageId(languageId);
-            adminUser.setTimeZoneId(timeZoneId);
-            UserLocalServiceUtil.updateUser(adminUser);
             User defaultUser = UserLocalServiceUtil.getDefaultUser(companyId);
             defaultUser.setLanguageId(languageId);
             defaultUser.setTimeZoneId(timeZoneId);
             UserLocalServiceUtil.updateUser(defaultUser);
-            logger.info("Successfully updated language and timezone settings for both admin and default users in company: " + companyId);
         }
         catch (PortalException e)
         {
-            logger.error("Error occurred while setting the language and timezone: " + e.getMessage());
+            logger.error("Error while updating the language and timezone setting for default user" + e.getMessage());
         }
+        logger.info("Successfully updated language and timezone settings for all users in company: " + companyId);
     }
 
 
