@@ -214,7 +214,6 @@ public class TimeZoneHelper
         }
         catch (Exception e)
         {
-            logger.debug("Could not convert to system timezone: " + dateStr, e);
             logger.info("Timezone conversion failed, returning original date: " + dateStr);
             return dateStr;
         }
