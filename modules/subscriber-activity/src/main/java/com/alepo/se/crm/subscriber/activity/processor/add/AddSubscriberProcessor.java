@@ -25,9 +25,15 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.model.Country;
+import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CountryServiceUtil;
+import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -82,6 +88,8 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
         try
         {
             processAuthenticationDetails(ctx);
+            // Process country and state to convert names to IDs
+            processCountryAndState(ctx);
             Plan plan = PlanLocalServiceUtil.getPlan((String) ctx.getKeyparamMap().get("productName"));
             if (plan == null)
             {
@@ -346,6 +354,105 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
         if (!taxExemptionCodeMap.containsKey(taxExemptionCode))
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, taxExemptionCode, "taxExemptionCode");
+        }
+    }
+
+
+    /**
+     * Processes country and state parameters to convert country/state names to their
+     * respective IDs from Liferay tables. This ensures that the subscriber entity stores
+     * the correct foreign key references to Liferay's Country and Region tables.
+     *
+     * @param ctx The delegate context containing the country and state parameters
+     * @throws PortalException if there's an error accessing Liferay services
+     */
+    private void processCountryAndState(DelegateContext ctx) throws PortalException
+    {
+        long companyId = CompanyThreadLocal.getCompanyId();
+
+        // Process country parameter
+        if (ctx.containsKey("country"))
+        {
+            String countryValue = ctx.getStringValue("country");
+            // Check if country is already a numeric ID
+            try
+            {
+                Long.parseLong(countryValue);
+                // Already an ID, no conversion needed
+            }
+            catch (NumberFormatException e)
+            {
+                // Country is a name, need to convert to ID
+                try
+                {
+                    // First try exact match
+                    Country country = CountryServiceUtil.getCountryByName(companyId, countryValue);
+                    
+                    // If not found, try case-insensitive search
+                    if (country == null)
+                    {
+                        List<Country> countries = CountryServiceUtil.getCompanyCountries(companyId);
+                        for (Country c : countries)
+                        {
+                            if (c.getName().equalsIgnoreCase(countryValue))
+                            {
+                                country = c;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    if (country != null)
+                    {
+                        ctx.setValue("country", country.getCountryId());
+                        logger_.info("Converted country name '" + countryValue + "' to ID: " + country.getCountryId());
+
+                        // Process state parameter only if country is found
+                        if (ctx.containsKey("state"))
+                        {
+                            String stateValue = ctx.getStringValue("state");
+                            // Check if state is already a numeric ID
+                            try
+                            {
+                                Long.parseLong(stateValue);
+                                // Already an ID, no conversion needed
+                            }
+                            catch (NumberFormatException nfe)
+                            {
+                                // State is a name, need to convert to ID
+                                List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
+                                boolean regionFound = false;
+                                for (Region region : regions)
+                                {
+                                    if (region.getName().equalsIgnoreCase(stateValue))
+                                    {
+                                        ctx.setValue("state", String.valueOf(region.getRegionId()));
+                                        logger_.info("Converted state name '" + stateValue + "' to ID: " + region.getRegionId());
+                                        regionFound = true;
+                                        break;
+                                    }
+                                }
+                                if (!regionFound)
+                                {
+                                    logger_.error("State '" + stateValue + "' not found for country '" + countryValue + "'");
+                                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_STATE_FOR_COUNTRY, 
+                                            stateValue, countryValue);
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        logger_.error("Country '" + countryValue + "' not found in Liferay tables.");
+                        throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_COUNTRY, countryValue);
+                    }
+                }
+                catch (PortalException pe)
+                {
+                    logger_.error("Error retrieving country '" + countryValue + "': " + pe.getMessage());
+                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_COUNTRY, countryValue);
+                }
+            }
         }
     }
 }
