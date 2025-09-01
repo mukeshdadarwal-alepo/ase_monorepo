@@ -4409,6 +4409,24 @@
 	<changeSet author='adarsh.kotian' id='22August2025_10:35:45_tag'>
 		<tagDatabase tag='14.0.0_22August2025_10:35:45' />
 	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='28Aug2025_15:30:00'>
+		<comment>SBN-1047 : CRM: Multi Timezone support </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations  VALUE('dateKeys', 'accountStatusDate,actionDate,actionTime,adjustedOnDate,availableFrom,availableUpto,billDate,billDueDate,billEndDate,billStartDate,chargeDate,clockInOutTime,closeTime,createDate,createdDate,createdOn,creationDate,creationTime,customDate1,customDate2,customDate3,customDate4,customDate5,customDateField1,customDateField2,customDateField3,customDateField4,customDateField5,dateAdded,dateOfBirth,dateOfProvisioning,dateOfReturn,dateOfUse,DF3,DF4,DF5,DispatchDate,displayExpirationDate,displayStartDate,dueDate,earnedDate,effectiveDate,endDate,endFreezeDate,endTime,escalationDate,eventDate,executionTime,expiryDate,firstActivationDate,firstLogon,freezeRequestDate,generateDate,gracePeriodExpiration,historyDate,holidayDate,importDate,issuedWhen,lastLoginTime,lastModifiedDate,lastModify,lastProcessDate,lastProcessingDate,lastProvisionedDate,lastRenewalDate,lastselfcarelogin,lastStatusUpdateTime,lastUpdateDate,lastUpdatedOn,lastUpdateTime,lockoutTime,lockTime,modifiedDate,modifyDate,nextUpcomingTopupDate,offerEndDate,offerGivenDate,offerStartDate,otpExpirationDate,payBydate,paymentDate,performedOn,plpMemberExpiry,processDate,processingDate,promotionappliedDate,promotionDate,promotionOfferedDate,purchaseContractDate,refilldate,releaseDate,requestedPortDate,requestLuaUpdatedOn,salesOrderDate,sentTime,serviceActivationDate,servicePurchaseDate,startDate,startDateTime,startFreezeDate,startTime,suspendDate,suspensionEnd,suspensionEndDate,ticketDueDate,timestamp,transactionDate,transactionTime,ttCloseDate,unFreezeRequestDate,unlockTime,updateDate,updatedDate,updatedTimeStamp,usagePeriodEndDate,usagePeriodStartDate,validity,validityDate,withdrawOn', 'text', '1', 'Misc', 'These configuration keys identify date/time fields that require automatic timezone conversion between the system\'s internal timezone and the user\'s local timezone. This ensures all dates and times displayed in the GUI and API responses appear in the user\'s configured timezone for consistent and accurate time representation across the application.', NULL, '0', '0', NULL, '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					Delete from systemconfigurations where CONFIGKEY="datekeys";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='28Aug2025_15:30:00_tag'>
+		<tagDatabase tag='14.0.0_28Aug2025_15:30:00' />
+	</changeSet>
 	<changeSet author='adarsh.kotian' id='26August2025_10:26:16'>
 		<comment>SBN-1098 : Issue with getBillsdetaillist and getTroubleTicketList API returning multiple data for same entries</comment>
 		<sql>
