@@ -154,6 +154,13 @@ public final class PrepaidSubscriberPromotionalAllowances
      */
     public void provideAllowances()
     {
+        // Early exit if no promotional service options are configured
+        if (promotionalServiceOpts == null || promotionalServiceOpts.trim().isEmpty())
+        {
+            logger.info("No promotional service options configured. Skipping promotional allowances processing.");
+            return;
+        }
+        
         UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
         int usersCount = fetchUsersToProcessCount();
         logger.debug("usersToProcess :" + usersCount);
@@ -191,6 +198,13 @@ public final class PrepaidSubscriberPromotionalAllowances
     {
         try
         {
+            // Check if there are any promotional service options configured
+            if (promotionalServiceOpts == null || promotionalServiceOpts.trim().isEmpty())
+            {
+                logger.debug("No promotional service options configured. Skipping user count query.");
+                return 0;
+            }
+            
             String queryToExecute = usersCountQuery + promotionalServiceOpts + " )";
             logger.debug("Query To Execute : " + queryToExecute);
             List<Object> count = CustomQueryLocalServiceUtil.queryResultSet(queryToExecute, 1);
@@ -219,6 +233,13 @@ public final class PrepaidSubscriberPromotionalAllowances
     {
         try
         {
+            // Check if there are any promotional service options configured
+            if (promotionalServiceOpts == null || promotionalServiceOpts.trim().isEmpty())
+            {
+                logger.debug("No promotional service options configured. Skipping users query.");
+                return Collections.emptyList();
+            }
+            
             logger.debug("startLimit:" + startLimit + "batchSize:" + batchSize);
             String queryToExecute = usersQuery + promotionalServiceOpts + " )";
             logger.debug("Query To Execute : " + queryToExecute);
