@@ -4447,4 +4447,16 @@
 	<changeSet author='adarsh.kotian' id='26August2025_10:26:16_tag'>
 		<tagDatabase tag='14.0.0_26August2025_10:26:16' />
 	</changeSet>
+	<changeSet author="mukesh.dadarwal" id="02Sept2025_13:20:00">
+        <comment>SBN-138 : events importScripts management for Multitenancy on startup</comment>
+        <sqlFile path="events-update-stmts.sql" 
+                 encoding="UTF-8"
+                 splitStatements="true"
+                 stripComments="true"
+                 endDelimiter=";"
+                 relativeToChangelogFile="true"/>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='02Sept2025_13:20:00_tag'>
+        <tagDatabase tag='14.0.0_02Sept2025_13:20:00' />
+    </changeSet>
 </databaseChangeLog>
