@@ -37,28 +37,6 @@
 	sendEmailURL.setParameter("templateName","invoice.rptdesign");
 	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
     Log logger = LogFactoryUtil.getLog(Bills.class);
-    JSONArray billsJsonArray = JSONFactoryUtil.createJSONArray();
-    try
-    {
-        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
-        if (request.getParameter("userIndex") != null)
-        {
-            dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", GetterUtil.getLong(request.getParameter("userIndex"))));
-        }
-        List<Bills> billsList = (List) BillsLocalServiceUtil.dynamicQuery(dynamicQuery);
-        for (Bills bill : billsList)
-        {
-            JSONObject billJson = JSONFactoryUtil.createJSONObject();
-            billJson.put("billIndex", bill.getBillIndex());
-            billJson.put("status",bill.getStatus());
-            billsJsonArray.put(billJson);
-        }
-        request.setAttribute("billsJsonArray", billsJsonArray.toString());
-    }
-    catch (Exception e)
-    {
-        logger.info("Error occured : " + e.getStackTrace());
-    }
 
 	String pName = "customerview_WAR_subscribermanagement";
 	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/360view");
@@ -406,26 +384,11 @@ jQuery(document).ready(function() {
 
 });
 
-function sendEmail(billIndex, ele) {
-	   var postData = {};
-	   var selectedBill;
-       var renderUrl = "<%=sendEmailURL%>";
-       var finalUrl;
-       for (var i = 0; i < parsedBillsJsonArray.length; i++) {
-           var bill = parsedBillsJsonArray[i];
-           if(parseInt(bill.billIndex) == billIndex){
-               selectedBill = bill;
-               if (selectedBill.status) {
-                   finalUrl='<%=sendEmailURL%>'+'&templateName=invoice.rptdesign'+
-                   '&billIndex='+billIndex;
-               }
-               else {
-                   finalUrl='<%=sendEmailURL%>'+'&templateName=cancelledinvoice.rptdesign'+
-                   '&billIndex='+billIndex;
-               }
-               break;
-           }
-       }
+function sendEmail(billIndex,status, ele) {
+		const templateName = status != 0 ? 'invoice.rptdesign' : 'cancelledinvoice.rptdesign';
+    	const finalUrl = '<%=sendEmailURL%>' + '&templateName=' + templateName + '&billIndex=' + billIndex;
+		var postData = {};
+           
 		$.ajax({
 		url: finalUrl,
 		type: 'POST',
@@ -468,28 +431,10 @@ $(document).ready(function() {
 	});
 });
 
-var parsedBillsJsonArray = <%= request.getAttribute("billsJsonArray") %>;
-
-function openInvoicePopUp(billIndex, ele) {
-
-    var selectedBill;
-    var renderUrl = "<%=downloadURL%>";
-    var finalUrl;
-    for (var i = 0; i < parsedBillsJsonArray.length; i++) {
-        var bill = parsedBillsJsonArray[i];
-        if(parseInt(bill.billIndex) == billIndex){
-            selectedBill = bill;
-            if (selectedBill.status) {
-                finalUrl='<%=downloadURL%>'+'&templateName=invoice.rptdesign'+
-                '&billIndex='+billIndex;
-            }
-            else {
-                finalUrl='<%=downloadURL%>'+'&templateName=cancelledinvoice.rptdesign'+
-                '&billIndex='+billIndex;
-            }
-            break;
-        }
-    }
+function openInvoicePopUp(billIndex, status, ele) {
+    const templateName = status != 0 ? 'invoice.rptdesign' : 'cancelledinvoice.rptdesign';
+    const finalUrl = '<%=downloadURL%>' + '&templateName=' + templateName + '&billIndex=' + billIndex;
+    
     window.open(finalUrl);
     return false;
 }
@@ -784,17 +729,17 @@ function openInvoicePopUp(billIndex, ele) {
     return tempArray;
   }
 
-    function returnMenu(index) {
+    function returnMenu(index,status) {
         var str = '';
         str += '<div class="ml-3" onclick="toggleDropdown(this);">';
         str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
         str += '<ul class ="context-menu">';
         str += '<li class="pb-1">';
-        str += '<a href="javascript:;;" onclick="return openInvoicePopUp(' + index + ', this);"><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
+        str += '<a href="javascript:;;" onclick="return openInvoicePopUp(' + index + ',' + status + ', this);"><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
         str += '</li>';
         <% if (isShowable("EmailUserInvoice")) { %>
         str += '<li class="pb-1">';
-        str += '<a href="javascript:;;" id="sendInvoice" onclick="return sendEmail(' + index + ', this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
+        str += '<a href="javascript:;;" id="sendInvoice" onclick="return sendEmail(' + index + ',' + status + ', this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
         str += '</li>';
         <% } %>
         str += '</ul>';
@@ -870,7 +815,7 @@ function openInvoicePopUp(billIndex, ele) {
     	return showStatus(row["total@InvoiceAmount"],getPaidAmount(row),row["DUEDATE"],row["status"]);
   	</fnrender>
     <fnrender columnIndex="12">
-    	return returnMenu(row["BillIndex@InvoiceNumber"]);
+    	return returnMenu(row["BillIndex@InvoiceNumber"],row["status"]);
   	</fnrender>
   	
   	
