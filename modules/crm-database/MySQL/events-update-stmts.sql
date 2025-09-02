@@ -1,3 +1,5 @@
+set FOREIGN_KEY_CHECKS = 0;
+
 -- SQL UPDATE queries generated from event files
 -- Generated automatically - do not edit manually
 
@@ -293,3 +295,4 @@ UPDATE event SET AFTERSC = 'import com.alepo.se.workflow.handler.DelegateContext
 -- Source: DATA_75_aftersc.txt
 UPDATE event SET AFTERSC = 'import com.alepo.se.workflow.handler.DelegateContext;\nimport com.alepo.se.workflow.handler.DelegateHandler;\nimport com.alepo.se.workflow.handler.DelegateResponse;\n\nDelegateContext ctx = new DelegateContext();\nctx.setOperationCode("updateAccountInformation");\nctx.setValue("subscriberIndex", resultMap.get("SUBSCRIBERINDEX"));\nctx.setValue("HotLineStatus", 1);\nDelegateResponse response = DelegateHandler.getInstance().process(ctx);\nresultMap.put("returnCode","102");' WHERE (eventname = "DATA_75") AND (AFTERSC IS NULL OR AFTERSC = '');
 
+set FOREIGN_KEY_CHECKS = 1;
