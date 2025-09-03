@@ -154,7 +154,7 @@ public class CustomerViewAction extends GenericPortlet
                     int bankcategory = BankTypesLocalServiceUtil.getBankCategory(obj.getBankTypeIndex());
                     bankCategoryName = bankCategoryMap.get(bankcategory + "");
                     Date validity = obj.getValidityDate();
-                    boolean isBankValid = validity.after(new Date());
+                    boolean isBankValid = validity != null ? validity.after(new Date()) : false;
                     if ((("MMS".equals(bankCategoryName) && "SMS".equals(bankCategory)) || bankCategoryName.equals(bankCategory)) && isBankValid)
                     {
                         Map<String, String> bankObject = getBankObject(obj);
