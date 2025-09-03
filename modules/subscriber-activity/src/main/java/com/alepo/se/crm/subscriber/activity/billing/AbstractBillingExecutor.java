@@ -651,9 +651,9 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
      */
     @Override
     public BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
-            String serviceTransIndices, String items)
+            String serviceTransIndices, String items, String addressLine1, String city, String state, String zip, String country)
     {
-        String[] runParams = new String[9];
+        String[] runParams = new String[14];
         runParams[0] = billLocation;
         runParams[1] = "proformainvoice";
         runParams[2] = "/planname=\"" + planName + "\"";
@@ -663,6 +663,11 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[6] = "/DiscountPolicyIndex=" + discountPolicyIndex;
         runParams[7] = "/ServiceTransIndices=" + serviceTransIndices;
         runParams[8] = "/items=" + items;
+        runParams[9] = "/Address1=" + addressLine1;
+        runParams[10] = "/City=" + city;
+        runParams[11] = "/State=" + state;
+        runParams[12] = "/Zip=" + zip;
+        runParams[13] = "/Country=" + country;
         return executeBilling(subscriberId, addCompanyParameters(runParams));
     }
 
@@ -684,9 +689,9 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
      */
     @Override
     public BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
-            String serviceTransIndices, String items, Long contractIndex)
+            String serviceTransIndices, String items, Long contractIndex, String addressLine1, String city, String state, String zip, String country)
     {
-        String[] runParams = new String[10];
+        String[] runParams = new String[15];
         runParams[0] = billLocation;
         runParams[1] = "proformainvoice";
         runParams[2] = "/planname=\"" + planName + "\"";
@@ -697,6 +702,11 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[7] = "/ServiceTransIndices=" + serviceTransIndices;
         runParams[8] = "/items=" + items;
         runParams[9] = "/ContractIndex=" + contractIndex;
+        runParams[10] = "/Address1=" + addressLine1;
+        runParams[11] = "/City=" + city;
+        runParams[12] = "/State=" + state;
+        runParams[13] = "/Zip=" + zip;
+        runParams[14] = "/Country=" + country;
         return executeBilling(subscriberId, addCompanyParameters(runParams));
     }
 

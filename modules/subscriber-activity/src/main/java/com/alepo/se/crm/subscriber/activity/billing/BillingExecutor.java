@@ -79,11 +79,11 @@ public interface BillingExecutor
 
 
     BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
-            String serviceTransIndices, String items);
+            String serviceTransIndices, String items, String addressLine1, String city, String state, String zip, String country);
 
 
     BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
-            String serviceTransIndices, String items, Long contractIndex);
+            String serviceTransIndices, String items, Long contractIndex, String addressLine1, String city, String state, String zip, String country);
 
 
     BillingResponse cancelInvoice(String subscriberId, long subscriberIndex, String billIndex);

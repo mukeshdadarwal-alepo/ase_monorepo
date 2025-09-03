@@ -21,6 +21,7 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -310,13 +311,18 @@ public final class BillingExecutionFactory
                     : "";
             String items = StringUtils.isNotBlank(ctx.getStringValue("items")) ? ctx.getStringValue("items") : "";
             Long contractIndex = Long.parseLong(String.valueOf(ctx.getValue("contractIndex") != null ? ctx.getValue("contractIndex") : 0l));
+            String addressLine1 = ctx.containsKey("address1") ? ctx.getStringValue("address1") : StringPoolExt.BLANK;
+            String city = ctx.containsKey("city") ? ctx.getStringValue("city") : StringPoolExt.BLANK;
+            String state = ctx.containsKey("state") ? ctx.getStringValue("state") : StringPoolExt.BLANK;
+            String zip = ctx.containsKey("zip") ? ctx.getStringValue("zip") : StringPoolExt.BLANK;
+            String country = ctx.containsKey("country") ? ctx.getStringValue("country") : StringPoolExt.BLANK;
             LOGGER.info("contractIndex : " + contractIndex);
             if (contractIndex > 0)
                 billingExecutionStatus = executor.proformaInvoice(planName, serviceOptions, subscriberId, eventId, discountPolicyIndex,
-                        serviceTransIndices, items, contractIndex);
+                        serviceTransIndices, items, contractIndex, addressLine1, city, state, zip, country);
             else
                 billingExecutionStatus = executor.proformaInvoice(planName, serviceOptions, subscriberId, eventId, discountPolicyIndex,
-                        serviceTransIndices, items);
+                        serviceTransIndices, items, addressLine1, city, state, zip, country);
         }
         else if (CANCEL_INVOICE.equalsIgnoreCase(command))
         {
