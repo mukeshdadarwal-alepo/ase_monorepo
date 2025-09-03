@@ -309,4 +309,6 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION = "PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION";
     public static final String KEY_DUPLICATE_EMAIL_ADDRESS = "DUPLICATE_EMAIL_ADDRESS";
     public static final String KEY_FAILED_TO_VALIDATE_EMAIL = "FAILED_TO_VALIDATE_EMAIL";
+    public static final String KEY_INVALID_STATE_FOR_COUNTRY = "INVALID_STATE_FOR_COUNTRY";
+    public static final String KEY_INVALID_COUNTRY = "INVALID_COUNTRY";
 }
