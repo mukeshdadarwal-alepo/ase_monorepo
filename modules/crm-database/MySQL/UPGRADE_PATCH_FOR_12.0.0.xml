@@ -4459,4 +4459,22 @@
     <changeSet author='mukesh.dadarwal' id='02Sept2025_13:20:00_tag'>
         <tagDatabase tag='14.0.0_02Sept2025_13:20:00' />
     </changeSet>
+    <changeSet author='mukesh.dadarwal' id='03Sept2025_12:26:16'>
+	    <comment>SBN-911 : Custom Fields are missing from Custom Details section in Customer Info tab in Customer 360</comment>
+	    <sql>
+	        <![CDATA[
+	            INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, companyId) VALUES ('COMPANY.CUSTOM_FIELD_ENTITY.UPDATE_SHOW', 'update customfieldsentity set ENABLED=1 where ENABLED=0', 'ALL', 'Enable the updated Custom Fields Entity in the legacy mode', 0);
+	        ]]>
+	    </sql>
+	    <rollback>
+	        <sql>
+	            <![CDATA[
+	                DELETE FROM sqlquery WHERE QUERYID = 'COMPANY.CUSTOM_FIELD_ENTITY.UPDATE_SHOW';
+	            ]]>
+	        </sql>
+	    </rollback>
+	</changeSet>
+	<changeSet author='mukesh.dadarwal' id='03Sept2025_12:26:16_tag'>
+		<tagDatabase tag='14.0.0_03Sept2025_10:26:16' />
+	</changeSet>
 </databaseChangeLog>
