@@ -195,15 +195,14 @@ function loadProducts(){
 	$("#productName").change();
 	var cityValue = $("#cityLocation").val();
 	var selectedContractType = $('#contractType').val();
-	var selectedLocation = findLocationFromCity(cityValue);
 	
-	// If no location or location is '0', show all plans
-	if(selectedContractType=="" && (!selectedLocation || selectedLocation === '0')){
+	// Pass city name directly as location
+	if(selectedContractType=="" && !cityValue){
 		fetchProductsAndUpdateList();
-	}else if(selectedLocation && selectedLocation !== '0' && selectedContractType==''){
-		fetchProductsAndUpdateList(selectedLocation);
-	}else if(selectedLocation && selectedLocation !== '0'){
-		fetchProductsAndUpdateList(selectedLocation,selectedContractType);
+	}else if(cityValue && selectedContractType==''){
+		fetchProductsAndUpdateList(cityValue);
+	}else if(cityValue){
+		fetchProductsAndUpdateList(cityValue,selectedContractType);
 	} else if(selectedContractType=='') {
 		fetchProductsAndUpdateList();
 	} else {
@@ -250,120 +249,146 @@ function getAutoUserId(){
 	}
 }
 
-function fetchProductsAndUpdateList(locationIndex,contractType,data){
+function fetchProductsAndUpdateList(location,contractType,data){
 	var affIndex = $("#affiliateIndex").val();
-    var postData = {};
-	var locationBasedPlans = new Set(); // To track location-specific plans
+	var locationBasedPlans = new Set(); // Track location-specific plans to avoid duplicates
 
-	// First fetch location-specific plans if a location is specified
-	if (typeof locationIndex !== "undefined") {
+	// Helper function to add plans to dropdown
+	function addPlansToDropdown(planData, isLocationSpecific, headerText) {
+		var plans = [];
+		var addedCount = 0;
+		
+		// Handle new API format (response array)
+		if(planData.response && Array.isArray(planData.response)){
+			plans = planData.response;
+		}
+		// Handle old format (additional.rowMap)
+		else if(planData.additional && planData.additional.rowMap){
+			plans = planData.additional.rowMap;
+		}
+
+		// First check if we have any plans to add
+		var plansToAdd = [];
+		$.each(plans, function(index,value){
+			var planName = value.planName;
+			
+			// Skip duplicates for non-location specific plans
+			if(!isLocationSpecific && locationBasedPlans.has(planName)) {
+				return true; // continue to next iteration
+			}
+			
+			// Check if plan should be added based on affiliate
+			if(typeof affIndex == "undefined" || value.affiliateIndex == affIndex || value.affiliateIndex == 0 || value.affiliateIndex == "0"){
+				plansToAdd.push(value);
+				if(isLocationSpecific) {
+					locationBasedPlans.add(planName);
+				}
+			}
+		});
+
+		// Only add header if we have plans to show
+		if(plansToAdd.length > 0 && headerText) {
+			$('#productName').append('<option disabled>' + headerText + '</option>');
+		}
+
+		// Now add the plans
+		$.each(plansToAdd, function(index,value){
+			var planName = value.planName;
+			planMap[planName] = value.description || "";
+			var option = $('<option />');
+			option.attr('value', planName).text(planName);
+			$('#productName').append(option);
+			addedCount++;
+		});
+		
+		return addedCount;
+	}
+
+	// If location is provided, fetch location-specific plans first
+	if (typeof location !== "undefined" && location && location.trim() !== "") {
 		var locationPostData = {
 			"CMD": "getProductList",
-			"locationIndex": locationIndex
+			"location": location
 		};
+		
 		if (contractType) {
 			locationPostData.contractType = contractType;
 		}
-		processAjaxPostRequest(postRequest, locationPostData, function(err,data){
-			if(err){
+		
+		if (typeof affIndex != "undefined") {
+			locationPostData.affiliateIndex = affIndex + ",0";
+		}
+
+		// Merge additional data if provided
+		if (data) {
+			$.extend(locationPostData, data);
+		}
+
+		// Fetch location-specific plans
+		processAjaxPostRequest(postRequest, locationPostData, function(err,locationData){
+			var locationPlanCount = 0;
+			if(!err) {
+				// Add location-specific plans with header
+				locationPlanCount = addPlansToDropdown(locationData, true, '--Location Specific Plans--');
+			} else {
 				console.log("Debug - Error fetching location plans:", err);
-				return;
 			}
-			if(data.additional && data.additional.rowMap){
-				// Add location-based plans group header
-				$('#productName').append('<option disabled>--Location based Plans--</option>');
 
-				var productMap = data.additional.rowMap;
-				$.each(productMap, function(index,value){
-					var planName = value.planName;
-					locationBasedPlans.add(planName); // Track these plans
-					planMap[planName] = value.description;
-					if(typeof affIndex == "undefined"){
-						var option = $('<option />');
-						option.attr('value', planName).text(planName);
-						$('#productName').append(option);
-					} else if(value.affiliateIndex == affIndex || value.affiliateIndex == 0){
-						var option = $('<option />');
-						option.attr('value', planName).text(planName);
-						$('#productName').append(option);
-					}
-				});
+			// Now fetch "All" plans (plans available for all locations)
+			var allPlansPostData = {
+				"CMD": "getProductList",
+				"location": "All"
+			};
+			
+			if (contractType) {
+				allPlansPostData.contractType = contractType;
+			}
+			
+			if (typeof affIndex != "undefined") {
+				allPlansPostData.affiliateIndex = affIndex + ",0";
+			}
 
-				// Now fetch plans for Location 0
-				var allPlansPostData = {
-					"CMD": "getProductList",
-					"locationIndex": "0"
-				};
-				if (contractType) {
-					allPlansPostData.contractType = contractType;
+			// Merge additional data if provided
+			if (data) {
+				$.extend(allPlansPostData, data);
+			}
+
+			processAjaxPostRequest(postRequest, allPlansPostData, function(err,allData){
+				if(err){
+					console.log("Debug - Error fetching all plans:", err);
+					return;
 				}
-
-				// Add separator for all plans
-				$('#productName').append('<option disabled>--All Available Plans--</option>');
-
-				processAjaxPostRequest(postRequest, allPlansPostData, function(err,data){
-					if(err){
-						console.log("Debug - Error fetching all plans:", err);
-						return;
-					}
-					if(data.additional && data.additional.rowMap){
-						var productMap = data.additional.rowMap;
-						$.each(productMap, function(index,value){
-							var planName = value.planName;
-							// Only add if not already in location-based plans
-							if(!locationBasedPlans.has(planName)) {
-								planMap[planName] = value.description;
-								if(typeof affIndex == "undefined"){
-									var option = $('<option />');
-									option.attr('value', planName).text(planName);
-									$('#productName').append(option);
-								} else if(value.affiliateIndex == affIndex || value.affiliateIndex == 0){
-									var option = $('<option />');
-									option.attr('value', planName).text(planName);
-									$('#productName').append(option);
-								}
-							}
-						});
-					}
-				});
-			}
+				// Add all location plans with header (excluding duplicates)
+				addPlansToDropdown(allData, false, '--All Location Plans--');
+			});
 		});
 	} else {
-		// If no location specified, show all plans from locationIndex 0
+		// No location specified, only fetch "All" plans
 		var postData = {
 			"CMD": "getProductList",
-			"locationIndex": "0"
+			"location": "All"
 		};
+
 		if (contractType) {
 			postData.contractType = contractType;
 		}
+
 		if (typeof affIndex != "undefined") {
 			postData.affiliateIndex = affIndex + ",0";
 		}
-		
-		$('#productName').append('<option disabled>--All Available Plans--</option>');
-		
+
+		// Merge additional data if provided
+		if (data) {
+			$.extend(postData, data);
+		}
+
 		processAjaxPostRequest(postRequest, postData, function(err,data){
 			if(err){
-				console.log("Debug - Error fetching all plans:", err);
+				console.log("Debug - Error fetching plans:", err);
 				return;
 			}
-			if(data.additional && data.additional.rowMap){
-				var productMap = data.additional.rowMap;				
-				$.each(productMap, function(index,value){					
-					var planName = value.planName;
-					planMap[planName] = value.description;
-					if(typeof affIndex == "undefined"){
-						var option = $('<option />');
-						option.attr('value', planName).text(planName);
-						$('#productName').append(option);	
-					} else if(value.affiliateIndex == affIndex || value.affiliateIndex == 0){
-						var option = $('<option />');
-						option.attr('value', planName).text(planName);
-						$('#productName').append(option);	
-					}
-				});
-			}
+			// Add all plans (no header needed when only showing All plans)
+			addPlansToDropdown(data, false, null);
 		});
 	}
 }
