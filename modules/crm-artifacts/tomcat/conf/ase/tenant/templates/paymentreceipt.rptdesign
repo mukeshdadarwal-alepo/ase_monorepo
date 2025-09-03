@@ -3875,7 +3875,7 @@ LIMIT 1]]></xml-property>
                             <property name="paddingRight">1pt</property>
                             <structure name="dateTimeFormat">
                                 <property name="category">Custom</property>
-                                <property name="pattern">MM/dd/yyy HH:mm</property>
+                                <property name="pattern">MM/dd/yyy HH:mm:ss</property>
                             </structure>
                             <property name="textAlign">left</property>
                             <property name="letterSpacing">normal</property>
@@ -4477,10 +4477,10 @@ LIMIT 1]]></xml-property>
                 </structure>
             </list-property>
             <column id="4520">
-                <property name="width">0.7638888888888888in</property>
+                <property name="width">1.5763888888888888in</property>
             </column>
             <column id="4521">
-                <property name="width">4.243055555555555in</property>
+                <property name="width">3.4305555555555554in</property>
             </column>
             <column id="5212">
                 <property name="width">0.10416666666666667in</property>
@@ -4575,7 +4575,7 @@ LIMIT 1]]></xml-property>
                             <property name="showIfBlank">false</property>
                             <property name="canShrink">false</property>
                             <property name="overflow">hidden</property>
-                            <text-property name="text">Payment  #</text-property>
+                            <text-property name="text">Payment Transaction ID # </text-property>
                         </label>
                     </cell>
                     <cell id="4510">
@@ -4628,7 +4628,117 @@ LIMIT 1]]></xml-property>
                             <property name="showIfBlank">false</property>
                             <property name="canShrink">false</property>
                             <property name="overflow">hidden</property>
-                            <property name="resultSetColumn">Column Binding_3</property>
+                            <property name="dataSet">PaymentsDataSet</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">PAYMENTNUMBER</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTNUMBER"]</expression>
+                                    <property name="dataType">integer</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">CREATEDATE</property>
+                                    <expression name="expression" type="javascript">dataSetRow["CREATEDATE"]</expression>
+                                    <property name="dataType">date-time</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">USERINDEX</property>
+                                    <expression name="expression" type="javascript">dataSetRow["USERINDEX"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">AMOUNT</property>
+                                    <expression name="expression" type="javascript">dataSetRow["AMOUNT"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">REMARK</property>
+                                    <expression name="expression" type="javascript">dataSetRow["REMARK"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">EXPORTED1</property>
+                                    <expression name="expression" type="javascript">dataSetRow["EXPORTED1"]</expression>
+                                    <property name="dataType">integer</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PREPAYCARDID</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PREPAYCARDID"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTID</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTID"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTRECEIVER</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTRECEIVER"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTCURRENCY</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTCURRENCY"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTAMOUNT</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTAMOUNT"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTCURRENCYRATE</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTCURRENCYRATE"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTINFO1</property>
+                                    <text-property name="displayName">TRANSACTIONID</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTINFO1"]</expression>
+                                    <property name="dataType">string</property>
+                                    <property name="allowExport">true</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTINFO2</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTINFO2"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTINFO3</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTINFO3"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTINFO4</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTINFO4"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PAYMENTINFO5</property>
+                                    <expression name="expression" type="javascript">dataSetRow["PAYMENTINFO5"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">CUSTOMDATE1</property>
+                                    <expression name="expression" type="javascript">dataSetRow["CUSTOMDATE1"]</expression>
+                                    <property name="dataType">date-time</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">CUSTOMDATE2</property>
+                                    <expression name="expression" type="javascript">dataSetRow["CUSTOMDATE2"]</expression>
+                                    <property name="dataType">date-time</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">TRANSACTIONFEE</property>
+                                    <expression name="expression" type="javascript">dataSetRow["TRANSACTIONFEE"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">TransType</property>
+                                    <expression name="expression" type="javascript">dataSetRow["TransType"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                            </list-property>
+                            <property name="resultSetColumn">PAYMENTINFO1</property>
                         </data>
                     </cell>
                     <cell id="5209">
