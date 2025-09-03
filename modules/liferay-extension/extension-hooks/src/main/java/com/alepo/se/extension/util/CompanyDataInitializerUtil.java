@@ -41,6 +41,7 @@ public class CompanyDataInitializerUtil
             {
                 updateLegacyFieldPermissions();
                 activateCustomerViewTabs();
+                updatecustomfieldsentity();
             }
             else
             {
@@ -53,6 +54,21 @@ public class CompanyDataInitializerUtil
         {
             importSeedData(tableName, company.getCompanyId());
             LOGGER.info("Data Import successfull for the Table : " + tableName);
+        }
+    }
+
+
+    private static void updatecustomfieldsentity()
+    {
+        try
+        {
+            String query = SqlQueriesUtil.getInstance().getQuery("COMPANY.CUSTOM_FIELD_ENTITY.UPDATE_SHOW");
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
+            LOGGER.info("Successfully updated Custom Fields Entity");
+        }
+        catch (SystemException e)
+        {
+            LOGGER.error("Error updating Legacy Custom Fields Entity : ", e);
         }
     }
 
