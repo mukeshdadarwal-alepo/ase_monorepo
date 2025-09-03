@@ -90,7 +90,7 @@ public class RestrictionUtil
                 if (!definedRole.isEmpty())
                 {
                     isConfigurationDefined = true;
-                    logger.info("System User Role operaiton limit is configured for " + operationName + " operation");
+                    logger.info("System User Role operation limit is configured for " + operationName + " operation");
                     for (Long roleIndex : definedRole)
                     {
                         RoleLevelRestrictionUtil.getInstances().isAllowed(ctx, operationsEvent, roleIndex);
@@ -108,7 +108,7 @@ public class RestrictionUtil
                     }
                 }
                 if (!isConfigurationDefined)
-                    logger.info("No operaiton limit is configured for " + operationName + " operation");
+                    logger.info("No operation limit is configured for " + operationName + " operation");
             }
         }
         catch (NoSuchOperationsEventException nex)
