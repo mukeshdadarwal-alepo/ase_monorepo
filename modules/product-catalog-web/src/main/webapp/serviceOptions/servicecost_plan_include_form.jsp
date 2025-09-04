@@ -99,8 +99,14 @@ function onSuccessOfPlanServiceCost(){
 
 
 function bindBackButton(){
+	if (typeof oTableDisPlanServicesCost !== 'undefined') {
+            oTableDisPlanServicesCost.ajax.reload(function() {
+                // Execute hideDuplicateControls after table reload is complete
+                hideDuplicateControls();
+            });
+        }
 	$('.backOnReload').click(function(){
-	    $("#planservicescostHolder").show();
+		$("#planservicescostHolder").show();
 		$(".cancel-button").show();
 		$("#planCreatePageHolder").html("");
 		$("#planCreatePageHolder").hide();
@@ -109,6 +115,15 @@ function bindBackButton(){
 		oTableDisPlanServicesCost.draw(true);
 	});
 	
+}
+
+//Function to hide duplicate controls using JavaScript as well
+function hideDuplicateControls() {
+    // Hide controls inside nested wrappers
+	$('.alptablewrapper #oTableDisPlanServicesCost-table_length').addClass('d-none');
+    $('.alptablewrapper #oTableDisPlanServicesCost-table_filter').addClass('d-none');
+    $('.alptablewrapper #oTableDisPlanServicesCost-table_info').addClass('d-none');
+    $('.alptablewrapper #oTableDisPlanServicesCost-table_paginate').addClass('d-none');
 }
 
 function loadAddPlanPage(){
