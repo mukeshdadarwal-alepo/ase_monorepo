@@ -89,23 +89,6 @@ public class PasswordHistoryServiceWrapper extends PasswordHistoryLocalServiceWr
     }
 
 
-    // Custom Methods
-    @Override
-    public List<PasswordHistory> findBySubscriberIndex(Long subscriberIndex)
-    {
-        try
-        {
-            DynamicQuery query = DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery());
-            return super.dynamicQuery(query);
-        }
-        catch (Exception e)
-        {
-            _logger.error("Error in findBySubscriberIndex: " + e.getMessage(), e);
-            return null;
-        }
-    }
-
-
     // CRUD Operations
     @Override
     public PasswordHistory addPasswordHistory(PasswordHistory passwordHistory) throws SystemException
