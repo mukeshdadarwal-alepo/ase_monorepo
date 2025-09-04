@@ -96,6 +96,7 @@ function getAccountName(accountIndex)
 		$("#planCreatePageHolder").hide();
 		$("#planListPageHolder").hide("");
 		$("#delete-button").hide();
+		bindBackButton();
 	}
 	
 </script>
