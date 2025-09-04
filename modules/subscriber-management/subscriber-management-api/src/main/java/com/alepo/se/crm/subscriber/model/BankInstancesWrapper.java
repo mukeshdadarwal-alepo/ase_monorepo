@@ -59,11 +59,11 @@ public class BankInstancesWrapper extends BaseModelWrapper<BankInstances> implem
         attributes.put("previousBalance", getPreviousBalance());
         attributes.put("recurringBalance", getRecurringBalance());
         attributes.put("reservedUnits", getReservedUnits());
-		attributes.put("priorityLevel", getPriorityLevel());
-		attributes.put("activationStatus", getActivationStatus());
-		attributes.put("validityDays", getValidityDays());
-		attributes.put("originalBal", getOriginalBal());
-		attributes.put("pcOfferName", getPcOfferName());
+        attributes.put("priorityLevel", getPriorityLevel());
+        attributes.put("activationStatus", getActivationStatus());
+        attributes.put("validityDays", getValidityDays());
+        attributes.put("originalBal", getOriginalBal());
+        attributes.put("pcOfferName", getPcOfferName());
         return attributes;
     }
 

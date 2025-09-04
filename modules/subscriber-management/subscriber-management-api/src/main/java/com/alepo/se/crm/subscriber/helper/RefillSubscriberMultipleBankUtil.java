@@ -86,7 +86,7 @@ public class RefillSubscriberMultipleBankUtil
 				refillBank.setCreditLimit(getCreditLimit(bankName, ctx));
 				refillBank.setFeatures(getFeatures(bankName, ctx));
 				refillBank.setPriorityLevel(getPriorityLevel(bankName, ctx));
-				refillBank.setPcOfferName(getPcOfferName(bankName, ctx));
+				refillBank.setPcOfferName(getPcOfferName(ctx));
 				refillBanks.add(refillBank);
 			}
 		}
@@ -274,14 +274,12 @@ public class RefillSubscriberMultipleBankUtil
 	 * Retrieves the promotional offer name for the specified bank from the delegate
 	 * context.
 	 *
-	 * @param bankName The name of the bank for which the promotional offer name is
-	 *                 required.
 	 * @param ctx      The delegate context containing the promotional offer name
 	 *                 information.
 	 * @return The promotional offer name for the bank, or an empty string if not
 	 *         set.
 	 */
-	private static String getPcOfferName(String bankName, DelegateContext ctx) {
+	private static String getPcOfferName(DelegateContext ctx) {
 		return GetterUtil.getString(ctx.getValue("pcOfferName", "").toString());
 	}
 }
