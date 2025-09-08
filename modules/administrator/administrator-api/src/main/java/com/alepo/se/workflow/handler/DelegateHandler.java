@@ -483,7 +483,16 @@ public class DelegateHandler implements DelegateHandlerService
             {
                 ConstraintViolationException exception = (ConstraintViolationException) e;
                 SQLException sqlException = exception.getSQLException();
-                response.setStatusKey(operation, BasicErrorCodes.KEY_DATABASE_ERROR, sqlException.getLocalizedMessage());
+                
+                // Check SQL error code for duplicate entry
+                // MySQL/MariaDB: 1062, Oracle: 1 (with unique constraint message)
+                int errorCode = sqlException.getErrorCode();
+                
+                if (errorCode == 1062 || errorCode == 1) {
+                    response.setStatusKey(operation, BasicErrorCodes.KEY_DUPLICATE_ENTRY);
+                } else {
+                    response.setStatusKey(operation, BasicErrorCodes.KEY_DATABASE_ERROR, sqlException.getLocalizedMessage());
+                }
             }
             else
             {
@@ -498,7 +507,7 @@ public class DelegateHandler implements DelegateHandlerService
                 response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
             }
             decrementRecurrence();
-            _logger.info("Operation successfully!" + response.getStatusMessage());
+            _logger.info("Operation completed with message: " + response.getStatusMessage());
         }
         // if thread object queue is not empty, execute provisioning executor
         if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && !"OPERATION_NOT_SUPPORTED".equalsIgnoreCase(response.getStatusKey()))
