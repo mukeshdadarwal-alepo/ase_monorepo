@@ -20,7 +20,6 @@ import com.liferay.expando.kernel.model.ExpandoColumnConstants;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
@@ -96,34 +95,25 @@ public class CompanyAction extends GenericCRUDPortlet
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         String cmd = ParamUtil.getString(req, "CMD", "");
-        try
+        if (cmd.equalsIgnoreCase("uploadLogo"))
         {
-            if (cmd.equalsIgnoreCase("uploadLogo"))
-            {
-                return uploadLogo(req);
-            }
-            else if (cmd.equalsIgnoreCase("removeLogo"))
-            {
-                return removeLogo(req);
-            }
-            else if (cmd.equalsIgnoreCase("checkLogo"))
-            {
-                return checkLogo(req);
-            }
-            else if (cmd.equalsIgnoreCase("addTenant"))
-            {
-                return createCompany(req);
-            }
-            else if (cmd.equalsIgnoreCase("editTenant"))
-            {
-                return updateCompany(req);
-            }
+            return uploadLogo(req);
         }
-        catch (Exception ex)
+        else if (cmd.equalsIgnoreCase("removeLogo"))
         {
-            logger.error("Error processing company action: " + ex.getMessage(), ex);
-            throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    LanguageUtil.get(PortalUtil.getUser(req).getLocale(), "company-operation-failed"));
+            return removeLogo(req);
+        }
+        else if (cmd.equalsIgnoreCase("checkLogo"))
+        {
+            return checkLogo(req);
+        }
+        else if (cmd.equalsIgnoreCase("addTenant"))
+        {
+            return createCompany(req);
+        }
+        else if (cmd.equalsIgnoreCase("editTenant"))
+        {
+            return updateCompany(req);
         }
         return null;
     }
@@ -159,15 +149,15 @@ public class CompanyAction extends GenericCRUDPortlet
             }
             else
             {
-                throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                        (String) uploadResult.get("errorMessage"));
+                throw new AlepoCustomException("uploadLogo",
+                        LiferayExtensionErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION + (String) uploadResult.get("errorMessage"));
             }
         }
         catch (Exception e)
         {
             logger.error("Error uploading logo", e);
-            throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    "Failed to upload logo: " + e.getMessage());
+            throw new AlepoCustomException("uploadLogo",
+                    LiferayExtensionErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION + "Failed to upload logo: " + e.getMessage());
         }
     }
 
@@ -200,8 +190,8 @@ public class CompanyAction extends GenericCRUDPortlet
         catch (Exception e)
         {
             logger.error("Error removing logo", e);
-            throw new AlepoCustomException("removeLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    "Failed to remove logo: " + e.getMessage());
+            throw new AlepoCustomException("removeLogo",
+                    LiferayExtensionErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION + "Failed to remove logo: " + e.getMessage());
         }
     }
 
@@ -232,15 +222,15 @@ public class CompanyAction extends GenericCRUDPortlet
             }
             else
             {
-                throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                        (String) checkResult.get("errorMessage"));
+                throw new AlepoCustomException("checkLogo",
+                        LiferayExtensionErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION + (String) checkResult.get("errorMessage"));
             }
         }
         catch (Exception e)
         {
             logger.error("Error checking logo", e);
-            throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    "Failed to check logo: " + e.getMessage());
+            throw new AlepoCustomException("checkLogo",
+                    LiferayExtensionErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION + "Failed to check logo: " + e.getMessage());
         }
     }
 
@@ -256,35 +246,32 @@ public class CompanyAction extends GenericCRUDPortlet
     private ActionResponseClass createCompany(ActionRequest req) throws Exception
     {
         String webId = ParamUtil.getString(req, "webId");
-        try
+        Company existingCompany = getCompanyByWebId(webId);
+        if (existingCompany != null)
         {
-            Company existingCompany = getCompanyByWebId(webId);
-            if (existingCompany != null)
-            {
-                throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
-            }
-            Company company = CompanyLocalServiceUtil.addCompany(
-                    GetterUtil.getLong(PropsUtil.get("alepo.counter.initial.value.com.liferay.portal.kernel.model.Company"), 0)
-                            + CounterLocalServiceUtil.increment(Company.class.getName()),
-                    webId, ParamUtil.getString(req, "virtualHost"), ParamUtil.getString(req, "mx"), false, ParamUtil.getInteger(req, "maxUsers"),
-                    ParamUtil.getBoolean(req, "active_"));
-            String dateFormat = ParamUtil.getString(req, "dateFormat");
-            String timeFormat = ParamUtil.getString(req, "timeFormat");
-            String currency = ParamUtil.getString(req, "selectedCurrency");
-            String currencyFormat = ParamUtil.getString(req, "currencyFormat");
-            updateSystemConfigurationSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat, currency);
-            addCustomFields(company, req);
-            updateLanguageAndTimeZone(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"),
-                    ParamUtil.getString(req, "timeZone", "UTC"));
-            sendTenantCreationNotification(company, req);
-            logger.info("Successfully created new company: " + webId);
-            return new ActionResponseClass(0, "Tenant Added Successfully", company);
+            throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
         }
-        catch (Exception ex)
+        List<Company> companyItemList = CompanyLocalServiceUtil.getCompanies();
+        if (GetterUtil.getBoolean(PropsUtil.get("legacy.application")) && companyItemList.size() >= 2)
         {
-            logger.error("Failed to create company: " + ex.getMessage(), ex);
-            throw ex;
+            throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, "Legacy Mode supports one tenant only.");
         }
+        Company company = CompanyLocalServiceUtil.addCompany(
+                GetterUtil.getLong(PropsUtil.get("alepo.counter.initial.value.com.liferay.portal.kernel.model.Company"), 0)
+                        + CounterLocalServiceUtil.increment(Company.class.getName()),
+                webId, ParamUtil.getString(req, "virtualHost"), ParamUtil.getString(req, "mx"), false, ParamUtil.getInteger(req, "maxUsers"),
+                ParamUtil.getBoolean(req, "active_"));
+        String dateFormat = ParamUtil.getString(req, "dateFormat");
+        String timeFormat = ParamUtil.getString(req, "timeFormat");
+        String currency = ParamUtil.getString(req, "selectedCurrency");
+        String currencyFormat = ParamUtil.getString(req, "currencyFormat");
+        updateSystemConfigurationSettings(company.getCompanyId(), dateFormat, timeFormat, currencyFormat, currency);
+        addCustomFields(company, req);
+        updateLanguageAndTimeZone(company.getCompanyId(), ParamUtil.getString(req, "selectedLanguage", "en_US"),
+                ParamUtil.getString(req, "timeZone", "UTC"));
+        sendTenantCreationNotification(company, req);
+        logger.info("Successfully created new company: " + webId);
+        return new ActionResponseClass(0, "Tenant Added Successfully", company);
     }
 
 
