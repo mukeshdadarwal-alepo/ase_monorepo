@@ -29,6 +29,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
@@ -390,6 +391,8 @@ public final class BillingExecutionFactory
         {
             String statusMessage = billingExecutionStatus.getStatusMessage();
             ctx.setValue("performedBy", LiferayExtensionHelper.getLoggedInUserScreenName());
+            // Capture the company ID before async execution
+            final long companyId = CompanyThreadLocal.getCompanyId();
             CompletableFuture.runAsync(new Runnable()
             {
 
@@ -404,6 +407,8 @@ public final class BillingExecutionFactory
                 @Override
                 public void run()
                 {
+                    // Set the company ID in the async thread context
+                    CompanyThreadLocal.setCompanyId(companyId);
                     processPostPaymentValidation(command, ctx, statusMessage);
                 }
             });
