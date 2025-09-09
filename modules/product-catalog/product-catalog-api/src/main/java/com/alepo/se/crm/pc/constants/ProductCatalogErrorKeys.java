@@ -66,4 +66,6 @@ public interface ProductCatalogErrorKeys extends BasicErrorCodes
     public static final String KEY_FAILED_TO_ASSOCIATE_DISCOUNT_POLICY = "FAILED_TO_ASSOCIATE_DISCOUNT_POLICY";
     public static final String KEY_BILLING_POLICY_NOT_NULL = "BILLING_POLICY_NOT_NULL";
     public static final String KEY_FAILED_TO_GET_BILLING_POLICY = "FAILED_TO_GET_BILLING_POLICY";
+    public static final String KEY_CANNOT_REMOVE_CITY_ACTIVE_SUBSCRIBERS = "CANNOT_REMOVE_CITY_ACTIVE_SUBSCRIBERS";
+    public static final String KEY_FAILED_TO_VALIDATE_CITY_REMOVAL = "FAILED_TO_VALIDATE_CITY_REMOVAL";
 }
