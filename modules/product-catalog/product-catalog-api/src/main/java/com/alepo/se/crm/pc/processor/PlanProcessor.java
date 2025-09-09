@@ -182,7 +182,7 @@ public class PlanProcessor extends GenericEntityProcessor
                 String newLocations = String.valueOf(ctx.getValue("productLocations"));
                 // Get current locations for the plan (optimized to fetch only for this
                 // plan and company)
-                List<Long> currentLocations = LocationPlanMappingLocalServiceUtil.getLocationsByPlanIndex(planObj.getPlanIndex());
+                List<Long> currentLocations = LocationPlanMappingLocalServiceUtil.getLocations(planObj.getPlanIndex());
                 // Parse new locations
                 List<Long> newLocationsList = new ArrayList<>();
                 if (newLocations != null && !newLocations.trim().isEmpty())
@@ -232,7 +232,7 @@ public class PlanProcessor extends GenericEntityProcessor
                 // and company)
                 try
                 {
-                    List<LocationPlanMapping> existingMappings = LocationPlanMappingLocalServiceUtil.getPlanLocationMappings(planObj.getPlanIndex());
+                    List<LocationPlanMapping> existingMappings = LocationPlanMappingLocalServiceUtil.getPlanLocationList(planObj.getPlanIndex());
                     for (LocationPlanMapping mapping : existingMappings)
                     {
                         LocationPlanMappingLocalServiceUtil.deleteLocationPlanMapping(mapping);
@@ -364,16 +364,7 @@ public class PlanProcessor extends GenericEntityProcessor
             if (!results.isEmpty() && results.get(0) != null)
             {
                 Object firstResult = results.get(0);
-                // Handle both Map and direct String results
-                if (firstResult instanceof Map)
-                {
-                    Map<String, Object> firstRow = (Map<String, Object>) firstResult;
-                    if (firstRow.get("Name") != null)
-                    {
-                        return firstRow.get("Name").toString();
-                    }
-                }
-                else if (firstResult instanceof String)
+                if (firstResult instanceof String)
                 {
                     return (String) firstResult;
                 }
