@@ -31,7 +31,6 @@ import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -223,8 +222,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      */
     protected SubscriberDetail setDefaultValue(SubscriberDetail subscriberDetail) throws PortalException, SystemException
     {
-        Iterator<String> keys = ConfUtil.getInstance().getKeyValues("PreferredCurrency", "Message.properties").keySet().iterator();
-        String preferredCurrency = String.valueOf(keys.next());
+        String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", "");
         if (subscriberDetail.getCreateDate() == null)
         {
             DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
@@ -254,13 +252,13 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
         }
         if (StringUtils.isBlank(subscriberDetail.getPreferredCurrency()))
         {
-            if (StringUtils.isNotEmpty(preferredCurrency))
+            if (StringUtils.isNotEmpty(defaultCurrency))
             {
-                subscriberDetail.setPreferredCurrency(preferredCurrency);
+                subscriberDetail.setPreferredCurrency(defaultCurrency);
             }
             else
             {
-                subscriberDetail.setPreferredCurrency("Dollar");
+                subscriberDetail.setPreferredCurrency("US Dollar - USD");
             }
         }
         return subscriberDetail;
