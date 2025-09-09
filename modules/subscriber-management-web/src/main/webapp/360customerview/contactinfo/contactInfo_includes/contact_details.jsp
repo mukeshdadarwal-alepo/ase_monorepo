@@ -45,6 +45,11 @@
                         <alepo-core:input type="text" class="email" maxchars="128" id="email" name="email" value="${subscriberDetailOj.email}">
                         </alepo-core:input>
                     </alepo-core:div>
+					<alepo-core:div class="row"><label for="recoveryemail"><alepo-core:message key="RECOVERY_EMAIL" /></label></alepo-core:div>
+                    <alepo-core:div class="row">
+                        <alepo-core:input type="text" class="email" maxchars="128" id="recoveryemail" name="recoveryemail" value="${subscriberDetailOj.recoveryemail}">
+                        </alepo-core:input>
+                    </alepo-core:div>
                     <alepo-core:div class="row"><label for="mobile"><alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /></label></alepo-core:div>
                     <alepo-core:div class="row">
                         <alepo-core:input type="text" class="phoneTenant phone-format" maxchars="14" id="mobile" name="mobile" value="${subscriberDetailOj.mobile}">
