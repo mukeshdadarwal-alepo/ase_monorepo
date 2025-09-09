@@ -100,7 +100,6 @@
 		checkDaysValues('<%=availableOnDay %>');		
 		datepickerDestroyandRecreate();
 	});
-
 	
 	function viewAccount(url) 
 	{
