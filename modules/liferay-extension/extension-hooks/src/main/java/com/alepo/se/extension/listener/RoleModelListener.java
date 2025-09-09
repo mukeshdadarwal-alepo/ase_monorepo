@@ -70,6 +70,10 @@ public class RoleModelListener extends BaseModelListener<Role>
             {
                 addOrUpdateRoleMapping(role.getName(), "ISP Admin", role.getCompanyId());
             }
+            else if (role.getName().equalsIgnoreCase("POS Agent"))
+            {
+                addOrUpdateRoleMapping(role.getName(), "POS Admin", role.getCompanyId());
+            }
             _logger.debug("Setting subtype for RoleName :" + role.getName() + " Subtype :" + role.getSubtype());
         }
         catch (Exception e)
