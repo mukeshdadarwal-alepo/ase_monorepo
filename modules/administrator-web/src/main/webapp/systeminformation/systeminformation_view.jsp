@@ -11,6 +11,7 @@
 	PortletURL subscriberDetailURL = PortletURLFactoryUtil.create(request, "subscriberdetails_WAR_subscribermanagement", layout2.getPlid(), PortletRequest.RENDER_PHASE);
 	subscriberDetailURL.setParameter("mvcPath","/subscriberdetails/view.jsp");
 	subscriberDetailURL.setParameter("CMD","view");
+	String defaultCurrencySymbol = ConfUtil.getInstance().getKeyValue("Constants", "CurrencySymbol", "");
 %>
 
 
@@ -151,7 +152,7 @@
     			},
     			success: function(data) {
     			    var formattedtotalBilledAmount = formatNumberWithCommas(data.totalBilledAmountForTenant,2);
-    				$('#totalBilledAmount').html('<label class="font-size-label">$' +
+    				$('#totalBilledAmount').html('<label class="font-size-label"><%=defaultCurrencySymbol%>' +
     												formattedtotalBilledAmount +
     												'</label>');
     			},
