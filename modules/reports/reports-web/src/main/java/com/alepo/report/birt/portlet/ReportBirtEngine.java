@@ -4,6 +4,7 @@
 package com.alepo.report.birt.portlet;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.security.EncryptDecrypt;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.util.PropsUtil;
@@ -146,7 +147,7 @@ public class ReportBirtEngine
         reportProps.setProperty("ALEPO_DS_DriverClass", PropsUtil.get("jdbc.read.driverClassName"));
         reportProps.setProperty("ALEPO_DS_DBURL", PropsUtil.get("jdbc.read.url"));
         reportProps.setProperty("ALEPO_DS_USERID", PropsUtil.get("jdbc.read.username"));
-        reportProps.setProperty("ALEPO_DS_PASSWORD", PropsUtil.get("jdbc.read.password"));
+        reportProps.setProperty("ALEPO_DS_PASSWORD", EncryptDecrypt.getInstance().decryptedText(PropsUtil.get("jdbc.read.password"), true));
     }
 
 
