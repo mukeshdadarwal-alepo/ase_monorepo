@@ -147,7 +147,7 @@ public class ReportBirtEngine
         reportProps.setProperty("ALEPO_DS_DriverClass", PropsUtil.get("jdbc.read.driverClassName"));
         reportProps.setProperty("ALEPO_DS_DBURL", PropsUtil.get("jdbc.read.url"));
         reportProps.setProperty("ALEPO_DS_USERID", PropsUtil.get("jdbc.read.username"));
-        reportProps.setProperty("ALEPO_DS_PASSWORD", EncryptDecrypt.getInstance().decryptedText(PropsUtil.get("jdbc.read.password"), true));
+        reportProps.setProperty("ALEPO_DS_PASSWORD", EncryptDecrypt.getInstance().decryptedText(PropsUtil.get("jdbc.read.password")));
     }
 
 
