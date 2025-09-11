@@ -4477,4 +4477,24 @@
 	<changeSet author='mukesh.dadarwal' id='03Sept2025_12:26:16_tag'>
 		<tagDatabase tag='14.0.0_03Sept2025_10:26:16' />
 	</changeSet>
+	<changeSet author='adarsh.kotian' id='9September2025_18:40:31'>
+		<comment>SBN-659 : Restrict City Removal for Configured Plan</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ('PRODUCT_CATALOG.LOCATION_PLAN.COUNT_ACTIVE_SUBSCRIBERS','SELECT COUNT(DISTINCT u.UserIndex) as subscriber_count FROM Users u INNER JOIN UserDetails ud ON u.UserIndex = ud.UserIndex WHERE u.CompanyId = ${COMPANY_ID} AND u.PlanIndex = ${PLAN_INDEX} AND ud.CITY IN (SELECT sc.CONFIGKEY FROM systemconfigurations sc WHERE sc.CONFIGGROUP = ''allowedplanlocations'' AND sc.CompanyId = ${COMPANY_ID} AND sc.CONFIGVALUE = ''${LOCATION_INDEX}'') AND u.AccountStatus IN (0, 6, 7, 8, 9)','ALL','Count active subscribers for a specific plan and location',0);
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED) VALUES ('PRODUCT_CATALOG.LOCATION_PLAN.GET_CITY_NAME','SELECT CONFIGKEY FROM systemconfigurations WHERE CONFIGGROUP = ''allowedplanlocations'' AND CompanyId = ${COMPANY_ID} AND CONFIGVALUE = ''${LOCATION_INDEX}''','ALL','Get city name for a location index',0);
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'PRODUCT_CATALOG.LOCATION_PLAN.COUNT_ACTIVE_SUBSCRIBERS';
+					DELETE FROM sqlquery WHERE QUERYID = 'PRODUCT_CATALOG.LOCATION_PLAN.GET_CITY_NAME';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+		<changeSet author='adarsh.kotian' id='9September2025_18:40:31_tag'>
+		<tagDatabase tag='14.0.0_9September2025_18:40:31' />
+	</changeSet>
 </databaseChangeLog>
