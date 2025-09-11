@@ -311,4 +311,5 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_FAILED_TO_VALIDATE_EMAIL = "FAILED_TO_VALIDATE_EMAIL";
     public static final String KEY_INVALID_STATE_FOR_COUNTRY = "INVALID_STATE_FOR_COUNTRY";
     public static final String KEY_INVALID_COUNTRY = "INVALID_COUNTRY";
+    public static final String KEY_INVALID_PLAN_FOR_CITY = "INVALID_PLAN_FOR_CITY";
 }
