@@ -121,12 +121,14 @@ public class GenericEntityProcessor extends GenericEntityRequest
         }
         catch (AlepoCustomException ae)
         {
-            logger_.error(ae);
+            // Log the actual error message instead of the entire exception
+            logger_.error(ae.getErrorMessage() != null ? ae.getErrorMessage() : ae.getMessage());
             response.setStatus(ae);
         }
         catch (Exception e)
         {
-            logger_.error(e);
+            // Log the exception message for generic exceptions
+            logger_.error("Exception occurred: " + e.getMessage(), e);
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNKNOWN_ERROR);
         }
         return response;
