@@ -147,4 +147,49 @@ public class LocationPlanMappingLocalServiceImpl extends LocationPlanMappingLoca
         }
         return locationList;
     }
+
+    /**
+     * Gets location indices for a plan (optimized for company).
+     * 
+     * @param planIndex The plan index
+     * @return List of location indices
+     */
+    public List<Long> getLocationsByPlanIndex(long planIndex)
+    {
+        List<Long> locationIndices = new ArrayList<>();
+        try
+        {
+            long companyId = CompanyThreadLocal.getCompanyId();
+            List<LocationPlanMapping> mappings = locationPlanMappingPersistence.findByPlanLocations(planIndex, companyId);
+            for (LocationPlanMapping mapping : mappings)
+            {
+                locationIndices.add(mapping.getLocationIndex());
+            }
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to get locations for plan " + planIndex, e);
+        }
+        return locationIndices;
+    }
+
+    /**
+     * Gets plan location mappings for a plan (optimized for company).
+     * 
+     * @param planIndex The plan index
+     * @return List of LocationPlanMapping objects
+     */
+    public List<LocationPlanMapping> getPlanLocationMappings(long planIndex)
+    {
+        try
+        {
+            long companyId = CompanyThreadLocal.getCompanyId();
+            return locationPlanMappingPersistence.findByPlanLocations(planIndex, companyId);
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to get mappings for plan " + planIndex, e);
+            return new ArrayList<>();
+        }
+    }
 }
