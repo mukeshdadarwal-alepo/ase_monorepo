@@ -4516,16 +4516,18 @@
 		<tagDatabase tag='14.0.0_11September2025_14:48:47' />
 	</changeSet>
 	<changeSet author='adarsh.kotian' id='15September2025_11:26:49'>
-		<comment>SBN-927 : Unable to terminate Contract from 360 page of CRM</comment>
+		<comment>SBN-926 Unable to Add Contract from 360 page of subscriber</comment>
 		<sql>
 			<![CDATA[
 				UPDATE sqlquery SET SQLQUERY='select distinct [SELECT_CLAUSE] from contract contract left join serviceoptioncontractfees serviceoptioncontractfees on contract.contractindex = serviceoptioncontractfees.contractindex AND contract.companyId = serviceoptioncontractfees.companyId left join plancontractmapping plancontractmapping on contract.contractindex = plancontractmapping.contractindex AND contract.companyId = plancontractmapping.companyId left join servicestransactions servicestransactions on servicestransactions.planindex = plancontractmapping.planindex AND servicestransactions.companyId = plancontractmapping.companyId where servicestransactions.serviceoptionindex = serviceoptioncontractfees.serviceoptionindex and (contract.availablefrom is null or contract.availablefrom < (select date_format(curdate(), ''%y-%m-%d %h:%i:%s''))) and (contract.withdrawon is null or contract.withdrawon > (select date_format(curdate(), ''%y-%m-%d %h:%i:%s''))) and servicestransactions.state = 0 AND contract.companyId=${CompanyId} [WHERE_CLAUSE]' WHERE QUERYID='purchaseplancontract.list';
+				UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] FROM serviceoptioncontractfees serviceoptioncontractfees, feestype feestype, planserviceoptions planserviceoptions, serviceoptions serviceoptions, servicestransactions servicestransactions WHERE feestype.FEETYPEINDEX = serviceoptioncontractfees.FEETYPEINDEX AND serviceoptions.SERVICEOPTIONINDEX=planserviceoptions.SERVICEOPTIONINDEX AND serviceoptions.companyId=planserviceoptions.companyId AND planserviceoptions.SERVICEOPTIONINDEX=serviceoptioncontractfees.SERVICEOPTIONINDEX AND servicestransactions.serviceoptionindex = serviceoptions.serviceoptionindex AND servicestransactions.STATE = 0 AND servicestransactions.companyId=${CompanyId} [WHERE_CLAUSE]' WHERE QUERYID='PURCHASECONTRCT.DESC';
 			]]>
 		</sql>
 		<rollback>
 			<sql>
 				<![CDATA[
 					UPDATE sqlquery SET SQLQUERY='select distinct [SELECT_CLAUSE] from contract c left join serviceoptioncontractfees socf on c.contractindex = socf.contractindex AND c.companyId = socf.companyId left join plancontractmapping pcm on c.contractindex = pcm.contractindex AND c.companyId = pcm.companyId left join servicestransactions st on st.planindex = pcm.planindex AND st.companyId = pcm.companyId where st.serviceoptionindex = socf.serviceoptionindex and (c.availablefrom is null or c.availablefrom < (select date_format(curdate(), ''%y-%m-%d %h:%i:%s''))) and (c.withdrawon is null or c.withdrawon > (select date_format(curdate(), ''%y-%m-%d %h:%i:%s''))) and st.state = 0 AND c.companyId=${CompanyId} [WHERE_CLAUSE]' WHERE QUERYID='purchaseplancontract.list';
+					UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] FROM serviceoptioncontractfees socf, feestype ft, planserviceoptions pso, serviceoptions so, servicestransactions st WHERE ft.FEETYPEINDEX = socf.FEETYPEINDEX AND ft.companyId = socf.companyId AND so.SERVICEOPTIONINDEX=pso.SERVICEOPTIONINDEX AND so.companyId=pso.companyId AND pso.SERVICEOPTIONINDEX=socf.SERVICEOPTIONINDEX AND st.serviceoptionindex = so.serviceoptionindex AND st.STATE = 0 AND st.companyId=${CompanyId} [WHERE_CLAUSE]' WHERE QUERYID='PURCHASECONTRCT.DESC';
 				]]>
 			</sql>
 		</rollback>
