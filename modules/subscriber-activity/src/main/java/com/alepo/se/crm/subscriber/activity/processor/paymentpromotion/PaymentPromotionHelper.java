@@ -62,14 +62,13 @@ public class PaymentPromotionHelper
         {
             return PaymentPromotionPolicyLocalServiceUtil.isPaymentPromotionPolicyAvailable(paymentMethod);
         }
-        catch (SystemException e)
-        {
-            logger.error(e);
-            logger.debug("No such policy definde");
-        }
         catch (NoSuchPaymentPromotionPolicyException noObjectExp)
         {
-            logger.debug("No such payment promotion policy defined.");
+            logger.debug("No payment promotion policy found for payment method: " + paymentMethod);
+        }
+        catch (SystemException e)
+        {
+            logger.error("System error checking payment promotion policy for payment method: " + paymentMethod, e);
         }
         return false;
     }
@@ -107,14 +106,13 @@ public class PaymentPromotionHelper
             }
             return flag;
         }
-        catch (SystemException e)
-        {
-            logger.error(e);
-            logger.debug("No such policy definde");
-        }
         catch (NoSuchPaymentPromotionPolicyException noObjectExp)
         {
-            logger.debug("No such payment promotion policy defined.");
+            logger.debug("No payment promotion policy found for payment method: " + paymentMethod);
+        }
+        catch (SystemException e)
+        {
+            logger.error("System error checking payment promotion availability for payment method: " + paymentMethod, e);
         }
         return flag;
     }
