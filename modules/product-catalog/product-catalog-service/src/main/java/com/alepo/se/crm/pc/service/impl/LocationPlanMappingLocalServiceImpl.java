@@ -6,6 +6,8 @@ import com.alepo.se.crm.pc.service.base.LocationPlanMappingLocalServiceBaseImpl;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.ArrayList;
@@ -27,6 +29,9 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.pc.model.LocationPlanMapping", service = AopService.class)
 public class LocationPlanMappingLocalServiceImpl extends LocationPlanMappingLocalServiceBaseImpl
 {
+    
+    private static final Log _log = LogFactoryUtil.getLog(LocationPlanMappingLocalServiceImpl.class);
+    
     /*
      * NOTE FOR DEVELOPERS:
      *

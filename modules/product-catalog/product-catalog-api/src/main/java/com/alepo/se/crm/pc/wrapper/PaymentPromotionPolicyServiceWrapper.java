@@ -102,6 +102,11 @@ public class PaymentPromotionPolicyServiceWrapper extends PaymentPromotionPolicy
             }
             return policy;
         }
+        catch (NoSuchPaymentPromotionPolicyException e)
+        {
+            _logger.debug("No payment promotion policy found for payment method: " + paymentMethod);
+            throw e;
+        }
         catch (Exception e)
         {
             _logger.error("Error fetching payment promotion policy for payment method: " + paymentMethod, e);
