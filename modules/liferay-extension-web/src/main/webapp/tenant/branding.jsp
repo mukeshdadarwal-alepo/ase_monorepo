@@ -139,9 +139,9 @@
                 <div class="row">
                     <div class="col-12">
                         <div class="input-group">
-                            <textarea name="colorScheme" id="colorScheme" rows="4" class="form-control" 
-                                placeholder="Enter your color scheme values here..." 
-                                style="resize: vertical; min-height: 100px;"><%=request.getAttribute("colorScheme") != null ? request.getAttribute("colorScheme") : ""%></textarea>
+                            <textarea name="colorScheme" id="colorScheme" rows="6" class="form-control" 
+                                placeholder="'color-name': {&#10;    '50': '#hexcode',&#10;    '100': '#hexcode',&#10;    ...&#10;    '950': '#hexcode'&#10;}" 
+                                style="resize: vertical; min-height: 150px; font-family: monospace;"><%=request.getAttribute("colorScheme") != null ? request.getAttribute("colorScheme") : ""%></textarea>
                             <div class="input-group-append">
                                 <button type="button" class="btn btn-outline-secondary" id="txtUploadBtn" title="Upload .txt file">
                                     <i class="fa fa-file-text"></i>
@@ -151,7 +151,8 @@
                         <div class="mt-2">
                             <small class="text-muted">
                                 <i class="fa fa-info-circle"></i> 
-                                You can upload a .txt file or type your color scheme directly. Use hex codes (e.g., #007bff) for best compatibility.
+                                Format: <code>'color-name': { '50': '#ffffff', '100': '#f5f5f5', ... '950': '#000000' }</code><br>
+                                All shades (50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950) are required.
                             </small>
                         </div>
                         <input type="file" id="txtFileInput" style="display:none;" accept=".txt,text/plain" />
@@ -217,12 +218,115 @@
             removeLogoHandler('dark');
         });
         
+        // Add validation for colorScheme textarea
+        var validateTimer;
+        $('#colorScheme').on('input change blur', function() {
+            var textarea = $(this);
+            var content = textarea.val();
+            
+            // Clear previous timer
+            clearTimeout(validateTimer);
+            
+            // Debounce validation for input event
+            validateTimer = setTimeout(function() {
+                var validation = validateColorScheme(content);
+                
+                if (content.trim() === '') {
+                    // Empty is allowed, clear any error states
+                    $('#txtFileMessage').empty().removeClass('text-danger text-success');
+                    textarea.data('validation-status', 'valid');
+                } else if (validation.valid) {
+                    showTxtMessage('success', 'Valid color scheme format');
+                    textarea.data('validation-status', 'valid');
+                } else {
+                    showTxtMessage('error', validation.message);
+                    textarea.data('validation-status', 'invalid');
+                }
+            }, 500); // Wait 500ms after user stops typing
+        });
+        
         // Enable drag and drop for both containers
         setupDragAndDrop('lightLogoUploadContainer', 'light');
         setupDragAndDrop('darkLogoUploadContainer', 'dark');
         
         // Check for existing logos on page load
         checkExistingLogos();
+        
+        // Add form submission validation by intercepting form submit events
+        // Hook into the save button click event
+        $('#save-button, #update-button').on('click', function(e) {
+            var content = $('#colorScheme').val();
+            if (content && content.trim() !== '') {
+                var validation = validateColorScheme(content);
+                if (!validation.valid) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    
+                    $('#colorScheme').focus();
+                    showTxtMessage('error', validation.message);
+                    
+                    // Scroll to the colorScheme field
+                    $('html, body').animate({
+                        scrollTop: $('#colorScheme').offset().top - 100
+                    }, 500);
+                    
+                    return false;
+                }
+            }
+            return true;
+        });
+        
+        // Also hook into form submit event as a backup
+        $('#alepo-tenant-fm').on('submit', function(e) {
+            var content = $('#colorScheme').val();
+            if (content && content.trim() !== '') {
+                var validation = validateColorScheme(content);
+                if (!validation.valid) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    $('#colorScheme').focus();
+                    showTxtMessage('error', validation.message);
+                    
+                    // Scroll to the colorScheme field
+                    $('html, body').animate({
+                        scrollTop: $('#colorScheme').offset().top - 100
+                    }, 500);
+                    
+                    return false;
+                }
+            }
+        });
+        
+        // Override jQuery validation if present
+        if ($.fn.valid) {
+            var originalValid = $.fn.valid;
+            $.fn.valid = function() {
+                var isValid = originalValid.apply(this, arguments);
+                
+                // Check colorScheme validation
+                if (isValid && $(this).attr('id') === 'alepo-tenant-fm') {
+                    var content = $('#colorScheme').val();
+                    if (content && content.trim() !== '') {
+                        var validation = validateColorScheme(content);
+                        if (!validation.valid) {
+                            $('#colorScheme').focus();
+                            showTxtMessage('error', validation.message);
+                            
+                            // Scroll to the colorScheme field
+                            $('html, body').animate({
+                                scrollTop: $('#colorScheme').offset().top - 100
+                            }, 500);
+                            
+                            return false;
+                        }
+                    }
+                }
+                
+                return isValid;
+            };
+        }
     });
     
     function setupDragAndDrop(containerId, theme) {
@@ -449,6 +553,95 @@
         });
     }
     
+    function validateColorScheme(content) {
+        // Remove leading/trailing whitespace
+        content = content.trim();
+        
+        if (!content) {
+            return { valid: true, message: '' }; // Empty is allowed
+        }
+        
+        // Pattern to match color scheme format like 'mariner': { '50': '#hexcolor', ... }
+        // This regex checks for the overall structure
+        var colorSchemePattern = /^'[a-z-]+'\s*:\s*\{[\s\S]*\}$/;
+        
+        // Pattern to match individual color entries like '50': '#edfaff'
+        var colorEntryPattern = /^\s*'(\d{2,3}|950)'\s*:\s*'#[0-9a-fA-F]{6}'\s*,?\s*$/;
+        
+        // Check if it matches the basic structure
+        if (!colorSchemePattern.test(content)) {
+            return { 
+                valid: false, 
+                message: 'Invalid format. Expected format: \'color-name\': { \'50\': \'#hexcolor\', ... }'
+            };
+        }
+        
+        // Extract the color name and the object content
+        var nameMatch = content.match(/^'([a-z-]+)'\s*:\s*\{([\s\S]*)\}$/);
+        if (!nameMatch) {
+            return { 
+                valid: false, 
+                message: 'Invalid color scheme structure'
+            };
+        }
+        
+        var colorName = nameMatch[1];
+        var colorObject = nameMatch[2].trim();
+        
+        // Split the object content into individual lines
+        var lines = colorObject.split('\n').filter(function(line) { 
+            return line.trim() !== ''; 
+        });
+        
+        // Validate each line
+        var validShades = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+        var foundShades = [];
+        
+        for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            
+            // Remove trailing comma if present
+            if (line.endsWith(',')) {
+                line = line.slice(0, -1);
+            }
+            
+            // Check if line matches the pattern
+            if (!colorEntryPattern.test(line + ',')) {
+                return { 
+                    valid: false, 
+                    message: 'Invalid entry at line ' + (i + 1) + ': ' + line + '. Expected format: \'shade\': \'#hexcolor\''
+                };
+            }
+            
+            // Extract shade number
+            var shadeMatch = line.match(/'(\d{2,3}|950)'/);
+            if (shadeMatch) {
+                var shade = shadeMatch[1];
+                if (validShades.indexOf(shade) === -1) {
+                    return { 
+                        valid: false, 
+                        message: 'Invalid shade value: ' + shade + '. Valid shades are: ' + validShades.join(', ')
+                    };
+                }
+                foundShades.push(shade);
+            }
+        }
+        
+        // Check if all required shades are present
+        var missingShades = validShades.filter(function(shade) {
+            return foundShades.indexOf(shade) === -1;
+        });
+        
+        if (missingShades.length > 0) {
+            return { 
+                valid: false, 
+                message: 'Missing color shades: ' + missingShades.join(', ')
+            };
+        }
+        
+        return { valid: true, message: '' };
+    }
+    
     function handleTxtFile(file) {
         if (!file.type.match('text/plain') && !file.name.endsWith('.txt')) {
             showTxtMessage('error', 'Please select a valid .txt file.');
@@ -457,8 +650,16 @@
         
         var reader = new FileReader();
         reader.onload = function(e) {
-            $('#colorScheme').val(e.target.result);
-            showTxtMessage('success', 'File content loaded');
+            var content = e.target.result;
+            var validation = validateColorScheme(content);
+            
+            if (validation.valid) {
+                $('#colorScheme').val(content).data('validation-status', 'valid');
+                showTxtMessage('success', 'File content loaded and validated successfully');
+            } else {
+                showTxtMessage('error', validation.message);
+                $('#colorScheme').data('validation-status', 'invalid');
+            }
         };
         reader.readAsText(file);
     }
