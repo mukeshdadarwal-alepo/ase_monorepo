@@ -756,9 +756,14 @@ public class SystemUserHelper
         String password1 = getString(dataMap, "password", "password");
         String password2 = password1;
         String screenName = getString(dataMap, "screenName");
-        String emailAddress = getString(dataMap, "email").contains("@")
-                ? getString(dataMap, "email").substring(0, getString(dataMap, "email").indexOf('@') + 1) + company.getMx()
-                : getString(dataMap, "email");
+        // Check if the email is coming from GUI (agentdetails_form.jsp)
+        boolean isFromGUI = getBoolean(dataMap, "isFromGUI");
+        String emailAddress = getString(dataMap, "email");
+
+        // If not from GUI, apply the company.getMx() domain replacement
+        if (!isFromGUI && emailAddress.contains("@")) {
+            emailAddress = emailAddress.substring(0, emailAddress.indexOf('@') + 1) + company.getMx();
+        }
         String languageId = getString(dataMap, "language");
         String timeZoneId = TimeZoneUtil.getDefault().getID();
         String firstName = getString(dataMap, "firstName");
