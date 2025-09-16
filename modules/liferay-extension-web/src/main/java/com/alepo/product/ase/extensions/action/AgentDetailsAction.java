@@ -502,7 +502,10 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         String reminderQueryAnswer = ParamUtil.getString(actionRequest, "reminderQueryAnswer");
         boolean autoScreenName = ParamUtil.getBoolean(actionRequest, "autoScreenName", false);
         String screenName = ParamUtil.getString(actionRequest, "screenName");
-        String emailAddress = ParamUtil.getString(actionRequest, "email");
+        String emailAddress = ParamUtil.getString(actionRequest, "emailAddress");
+        if (emailAddress == null || emailAddress.isEmpty()) {
+            emailAddress = ParamUtil.getString(actionRequest, "email");
+        }
         String openId = ParamUtil.getString(actionRequest, "openId");
         String languageId = ParamUtil.getString(actionRequest, "language");
         String timeZoneId = themeDisplay.getTimeZone().getID();

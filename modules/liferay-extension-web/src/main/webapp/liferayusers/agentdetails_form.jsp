@@ -276,6 +276,7 @@
 				</div>
 				<div class="row">
 					<input type="text" id="systemUserEmail"   name="<portlet:namespace/>emailAddress" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
+					<input type="hidden" name="<portlet:namespace/>isFromGUI" value="true" />
 				</div>
 			</div>
 			 <% if(createUser){ %>
