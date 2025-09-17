@@ -236,6 +236,7 @@
 				</div>
 				<div class="row">
 					<input type="text" id="systemUserEmail"   name="_<%= pName %>_email" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
+					<input type="hidden" name="_<%= pName %>_isFromGUI" value="true" />
 				</div>
 			</div>
 			 <% if(createUser){ %>
