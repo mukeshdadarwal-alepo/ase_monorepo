@@ -13,7 +13,6 @@
 	try {
 		smppConfig = SMPPConfigurationLocalServiceUtil.getOrCreateSMPPConfigurationByCompanyId(companyId);
 		actionURL.setParameter("CMD", "updateSMPPConfiguration");
-		actionURL.setParameter("recId", String.valueOf(smppConfig.getRecId()));
 	} catch (Exception e) {
 		// Log the error
 		e.printStackTrace();
