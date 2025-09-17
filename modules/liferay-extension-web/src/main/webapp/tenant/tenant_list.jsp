@@ -6,14 +6,8 @@
 <%
 	String defaultTenantWebId=PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID);
 	Map<Long, String> virtualHostMap = new HashMap<>();
-	List<Company> companyItemList=CompanyLocalServiceUtil.getCompanies();
-	for (Company companyItem : companyItemList) {
+	for (Company companyItem : CompanyLocalServiceUtil.getCompanies()) {
 		virtualHostMap.put(companyItem.getCompanyId(), companyItem.getVirtualHostname());
-	}
-	String isTenantAdditionAllowed="true";
-	if(GetterUtil.getBoolean(PropsUtil.get("legacy.application")) && companyItemList.size()>=2)
-	{
-		isTenantAdditionAllowed="false";
 	}
 %>
 
@@ -54,7 +48,7 @@
     entityClass="<%=Company.class.getName()%>" 
     hiddenColumnsIndex="0,4,5,8"
     sortedColumnIndex="1" 
-    addVisible="<%=isTenantAdditionAllowed%>"
+    addVisible="true"
     linkColumnIndex="1"
     addMvcPath="/tenant/tenant_form.jsp?renderAjaxForm=false"
     updateMvcPath="/tenant/tenant_form.jsp?renderAjaxForm=false"
