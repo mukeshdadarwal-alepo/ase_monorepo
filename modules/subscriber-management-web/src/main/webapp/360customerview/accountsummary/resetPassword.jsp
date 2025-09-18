@@ -41,11 +41,15 @@ if (paramIndex != -1) {
 PortletURL resetPasswordActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
         themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 resetPasswordActionURL.setParameter("CMD", "requestPassword");
+
+boolean emailMissing = (email == null || email.trim().isEmpty());
 %>
 
 <script type="text/javascript">
     jQuery(document).ready(function() {
-        makeAjaxSubmit('alepo-resetPassword-fm', true, true);
+        if (document.getElementById('alepo-resetPassword-fm')) {
+            makeAjaxSubmit('alepo-resetPassword-fm', true, true);
+        }
     });
     function onSuccessExecute(data){
         parent.$('#reload-account-summary').click();
@@ -55,33 +59,47 @@ resetPasswordActionURL.setParameter("CMD", "requestPassword");
 </script>
 
 <alepo-core:div class="container-fluid">
-<form id="alepo-resetPassword-fm" name="<portlet:namespace/>fm" action="<%=resetPasswordActionURL.toString()%>" method="POST">
-    <input type="hidden" name="<%=renderResponse.getNamespace()%>subscriberId" value="<%=HtmlUtil.escape(subscriberId)%>">
-    <input type="hidden" name="<%=renderResponse.getNamespace()%>email" value="<%=HtmlUtil.escape(email)%>">
-    
+<% if (emailMissing) { %>
     <alepo-core:div class="taglib-search-iterator row px-4">
-        <alepo-core:div class="col-md-12 pb-2" id="comment">
-            <alepo-core:div class="row">
-                Are you sure you want to reset the password for this account?
-            </alepo-core:div>
-        </alepo-core:div>
-        
         <alepo-core:div class="col-md-12 pb-2">
             <alepo-core:div class="row">
-                <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-            </alepo-core:div>
-            <alepo-core:div class="row">
-                <textarea name="<%=renderResponse.getNamespace()%>comments" class="w-100 required" maxchars="750"></textarea>
+                <span class="text-danger">Email is not configured for this account.</span>
             </alepo-core:div>
         </alepo-core:div>
     </alepo-core:div>
-
     <alepo-core:div class="actions alepo-card-footer mx-2">
-        <button id="update-button" type="submit"><i class="fa-solid fa-key btn-icon"></i>
-            <liferay-ui:message key="Reset Password" />
-        </button>
         <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
         </button>
     </alepo-core:div>
-</form>
-</alepo-core:div> 
+<% } else { %>
+    <form id="alepo-resetPassword-fm" name="<portlet:namespace/>fm" action="<%=resetPasswordActionURL.toString()%>" method="POST">
+        <input type="hidden" name="<%=renderResponse.getNamespace()%>subscriberId" value="<%=HtmlUtil.escape(subscriberId)%>">
+        <input type="hidden" name="<%=renderResponse.getNamespace()%>email" value="<%=HtmlUtil.escape(email)%>">
+
+        <alepo-core:div class="taglib-search-iterator row px-4">
+            <alepo-core:div class="col-md-12 pb-2" id="comment">
+                <alepo-core:div class="row">
+                    Are you sure you want to reset the password for this account?
+                </alepo-core:div>
+            </alepo-core:div>
+
+            <alepo-core:div class="col-md-12 pb-2">
+                <alepo-core:div class="row">
+                    <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+                </alepo-core:div>
+                <alepo-core:div class="row">
+                    <textarea name="<%=renderResponse.getNamespace()%>comments" class="w-100 required" maxchars="750"></textarea>
+                </alepo-core:div>
+            </alepo-core:div>
+        </alepo-core:div>
+
+        <alepo-core:div class="actions alepo-card-footer mx-2">
+            <button id="update-button" type="submit"><i class="fa-solid fa-key btn-icon"></i>
+                <liferay-ui:message key="Reset Password" />
+            </button>
+            <button type="button" class="cancel-button" onclick="Liferay.Popup.close(this);"><i class="fa-solid fa-xmark btn-outline-icon"></i><liferay-ui:message key="CANCEL"/>
+            </button>
+        </alepo-core:div>
+    </form>
+<% } %>
+</alepo-core:div>
