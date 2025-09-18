@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class SubscriberRewardPointLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class SubscriberRewardPointLocalServiceUtil
      * SubscriberRewardPointLocalServiceImpl</code> and rerun ServiceBuilder to regenerate
      * this class.
      */
+
     /**
      * Adds reward points to a subscriber's account. This method creates a new
      * SubscriberRewardPoint entry with the provided points and associates it with the

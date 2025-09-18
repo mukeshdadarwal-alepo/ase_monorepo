@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.exception.NoSuchSMDPRequestLogsException;
 import com.alepo.se.crm.subscriber.model.SMDPRequestLogs;
 
@@ -49,10 +48,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SMDPRequestLogsLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -64,6 +62,7 @@ public interface SMDPRequestLogsLocalService extends BaseLocalService, Persisted
      * SMDPRequestLogsLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the smdp request logs to the database. Also notifies the appropriate model
      * listeners.

@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UserBankLogModel extends BaseModel<UserBankLog>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a user
      * bank log model instance should use the {@link UserBankLog} interface instead.
      */
+
     /**
      * Returns the primary key of this user bank log.
      *

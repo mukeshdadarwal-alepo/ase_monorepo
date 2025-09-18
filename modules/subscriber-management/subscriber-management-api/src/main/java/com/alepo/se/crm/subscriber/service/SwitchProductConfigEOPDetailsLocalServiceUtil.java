@@ -41,7 +41,6 @@ import java.util.Map;
  */
 public class SwitchProductConfigEOPDetailsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -50,6 +49,7 @@ public class SwitchProductConfigEOPDetailsLocalServiceUtil
      * SwitchProductConfigEOPDetailsLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the switch product config eop details to the database. Also notifies the
      * appropriate model listeners.

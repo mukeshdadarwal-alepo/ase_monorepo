@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditLineStatementModel extends BaseModel<CreditLineStatement>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface CreditLineStatementModel extends BaseModel<CreditLineStatement>
      * line statement model instance should use the {@link CreditLineStatement} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this credit line statement.
      *

@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class PinHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class PinHistoryLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.PinHistoryLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the pin history to the database. Also notifies the appropriate model
      * listeners.

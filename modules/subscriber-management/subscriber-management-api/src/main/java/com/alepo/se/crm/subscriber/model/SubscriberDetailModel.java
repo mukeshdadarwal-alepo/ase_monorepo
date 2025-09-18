@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>, Shar
      * subscriber detail model instance should use the {@link SubscriberDetail} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this subscriber detail.
      *

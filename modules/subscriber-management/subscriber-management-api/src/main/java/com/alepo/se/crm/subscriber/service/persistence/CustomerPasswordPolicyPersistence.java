@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomerPasswordPolicyPersistence extends BasePersistence<CustomerPasswordPolicy>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface CustomerPasswordPolicyPersistence extends BasePersistence<Custo
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the customer password policies where companyId = &#63;.
      *

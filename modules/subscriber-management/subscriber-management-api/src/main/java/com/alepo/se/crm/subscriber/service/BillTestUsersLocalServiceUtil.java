@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class BillTestUsersLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class BillTestUsersLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.BillTestUsersLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the bill test users to the database. Also notifies the appropriate model
      * listeners.

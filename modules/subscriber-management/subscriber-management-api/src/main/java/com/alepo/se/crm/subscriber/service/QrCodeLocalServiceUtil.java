@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class QrCodeLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class QrCodeLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.QrCodeLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the qr code to the database. Also notifies the appropriate model listeners.
      *

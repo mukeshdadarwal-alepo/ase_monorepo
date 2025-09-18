@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RefillHistoryLogModel extends BaseModel<RefillHistoryLog>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface RefillHistoryLogModel extends BaseModel<RefillHistoryLog>, Shar
      * history log model instance should use the {@link RefillHistoryLog} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this refill history log.
      *

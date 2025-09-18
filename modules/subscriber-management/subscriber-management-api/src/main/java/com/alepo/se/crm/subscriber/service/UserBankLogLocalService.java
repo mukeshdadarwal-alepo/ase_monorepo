@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.UserBankLog;
@@ -50,10 +49,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface UserBankLogLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -64,6 +62,7 @@ public interface UserBankLogLocalService extends BaseLocalService, PersistedMode
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * UserBankLogLocalServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Adds a bank log entry for a user based on the provided parameters. This method logs
      * transactions such as deposits and withdrawals, updating the user's bank log with

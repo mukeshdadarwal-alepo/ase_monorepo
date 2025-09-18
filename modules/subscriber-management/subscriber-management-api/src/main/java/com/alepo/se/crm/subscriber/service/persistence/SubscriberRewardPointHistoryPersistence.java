@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberRewardPointHistoryPersistence extends BasePersistence<SubscriberRewardPointHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface SubscriberRewardPointHistoryPersistence extends BasePersistence
      * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
      * this interface.
      */
+
     /**
      * Returns all the subscriber reward point histories where serviceOptionIndex = &#63;
      * and companyId = &#63;.

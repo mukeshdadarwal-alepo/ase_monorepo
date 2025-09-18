@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomQueryPersistence extends BasePersistence<CustomQuery>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface CustomQueryPersistence extends BasePersistence<CustomQuery>
      * CustomQueryUtil} to access the custom query persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the custom queries where companyId = &#63;.
      *

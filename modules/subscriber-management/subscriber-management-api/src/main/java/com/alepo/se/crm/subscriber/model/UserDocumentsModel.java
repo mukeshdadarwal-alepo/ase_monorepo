@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UserDocumentsModel extends BaseModel<UserDocuments>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a user
      * documents model instance should use the {@link UserDocuments} interface instead.
      */
+
     /**
      * Returns the primary key of this user documents.
      *

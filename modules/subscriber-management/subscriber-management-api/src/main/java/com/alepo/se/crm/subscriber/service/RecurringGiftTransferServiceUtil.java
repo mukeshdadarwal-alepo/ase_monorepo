@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class RecurringGiftTransferServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class RecurringGiftTransferServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.RecurringGiftTransferServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

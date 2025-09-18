@@ -40,7 +40,6 @@ import java.util.Map;
  */
 public class SubscriptionIdentifierLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -49,6 +48,7 @@ public class SubscriptionIdentifierLocalServiceUtil
      * SubscriptionIdentifierLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the subscription identifier to the database. Also notifies the appropriate
      * model listeners.

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceStatusHistoryPersistence extends BasePersistence<ServiceStatusHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ServiceStatusHistoryPersistence extends BasePersistence<Service
      * ServiceStatusHistoryUtil} to access the service status history persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the service status history where subscriberIndex = &#63; and companyId =
      * &#63; or throws a <code>NoSuchServiceStatusHistoryException</code> if it could not

@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class SubscriberServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class SubscriberServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.SubscriberServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

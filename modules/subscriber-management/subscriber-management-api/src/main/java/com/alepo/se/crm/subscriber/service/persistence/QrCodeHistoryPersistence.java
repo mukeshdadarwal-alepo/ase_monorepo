@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface QrCodeHistoryPersistence extends BasePersistence<QrCodeHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface QrCodeHistoryPersistence extends BasePersistence<QrCodeHistory>
      * QrCodeHistoryUtil} to access the qr code history persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the qr code histories where subscriberIndex = &#63; and companyId =
      * &#63;.

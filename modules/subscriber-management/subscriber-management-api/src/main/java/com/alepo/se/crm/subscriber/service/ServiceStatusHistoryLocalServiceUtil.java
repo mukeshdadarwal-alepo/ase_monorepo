@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ServiceStatusHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ServiceStatusHistoryLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.ServiceStatusHistoryLocalServiceImpl
      * </code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the service status history to the database. Also notifies the appropriate
      * model listeners.

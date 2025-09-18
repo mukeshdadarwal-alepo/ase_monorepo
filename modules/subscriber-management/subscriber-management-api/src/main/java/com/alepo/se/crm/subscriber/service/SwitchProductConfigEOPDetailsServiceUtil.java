@@ -25,7 +25,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class SwitchProductConfigEOPDetailsServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -34,6 +33,7 @@ public class SwitchProductConfigEOPDetailsServiceUtil
      * SwitchProductConfigEOPDetailsServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

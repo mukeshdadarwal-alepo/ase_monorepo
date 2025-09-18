@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class RefillHistoryAllowanceLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class RefillHistoryAllowanceLocalServiceUtil
      * RefillHistoryAllowanceLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the refill history allowance to the database. Also notifies the appropriate
      * model listeners.

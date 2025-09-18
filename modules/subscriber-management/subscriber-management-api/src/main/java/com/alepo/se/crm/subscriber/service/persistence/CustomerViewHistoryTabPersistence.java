@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomerViewHistoryTabPersistence extends BasePersistence<CustomerViewHistoryTab>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface CustomerViewHistoryTabPersistence extends BasePersistence<Custo
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the customer view history tabs where companyId = &#63;.
      *

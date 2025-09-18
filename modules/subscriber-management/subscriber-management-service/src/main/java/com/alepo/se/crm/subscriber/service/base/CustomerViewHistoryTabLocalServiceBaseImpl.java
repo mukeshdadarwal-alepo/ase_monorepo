@@ -116,7 +116,6 @@ public abstract class CustomerViewHistoryTabLocalServiceBaseImpl extends BaseLoc
             CustomerViewHistoryTabLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class CustomerViewHistoryTabLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>CustomerViewHistoryTabLocalServiceUtil</code>.
      */
+
     /**
      * Adds the customer view history tab to the database. Also notifies the appropriate
      * model listeners.

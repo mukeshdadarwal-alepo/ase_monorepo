@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class PasswordHistoryServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class PasswordHistoryServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.PasswordHistoryServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

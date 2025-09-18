@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberPersistence extends BasePersistence<Subscriber>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface SubscriberPersistence extends BasePersistence<Subscriber>
      * SubscriberUtil} to access the subscriber persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the subscriber where subscriberId = &#63; and companyId = &#63; or throws a
      * <code>NoSuchSubscriberException</code> if it could not be found.

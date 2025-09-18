@@ -41,7 +41,6 @@ import java.util.Set;
  */
 public class ServicesTransactionsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -49,6 +48,7 @@ public class ServicesTransactionsLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.ServicesTransactionsLocalServiceImpl
      * </code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Activates a specific service transaction for a given subscriber. This method is
      * typically used to enable services that have been previously set up or resumed from

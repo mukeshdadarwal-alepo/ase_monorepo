@@ -40,7 +40,6 @@ import java.util.List;
  */
 public class ServiceTransactionsBankMappingLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -49,6 +48,7 @@ public class ServiceTransactionsBankMappingLocalServiceUtil
      * ServiceTransactionsBankMappingLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the service transactions bank mapping to the database. Also notifies the
      * appropriate model listeners.

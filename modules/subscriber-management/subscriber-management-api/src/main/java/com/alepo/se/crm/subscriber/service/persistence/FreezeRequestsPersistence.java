@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FreezeRequestsPersistence extends BasePersistence<FreezeRequests>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface FreezeRequestsPersistence extends BasePersistence<FreezeRequest
      * FreezeRequestsUtil} to access the freeze requests persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the freeze requestses where subscriberIndex = &#63; and companyId =
      * &#63;.

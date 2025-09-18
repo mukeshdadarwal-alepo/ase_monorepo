@@ -167,8 +167,7 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
     public double getTotalBalanceTransferredToday(long sourceSubIndex, long bankTypeIndex) throws SystemException
     {
         String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_TODAY_BALANCE");
-        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex))
-                     .replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex));
+        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex)).replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex));
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
         if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)
@@ -196,10 +195,8 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
             throws SystemException
     {
         String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_MONTH_BALANCE");
-        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex))
-                     .replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex))
-                     .replace("${START_DATE}", "'" + startDate + "'")
-                     .replace("${END_DATE}", "'" + endDate + "'");
+        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex)).replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex))
+                .replace("${START_DATE}", "'" + startDate + "'").replace("${END_DATE}", "'" + endDate + "'");
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
         if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)
@@ -228,10 +225,8 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
             throws SystemException
     {
         String query = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER_MANAGEMENT.CREDIT_TRANSFER_HISTORY.SUM_BILLING_CYCLE_BALANCE");
-        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex))
-                     .replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex))
-                     .replace("${START_DATE}", "'" + startDate + "'")
-                     .replace("${END_DATE}", "'" + endDate + "'");
+        query = query.replace("${SOURCE_SUB_INDEX}", String.valueOf(sourceSubIndex)).replace("${BANK_TYPE_INDEX}", String.valueOf(bankTypeIndex))
+                .replace("${START_DATE}", "'" + startDate + "'").replace("${END_DATE}", "'" + endDate + "'");
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
         if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)

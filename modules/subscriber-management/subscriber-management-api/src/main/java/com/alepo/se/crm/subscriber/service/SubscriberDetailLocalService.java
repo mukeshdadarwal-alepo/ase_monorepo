@@ -54,7 +54,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SubscriberDetailLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -66,6 +65,7 @@ public interface SubscriberDetailLocalService extends BaseLocalService, Persiste
      * SubscriberDetailLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the subscriber detail to the database. Also notifies the appropriate model
      * listeners.

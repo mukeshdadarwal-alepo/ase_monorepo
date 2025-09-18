@@ -25,7 +25,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class SubscriberNotificationPreferencesServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -34,6 +33,7 @@ public class SubscriberNotificationPreferencesServiceUtil
      * SubscriberNotificationPreferencesServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

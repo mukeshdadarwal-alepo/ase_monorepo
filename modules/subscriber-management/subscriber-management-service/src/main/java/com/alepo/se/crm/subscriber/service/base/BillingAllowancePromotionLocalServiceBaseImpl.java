@@ -116,7 +116,6 @@ public abstract class BillingAllowancePromotionLocalServiceBaseImpl extends Base
             BillingAllowancePromotionLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class BillingAllowancePromotionLocalServiceBaseImpl extends Base
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>BillingAllowancePromotionLocalServiceUtil</code>.
      */
+
     /**
      * Adds the billing allowance promotion to the database. Also notifies the appropriate
      * model listeners.

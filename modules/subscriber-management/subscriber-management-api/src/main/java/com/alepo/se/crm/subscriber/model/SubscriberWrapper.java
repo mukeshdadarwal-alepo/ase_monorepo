@@ -1970,21 +1970,6 @@ public class SubscriberWrapper extends BaseModelWrapper<Subscriber> implements M
 
 
     /**
-     * Fetches the expiry date of the user's password in a string format. This method is
-     * typically used for informing users when their password will expire and prompt them
-     * to change it in a timely manner.
-     *
-     * @return A string representing the password expiry date, or null if not set or
-     *         applicable. @AIGeneratedComment.
-     */
-    @Override
-    public String getPasswordExpiry()
-    {
-        return model.getPasswordExpiry();
-    }
-
-
-    /**
      * Obtains the payment due date for the subscriber's current billing cycle. This
      * method calculates the due date based on the subscriber's billing cycle and payment
      * terms.

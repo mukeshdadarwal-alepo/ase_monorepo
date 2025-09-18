@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberOTPLogModel extends BaseModel<SubscriberOTPLog>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface SubscriberOTPLogModel extends BaseModel<SubscriberOTPLog>, Shar
      * subscriber otp log model instance should use the {@link SubscriberOTPLog} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this subscriber otp log.
      *

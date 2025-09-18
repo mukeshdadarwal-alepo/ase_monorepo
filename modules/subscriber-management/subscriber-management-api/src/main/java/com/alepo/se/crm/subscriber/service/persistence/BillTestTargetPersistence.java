@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillTestTargetPersistence extends BasePersistence<BillTestTarget>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface BillTestTargetPersistence extends BasePersistence<BillTestTarge
      * BillTestTargetUtil} to access the bill test target persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the bill test target where billTestTargetName = &#63; and companyId = &#63;
      * or throws a <code>NoSuchBillTestTargetException</code> if it could not be found.

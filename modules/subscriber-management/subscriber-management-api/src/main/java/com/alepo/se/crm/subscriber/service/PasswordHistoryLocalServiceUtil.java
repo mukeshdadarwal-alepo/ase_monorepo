@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class PasswordHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class PasswordHistoryLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.PasswordHistoryLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the password history to the database. Also notifies the appropriate model
      * listeners.

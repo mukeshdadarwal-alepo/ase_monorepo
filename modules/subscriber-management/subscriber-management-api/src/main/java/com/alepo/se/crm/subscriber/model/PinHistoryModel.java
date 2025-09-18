@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PinHistoryModel extends BaseModel<PinHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a pin
      * history model instance should use the {@link PinHistory} interface instead.
      */
+
     /**
      * Returns the primary key of this pin history.
      *

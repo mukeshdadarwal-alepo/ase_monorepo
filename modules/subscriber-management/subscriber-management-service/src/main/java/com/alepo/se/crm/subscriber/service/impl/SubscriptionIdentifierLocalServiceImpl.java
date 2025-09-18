@@ -70,6 +70,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
 
     private static final Log logger = LogFactoryUtil.getLog(SubscriptionIdentifierLocalServiceImpl.class);
 
+
     /**
      * Adds a new subscription identifier to the system.
      *

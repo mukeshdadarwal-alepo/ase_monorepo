@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface AirtimeTransferHistoryModel extends BaseModel<AirtimeTransferHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface AirtimeTransferHistoryModel extends BaseModel<AirtimeTransferHi
      * airtime transfer history model instance should use the {@link
      * AirtimeTransferHistory} interface instead.
      */
+
     /**
      * Returns the primary key of this airtime transfer history.
      *

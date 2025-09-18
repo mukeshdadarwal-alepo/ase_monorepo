@@ -115,7 +115,6 @@ public abstract class SubscriberNotificationPreferencesLocalServiceBaseImpl exte
             IdentifiableOSGiService,
             SubscriberNotificationPreferencesLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -124,6 +123,7 @@ public abstract class SubscriberNotificationPreferencesLocalServiceBaseImpl exte
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubscriberNotificationPreferencesLocalServiceUtil</code>.
      */
+
     /**
      * Adds the subscriber notification preferences to the database. Also notifies the
      * appropriate model listeners.

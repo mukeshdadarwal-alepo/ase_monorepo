@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface AirtimeTransferHistoryPersistence extends BasePersistence<AirtimeTransferHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface AirtimeTransferHistoryPersistence extends BasePersistence<Airti
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns the airtime transfer history where transferFrom = &#63; and companyId =
      * &#63; or throws a <code>NoSuchAirtimeTransferHistoryException</code> if it could

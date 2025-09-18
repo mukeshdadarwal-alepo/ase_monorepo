@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriptionIdentifierPersistence extends BasePersistence<SubscriptionIdentifier>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface SubscriptionIdentifierPersistence extends BasePersistence<Subsc
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns the subscription identifier where subscriberIndex = &#63; and identifierKey
      * = &#63; and identifierValue = &#63; and subscriptionType = &#63; and companyId =

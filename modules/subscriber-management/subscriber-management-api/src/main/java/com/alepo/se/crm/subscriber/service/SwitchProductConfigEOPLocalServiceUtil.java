@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class SwitchProductConfigEOPLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class SwitchProductConfigEOPLocalServiceUtil
      * SwitchProductConfigEOPLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the switch product config eop to the database. Also notifies the appropriate
      * model listeners.

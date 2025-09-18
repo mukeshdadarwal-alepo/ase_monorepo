@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SubscriberDetailService extends BaseService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface SubscriberDetailService extends BaseService
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * SubscriberDetailServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK;
 
@@ -47,10 +46,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SubscriberNotificationPreferencesLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -63,6 +61,7 @@ public interface SubscriberNotificationPreferencesLocalService extends BaseLocal
      * SubscriberNotificationPreferencesLocalServiceUtil} if injection and service
      * tracking are not available.
      */
+
     /**
      * Adds a subscription notification preference for a specific event and subscriber.
      * This method creates a new entry in the database linking the subscriber to the

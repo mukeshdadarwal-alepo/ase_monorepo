@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RewardPointsStatementModel extends BaseModel<RewardPointsStatement>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface RewardPointsStatementModel extends BaseModel<RewardPointsStatem
      * points statement model instance should use the {@link RewardPointsStatement}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this reward points statement.
      *

@@ -116,7 +116,6 @@ public abstract class CreditLineStatementLocalServiceBaseImpl extends BaseLocalS
             CreditLineStatementLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class CreditLineStatementLocalServiceBaseImpl extends BaseLocalS
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>CreditLineStatementLocalServiceUtil</code>.
      */
+
     /**
      * Adds the credit line statement to the database. Also notifies the appropriate model
      * listeners.

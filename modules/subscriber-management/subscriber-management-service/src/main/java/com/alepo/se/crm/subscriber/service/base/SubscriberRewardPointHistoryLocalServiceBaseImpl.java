@@ -116,7 +116,6 @@ public abstract class SubscriberRewardPointHistoryLocalServiceBaseImpl extends B
             IdentifiableOSGiService,
             SubscriberRewardPointHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SubscriberRewardPointHistoryLocalServiceBaseImpl extends B
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubscriberRewardPointHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the subscriber reward point history to the database. Also notifies the
      * appropriate model listeners.

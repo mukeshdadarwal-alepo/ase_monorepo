@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillingAllowancePromotionPersistence extends BasePersistence<BillingAllowancePromotion>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface BillingAllowancePromotionPersistence extends BasePersistence<Bi
      * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
      * this interface.
      */
+
     /**
      * Returns all the billing allowance promotions where companyId = &#63;.
      *

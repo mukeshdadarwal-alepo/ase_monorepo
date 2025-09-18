@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ManualPromotionPersistence extends BasePersistence<ManualPromotion>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ManualPromotionPersistence extends BasePersistence<ManualPromot
      * ManualPromotionUtil} to access the manual promotion persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the manual promotions where companyId = &#63;.
      *

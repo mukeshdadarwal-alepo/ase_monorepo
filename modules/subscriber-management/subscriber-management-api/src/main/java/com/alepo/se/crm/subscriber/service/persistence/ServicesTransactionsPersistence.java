@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServicesTransactionsPersistence extends BasePersistence<ServicesTransactions>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -43,6 +42,7 @@ public interface ServicesTransactionsPersistence extends BasePersistence<Service
      * ServicesTransactionsUtil} to access the services transactions persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the services transactions where userIndex = &#63; and planIndex = &#63; and
      * serviceIndex = &#63; and serviceOptionIndex = &#63; and state = &#63; and endDate =

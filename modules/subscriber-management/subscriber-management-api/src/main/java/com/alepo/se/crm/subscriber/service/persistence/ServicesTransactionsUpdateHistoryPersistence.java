@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServicesTransactionsUpdateHistoryPersistence extends BasePersistence<ServicesTransactionsUpdateHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface ServicesTransactionsUpdateHistoryPersistence extends BasePersis
      * history persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to
      * regenerate this interface.
      */
+
     /**
      * Returns all the services transactions update histories where companyId = &#63;.
      *

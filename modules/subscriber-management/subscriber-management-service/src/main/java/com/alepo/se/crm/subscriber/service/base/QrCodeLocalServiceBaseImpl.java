@@ -112,7 +112,6 @@ import org.osgi.service.component.annotations.Reference;
  */
 public abstract class QrCodeLocalServiceBaseImpl extends BaseLocalServiceImpl implements AopService, IdentifiableOSGiService, QrCodeLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -120,6 +119,7 @@ public abstract class QrCodeLocalServiceBaseImpl extends BaseLocalServiceImpl im
      * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>QrCodeLocalServiceUtil</code>.
      */
+
     /**
      * Adds the qr code to the database. Also notifies the appropriate model listeners.
      *

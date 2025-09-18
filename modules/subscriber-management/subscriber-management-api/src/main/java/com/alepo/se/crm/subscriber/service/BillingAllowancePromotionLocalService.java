@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.BillingAllowancePromotion;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -48,10 +47,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface BillingAllowancePromotionLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -64,6 +62,7 @@ public interface BillingAllowancePromotionLocalService extends BaseLocalService,
      * BillingAllowancePromotionLocalServiceUtil} if injection and service tracking are
      * not available.
      */
+
     /**
      * Adds the billing allowance promotion to the database. Also notifies the appropriate
      * model listeners.

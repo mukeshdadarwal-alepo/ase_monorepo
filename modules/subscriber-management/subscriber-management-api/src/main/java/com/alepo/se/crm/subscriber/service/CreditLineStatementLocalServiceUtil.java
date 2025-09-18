@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class CreditLineStatementLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class CreditLineStatementLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.CreditLineStatementLocalServiceImpl<
      * /code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds a new credit line statement for a subscriber's bank instance with the given
      * parameters. This method is used to create a new credit line entry, recording the

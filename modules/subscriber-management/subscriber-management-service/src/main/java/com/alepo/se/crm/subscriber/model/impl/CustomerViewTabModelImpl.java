@@ -107,6 +107,7 @@ public class CustomerViewTabModelImpl extends BaseModelImpl<CustomerViewTab> imp
     @Deprecated
     public static final long TABINDEX_COLUMN_BITMASK = 4L;
 
+
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -307,6 +308,7 @@ public class CustomerViewTabModelImpl extends BaseModelImpl<CustomerViewTab> imp
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
+
 
     @JSON
     @Override
@@ -704,6 +706,7 @@ public class CustomerViewTabModelImpl extends BaseModelImpl<CustomerViewTab> imp
     private String _cmd;
     private boolean _active;
 
+
     public <T> T getColumnValue(String columnName)
     {
         Function<CustomerViewTab, Object> function = _attributeGetterFunctions.get(columnName);
@@ -741,6 +744,7 @@ public class CustomerViewTabModelImpl extends BaseModelImpl<CustomerViewTab> imp
     }
 
     private transient Map<String, Object> _columnOriginalValues;
+
 
     public static long getColumnBitmask(String columnName)
     {

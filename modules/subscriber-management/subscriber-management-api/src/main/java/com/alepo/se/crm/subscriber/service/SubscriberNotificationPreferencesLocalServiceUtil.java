@@ -40,7 +40,6 @@ import java.util.List;
  */
 public class SubscriberNotificationPreferencesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -49,6 +48,7 @@ public class SubscriberNotificationPreferencesLocalServiceUtil
      * SubscriberNotificationPreferencesLocalServiceImpl</code> and rerun ServiceBuilder
      * to regenerate this class.
      */
+
     /**
      * Adds a subscription notification preference for a specific event and subscriber.
      * This method creates a new entry in the database linking the subscriber to the

@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BankInstancesPersistence extends BasePersistence<BankInstances>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -43,6 +42,7 @@ public interface BankInstancesPersistence extends BasePersistence<BankInstances>
      * BankInstancesUtil} to access the bank instances persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the bank instanceses where crmSystemId = &#63; and companyId = &#63;.
      *

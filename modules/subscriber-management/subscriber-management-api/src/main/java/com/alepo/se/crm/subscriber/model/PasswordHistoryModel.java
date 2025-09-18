@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PasswordHistoryModel extends BaseModel<PasswordHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface PasswordHistoryModel extends BaseModel<PasswordHistory>, Sharde
      * password history model instance should use the {@link PasswordHistory} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this password history.
      *

@@ -39,13 +39,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UserPromotionModel extends BaseModel<UserPromotion>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a user
      * promotion model instance should use the {@link UserPromotion} interface instead.
      */
+
     /**
      * Returns the primary key of this user promotion.
      *

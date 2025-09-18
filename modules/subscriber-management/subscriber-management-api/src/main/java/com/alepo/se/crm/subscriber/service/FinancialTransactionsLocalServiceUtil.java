@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class FinancialTransactionsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class FinancialTransactionsLocalServiceUtil
      * FinancialTransactionsLocalServiceImpl</code> and rerun ServiceBuilder to regenerate
      * this class.
      */
+
     /**
      * Adds a financial transaction record to the system. This method is responsible for
      * creating a new financial transaction with the provided details such as creation

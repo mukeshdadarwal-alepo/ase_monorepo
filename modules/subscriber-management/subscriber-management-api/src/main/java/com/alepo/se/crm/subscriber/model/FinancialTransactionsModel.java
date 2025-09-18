@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FinancialTransactionsModel extends BaseModel<FinancialTransactions>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface FinancialTransactionsModel extends BaseModel<FinancialTransacti
      * financial transactions model instance should use the {@link FinancialTransactions}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this financial transactions.
      *

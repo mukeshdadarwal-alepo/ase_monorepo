@@ -91,6 +91,7 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
+
     /**
      * Returns all the customer view tabs where companyId = &#63;.
      *
@@ -572,6 +573,7 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
     private FinderPath _finderPathWithPaginationFindByCompanyIdAndTabName;
     private FinderPath _finderPathWithoutPaginationFindByCompanyIdAndTabName;
     private FinderPath _finderPathCountByCompanyIdAndTabName;
+
 
     /**
      * Returns all the customer view tabs where companyId = &#63; and tabName = &#63;.
@@ -1123,6 +1125,7 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
     private static final String _FINDER_COLUMN_COMPANYIDANDTABNAME_COMPANYID_2 = "customerViewTab.companyId = ? AND ";
     private static final String _FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_2 = "customerViewTab.tabName = ?";
     private static final String _FINDER_COLUMN_COMPANYIDANDTABNAME_TABNAME_3 = "(customerViewTab.tabName IS NULL OR customerViewTab.tabName = '')";
+
 
     public CustomerViewTabPersistenceImpl()
     {
@@ -1723,6 +1726,7 @@ public class CustomerViewTabPersistenceImpl extends BasePersistenceImpl<Customer
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No CustomerViewTab exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No CustomerViewTab exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(CustomerViewTabPersistenceImpl.class);
+
 
     @Override
     protected FinderCache getFinderCache()

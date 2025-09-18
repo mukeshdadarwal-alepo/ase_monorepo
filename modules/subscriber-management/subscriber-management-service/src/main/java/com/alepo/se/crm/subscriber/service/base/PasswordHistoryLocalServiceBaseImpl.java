@@ -116,7 +116,6 @@ public abstract class PasswordHistoryLocalServiceBaseImpl extends BaseLocalServi
             IdentifiableOSGiService,
             PasswordHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class PasswordHistoryLocalServiceBaseImpl extends BaseLocalServi
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>PasswordHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the password history to the database. Also notifies the appropriate model
      * listeners.

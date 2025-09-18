@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface DunningNotificationLogsPersistence extends BasePersistence<DunningNotificationLogs>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface DunningNotificationLogsPersistence extends BasePersistence<Dunn
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the dunning notification logses where companyId = &#63;.
      *

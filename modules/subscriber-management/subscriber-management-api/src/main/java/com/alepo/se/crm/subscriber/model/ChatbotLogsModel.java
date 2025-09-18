@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ChatbotLogsModel extends BaseModel<ChatbotLogs>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a
      * chatbot logs model instance should use the {@link ChatbotLogs} interface instead.
      */
+
     /**
      * Returns the primary key of this chatbot logs.
      *

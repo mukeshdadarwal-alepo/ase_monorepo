@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class PortRequestsServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class PortRequestsServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.PortRequestsServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

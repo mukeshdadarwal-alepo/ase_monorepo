@@ -53,10 +53,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SwitchProductConfigEOPDetailsLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -69,6 +68,7 @@ public interface SwitchProductConfigEOPDetailsLocalService extends BaseLocalServ
      * SwitchProductConfigEOPDetailsLocalServiceUtil} if injection and service tracking
      * are not available.
      */
+
     /**
      * Adds the switch product config eop details to the database. Also notifies the
      * appropriate model listeners.

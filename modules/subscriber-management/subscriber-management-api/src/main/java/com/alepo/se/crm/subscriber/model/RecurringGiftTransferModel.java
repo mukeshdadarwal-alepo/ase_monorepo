@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RecurringGiftTransferModel extends BaseModel<RecurringGiftTransfer>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface RecurringGiftTransferModel extends BaseModel<RecurringGiftTrans
      * recurring gift transfer model instance should use the {@link RecurringGiftTransfer}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this recurring gift transfer.
      *

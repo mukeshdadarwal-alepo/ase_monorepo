@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface QrCodeHistoryModel extends BaseModel<QrCodeHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a qr
      * code history model instance should use the {@link QrCodeHistory} interface instead.
      */
+
     /**
      * Returns the primary key of this qr code history.
      *

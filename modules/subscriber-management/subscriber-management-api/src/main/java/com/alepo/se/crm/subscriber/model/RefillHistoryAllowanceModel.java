@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RefillHistoryAllowanceModel extends BaseModel<RefillHistoryAllowance>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface RefillHistoryAllowanceModel extends BaseModel<RefillHistoryAllo
      * history allowance model instance should use the {@link RefillHistoryAllowance}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this refill history allowance.
      *

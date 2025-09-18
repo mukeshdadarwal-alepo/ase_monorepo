@@ -116,7 +116,6 @@ public abstract class SwitchProductConfigEOPLocalServiceBaseImpl extends BaseLoc
             IdentifiableOSGiService,
             SwitchProductConfigEOPLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SwitchProductConfigEOPLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SwitchProductConfigEOPLocalServiceUtil</code>.
      */
+
     /**
      * Adds the switch product config eop to the database. Also notifies the appropriate
      * model listeners.

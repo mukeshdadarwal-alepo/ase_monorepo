@@ -116,7 +116,6 @@ public abstract class CustomQueryLocalServiceBaseImpl extends BaseLocalServiceIm
             CustomQueryLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class CustomQueryLocalServiceBaseImpl extends BaseLocalServiceIm
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>CustomQueryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the custom query to the database. Also notifies the appropriate model
      * listeners.

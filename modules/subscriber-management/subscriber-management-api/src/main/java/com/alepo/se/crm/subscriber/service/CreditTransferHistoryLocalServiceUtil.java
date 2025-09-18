@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class CreditTransferHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class CreditTransferHistoryLocalServiceUtil
      * CreditTransferHistoryLocalServiceImpl</code> and rerun ServiceBuilder to regenerate
      * this class.
      */
+
     /**
      * Adds the credit transfer history to the database. Also notifies the appropriate
      * model listeners.

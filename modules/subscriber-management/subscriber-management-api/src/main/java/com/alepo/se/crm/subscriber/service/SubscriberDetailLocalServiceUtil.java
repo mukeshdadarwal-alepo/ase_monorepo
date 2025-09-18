@@ -40,7 +40,6 @@ import java.util.Map;
  */
 public class SubscriberDetailLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class SubscriberDetailLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.SubscriberDetailLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the subscriber detail to the database. Also notifies the appropriate model
      * listeners.

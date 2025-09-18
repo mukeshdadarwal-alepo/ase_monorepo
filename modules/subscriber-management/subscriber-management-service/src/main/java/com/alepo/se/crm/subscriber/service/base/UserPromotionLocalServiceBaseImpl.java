@@ -116,7 +116,6 @@ public abstract class UserPromotionLocalServiceBaseImpl extends BaseLocalService
             IdentifiableOSGiService,
             UserPromotionLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class UserPromotionLocalServiceBaseImpl extends BaseLocalService
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>UserPromotionLocalServiceUtil</code>.
      */
+
     /**
      * Adds the user promotion to the database. Also notifies the appropriate model
      * listeners.

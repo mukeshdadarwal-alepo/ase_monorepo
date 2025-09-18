@@ -116,7 +116,6 @@ public abstract class RefillHistoryAllowanceLocalServiceBaseImpl extends BaseLoc
             IdentifiableOSGiService,
             RefillHistoryAllowanceLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class RefillHistoryAllowanceLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>RefillHistoryAllowanceLocalServiceUtil</code>.
      */
+
     /**
      * Adds the refill history allowance to the database. Also notifies the appropriate
      * model listeners.

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberHierarchyPersistence extends BasePersistence<SubscriberHierarchy>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface SubscriberHierarchyPersistence extends BasePersistence<Subscrib
      * SubscriberHierarchyUtil} to access the subscriber hierarchy persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the subscriber hierarchy where subscriberId = &#63; and companyId = &#63;
      * or throws a <code>NoSuchSubscriberHierarchyException</code> if it could not be

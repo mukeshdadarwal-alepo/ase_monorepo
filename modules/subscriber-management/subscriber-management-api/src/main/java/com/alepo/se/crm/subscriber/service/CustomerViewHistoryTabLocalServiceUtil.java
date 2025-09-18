@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class CustomerViewHistoryTabLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class CustomerViewHistoryTabLocalServiceUtil
      * CustomerViewHistoryTabLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the customer view history tab to the database. Also notifies the appropriate
      * model listeners.

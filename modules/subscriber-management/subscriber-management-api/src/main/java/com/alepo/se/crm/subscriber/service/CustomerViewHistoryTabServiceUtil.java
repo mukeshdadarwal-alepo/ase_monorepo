@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class CustomerViewHistoryTabServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class CustomerViewHistoryTabServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.CustomerViewHistoryTabServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

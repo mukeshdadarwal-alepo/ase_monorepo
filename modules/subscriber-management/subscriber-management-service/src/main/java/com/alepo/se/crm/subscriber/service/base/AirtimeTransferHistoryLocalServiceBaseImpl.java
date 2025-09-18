@@ -116,7 +116,6 @@ public abstract class AirtimeTransferHistoryLocalServiceBaseImpl extends BaseLoc
             AopService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class AirtimeTransferHistoryLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>AirtimeTransferHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the airtime transfer history to the database. Also notifies the appropriate
      * model listeners.

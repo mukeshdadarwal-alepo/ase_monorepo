@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class FreezeRequestsServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class FreezeRequestsServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.FreezeRequestsServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

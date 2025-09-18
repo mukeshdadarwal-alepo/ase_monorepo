@@ -117,7 +117,6 @@ public abstract class ServiceTransactionsBankMappingLocalServiceBaseImpl extends
             IdentifiableOSGiService,
             ServiceTransactionsBankMappingLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -126,6 +125,7 @@ public abstract class ServiceTransactionsBankMappingLocalServiceBaseImpl extends
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ServiceTransactionsBankMappingLocalServiceUtil</code>.
      */
+
     /**
      * Adds the service transactions bank mapping to the database. Also notifies the
      * appropriate model listeners.

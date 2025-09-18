@@ -117,7 +117,6 @@ public abstract class SwitchProductConfigEOPDetailsLocalServiceBaseImpl extends 
             IdentifiableOSGiService,
             SwitchProductConfigEOPDetailsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -126,6 +125,7 @@ public abstract class SwitchProductConfigEOPDetailsLocalServiceBaseImpl extends 
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SwitchProductConfigEOPDetailsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the switch product config eop details to the database. Also notifies the
      * appropriate model listeners.

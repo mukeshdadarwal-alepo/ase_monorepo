@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class ManualPromotionServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class ManualPromotionServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.ManualPromotionServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

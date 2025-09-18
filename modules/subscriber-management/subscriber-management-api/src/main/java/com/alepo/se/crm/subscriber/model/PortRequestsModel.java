@@ -39,13 +39,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PortRequestsModel extends BaseModel<PortRequests>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a port
      * requests model instance should use the {@link PortRequests} interface instead.
      */
+
     /**
      * Returns the primary key of this port requests.
      *

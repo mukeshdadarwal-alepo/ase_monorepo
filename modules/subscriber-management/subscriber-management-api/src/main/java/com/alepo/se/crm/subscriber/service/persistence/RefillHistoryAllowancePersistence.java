@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RefillHistoryAllowancePersistence extends BasePersistence<RefillHistoryAllowance>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface RefillHistoryAllowancePersistence extends BasePersistence<Refil
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the refill history allowances where companyId = &#63;.
      *

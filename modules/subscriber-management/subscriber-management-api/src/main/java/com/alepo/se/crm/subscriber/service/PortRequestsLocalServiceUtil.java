@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class PortRequestsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class PortRequestsLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.PortRequestsLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the port requests to the database. Also notifies the appropriate model
      * listeners.

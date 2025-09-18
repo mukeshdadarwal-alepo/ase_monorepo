@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SMDPRequestLogsPersistence extends BasePersistence<SMDPRequestLogs>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface SMDPRequestLogsPersistence extends BasePersistence<SMDPRequestL
      * SMDPRequestLogsUtil} to access the smdp request logs persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the smdp request logses where subscriberId = &#63; and apiName = &#63;
      * and companyId = &#63;.

@@ -116,7 +116,6 @@ public abstract class ChatbotLogsLocalServiceBaseImpl extends BaseLocalServiceIm
             ChatbotLogsLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class ChatbotLogsLocalServiceBaseImpl extends BaseLocalServiceIm
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ChatbotLogsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the chatbot logs to the database. Also notifies the appropriate model
      * listeners.

@@ -48,10 +48,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ServiceTransactionsBankMappingLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -64,6 +63,7 @@ public interface ServiceTransactionsBankMappingLocalService extends BaseLocalSer
      * ServiceTransactionsBankMappingLocalServiceUtil} if injection and service tracking
      * are not available.
      */
+
     /**
      * Adds the service transactions bank mapping to the database. Also notifies the
      * appropriate model listeners.

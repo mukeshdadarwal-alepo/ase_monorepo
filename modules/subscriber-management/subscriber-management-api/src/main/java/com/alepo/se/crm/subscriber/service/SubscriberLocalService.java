@@ -56,10 +56,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface SubscriberLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -70,6 +69,7 @@ public interface SubscriberLocalService extends BaseLocalService, PersistedModel
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * SubscriberLocalServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Adds a new affiliate as a subscriber to the system. This method is responsible for
      * creating a new subscriber record from an affiliate's information.

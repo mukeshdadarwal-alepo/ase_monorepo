@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BankInstancesModel extends BaseModel<BankInstances>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a bank
      * instances model instance should use the {@link BankInstances} interface instead.
      */
+
     /**
      * Returns the primary key of this bank instances.
      *

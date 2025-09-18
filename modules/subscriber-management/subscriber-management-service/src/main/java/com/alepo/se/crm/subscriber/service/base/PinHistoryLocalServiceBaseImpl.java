@@ -116,7 +116,6 @@ public abstract class PinHistoryLocalServiceBaseImpl extends BaseLocalServiceImp
             IdentifiableOSGiService,
             PinHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class PinHistoryLocalServiceBaseImpl extends BaseLocalServiceImp
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>PinHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the pin history to the database. Also notifies the appropriate model
      * listeners.

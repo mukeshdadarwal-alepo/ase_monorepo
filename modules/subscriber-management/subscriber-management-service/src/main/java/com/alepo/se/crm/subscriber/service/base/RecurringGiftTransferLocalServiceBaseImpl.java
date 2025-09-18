@@ -116,7 +116,6 @@ public abstract class RecurringGiftTransferLocalServiceBaseImpl extends BaseLoca
             IdentifiableOSGiService,
             RecurringGiftTransferLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class RecurringGiftTransferLocalServiceBaseImpl extends BaseLoca
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>RecurringGiftTransferLocalServiceUtil</code>.
      */
+
     /**
      * Adds the recurring gift transfer to the database. Also notifies the appropriate
      * model listeners.

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface BillTestUsersPersistence extends BasePersistence<BillTestUsers>
      * BillTestUsersUtil} to access the bill test users persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the bill test userses where billTestTargetIndex = &#63; and companyId =
      * &#63;.

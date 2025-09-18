@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class SubscriberAccountLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class SubscriberAccountLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.SubscriberAccountLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the subscriber account to the database. Also notifies the appropriate model
      * listeners.

@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillTestTargetModel extends BaseModel<BillTestTarget>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a bill
      * test target model instance should use the {@link BillTestTarget} interface instead.
      */
+
     /**
      * Returns the primary key of this bill test target.
      *

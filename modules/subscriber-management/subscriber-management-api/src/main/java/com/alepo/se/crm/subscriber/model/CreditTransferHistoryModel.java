@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditTransferHistoryModel extends BaseModel<CreditTransferHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface CreditTransferHistoryModel extends BaseModel<CreditTransferHist
      * transfer history model instance should use the {@link CreditTransferHistory}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this credit transfer history.
      *

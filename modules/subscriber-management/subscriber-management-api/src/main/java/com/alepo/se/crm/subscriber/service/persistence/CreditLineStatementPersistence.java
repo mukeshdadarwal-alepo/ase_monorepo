@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditLineStatementPersistence extends BasePersistence<CreditLineStatement>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface CreditLineStatementPersistence extends BasePersistence<CreditLi
      * CreditLineStatementUtil} to access the credit line statement persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the credit line statements where companyId = &#63;.
      *

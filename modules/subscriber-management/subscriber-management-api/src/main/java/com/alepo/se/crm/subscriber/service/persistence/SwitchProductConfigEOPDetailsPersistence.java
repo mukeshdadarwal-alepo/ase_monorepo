@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SwitchProductConfigEOPDetailsPersistence extends BasePersistence<SwitchProductConfigEOPDetails>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface SwitchProductConfigEOPDetailsPersistence extends BasePersistenc
      * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
      * this interface.
      */
+
     /**
      * Returns all the switch product config eop detailses where planChangeRequestIndex =
      * &#63; and companyId = &#63;.

@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class SMDPRequestLogsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class SMDPRequestLogsLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.SMDPRequestLogsLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the smdp request logs to the database. Also notifies the appropriate model
      * listeners.

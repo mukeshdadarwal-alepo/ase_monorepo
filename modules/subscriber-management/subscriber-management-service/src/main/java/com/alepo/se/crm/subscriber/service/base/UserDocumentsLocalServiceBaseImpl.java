@@ -116,7 +116,6 @@ public abstract class UserDocumentsLocalServiceBaseImpl extends BaseLocalService
             IdentifiableOSGiService,
             UserDocumentsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class UserDocumentsLocalServiceBaseImpl extends BaseLocalService
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>UserDocumentsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the user documents to the database. Also notifies the appropriate model
      * listeners.

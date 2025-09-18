@@ -116,7 +116,6 @@ public abstract class PortRequestsLocalServiceBaseImpl extends BaseLocalServiceI
             IdentifiableOSGiService,
             PortRequestsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class PortRequestsLocalServiceBaseImpl extends BaseLocalServiceI
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>PortRequestsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the port requests to the database. Also notifies the appropriate model
      * listeners.

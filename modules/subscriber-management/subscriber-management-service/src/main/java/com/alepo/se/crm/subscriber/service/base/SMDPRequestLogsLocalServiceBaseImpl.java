@@ -116,7 +116,6 @@ public abstract class SMDPRequestLogsLocalServiceBaseImpl extends BaseLocalServi
             IdentifiableOSGiService,
             SMDPRequestLogsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SMDPRequestLogsLocalServiceBaseImpl extends BaseLocalServi
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SMDPRequestLogsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the smdp request logs to the database. Also notifies the appropriate model
      * listeners.

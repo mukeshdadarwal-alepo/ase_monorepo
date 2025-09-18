@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberNotificationPreferencesPersistence extends BasePersistence<SubscriberNotificationPreferences>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -44,6 +43,7 @@ public interface SubscriberNotificationPreferencesPersistence extends BasePersis
      * preferences persistence. Modify <code>service.xml</code> and rerun ServiceBuilder
      * to regenerate this interface.
      */
+
     /**
      * Returns the subscriber notification preferences where eventName = &#63; and
      * subscriberIndex = &#63; and companyId = &#63; or throws a

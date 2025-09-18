@@ -39,7 +39,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberRewardPointModel extends BaseModel<SubscriberRewardPoint>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public interface SubscriberRewardPointModel extends BaseModel<SubscriberRewardPo
      * subscriber reward point model instance should use the {@link SubscriberRewardPoint}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this subscriber reward point.
      *

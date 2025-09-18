@@ -39,13 +39,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ManualPromotionModel extends BaseModel<ManualPromotion>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a manual
      * promotion model instance should use the {@link ManualPromotion} interface instead.
      */
+
     /**
      * Returns the primary key of this manual promotion.
      *
