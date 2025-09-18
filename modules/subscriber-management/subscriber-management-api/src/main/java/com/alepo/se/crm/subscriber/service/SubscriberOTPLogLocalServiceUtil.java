@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class SubscriberOTPLogLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class SubscriberOTPLogLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.SubscriberOTPLogLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the subscriber otp log to the database. Also notifies the appropriate model
      * listeners.

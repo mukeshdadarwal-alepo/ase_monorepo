@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberRewardPointPersistence extends BasePersistence<SubscriberRewardPoint>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -44,6 +43,7 @@ public interface SubscriberRewardPointPersistence extends BasePersistence<Subscr
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the subscriber reward points where subscriberIndex = &#63; and
      * expiryDate &ge; &#63; and rewardPoint &gt; &#63; and companyId = &#63;.

@@ -116,7 +116,6 @@ public abstract class QrCodeHistoryLocalServiceBaseImpl extends BaseLocalService
             IdentifiableOSGiService,
             QrCodeHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class QrCodeHistoryLocalServiceBaseImpl extends BaseLocalService
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>QrCodeHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the qr code history to the database. Also notifies the appropriate model
      * listeners.

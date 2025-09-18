@@ -39,7 +39,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberAccountModel extends BaseModel<SubscriberAccount>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public interface SubscriberAccountModel extends BaseModel<SubscriberAccount>, Sh
      * subscriber account model instance should use the {@link SubscriberAccount}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this subscriber account.
      *

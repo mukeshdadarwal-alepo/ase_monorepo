@@ -116,7 +116,6 @@ public abstract class CreditTransferHistoryLocalServiceBaseImpl extends BaseLoca
             CreditTransferHistoryLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class CreditTransferHistoryLocalServiceBaseImpl extends BaseLoca
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>CreditTransferHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the credit transfer history to the database. Also notifies the appropriate
      * model listeners.

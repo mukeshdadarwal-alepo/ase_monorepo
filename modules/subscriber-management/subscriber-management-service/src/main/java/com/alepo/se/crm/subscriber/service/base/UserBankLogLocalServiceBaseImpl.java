@@ -116,7 +116,6 @@ public abstract class UserBankLogLocalServiceBaseImpl extends BaseLocalServiceIm
             IdentifiableOSGiService,
             UserBankLogLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class UserBankLogLocalServiceBaseImpl extends BaseLocalServiceIm
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>UserBankLogLocalServiceUtil</code>.
      */
+
     /**
      * Adds the user bank log to the database. Also notifies the appropriate model
      * listeners.

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PortRequestsPersistence extends BasePersistence<PortRequests>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PortRequestsPersistence extends BasePersistence<PortRequests>
      * PortRequestsUtil} to access the port requests persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the port requests where numberToPort = &#63; or throws a
      * <code>NoSuchPortRequestsException</code> if it could not be found.

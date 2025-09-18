@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriptionIdentifierModel extends BaseModel<SubscriptionIdentifier>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface SubscriptionIdentifierModel extends BaseModel<SubscriptionIdent
      * subscription identifier model instance should use the {@link
      * SubscriptionIdentifier} interface instead.
      */
+
     /**
      * Returns the primary key of this subscription identifier.
      *

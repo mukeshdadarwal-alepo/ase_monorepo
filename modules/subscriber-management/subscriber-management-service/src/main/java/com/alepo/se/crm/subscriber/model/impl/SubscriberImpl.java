@@ -2360,23 +2360,6 @@ public class SubscriberImpl extends SubscriberBaseImpl
 
 
     /**
-     * Fetches the expiry date of the user's password in a string format. This method is
-     * typically used for informing users when their password will expire and prompt them
-     * to change it in a timely manner.
-     *
-     * @return A string representing the password expiry date, or null if not set or
-     *         applicable.
-     *
-     * @AIGeneratedComment.
-     */
-    public String getPasswordExpiry()
-    {
-        String expiryDate = PasswordHistoryImpl.getPasswordExpiry(getSubscriberIndex());
-        return expiryDate;
-    }
-
-
-    /**
      * Retrieves the expiry date of the user's PIN in a string format. The method queries
      * the system for the specific user's PIN expiry setting and formats it for display or
      * further processing.

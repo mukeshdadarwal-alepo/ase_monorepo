@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UserBankLogPersistence extends BasePersistence<UserBankLog>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface UserBankLogPersistence extends BasePersistence<UserBankLog>
      * UserBankLogUtil} to access the user bank log persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the user bank logs where companyId = &#63;.
      *

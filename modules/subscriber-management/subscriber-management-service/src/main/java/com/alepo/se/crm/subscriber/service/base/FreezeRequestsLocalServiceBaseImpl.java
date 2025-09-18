@@ -116,7 +116,6 @@ public abstract class FreezeRequestsLocalServiceBaseImpl extends BaseLocalServic
             FreezeRequestsLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class FreezeRequestsLocalServiceBaseImpl extends BaseLocalServic
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>FreezeRequestsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the freeze requests to the database. Also notifies the appropriate model
      * listeners.

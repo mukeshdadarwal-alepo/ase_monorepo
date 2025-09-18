@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.crm.subscriber.model.FinancialTransactions;
 
@@ -50,10 +49,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface FinancialTransactionsLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -66,6 +64,7 @@ public interface FinancialTransactionsLocalService extends BaseLocalService, Per
      * FinancialTransactionsLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds a financial transaction record to the system. This method is responsible for
      * creating a new financial transaction with the provided details such as creation

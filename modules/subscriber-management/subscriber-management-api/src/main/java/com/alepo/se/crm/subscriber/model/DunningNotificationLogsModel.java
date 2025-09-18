@@ -39,7 +39,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface DunningNotificationLogsModel extends BaseModel<DunningNotificationLogs>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public interface DunningNotificationLogsModel extends BaseModel<DunningNotificat
      * dunning notification logs model instance should use the {@link
      * DunningNotificationLogs} interface instead.
      */
+
     /**
      * Returns the primary key of this dunning notification logs.
      *

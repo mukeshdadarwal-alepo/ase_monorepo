@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ChatbotLogsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ChatbotLogsLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.ChatbotLogsLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the chatbot logs to the database. Also notifies the appropriate model
      * listeners.

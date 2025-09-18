@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SMDPRequestLogsModel extends BaseModel<SMDPRequestLogs>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface SMDPRequestLogsModel extends BaseModel<SMDPRequestLogs>, Sharde
      * request logs model instance should use the {@link SMDPRequestLogs} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this smdp request logs.
      *

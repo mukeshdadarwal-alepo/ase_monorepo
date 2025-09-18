@@ -116,7 +116,6 @@ public abstract class BillTestUsersLocalServiceBaseImpl extends BaseLocalService
             BillTestUsersLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class BillTestUsersLocalServiceBaseImpl extends BaseLocalService
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>BillTestUsersLocalServiceUtil</code>.
      */
+
     /**
      * Adds the bill test users to the database. Also notifies the appropriate model
      * listeners.

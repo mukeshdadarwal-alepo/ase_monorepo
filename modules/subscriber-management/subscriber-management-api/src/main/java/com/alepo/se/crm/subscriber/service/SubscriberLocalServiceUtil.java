@@ -39,7 +39,6 @@ import java.util.Map;
  */
 public class SubscriberLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class SubscriberLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds a new affiliate as a subscriber to the system. This method is responsible for
      * creating a new subscriber record from an affiliate's information.

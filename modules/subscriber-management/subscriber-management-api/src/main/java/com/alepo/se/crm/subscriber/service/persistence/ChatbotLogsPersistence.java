@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ChatbotLogsPersistence extends BasePersistence<ChatbotLogs>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ChatbotLogsPersistence extends BasePersistence<ChatbotLogs>
      * ChatbotLogsUtil} to access the chatbot logs persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the chatbot logses where subscriberId = &#63; and companyId = &#63;.
      *

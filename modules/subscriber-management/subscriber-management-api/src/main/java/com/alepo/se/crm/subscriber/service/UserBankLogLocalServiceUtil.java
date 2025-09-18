@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class UserBankLogLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class UserBankLogLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.UserBankLogLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds a bank log entry for a user based on the provided parameters. This method logs
      * transactions such as deposits and withdrawals, updating the user's bank log with

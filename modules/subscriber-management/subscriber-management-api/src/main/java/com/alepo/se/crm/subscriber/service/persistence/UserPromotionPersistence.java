@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UserPromotionPersistence extends BasePersistence<UserPromotion>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface UserPromotionPersistence extends BasePersistence<UserPromotion>
      * UserPromotionUtil} to access the user promotion persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the user promotions where companyId = &#63;.
      *

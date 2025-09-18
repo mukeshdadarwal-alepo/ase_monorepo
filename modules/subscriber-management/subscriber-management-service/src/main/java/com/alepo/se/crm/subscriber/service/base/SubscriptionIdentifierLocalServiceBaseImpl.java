@@ -116,7 +116,6 @@ public abstract class SubscriptionIdentifierLocalServiceBaseImpl extends BaseLoc
             IdentifiableOSGiService,
             SubscriptionIdentifierLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SubscriptionIdentifierLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubscriptionIdentifierLocalServiceUtil</code>.
      */
+
     /**
      * Adds the subscription identifier to the database. Also notifies the appropriate
      * model listeners.

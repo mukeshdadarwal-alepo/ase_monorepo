@@ -6,16 +6,18 @@ import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
 import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.apache.commons.collections.CollectionUtils;
 
@@ -126,8 +128,7 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
     {
         int validity = 0;
         String expiryDate = null;
-        // TODO: NEED to fix the memory leak issue in line PasswordHistoryLocalServiceUtil.findBySubscriberIndex(subscriberIndex)
-       /*  try
+        try
         {
             List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil.getCustomerPasswordPolicies(0, 1);
             if (!CollectionUtils.isEmpty(customerPasswordPolicyList))
@@ -142,12 +143,11 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
                     validity = customerPasswordPolicy.getValidity();
                 }
             }
-            List<PasswordHistory> userPasswordHistoryList = PasswordHistoryLocalServiceUtil.findBySubscriberIndex(subscriberIndex).stream()
-                    .sorted(Comparator.comparing(PasswordHistory::getUpdatedTimeStamp).reversed()).collect(Collectors.toList());
-            if (!CollectionUtils.isEmpty(userPasswordHistoryList))
+            PasswordHistory userPasswordHistory = getLatestPasswordHistory(subscriberIndex);
+            log_.info("latest Password History Index : " + userPasswordHistory.getPasswordHistoryIndex());
+            if (userPasswordHistory != null)
             {
-                LocalDateTime updatedDate = userPasswordHistoryList.get(0).getUpdatedTimeStamp().toInstant().atZone(ZoneId.systemDefault())
-                        .toLocalDateTime();
+                LocalDateTime updatedDate = userPasswordHistory.getUpdatedTimeStamp().toInstant().atZone(ZoneId.systemDefault()).toLocalDateTime();
                 LocalDateTime expiryDateTime = updatedDate.plusDays(validity);
                 DateTimeFormatter dtf = DateTimeFormatter.ofPattern(dateTimeFormat);
                 expiryDate = expiryDateTime.format(dtf);
@@ -157,7 +157,38 @@ public class PasswordHistoryImpl extends PasswordHistoryBaseImpl
         {
             log_.error("Error while fetching customer password history data :");
             log_.error(e);
-        } */
+        }
         return expiryDate;
+    }
+
+
+    /**
+     * Alternative method that returns the latest PasswordHistory object instead of just
+     * the expiry date Useful when you need more information from the password history
+     * record
+     * 
+     * @param subscriberIndex The subscriber index to search for
+     * @return The latest PasswordHistory object, or null if none found
+     */
+    private static PasswordHistory getLatestPasswordHistory(long subscriberIndex)
+    {
+        try
+        {
+            DynamicQuery dynamicQuery = PasswordHistoryLocalServiceUtil.dynamicQuery();
+            dynamicQuery.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
+            dynamicQuery.add(PropertyFactoryUtil.forName("companyId").eq(CompanyThreadLocal.getCompanyId()));
+            dynamicQuery.addOrder(OrderFactoryUtil.desc("updatedTimeStamp"));
+            dynamicQuery.setLimit(0, 1);
+            List<PasswordHistory> latestPasswordHistoryList = PasswordHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
+            if (!CollectionUtils.isEmpty(latestPasswordHistoryList))
+            {
+                return latestPasswordHistoryList.get(0);
+            }
+        }
+        catch (SystemException e)
+        {
+            log_.error("Error while fetching latest password history for subscriberIndex: " + subscriberIndex, e);
+        }
+        return null;
     }
 }

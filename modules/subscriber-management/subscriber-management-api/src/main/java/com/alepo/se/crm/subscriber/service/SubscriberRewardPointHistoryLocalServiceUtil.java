@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class SubscriberRewardPointHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class SubscriberRewardPointHistoryLocalServiceUtil
      * SubscriberRewardPointHistoryLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the subscriber reward point history to the database. Also notifies the
      * appropriate model listeners.

@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class RewardPointsStatementLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class RewardPointsStatementLocalServiceUtil
      * RewardPointsStatementLocalServiceImpl</code> and rerun ServiceBuilder to regenerate
      * this class.
      */
+
     /**
      * Adds the reward points statement to the database. Also notifies the appropriate
      * model listeners.

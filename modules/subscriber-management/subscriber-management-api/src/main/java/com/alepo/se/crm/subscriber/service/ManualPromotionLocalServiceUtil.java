@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ManualPromotionLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ManualPromotionLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.ManualPromotionLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the manual promotion to the database. Also notifies the appropriate model
      * listeners.

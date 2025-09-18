@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class QrCodeHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class QrCodeHistoryLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.QrCodeHistoryLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the qr code history to the database. Also notifies the appropriate model
      * listeners.

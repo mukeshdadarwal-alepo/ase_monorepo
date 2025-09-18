@@ -116,7 +116,6 @@ public abstract class SubscriberLocalServiceBaseImpl extends BaseLocalServiceImp
             IdentifiableOSGiService,
             SubscriberLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SubscriberLocalServiceBaseImpl extends BaseLocalServiceImp
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubscriberLocalServiceUtil</code>.
      */
+
     /**
      * Adds the subscriber to the database. Also notifies the appropriate model listeners.
      *

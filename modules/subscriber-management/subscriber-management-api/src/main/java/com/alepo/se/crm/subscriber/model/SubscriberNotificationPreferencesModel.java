@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberNotificationPreferencesModel extends BaseModel<SubscriberNotificationPreferences>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface SubscriberNotificationPreferencesModel extends BaseModel<Subscr
      * subscriber notification preferences model instance should use the {@link
      * SubscriberNotificationPreferences} interface instead.
      */
+
     /**
      * Returns the primary key of this subscriber notification preferences.
      *

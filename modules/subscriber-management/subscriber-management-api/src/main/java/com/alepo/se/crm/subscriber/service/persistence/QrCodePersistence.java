@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface QrCodePersistence extends BasePersistence<QrCode>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface QrCodePersistence extends BasePersistence<QrCode>
      * access the qr code persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the qr code where subscriberIndex = &#63; and companyId = &#63; or throws a
      * <code>NoSuchQrCodeException</code> if it could not be found.

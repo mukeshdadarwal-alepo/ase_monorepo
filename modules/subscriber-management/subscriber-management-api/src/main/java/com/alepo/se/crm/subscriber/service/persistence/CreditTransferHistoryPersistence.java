@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditTransferHistoryPersistence extends BasePersistence<CreditTransferHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface CreditTransferHistoryPersistence extends BasePersistence<Credit
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the credit transfer histories where companyId = &#63;.
      *

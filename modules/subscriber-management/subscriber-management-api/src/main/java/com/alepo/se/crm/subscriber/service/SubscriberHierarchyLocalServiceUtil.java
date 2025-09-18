@@ -40,7 +40,6 @@ import java.util.Map;
  */
 public class SubscriberHierarchyLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class SubscriberHierarchyLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.SubscriberHierarchyLocalServiceImpl<
      * /code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the subscriber hierarchy to the database. Also notifies the appropriate model
      * listeners.

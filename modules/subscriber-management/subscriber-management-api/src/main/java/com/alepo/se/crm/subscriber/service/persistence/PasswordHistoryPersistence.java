@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PasswordHistoryPersistence extends BasePersistence<PasswordHistory>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PasswordHistoryPersistence extends BasePersistence<PasswordHist
      * PasswordHistoryUtil} to access the password history persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the password histories where subscriberIndex = &#63; and companyId =
      * &#63;.

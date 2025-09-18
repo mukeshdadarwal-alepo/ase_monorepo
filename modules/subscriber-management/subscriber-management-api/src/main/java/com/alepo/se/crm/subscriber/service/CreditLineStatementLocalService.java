@@ -51,10 +51,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface CreditLineStatementLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -66,6 +65,7 @@ public interface CreditLineStatementLocalService extends BaseLocalService, Persi
      * CreditLineStatementLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds a new credit line statement for a subscriber's bank instance with the given
      * parameters. This method is used to create a new credit line entry, recording the

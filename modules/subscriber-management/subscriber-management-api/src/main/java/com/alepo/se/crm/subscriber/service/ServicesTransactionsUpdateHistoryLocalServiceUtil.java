@@ -40,7 +40,6 @@ import java.util.List;
  */
 public class ServicesTransactionsUpdateHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -49,6 +48,7 @@ public class ServicesTransactionsUpdateHistoryLocalServiceUtil
      * ServicesTransactionsUpdateHistoryLocalServiceImpl</code> and rerun ServiceBuilder
      * to regenerate this class.
      */
+
     /**
      * Adds the services transactions update history to the database. Also notifies the
      * appropriate model listeners.

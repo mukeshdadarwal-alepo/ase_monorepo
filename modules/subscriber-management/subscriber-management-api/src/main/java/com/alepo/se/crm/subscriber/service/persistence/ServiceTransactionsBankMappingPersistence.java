@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceTransactionsBankMappingPersistence extends BasePersistence<ServiceTransactionsBankMapping>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface ServiceTransactionsBankMappingPersistence extends BasePersisten
      * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
      * this interface.
      */
+
     /**
      * Returns all the service transactions bank mappings where serviceTransactionIndex =
      * &#63; and companyId = &#63;.

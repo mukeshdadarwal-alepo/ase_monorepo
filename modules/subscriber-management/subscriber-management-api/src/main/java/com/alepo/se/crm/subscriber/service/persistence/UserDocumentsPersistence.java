@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UserDocumentsPersistence extends BasePersistence<UserDocuments>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface UserDocumentsPersistence extends BasePersistence<UserDocuments>
      * UserDocumentsUtil} to access the user documents persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the user documents where subscriberIndex = &#63; and document = &#63; and
      * companyId = &#63; or throws a <code>NoSuchUserDocumentsException</code> if it could

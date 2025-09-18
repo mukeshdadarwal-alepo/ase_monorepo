@@ -116,7 +116,6 @@ public abstract class RewardPointsStatementLocalServiceBaseImpl extends BaseLoca
             IdentifiableOSGiService,
             RewardPointsStatementLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class RewardPointsStatementLocalServiceBaseImpl extends BaseLoca
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>RewardPointsStatementLocalServiceUtil</code>.
      */
+
     /**
      * Adds the reward points statement to the database. Also notifies the appropriate
      * model listeners.

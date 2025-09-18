@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class BillTestTargetServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class BillTestTargetServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.BillTestTargetServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

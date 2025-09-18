@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberHierarchyModel extends BaseModel<SubscriberHierarchy>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface SubscriberHierarchyModel extends BaseModel<SubscriberHierarchy>
      * subscriber hierarchy model instance should use the {@link SubscriberHierarchy}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this subscriber hierarchy.
      *

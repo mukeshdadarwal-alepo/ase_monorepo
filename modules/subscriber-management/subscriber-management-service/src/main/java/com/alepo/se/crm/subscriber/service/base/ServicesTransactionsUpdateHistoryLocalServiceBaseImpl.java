@@ -117,7 +117,6 @@ public abstract class ServicesTransactionsUpdateHistoryLocalServiceBaseImpl exte
             IdentifiableOSGiService,
             ServicesTransactionsUpdateHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -126,6 +125,7 @@ public abstract class ServicesTransactionsUpdateHistoryLocalServiceBaseImpl exte
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ServicesTransactionsUpdateHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the services transactions update history to the database. Also notifies the
      * appropriate model listeners.

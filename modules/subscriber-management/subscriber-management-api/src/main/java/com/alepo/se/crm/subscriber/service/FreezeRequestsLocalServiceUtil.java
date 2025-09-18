@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class FreezeRequestsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class FreezeRequestsLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.FreezeRequestsLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the freeze requests to the database. Also notifies the appropriate model
      * listeners.

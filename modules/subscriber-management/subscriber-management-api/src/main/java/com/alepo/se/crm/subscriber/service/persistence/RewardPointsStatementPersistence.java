@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RewardPointsStatementPersistence extends BasePersistence<RewardPointsStatement>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface RewardPointsStatementPersistence extends BasePersistence<Reward
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the reward points statements where companyId = &#63;.
      *

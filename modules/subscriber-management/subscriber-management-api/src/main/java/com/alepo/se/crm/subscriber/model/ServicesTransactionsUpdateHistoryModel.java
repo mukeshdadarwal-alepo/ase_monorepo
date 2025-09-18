@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServicesTransactionsUpdateHistoryModel extends BaseModel<ServicesTransactionsUpdateHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface ServicesTransactionsUpdateHistoryModel extends BaseModel<Servic
      * services transactions update history model instance should use the {@link
      * ServicesTransactionsUpdateHistory} interface instead.
      */
+
     /**
      * Returns the primary key of this services transactions update history.
      *

@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class RecurringGiftTransferLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class RecurringGiftTransferLocalServiceUtil
      * RecurringGiftTransferLocalServiceImpl</code> and rerun ServiceBuilder to regenerate
      * this class.
      */
+
     /**
      * Adds the recurring gift transfer to the database. Also notifies the appropriate
      * model listeners.

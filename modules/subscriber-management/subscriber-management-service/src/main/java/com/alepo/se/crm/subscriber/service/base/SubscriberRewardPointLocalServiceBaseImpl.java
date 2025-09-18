@@ -116,7 +116,6 @@ public abstract class SubscriberRewardPointLocalServiceBaseImpl extends BaseLoca
             IdentifiableOSGiService,
             SubscriberRewardPointLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SubscriberRewardPointLocalServiceBaseImpl extends BaseLoca
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubscriberRewardPointLocalServiceUtil</code>.
      */
+
     /**
      * Adds the subscriber reward point to the database. Also notifies the appropriate
      * model listeners.

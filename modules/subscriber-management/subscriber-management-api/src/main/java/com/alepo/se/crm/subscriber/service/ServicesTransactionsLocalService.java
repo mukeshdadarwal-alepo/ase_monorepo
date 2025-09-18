@@ -61,10 +61,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ServicesTransactionsLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -76,6 +75,7 @@ public interface ServicesTransactionsLocalService extends BaseLocalService, Pers
      * ServicesTransactionsLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Activates a specific service transaction for a given subscriber. This method is
      * typically used to enable services that have been previously set up or resumed from

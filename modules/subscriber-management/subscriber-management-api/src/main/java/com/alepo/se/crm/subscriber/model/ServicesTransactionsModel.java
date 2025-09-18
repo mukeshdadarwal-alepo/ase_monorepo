@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServicesTransactionsModel extends BaseModel<ServicesTransactions>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface ServicesTransactionsModel extends BaseModel<ServicesTransaction
      * services transactions model instance should use the {@link ServicesTransactions}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this services transactions.
      *

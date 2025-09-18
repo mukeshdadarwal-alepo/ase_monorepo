@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SwitchProductConfigEOPDetailsModel extends BaseModel<SwitchProductConfigEOPDetails>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface SwitchProductConfigEOPDetailsModel extends BaseModel<SwitchProd
      * product config eop details model instance should use the {@link
      * SwitchProductConfigEOPDetails} interface instead.
      */
+
     /**
      * Returns the primary key of this switch product config eop details.
      *

@@ -40,7 +40,6 @@ import java.util.Map;
  */
 public class UserDocumentsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class UserDocumentsLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.UserDocumentsLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the user documents to the database. Also notifies the appropriate model
      * listeners.

@@ -116,7 +116,6 @@ public abstract class RefillHistoryLogLocalServiceBaseImpl extends BaseLocalServ
             IdentifiableOSGiService,
             RefillHistoryLogLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class RefillHistoryLogLocalServiceBaseImpl extends BaseLocalServ
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>RefillHistoryLogLocalServiceUtil</code>.
      */
+
     /**
      * Adds the refill history log to the database. Also notifies the appropriate model
      * listeners.

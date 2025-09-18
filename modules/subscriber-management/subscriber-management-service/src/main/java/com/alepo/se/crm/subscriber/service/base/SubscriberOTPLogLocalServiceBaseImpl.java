@@ -116,7 +116,6 @@ public abstract class SubscriberOTPLogLocalServiceBaseImpl extends BaseLocalServ
             IdentifiableOSGiService,
             SubscriberOTPLogLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SubscriberOTPLogLocalServiceBaseImpl extends BaseLocalServ
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubscriberOTPLogLocalServiceUtil</code>.
      */
+
     /**
      * Adds the subscriber otp log to the database. Also notifies the appropriate model
      * listeners.

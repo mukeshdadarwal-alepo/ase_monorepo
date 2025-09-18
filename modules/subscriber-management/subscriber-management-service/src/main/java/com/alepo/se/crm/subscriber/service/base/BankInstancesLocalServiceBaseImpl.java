@@ -116,7 +116,6 @@ public abstract class BankInstancesLocalServiceBaseImpl extends BaseLocalService
             BankInstancesLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class BankInstancesLocalServiceBaseImpl extends BaseLocalService
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>BankInstancesLocalServiceUtil</code>.
      */
+
     /**
      * Adds the bank instances to the database. Also notifies the appropriate model
      * listeners.

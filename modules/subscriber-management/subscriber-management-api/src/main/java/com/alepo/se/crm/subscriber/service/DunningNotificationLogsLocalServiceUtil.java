@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class DunningNotificationLogsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class DunningNotificationLogsLocalServiceUtil
      * DunningNotificationLogsLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the dunning notification logs to the database. Also notifies the appropriate
      * model listeners.

@@ -116,7 +116,6 @@ public abstract class ServiceStatusHistoryLocalServiceBaseImpl extends BaseLocal
             IdentifiableOSGiService,
             ServiceStatusHistoryLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class ServiceStatusHistoryLocalServiceBaseImpl extends BaseLocal
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ServiceStatusHistoryLocalServiceUtil</code>.
      */
+
     /**
      * Adds the service status history to the database. Also notifies the appropriate
      * model listeners.

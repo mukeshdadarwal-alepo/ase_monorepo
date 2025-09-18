@@ -116,7 +116,6 @@ public abstract class ManualPromotionLocalServiceBaseImpl extends BaseLocalServi
             IdentifiableOSGiService,
             ManualPromotionLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class ManualPromotionLocalServiceBaseImpl extends BaseLocalServi
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ManualPromotionLocalServiceUtil</code>.
      */
+
     /**
      * Adds the manual promotion to the database. Also notifies the appropriate model
      * listeners.

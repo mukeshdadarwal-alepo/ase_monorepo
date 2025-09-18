@@ -116,7 +116,6 @@ public abstract class FinancialTransactionsLocalServiceBaseImpl extends BaseLoca
             FinancialTransactionsLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class FinancialTransactionsLocalServiceBaseImpl extends BaseLoca
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>FinancialTransactionsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the financial transactions to the database. Also notifies the appropriate
      * model listeners.

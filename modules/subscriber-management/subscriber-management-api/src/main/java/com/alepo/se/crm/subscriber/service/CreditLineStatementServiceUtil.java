@@ -24,7 +24,6 @@ package com.alepo.se.crm.subscriber.service;
  */
 public class CreditLineStatementServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class CreditLineStatementServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.CreditLineStatementServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

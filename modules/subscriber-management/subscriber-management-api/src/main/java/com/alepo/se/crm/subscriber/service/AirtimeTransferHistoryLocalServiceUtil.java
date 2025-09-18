@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class AirtimeTransferHistoryLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class AirtimeTransferHistoryLocalServiceUtil
      * AirtimeTransferHistoryLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the airtime transfer history to the database. Also notifies the appropriate
      * model listeners.

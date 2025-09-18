@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomerViewHistoryTabModel extends BaseModel<CustomerViewHistoryTab>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface CustomerViewHistoryTabModel extends BaseModel<CustomerViewHisto
      * customer view history tab model instance should use the {@link
      * CustomerViewHistoryTab} interface instead.
      */
+
     /**
      * Returns the primary key of this customer view history tab.
      *

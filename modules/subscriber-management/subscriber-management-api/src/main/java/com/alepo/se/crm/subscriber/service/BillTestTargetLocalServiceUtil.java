@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class BillTestTargetLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class BillTestTargetLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.BillTestTargetLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the bill test target to the database. Also notifies the appropriate model
      * listeners.

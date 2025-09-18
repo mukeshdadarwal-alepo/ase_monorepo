@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface SubscriberOTPLogPersistence extends BasePersistence<SubscriberOTPLog>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface SubscriberOTPLogPersistence extends BasePersistence<SubscriberO
      * SubscriberOTPLogUtil} to access the subscriber otp log persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the subscriber otp log where emailOrMobile = &#63; and companyId = &#63; or
      * throws a <code>NoSuchSubscriberOTPLogException</code> if it could not be found.

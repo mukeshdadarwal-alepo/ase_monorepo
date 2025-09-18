@@ -116,7 +116,6 @@ public abstract class ServicesTransactionsLocalServiceBaseImpl extends BaseLocal
             IdentifiableOSGiService,
             ServicesTransactionsLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class ServicesTransactionsLocalServiceBaseImpl extends BaseLocal
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ServicesTransactionsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the services transactions to the database. Also notifies the appropriate model
      * listeners.

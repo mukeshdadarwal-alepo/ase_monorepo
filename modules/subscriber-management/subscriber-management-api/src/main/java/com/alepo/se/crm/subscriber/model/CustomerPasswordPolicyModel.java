@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CustomerPasswordPolicyModel extends BaseModel<CustomerPasswordPolicy>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface CustomerPasswordPolicyModel extends BaseModel<CustomerPasswordP
      * customer password policy model instance should use the {@link
      * CustomerPasswordPolicy} interface instead.
      */
+
     /**
      * Returns the primary key of this customer password policy.
      *

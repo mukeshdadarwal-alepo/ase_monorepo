@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceStatusHistoryModel extends BaseModel<ServiceStatusHistory>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface ServiceStatusHistoryModel extends BaseModel<ServiceStatusHistor
      * service status history model instance should use the {@link ServiceStatusHistory}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this service status history.
      *

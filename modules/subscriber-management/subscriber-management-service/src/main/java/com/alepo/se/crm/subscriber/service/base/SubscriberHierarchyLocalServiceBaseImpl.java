@@ -116,7 +116,6 @@ public abstract class SubscriberHierarchyLocalServiceBaseImpl extends BaseLocalS
             IdentifiableOSGiService,
             SubscriberHierarchyLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class SubscriberHierarchyLocalServiceBaseImpl extends BaseLocalS
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>SubscriberHierarchyLocalServiceUtil</code>.
      */
+
     /**
      * Adds the subscriber hierarchy to the database. Also notifies the appropriate model
      * listeners.

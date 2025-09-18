@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillingAllowancePromotionModel extends BaseModel<BillingAllowancePromotion>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface BillingAllowancePromotionModel extends BaseModel<BillingAllowan
      * billing allowance promotion model instance should use the {@link
      * BillingAllowancePromotion} interface instead.
      */
+
     /**
      * Returns the primary key of this billing allowance promotion.
      *

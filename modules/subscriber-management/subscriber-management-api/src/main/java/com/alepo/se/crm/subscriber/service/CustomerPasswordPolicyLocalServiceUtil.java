@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class CustomerPasswordPolicyLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class CustomerPasswordPolicyLocalServiceUtil
      * CustomerPasswordPolicyLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the customer password policy to the database. Also notifies the appropriate
      * model listeners.

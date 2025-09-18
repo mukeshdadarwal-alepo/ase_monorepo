@@ -46,7 +46,7 @@ create index IX_46883B97 on customerpasswordpolicy (companyId);
 
 create index IX_66194A53 on customerviewhistorytabs (companyId);
 
-create index IX_85A46CC1 on customerviewtabs (companyId);
+create index IX_AFD774F on customerviewtabs (companyId, tabName[$COLUMN_LENGTH:75$]);
 
 create index IX_28D74337 on dunningnotificationlogs (companyId);
 

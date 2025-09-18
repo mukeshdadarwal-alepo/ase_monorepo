@@ -143,11 +143,9 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             String currencySymbol = constantsMap.get("CurrencySymbol");
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             Date expiryDate = subscriber.getExpiryDate();
-
             // Use optimized UIHelper method for better performance
             // This includes all computed/derived fields that getModelAttributes() misses
             Map<String, Object> subscriberObjectMap = UIHelper.getObjectPropertiesAsMapOptimized(subscriber);
-
             // Remove sensitive fields
             subscriberObjectMap.remove("password");
             subscriberObjectMap.remove("pin");
@@ -166,7 +164,6 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             response.setValue("userId", subscriber.getSubscriberId());
             response.setValue("userIndex", subscriber.getSubscriberIndex());
             SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
-
             // Use optimized UIHelper method for subscriberDetail as well
             Map<String, Object> subscriberDetailMap = UIHelper.getObjectPropertiesAsMapOptimized(subscriberDetail);
             for (Map.Entry<String, Object> entry : subscriberDetailMap.entrySet())
@@ -404,7 +401,8 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
                 }
                 catch (Exception e)
                 {
-                    logger.warn("Could not retrieve shipping state name for subscriber: " + subscriber.getSubscriberId() + ", shippingState: " + shippingState);
+                    logger.warn("Could not retrieve shipping state name for subscriber: " + subscriber.getSubscriberId() + ", shippingState: "
+                            + shippingState);
                     response.setValue("shippingStateName", "");
                 }
             }
@@ -496,8 +494,8 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            logger.debug("Error checking Port In Identifier association for subscriber: " +
-                    (subscriber != null ? subscriber.getSubscriberId() : "null") + ", error: " + e.getMessage());
+            logger.debug("Error checking Port In Identifier association for subscriber: "
+                    + (subscriber != null ? subscriber.getSubscriberId() : "null") + ", error: " + e.getMessage());
             response.setValue("hasPortRequest", StringPool.FALSE);
         }
     }

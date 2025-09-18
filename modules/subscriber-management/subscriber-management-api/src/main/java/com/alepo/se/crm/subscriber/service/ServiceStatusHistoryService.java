@@ -11,8 +11,6 @@
  */
 package com.alepo.se.crm.subscriber.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.jsonwebservice.JSONWebService;
@@ -36,10 +34,9 @@ import org.osgi.annotation.versioning.ProviderType;
 @AccessControlled
 @JSONWebService
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ServiceStatusHistoryService extends BaseService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -51,6 +48,7 @@ public interface ServiceStatusHistoryService extends BaseService
      * ServiceStatusHistoryServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

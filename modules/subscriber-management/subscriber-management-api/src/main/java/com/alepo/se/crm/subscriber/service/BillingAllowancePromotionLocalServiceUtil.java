@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class BillingAllowancePromotionLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class BillingAllowancePromotionLocalServiceUtil
      * BillingAllowancePromotionLocalServiceImpl</code> and rerun ServiceBuilder to
      * regenerate this class.
      */
+
     /**
      * Adds the billing allowance promotion to the database. Also notifies the appropriate
      * model listeners.

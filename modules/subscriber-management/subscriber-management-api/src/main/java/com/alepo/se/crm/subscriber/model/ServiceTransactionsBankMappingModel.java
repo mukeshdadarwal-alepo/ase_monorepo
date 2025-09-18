@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceTransactionsBankMappingModel extends BaseModel<ServiceTransactionsBankMapping>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public interface ServiceTransactionsBankMappingModel extends BaseModel<ServiceTr
      * service transactions bank mapping model instance should use the {@link
      * ServiceTransactionsBankMapping} interface instead.
      */
+
     /**
      * Returns the primary key of this service transactions bank mapping.
      *

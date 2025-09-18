@@ -116,7 +116,6 @@ public abstract class CustomerPasswordPolicyLocalServiceBaseImpl extends BaseLoc
             CustomerPasswordPolicyLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class CustomerPasswordPolicyLocalServiceBaseImpl extends BaseLoc
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>CustomerPasswordPolicyLocalServiceUtil</code>.
      */
+
     /**
      * Adds the customer password policy to the database. Also notifies the appropriate
      * model listeners.

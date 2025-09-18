@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class RefillHistoryLogLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class RefillHistoryLogLocalServiceUtil
      * <code>com.alepo.se.crm.subscriber.service.impl.RefillHistoryLogLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the refill history log to the database. Also notifies the appropriate model
      * listeners.

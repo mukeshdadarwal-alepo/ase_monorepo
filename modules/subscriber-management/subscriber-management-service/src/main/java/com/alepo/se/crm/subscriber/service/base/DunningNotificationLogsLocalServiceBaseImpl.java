@@ -116,7 +116,6 @@ public abstract class DunningNotificationLogsLocalServiceBaseImpl extends BaseLo
             DunningNotificationLogsLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -125,6 +124,7 @@ public abstract class DunningNotificationLogsLocalServiceBaseImpl extends BaseLo
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>DunningNotificationLogsLocalServiceUtil</code>.
      */
+
     /**
      * Adds the dunning notification logs to the database. Also notifies the appropriate
      * model listeners.

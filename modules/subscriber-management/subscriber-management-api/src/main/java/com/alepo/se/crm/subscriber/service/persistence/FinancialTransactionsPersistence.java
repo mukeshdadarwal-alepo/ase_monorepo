@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FinancialTransactionsPersistence extends BasePersistence<FinancialTransactions>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface FinancialTransactionsPersistence extends BasePersistence<Financ
      * FinancialTransactionsUtil} to access the financial transactions persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the financial transactionses where companyId = &#63;.
      *

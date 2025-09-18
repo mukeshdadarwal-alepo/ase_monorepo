@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FreezeRequestsModel extends BaseModel<FreezeRequests>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a freeze
      * requests model instance should use the {@link FreezeRequests} interface instead.
      */
+
     /**
      * Returns the primary key of this freeze requests.
      *
