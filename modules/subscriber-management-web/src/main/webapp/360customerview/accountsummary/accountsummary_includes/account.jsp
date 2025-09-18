@@ -199,10 +199,8 @@
 		$('.accountInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    // Add your desired functionality here
-		    if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,190);
-		    }else if($(this).parent().attr('class').indexOf('resetPasswordLink')>-1){
-		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD_LINK" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=subscriber.getSubscriberId()%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>',500,300);
+		    if($(this).parent().attr('class').indexOf('resetPasswordLink')>-1){
+		    	modalPopup('<liferay-ui:message key="CHANGE_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/resetPassword.jsp&CMD=requestPassword&recId=<%=recId%>&subscriberId=<%=subscriber.getSubscriberId()%>&email=<%=com.liferay.portal.kernel.util.HtmlUtil.escapeURL(email)%>',500,240);
 		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
 		    	confirmUnBlockDialog("UnBlock",300,280);
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
@@ -435,10 +433,7 @@
 						<c:choose>
 							<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
 								<%if(isShowable("resetPassword")) { %>
-								<liferay-ui:icon  message="RESET_PASSWORD_LINK" target="_blank" id="resetPasswordLinkURL" cssClass="resetPasswordLink" url="#"/>
-								<%} %>
-								<%if(isShowable("sendSms")) { %>
-								<liferay-ui:icon message="SEND_SMS_PASSWORD" target="_blank" id="sendSmsURL" cssClass="sendSms" url="#"/>
+								<liferay-ui:icon  message="CHANGE_PASSWORD" target="_blank" id="resetPasswordLinkURL" cssClass="resetPasswordLink" url="#"/>
 								<%} %>
 							</c:when>
 						</c:choose>
