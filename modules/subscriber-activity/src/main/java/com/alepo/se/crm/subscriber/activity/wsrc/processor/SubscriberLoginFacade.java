@@ -10,6 +10,7 @@ import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.impl.PasswordHistoryImpl;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -112,10 +113,11 @@ public class SubscriberLoginFacade
                     {
                         Date expiryDate = null;
                         String passwordPin = "Password/PIN";
-                        if (ctx.containsKey("password") && !StringUtils.isEmpty(subscriber.getPasswordExpiry()))
+                        String passwordExpiry = PasswordHistoryImpl.getPasswordExpiry(subscriber.getSubscriberIndex());
+                        if (ctx.containsKey("password") && !StringUtils.isEmpty(passwordExpiry))
                         {
-                            logger_.debug("PASSWORD EXPIRY:" + subscriber.getPasswordExpiry());
-                            expiryDate = new SimpleDateFormat(DATETIMEFORMAT).parse(subscriber.getPasswordExpiry());
+                            logger_.debug("PASSWORD EXPIRY:" + passwordExpiry);
+                            expiryDate = new SimpleDateFormat(DATETIMEFORMAT).parse(passwordExpiry);
                             passwordPin = "password";
                         }
                         else if (ctx.containsKey("pin") && !StringUtils.isEmpty(subscriber.getPinExpiry()))
