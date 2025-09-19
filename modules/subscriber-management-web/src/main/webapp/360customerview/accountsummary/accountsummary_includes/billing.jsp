@@ -2,6 +2,9 @@
 <%@ page import="com.liferay.portal.kernel.util.GetterUtil" %>
 <%@ page import="com.liferay.portal.kernel.util.PropsUtil" %>
 <%
+    // Check if legacy mode is enabled
+    boolean isLegacyMode = GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false);
+
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
 	String endFreezeDate = "";
@@ -184,6 +187,27 @@
     .switch input:disabled {
         cursor: not-allowed;
     }
+
+    /* Responsive styles for billing fields */
+    @media (min-width: 768px) and (max-width: 1399px) {
+        #block2_mainWalletBalance,
+        #block2_outstandingBalance,
+        #block2_maxDebtAmount,
+        #block2_lastInvoiceAmount {
+            flex: 0 0 50% !important;
+            max-width: 50% !important;
+        }
+    }
+
+    @media (min-width: 1400px) {
+        #block2_mainWalletBalance,
+        #block2_outstandingBalance,
+        #block2_maxDebtAmount,
+        #block2_lastInvoiceAmount {
+            flex: 0 0 25% !important;
+            max-width: 25% !important;
+        }
+    }
 </style>
 <alepo-core:div id="block2" dependson="billingInformation"  class="customer360card billingInformationCard mb-3">
 		<div class="customer-card-header">
@@ -240,6 +264,76 @@
 			<alepo-core:div dependson="billingInformation">
 
             <alepo-core:div class="row py-2 px-4 my-2" >
+                <% if(isLegacyMode) { %>
+                <!-- Legacy Mode: Main Wallet, Outstanding, Max Debt, Last Invoice -->
+                <alepo-core:div class="col-12 col-md-6 col-xl-3 mb-3 mb-xl-0" id="block2_mainWalletBalance" dependson="mainWalletBalance">
+                    <alepo-core:div class="row pb-2">
+                        <label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
+                            <liferay-ui:message key="MAIN_WALLET_BALANCE"/>
+                        </label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <label for="mainWalletBalance" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${subscriberMainWalletBalance}</alepo-core:span></label>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="col-12 col-md-6 col-xl-3 mb-3 mb-xl-0" id="block2_outstandingBalance" dependson="outstandingBalance">
+                    <alepo-core:div class="row pb-2">
+	                    <label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
+	                    	<liferay-ui:message key="OUTSTANDING_BALANCE"/>
+	                    </label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <c:if test="${cusPojo.subscriber.userPaymentBalance eq 0 || cusPojo.subscriber.userPaymentBalance lt 0}">
+                            <span style="color:#980000;font-weight:bold" >
+                                <label for="outstandingBalance" class="font-big">
+                                    <c:if test="${cusPojo.subscriber.userPaymentBalance lt 0}">
+					                    ${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${cusPojo.subscriber.userPaymentBalance * -1}</alepo-core:span>
+					                </c:if>
+					                <c:if test="${cusPojo.subscriber.userPaymentBalance eq 0}">
+					                    ${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${cusPojo.subscriber.userPaymentBalance}</alepo-core:span>
+					                </c:if>
+                                </label>
+                            </span>
+                        </c:if>
+                        <c:if test="${cusPojo.subscriber.userPaymentBalance gt 0}">
+                            <span style="color:#31B404;font-weight:bold">
+                                <label for="outstandingBalance" class="font-big">
+                                    -${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${cusPojo.subscriber.userPaymentBalance}</alepo-core:span>
+                                </label>
+                            </span>
+                        </c:if>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="col-12 col-md-6 col-xl-3 mb-3 mb-xl-0" id="block2_maxDebtAmount" dependson="maxDebtAmount">
+                    <alepo-core:div class="row pb-2">
+                        <label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
+                            <liferay-ui:message key="MAX_DEBT_AMOUNT"/>
+                        </label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <label for="maxDebtAmount" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true" class="font-big currencyBreak">${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
+                        <%if(isShowable("maxDebtEdit")) {%>
+                            <a href="javascript: void(0);" class="changeMaxDebt" onclick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 400, 300);">
+                                <i id="block2_maxDebt_edit" class="fa-solid fa-pen-to-square gray-icon ml-1 mt-1"></i>
+                            </a>
+                        <%} %>
+                    </alepo-core:div>
+                </alepo-core:div>
+
+                <alepo-core:div class="col-12 col-md-6 col-xl-3 mb-3 mb-xl-0" id="block2_lastInvoiceAmount" dependson="lastInvoiceAmount">
+                    <alepo-core:div class="row pb-2">
+                     	<label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
+	                    	<liferay-ui:message key="LAST_INVOICE_AMOUNT"/>
+	                    </label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${lastBillTotal}</alepo-core:span></label>
+                    </alepo-core:div>
+                </alepo-core:div>
+                <% } else { %>
+                <!-- Non-Legacy Mode: Outstanding, Last Invoice, Next Renewal -->
                 <alepo-core:div class="col-4" id="block2_outstandingBalance" dependson="outstandingBalance">
                     <alepo-core:div class="row pb-2">
 	                    <label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
@@ -279,7 +373,7 @@
                         <label for="allowedOutstanding" class="font-big">${currencySymbol}<alepo-core:span currencyFormat="true"  class="font-big currencyBreak">${lastBillTotal}</alepo-core:span></label>
                     </alepo-core:div>
                 </alepo-core:div>
-                
+
                <alepo-core:div class="col-4" id="block2_expiryDate" dependson="expiryDate">
 					 <alepo-core:div class="row pb-2">
 							<c:choose >
@@ -313,9 +407,10 @@
 						</c:choose>
 					</alepo-core:div>
 				</alepo-core:div>
+                <% } %>
             </alepo-core:div>
 
-            <% if((GetterUtil.getBoolean(PropsUtil.get("legacy.application"), false))){ %>
+            <% if(isLegacyMode){ %>
             <div class="row px-4">
                 <div class="col-12 text-left">
                     <a href="javascript:void(0);" id="billingToggler" class="billing-toggler" onclick="toggleBillingContent();">
