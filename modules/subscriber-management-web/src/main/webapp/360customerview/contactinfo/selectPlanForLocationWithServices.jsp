@@ -333,7 +333,7 @@
 
                         // Don't show current plan in the list
                         if (planName != null && !planName.equalsIgnoreCase(currentPlanName)) { %>
-                            <option value="<%=planIndexStr%>"><%=planName%><% if (description != null && !description.trim().isEmpty()) { %> - <%=description%><% } %></option>
+                            <option value="<%=planIndexStr%>"><%=planName%></option>
                         <% }
                     }
                 } else { %>
