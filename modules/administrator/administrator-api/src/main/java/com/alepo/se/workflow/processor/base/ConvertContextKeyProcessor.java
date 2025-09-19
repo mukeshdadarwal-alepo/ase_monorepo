@@ -215,21 +215,11 @@ public class ConvertContextKeyProcessor extends RequestProcessorAbstract
             Object destObject = DynamicQueryHelper.getObjectByColumnFilter(contextVO.getSourceColumn(), ctx.getValue(contextVO.getSourceKey()),
                     entityClass);
             logger_.debug("value of destObject : " + destObject);
-            logger_.debug("Searching for entity: " + contextVO.getEntityClass() + " with column: " + contextVO.getSourceColumn() + " and value: "
-                    + ctx.getValue(contextVO.getSourceKey()));
-            if (destObject == null || (destObject instanceof String && StringUtils.isBlank((String) destObject)))
-            {
-                throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
-            }
             Map<String, Method> getterMethods = AjaxHelper.getGetterMethods(entityClass);
             Method method = getterMethods.get(contextVO.getDestinationColumn());
             Object destColumnValue = method.invoke(destObject, null);
             logger_.debug("destColumnValue : " + destColumnValue);
             ctx.setValue(contextVO.getDestinationKey(), destColumnValue);
-        }
-        catch (AlepoCustomException e)
-        {
-            throw e;
         }
         catch (Exception e)
         {
