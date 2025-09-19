@@ -131,58 +131,27 @@ function pushFunctionInvoices(formId, data){
 				}
 				
 				// Check if it's a custom status value
-				if(statusValue === 'pending' || statusValue === 'paid' || 
+				if(statusValue === 'pending' || statusValue === 'paid' ||
 				   statusValue === 'partiallypaid' || statusValue === 'overdue') {
-					
-					// Store the original filter
+
+					// Store the original filter for client-side processing
 					sessionStorage.setItem('customInvoiceStatusFilter', statusValue);
-					
-					// Change to status=1 for database query
+
+					// For paid status, we need to keep the filter simple
+					// Just use status=1 and let client-side handle the rest
 					values[i] = '1';
-					
-					// Rebuild the searchValues string with trailing comma if original had it
-					var rebuiltValues = values.join(',');
-					if(data['searchValues'].endsWith(',')) {
-						rebuiltValues += ',';
+
+					// Rebuild the searchValues string
+					data['searchValues'] = values.join(',');
+
+					// Add trailing comma if original had it
+					if(typeof data['originalSearchValues'] !== 'undefined' &&
+					   data['originalSearchValues'].endsWith(',')) {
+						data['searchValues'] += ',';
 					}
-					data['searchValues'] = rebuiltValues;
-					
-					// Add additional filter conditions based on the status type
-					var today = new Date();
-					var dd = String(today.getDate()).padStart(2, '0');
-					var mm = String(today.getMonth() + 1).padStart(2, '0');
-					var yyyy = today.getFullYear();
-					var todayStr = yyyy + '-' + mm + '-' + dd;
-					
-					var additionalFilter = '';
-					
-					switch(statusValue) {
-						case 'pending':
-							// Pending: unpaidAmount > 0 and dueDate >= today
-							additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE >= \'' + todayStr + '\'';
-							break;
-						case 'paid':
-							// Paid: unpaidAmount = 0
-							additionalFilter = ' AND a.unpaidAmount = 0';
-							break;
-						case 'partiallypaid':
-							// Partially Paid: unpaidAmount > 0 and < total
-							additionalFilter = ' AND a.unpaidAmount > 0 AND a.unpaidAmount < a.total';
-							break;
-						case 'overdue':
-							// Overdue: unpaidAmount > 0 and dueDate < today
-							additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE < \'' + todayStr + '\'';
-							break;
-					}
-					
-					// Append the filter
-					if(additionalFilter) {
-						if(data['appFilter']) {
-							data['appFilter'] += additionalFilter;
-						} else {
-							data['appFilter'] = additionalFilter.substring(5); // Remove leading ' AND '
-						}
-					}
+
+					// Don't add appFilter for paid - let client-side handle it
+					// The appFilter was causing issues with the data retrieval
 				} else {
 					// Clear custom filter for standard status values
 					sessionStorage.removeItem('customInvoiceStatusFilter');
@@ -256,29 +225,8 @@ jQuery(document).ready(function() {
 								              String(today.getMonth() + 1).padStart(2, '0') + '-' + 
 								              String(today.getDate()).padStart(2, '0');
 								
-								var additionalFilter = '';
-								switch(statusValue) {
-									case 'pending':
-										// Pending: unpaidAmount > 0 and not overdue
-										additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE >= \'' + todayStr + '\'';
-										break;
-									case 'paid':
-										// Paid: fully paid (unpaidAmount = 0)
-										additionalFilter = ' AND a.unpaidAmount = 0';
-										break;
-									case 'partiallypaid':
-										// Partially Paid: unpaidAmount > 0 but less than total, and NOT overdue
-										additionalFilter = ' AND a.unpaidAmount > 0 AND a.unpaidAmount < a.total AND a.DUEDATE >= \'' + todayStr + '\'';
-										break;
-									case 'overdue':
-										// Overdue: any unpaid amount (including partially paid) and past due date
-										additionalFilter = ' AND a.unpaidAmount > 0 AND a.DUEDATE < \'' + todayStr + '\'';
-										break;
-								}
-								
-								if(additionalFilter) {
-									d.appFilter = d.appFilter ? d.appFilter + additionalFilter : additionalFilter.substring(5);
-								}
+								// Don't add appFilter - it's not being processed properly
+								// Just rely on client-side filtering
 							} else {
 								// Clear filter for standard status values (0, 1, 2) or empty
 								sessionStorage.removeItem('customInvoiceStatusFilter');
@@ -297,84 +245,135 @@ jQuery(document).ready(function() {
 			oTableInvoices.on('draw.dt', function() {
 				var customFilter = sessionStorage.getItem('customInvoiceStatusFilter');
 				if(customFilter) {
-					
-					// Get today's date for comparison
+					// Get today's date/time for comparison - set to start of day for consistent comparison
 					var today = new Date();
 					today.setHours(0,0,0,0);
-					
+
+					// For more accurate comparison, also get current datetime
+					var now = new Date();
+
+					var visibleCount = 0;
+					var hiddenCount = 0;
+
 					$('#oTableInvoices-table tbody tr').each(function() {
 						var $row = $(this);
+
+						// Skip "No data" rows
+						if($row.hasClass('dataTables_empty_row') || $row.find('.dataTables_empty').length > 0) {
+							$row.remove(); // Remove any existing "No data" rows before processing
+							return true; // Continue to next iteration
+						}
+
 						var shouldShow = false;
-						
+
 						// Get the row data
 						var rowData = oTableInvoices.row(this).data();
 						if(rowData) {
-							// Get invoice details
-							var totalAmount = parseFloat(rowData['total@InvoiceAmount'] || rowData[6] || 0);
-							var unpaidAmount = parseFloat(rowData['unpaidAmount@UnpaidAmount'] || rowData[7] || 0);
+							// Get invoice details - check different property names
+							// Remove currency symbols and parse the amounts
+							var totalStr = rowData['total@InvoiceAmount'] || rowData['InvoiceAmount'] || rowData[6] || '0';
+							var unpaidStr = rowData['unpaidAmount@UnpaidAmount'] || rowData['UnpaidAmount'] || rowData[7] || '0';
+
+							// Remove any currency symbols or formatting
+							totalStr = totalStr.toString().replace(/[^0-9.-]/g, '');
+							unpaidStr = unpaidStr.toString().replace(/[^0-9.-]/g, '');
+
+							var totalAmount = parseFloat(totalStr) || 0;
+							var unpaidAmount = parseFloat(unpaidStr) || 0;
 							var dueDateStr = rowData['DUEDATE'] || rowData[10] || '';
 							var status = rowData['status'] || rowData[11] || '';
-							
+
 							// Only process status=1 records
-							if(status == '1') {
+							if(status == '1' || status == 1) {
 								// Parse due date using the same approach as showStatus function
 								var dueDate = null;
-								if(dueDateStr) {
+								var dueDateFull = null; // Keep full datetime for precise comparison
+								if(dueDateStr && dueDateStr !== '') {
 									// Strip any HTML tags and parse the date
-									dueDate = new Date(dueDateStr.replace(/<\/?[^>]+(>|$)/g, ''));
-									if(dueDate && !isNaN(dueDate.getTime())) {
+									var cleanDate = dueDateStr.replace(/<\/?[^>]+(>|$)/g, '');
+									dueDateFull = new Date(cleanDate);
+									if(dueDateFull && !isNaN(dueDateFull.getTime())) {
+										// Create date-only version for day comparison
+										dueDate = new Date(dueDateFull);
 										dueDate.setHours(0,0,0,0);
 									} else {
 										dueDate = null;
+										dueDateFull = null;
 									}
 								}
-								
+
 								// Apply filter logic based on selected status
 								switch(customFilter) {
 									case 'pending':
-										// Pending: unpaidAmount > 0 and not overdue
-										shouldShow = unpaidAmount > 0 && dueDate && dueDate >= today;
+										// Pending: Full unpaid amount (equals total) and not overdue (must have valid future due date)
+										// Use full datetime comparison for accuracy
+										shouldShow = unpaidAmount === totalAmount && dueDateFull && dueDateFull > now;
 										break;
 									case 'paid':
-										// Paid: fully paid (unpaidAmount = 0)
-										shouldShow = unpaidAmount === 0;
+										// Paid: fully paid (unpaidAmount = 0 or very close to 0 for rounding)
+										shouldShow = (unpaidAmount === 0 || Math.abs(unpaidAmount) < 0.01);
 										break;
 									case 'partiallypaid':
 										// Partially Paid: unpaidAmount > 0 and < total, but NOT overdue
-										shouldShow = unpaidAmount > 0 && unpaidAmount < totalAmount && dueDate && dueDate >= today;
+										// MUST have a due date in the future (strictly after current time)
+										// This ensures overdue partially paid invoices don't show here
+										shouldShow = unpaidAmount > 0 && unpaidAmount < totalAmount && dueDateFull && dueDateFull > now;
 										break;
 									case 'overdue':
-										// Overdue: any unpaid amount (including partially paid) and past due date
-										shouldShow = unpaidAmount > 0 && dueDate && dueDate < today;
+										// Overdue: any unpaid amount and (past due date OR no due date)
+										// This includes both fully unpaid AND partially paid overdue invoices
+										shouldShow = unpaidAmount > 0 && (!dueDateFull || dueDateFull <= now);
 										break;
 									default:
 										shouldShow = true;
 								}
+
+							} else {
+								// Non-status=1 records should be hidden when custom filter is active
+								shouldShow = false;
 							}
 						}
-						
+
 						// Show or hide the row
 						if(shouldShow) {
 							$row.show();
+							visibleCount++;
 						} else {
 							$row.hide();
+							hiddenCount++;
 						}
 					});
 					
 					// Update the info text to show filtered count
 					var visibleRows = $('#oTableInvoices-table tbody tr:visible').length;
 					var totalRows = $('#oTableInvoices-table tbody tr').length;
-					if(visibleRows < totalRows) {
-						// Update the displayed entries count
-						var infoText = $('.dataTables_info').text();
-						// Replace the total count with visible count
+
+					// Check if we need to show "No data" message
+					if(visibleRows === 0 && totalRows > 0) {
+						// All rows are hidden, need to show "No data" message
+						// First hide all existing rows
+						$('#oTableInvoices-table tbody tr').hide();
+
+						// Check if "No data" row already exists
+						var noDataRow = $('#oTableInvoices-table tbody tr.dataTables_empty_row');
+						if(noDataRow.length === 0) {
+							// Create a "No data available" row
+							var colCount = $('#oTableInvoices-table thead tr th').length;
+							var noDataHtml = '<tr class="odd dataTables_empty_row"><td valign="top" colspan="' + colCount + '" class="dataTables_empty">No data available in table</td></tr>';
+							$('#oTableInvoices-table tbody').append(noDataHtml);
+						} else {
+							// Show existing "No data" row
+							noDataRow.show();
+						}
+						$('.dataTables_info').text('Showing 0 to 0 of 0 entries');
+					} else if(visibleRows > 0) {
+						// Remove "No data" row if it exists
+						$('#oTableInvoices-table tbody tr.dataTables_empty_row').remove();
+
+						// Update the info text
 						var startEntry = 1;
 						var endEntry = Math.min(10, visibleRows); // Assuming 10 per page
-						if(visibleRows > 0) {
-							$('.dataTables_info').text('Showing ' + startEntry + ' to ' + endEntry + ' of ' + visibleRows + ' entries');
-						} else {
-							$('.dataTables_info').text('Showing 0 to 0 of 0 entries');
-						}
+						$('.dataTables_info').text('Showing ' + startEntry + ' to ' + endEntry + ' of ' + visibleRows + ' entries');
 					}
 				}
 			});
@@ -506,32 +505,38 @@ function openInvoicePopUp(billIndex, status, ele) {
            DueDate = new Date(newDUEDATE.replace(/<\/?[^>]+(>|$)/g, ''));
          }
 		 if(status == '1'){
-            if(DueDate == '--')
-            {
-            	if(invoiceamount == PaidAmount)
-                {
-                    return 'Paid';
-                }
-                return 'Overdue';
-            }
-			if(DueDate > currentDate  &&  PaidAmount == parseFloat(currAmount))
-            {
-             return 'Pending';
-            }
-            else if(invoiceamount == PaidAmount)
+            // Check paid status first
+            if(invoiceamount == PaidAmount)
             {
                 return 'Paid';
             }
-             else if (PaidAmount < invoiceamount)
+
+            // If no due date and unpaid, treat as overdue
+            if(DueDate == '--')
             {
-                if (DueDate > currentDate)
+                if(PaidAmount < invoiceamount)
                 {
-                    return 'Partially Paid';
+                    return 'Overdue';
                 }
-                if (DueDate < currentDate )
-                {
                 return 'Overdue';
-                }
+            }
+
+            // Check if overdue (any unpaid amount and past due date)
+            if(DueDate < currentDate && PaidAmount < invoiceamount)
+            {
+                return 'Overdue';
+            }
+
+            // Check if partially paid but NOT overdue
+            if(PaidAmount > parseFloat(currAmount) && PaidAmount < invoiceamount && DueDate >= currentDate)
+            {
+                return 'Partially Paid';
+            }
+
+            // Pending: full amount unpaid and not overdue
+            if(DueDate >= currentDate && PaidAmount == parseFloat(currAmount))
+            {
+                return 'Pending';
             }
 		 }
 		  else if (status =="0"){
