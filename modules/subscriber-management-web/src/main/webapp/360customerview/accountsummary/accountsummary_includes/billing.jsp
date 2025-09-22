@@ -309,7 +309,7 @@
                 <alepo-core:div class="col-12 col-md-6 col-xl-3 mb-3 mb-xl-0" id="block2_maxDebtAmount" dependson="maxDebtAmount">
                     <alepo-core:div class="row pb-2">
                         <label class="pull-text-right main-gray-text" style="font-size: 16px !important;">
-                            <liferay-ui:message key="MAX_DEBT_AMOUNT"/>
+                            <liferay-ui:message key="MAX_DEBT"/>
                         </label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
