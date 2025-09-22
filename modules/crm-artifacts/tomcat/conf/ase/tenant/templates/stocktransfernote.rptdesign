@@ -4317,7 +4317,7 @@ taxdesc;</expression>
                 <structure>
                     <property name="name">Column Binding_20</property>
                     <text-property name="displayName">TAX1AMOUNT</text-property>
-                    <expression name="expression" type="javascript">var taxAmount = '';&#13;
+                    <expression name="expression" type="javascript">var taxAmount = null;&#13;
 if(dataSetRow["TAX1APPLYSTATE"]=='0' &amp; dataSetRow["TAX1RATE"] !='0')&#13;
 {&#13;
 	taxAmount = BirtMath.subtract(dataSetRow["taxExclusiveAmount"],dataSetRow["CALCULATEDDISCOUNT"]);&#13;
@@ -4335,7 +4335,7 @@ taxAmount;</expression>
                 <structure>
                     <property name="name">Column Binding_21</property>
                     <text-property name="displayName">TAX2AMOUNT</text-property>
-                    <expression name="expression" type="javascript">var taxAmount = '';&#13;
+                    <expression name="expression" type="javascript">var taxAmount = null;&#13;
 if(dataSetRow["TAX2APPLYSTATE"]=='0' &amp; dataSetRow["TAX2RATE"] !='0')&#13;
 {&#13;
 	taxAmount = BirtMath.subtract(dataSetRow["taxExclusiveAmount"],dataSetRow["CALCULATEDDISCOUNT"]);&#13;
@@ -4353,7 +4353,7 @@ taxAmount;</expression>
                 <structure>
                     <property name="name">Column Binding_22</property>
                     <text-property name="displayName">TAX3AMOUNT</text-property>
-                    <expression name="expression" type="javascript">var taxAmount = '';&#13;
+                    <expression name="expression" type="javascript">var taxAmount = null;&#13;
 if(dataSetRow["TAX3APPLYSTATE"]=='0' &amp; dataSetRow["TAX3RATE"] !='0')&#13;
 {&#13;
 	taxAmount = BirtMath.subtract(dataSetRow["taxExclusiveAmount"],dataSetRow["CALCULATEDDISCOUNT"]);&#13;
