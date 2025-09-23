@@ -4535,4 +4535,22 @@
 	<changeSet author='adarsh.kotian' id='15September2025_11:26:49_tag'>
 		<tagDatabase tag='14.0.0_15September2025_11:26:49' />
 	</changeSet>
+		<changeSet author='adarsh.kotian' id='23September2025_11:47:20'>
+		<comment>SBN-1221: Switch plan EOP once scheduled does not list the services available with the new plan, exception seen in logs</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE FROM switchproductconfigeop JOIN switchproductconfigeopdetails ON switchproductconfigeop.PlanChangeRequestIndex=switchproductconfigeopdetails.PlanChangeRequestIndex AND switchproductconfigeop.companyId=switchproductconfigeopdetails.companyId JOIN Services ON switchproductconfigeopdetails.ServiceIndex=Services.ServiceIndex AND switchproductconfigeopdetails.companyId=Services.companyId JOIN ServiceOptions ON switchproductconfigeopdetails.ServiceOptionIndex=ServiceOptions.ServiceOptionIndex AND switchproductconfigeopdetails.companyId=ServiceOptions.companyId WHERE switchproductconfigeop.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='EOPPRODUCTDETAILS.QUERY';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery SET SQLQUERY='SELECT SELECT_CLAUSE FROM switchproductconfigeop spc JOIN switchproductconfigeopdetails spcd ON spc.PlanChangeRequestIndex=spcd.PlanChangeRequestIndex AND spc.companyId=spcd.companyId JOIN Services s ON spcd.ServiceIndex=s.ServiceIndex AND spcd.companyId=s.companyId JOIN ServiceOptions so ON spcd.ServiceOptionIndex=so.ServiceOptionIndex AND spcd.companyId=so.companyId WHERE spc.companyId=${CompanyId} AND WHERE_CLAUSE' WHERE QUERYID='EOPPRODUCTDETAILS.QUERY';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='23September2025_11:47:20_tag'>
+		<tagDatabase tag='14.0.0_23September2025_11:47:20' />
+	</changeSet>
 </databaseChangeLog>
