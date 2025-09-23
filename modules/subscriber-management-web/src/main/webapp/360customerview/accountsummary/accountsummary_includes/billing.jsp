@@ -188,7 +188,8 @@
         cursor: not-allowed;
     }
 
-    /* Responsive styles for billing fields */
+    /* Responsive styles for billing fields - Legacy mode only */
+    <% if(isLegacyMode) { %>
     @media (min-width: 768px) and (max-width: 1399px) {
         #block2_mainWalletBalance,
         #block2_outstandingBalance,
@@ -208,6 +209,7 @@
             max-width: 25% !important;
         }
     }
+    <% } %>
 </style>
 <alepo-core:div id="block2" dependson="billingInformation"  class="customer360card billingInformationCard mb-3">
 		<div class="customer-card-header">

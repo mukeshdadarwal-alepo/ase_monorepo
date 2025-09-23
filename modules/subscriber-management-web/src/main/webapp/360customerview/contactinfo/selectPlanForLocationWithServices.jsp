@@ -115,16 +115,36 @@
         margin-top: 20px;
         min-height: 200px;
     }
+    #service-label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 500;
+    }
     #ServiceViewer {
         margin-top: 10px;
         min-height: 150px;
-        max-height: none;
-        overflow: visible;
+        max-height: 300px;
+        overflow-y: auto;
+        overflow-x: auto;
+        border: 1px solid #dee2e6;
+        padding: 10px;
+        border-radius: 4px;
     }
-    /* Ensure tables in ServiceViewer don't have their own scroll */
-    #ServiceViewer div {
-        overflow: visible !important;
-        max-height: none !important;
+    /* Ensure proper scrolling for service content */
+    #ServiceViewer::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    #ServiceViewer::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+    #ServiceViewer::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+    #ServiceViewer::-webkit-scrollbar-thumb:hover {
+        background: #555;
     }
     #ServiceViewer table th, #ServiceViewer table td {
         padding: 4px;
@@ -219,8 +239,6 @@
                     previousrequest.abort();
                 }
 
-                // Update label
-                $("#service-label").html('Services for ' + productName);
 
                 // Load services for the selected plan
                 var serviceUrl = '<%=renderServices%>&productName=' + encodeURIComponent(productName) + '&purchaseMode=1&subscriberIndex=<%=subscriberIndex%>';
@@ -343,7 +361,6 @@
         </alepo-core:div>
 
         <alepo-core:div class="form-group" id="service-section">
-            <label id="service-label"><liferay-ui:message key="PLAN_SELECT"/></label>
             <alepo-core:div id="ServiceViewer">
                 <!-- Services will be loaded here -->
             </alepo-core:div>
