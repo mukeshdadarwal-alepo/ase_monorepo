@@ -4571,4 +4571,22 @@
 	<changeSet author='mukesh.dadarwal' id='23Sept2025_12:36:00_tag'>
 		<tagDatabase tag='14.0.0_23Sept2025_12:36:00' />
 	</changeSet>
+	<changeSet author='adarsh.kotian' id='24September2025_16:29:6_tag'>
+		<tagDatabase tag='14.0.0_24September2025_16:29:6' />
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='24September2025_16:29:6'>
+		<comment>SBN-1154 : CRM 14: CRM does not show plan on selfcare if the allowed location is ALL in the plan</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans JOIN billingpolicies ON plans.companyId = billingpolicies.companyId AND plans.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX JOIN locationplanmappings ON plans.companyId = locationplanmappings.companyId AND plans.planIndex = locationplanmappings.planIndex JOIN systemconfigurations ON systemconfigurations.configGroup = ''allowedplanlocations'' AND systemconfigurations.CONFIGVALUE = locationplanmappings.LOCATIONINDEX AND systemconfigurations.companyId = locationplanmappings.companyId JOIN affiliatePlans ON plans.companyId = affiliatePlans.companyId AND plans.planIndex = affiliatePlans.planIndex LEFT JOIN discountpolicies dp ON billingpolicies.companyId = dp.companyId AND FIND_IN_SET(dp.DiscountPolicyIndex, billingpolicies.discountPolicyIndexes) > 0 WHERE 1=1 AND plans.active = 1 AND (plans.startDate IS NULL OR plans.endDate IS NULL OR NOW() BETWEEN plans.startDate AND plans.endDate) AND plans.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]', DESCRIPTION = 'Get list of products with location-based filtering - includes both location-specific and All location plans' WHERE QUERYID = 'products.list';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM plans JOIN billingpolicies ON plans.companyId = billingpolicies.companyId AND plans.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX JOIN locationplanmappings ON plans.companyId = locationplanmappings.companyId AND plans.planIndex = locationplanmappings.planIndex JOIN affiliatePlans ON plans.companyId = affiliatePlans.companyId AND plans.planIndex = affiliatePlans.planIndex LEFT JOIN discountpolicies dp ON billingpolicies.companyId = dp.companyId AND FIND_IN_SET(dp.DiscountPolicyIndex, billingpolicies.discountPolicyIndexes) > 0 WHERE 1=1 AND plans.active = 1 AND (plans.startDate IS NULL OR plans.endDate IS NULL OR NOW() BETWEEN plans.startDate AND plans.endDate) AND plans.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY plans.PLANNAME [ORDERBY_CLAUSE]', DESCRIPTION = 'Get list of products' WHERE QUERYID = 'products.list';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
 </databaseChangeLog>
