@@ -4571,9 +4571,6 @@
 	<changeSet author='mukesh.dadarwal' id='23Sept2025_12:36:00_tag'>
 		<tagDatabase tag='14.0.0_23Sept2025_12:36:00' />
 	</changeSet>
-	<changeSet author='adarsh.kotian' id='24September2025_16:29:6_tag'>
-		<tagDatabase tag='14.0.0_24September2025_16:29:6' />
-	</changeSet>
 	<changeSet author='adarsh.kotian' id='24September2025_16:29:6'>
 		<comment>SBN-1154 : CRM 14: CRM does not show plan on selfcare if the allowed location is ALL in the plan</comment>
 		<sql>
@@ -4588,5 +4585,8 @@
 				]]>
 			</sql>
 		</rollback>
+	</changeSet>
+	<changeSet author='adarsh.kotian' id='24September2025_16:29:6_tag'>
+		<tagDatabase tag='14.0.0_24September2025_16:29:6' />
 	</changeSet>
 </databaseChangeLog>
