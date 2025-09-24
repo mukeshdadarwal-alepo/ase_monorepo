@@ -24,145 +24,179 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * Wallet Token Processor for generating authentication tokens
  * 
  * @author Alepo
  */
 @Component(service = RequestProcessorAbstract.class)
-public class WalletTokenProcessor extends RequestProcessorAbstract {
-    
-    public WalletTokenProcessor() throws Exception {
+public class WalletTokenProcessor extends RequestProcessorAbstract
+{
+
+    public WalletTokenProcessor() throws Exception
+    {
         super(null, false);
     }
-    
+
+
     @Override
-    protected DelegateResponse processRequest(DelegateContext ctx) {
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
         DelegateResponse response = new DelegateResponse();
-        
-        try {
+        try
+        {
             String gatewayIdentifier = ctx.getStringValue("gatewayIdentifier");
-            if (StringUtils.isEmpty(gatewayIdentifier)) {
+            if (StringUtils.isEmpty(gatewayIdentifier))
+            {
                 gatewayIdentifier = "WALLETPAY";
             }
-            
             long companyId = GetterUtil.getLong(ctx.getKeyparamMap().get("companyId"));
-            
             // Find gateway by name since there's no finder for identifier
             PaymentGatewayConfig gatewayConfig = null;
-            try {
+            try
+            {
                 gatewayConfig = PaymentGatewayConfigLocalServiceUtil.findByName(gatewayIdentifier);
-            } catch (Exception e) {
+            }
+            catch (Exception e)
+            {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_NOT_CONFIGURED);
                 return response;
             }
-            
-            if (!gatewayConfig.isIsEnabled()) {
+            if (!gatewayConfig.isIsEnabled())
+            {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_DISABLED);
                 return response;
             }
-            
             // Validate gateway type is wallet (3)
-            if (gatewayConfig.getGatewayType() != 3) {
+            if (gatewayConfig.getGatewayType() != 3)
+            {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE);
                 return response;
             }
-            
             String token = generateToken(gatewayConfig, companyId);
-            if(token == null){
+            if (token == null)
+            {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_TOKEN_GENERATION_FAILED);
                 return response;
             }
-            
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
             response.setValue("token", token);
             ctx.setValue("token", token);
             response.setValue("gatewayIndex", gatewayConfig.getGatewayIndex());
-            
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             logger_.error("Error generating generic wallet token: " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_TOKEN_GENERATION_FAILED, e.getMessage());
         }
-        
         return response;
     }
-    
+
+
     /**
      * Generates authentication token using configured parameters
      */
-    private String generateToken(PaymentGatewayConfig gatewayConfig, long companyId) throws Exception {
-        
+    private String generateToken(PaymentGatewayConfig gatewayConfig, long companyId) throws Exception
+    {
         // Get configured parameters
-        List<PaymentGatewayParameters> parameters = PaymentGatewayParametersLocalServiceUtil
-                .getPaymentGatewayParameterses(0, Integer.MAX_VALUE);
-        
+        List<PaymentGatewayParameters> parameters = PaymentGatewayParametersLocalServiceUtil.getPaymentGatewayParameterses(0, Integer.MAX_VALUE);
         // Find token endpoint from parameters
         String tokenEndpoint = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "TOKEN_ENDPOINT");
-        if (StringUtils.isEmpty(tokenEndpoint)) {
+        if (StringUtils.isEmpty(tokenEndpoint))
+        {
             tokenEndpoint = "token"; // Default fallback
         }
-        
         String url = gatewayConfig.getGatewayURL() + tokenEndpoint;
-        
         // Get client credentials
         String clientId = gatewayConfig.getClientId();
         String secretKey = gatewayConfig.getSecretkey();
-        
-        if (StringUtils.isEmpty(clientId) || StringUtils.isEmpty(secretKey)) {
+        if (StringUtils.isEmpty(clientId) || StringUtils.isEmpty(secretKey))
+        {
             logger_.error("Gateway configuration incomplete: clientId or secretKey missing");
             return null;
         }
-        
-        // Wortispay uses custom headers with empty body
+        // Get header names from configuration
         Map<String, String> headers = new HashMap<>();
-        headers.put("user-key-api", clientId);
-        headers.put("user-numc-key", secretKey);
         
+        String clientIdHeader = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "CLIENT_ID_HEADER");
+        if (StringUtils.isEmpty(clientIdHeader))
+        {
+            clientIdHeader = "user-key-api"; // Default for Wortispay
+        }
+        
+        String secretKeyHeader = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "SECRET_KEY_HEADER");
+        if (StringUtils.isEmpty(secretKeyHeader))
+        {
+            secretKeyHeader = "user-numc-key"; // Default for Wortispay
+        }
+        
+        headers.put(clientIdHeader, clientId);
+        headers.put(secretKeyHeader, secretKey);
         // Empty body for Wortispay token request
         String requestBody = "";
-        
         logger_.info("Requesting token from: " + url);
-        
         JSONObject response = RestHttpClient.invokeRestAPI(url, requestBody, "POST", headers);
-        
         int statusCode = response.getInt("statusCode");
         String responseBody = response.getString("responseBody");
-        
         logger_.info("Token response status: " + statusCode);
-        
-        if (statusCode == 200 || statusCode == 201) {
+        if (statusCode == 200 || statusCode == 201)
+        {
             JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(responseBody);
-            // Check for different possible token field names
-            String accessToken = jsonResponse.getString("access_token");
-            if (StringUtils.isEmpty(accessToken)) {
-                accessToken = jsonResponse.getString("token");
-            }
-            if (StringUtils.isEmpty(accessToken)) {
-                accessToken = jsonResponse.getString("accessToken");
+            
+            // Get token field name from configuration
+            String tokenFieldName = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "TOKEN_RESPONSE_FIELD");
+            String accessToken = null;
+            
+            if (StringUtils.isNotEmpty(tokenFieldName))
+            {
+                accessToken = jsonResponse.getString(tokenFieldName);
             }
             
-            if (StringUtils.isNotEmpty(accessToken)) {
+            // Fallback to common field names if not configured or empty
+            if (StringUtils.isEmpty(accessToken))
+            {
+                accessToken = jsonResponse.getString("access_token");
+            }
+            if (StringUtils.isEmpty(accessToken))
+            {
+                accessToken = jsonResponse.getString("token");
+            }
+            if (StringUtils.isEmpty(accessToken))
+            {
+                accessToken = jsonResponse.getString("accessToken");
+            }
+            if (StringUtils.isNotEmpty(accessToken))
+            {
                 logger_.info("Token generated successfully");
                 return accessToken;
-            } else {
+            }
+            else
+            {
                 logger_.error("Token not found in response: " + responseBody);
                 return null;
             }
-        } else {
+        }
+        else
+        {
             logger_.error("Failed to generate token. Status: " + statusCode + ", Response: " + responseBody);
             return null;
         }
     }
-    
+
+
     /**
      * Finds a parameter value by name from the list of parameters
      */
-    private String findParameterValue(List<PaymentGatewayParameters> parameters, long gatewayIndex, String paramName) {
-        for (PaymentGatewayParameters param : parameters) {
-            if (param.getGatewayIndex() == gatewayIndex && paramName.equals(param.getParameterName())) {
+    private String findParameterValue(List<PaymentGatewayParameters> parameters, long gatewayIndex, String paramName)
+    {
+        for (PaymentGatewayParameters param : parameters)
+        {
+            if (param.getGatewayIndex() == gatewayIndex && paramName.equals(param.getParameterName()))
+            {
                 return param.getParameterValue();
             }
         }
         return null;
     }
-} 
+}
