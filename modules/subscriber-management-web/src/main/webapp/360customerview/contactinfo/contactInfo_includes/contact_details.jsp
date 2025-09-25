@@ -31,7 +31,7 @@
             		}
             	};
 
-            	makeAjaxSubmit('contactdetails-fm', false, true, onContactDetailsUpdateSuccess);
+            	makeAjaxSubmit('contactdetails-fm', false, true, window.onContactDetailsUpdateSuccess);
             }
       );
 </script>

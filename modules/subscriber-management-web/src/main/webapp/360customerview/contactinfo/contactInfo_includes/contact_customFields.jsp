@@ -34,7 +34,7 @@
 			}
 		};
 
-		makeAjaxSubmit('customFields-fm', false, true, onCustomFieldsUpdateSuccess);
+		makeAjaxSubmit('customFields-fm', false, true, window.onCustomFieldsUpdateSuccess);
 		$('#customFields-fm td').each(function(){
 			$(this).removeAttr("width");
 		});
