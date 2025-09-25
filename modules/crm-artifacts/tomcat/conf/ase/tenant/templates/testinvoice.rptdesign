@@ -279,11 +279,12 @@
                 </structure>
             </list-property>
             <xml-property name="queryText"><![CDATA[select 
-    bs.charge,sys.configvalue,bs.remark,inventoryrepository.inventoryitem as IMEI,USERDETAILS.ISMBR,USERDETAILS.PAYMENTRESPONSIBLE
+    bs.charge as 'CHARGE',sys.configvalue as 'CONFIGVALUE',bs.remark as 'REMARK',inventoryrepository.inventoryitem as 'INVENTORYITEM',USERDETAILS.ISMBR,USERDETAILS.PAYMENTRESPONSIBLE
 from
     testbills,testbillssections bs,systemconfigurations sys,USERDETAILS left join inventoryrepository on inventoryrepository.USERINDEX=USERDETAILS.userindex and inventoryrepository.inventorytypeindex in (select inventorytypeindex from inventorytype where  inventorytype=0)
 where
     sys.configgroup='GLCode'
+    and sys.companyId=testbills.companyId
     and testbills.billIndex=bs.billIndex
     and sys.configkey=bs.GLCode
     AND USERDETAILS.USERINDEX=testbills.USERINDEX and bs.billindex = ?]]></xml-property>
