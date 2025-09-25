@@ -996,7 +996,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [addPlan][This operation is used to add Plan and Tags and tokens for Plan]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.BillingPolicy","sourceColumn":"billingPolicyName","destinationColumn":"billingPolicyIndex"}
-JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"productLocations":"All","productAffiliates":"All","availableOnDays":"254","active":"true"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"productLocations":"0","productAffiliates":"All","availableOnDays":"254","active":"true"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PlanProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Plan","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"planName"}
 
 [deleteCUGMembers][This operation is used to update CUG]
