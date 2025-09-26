@@ -126,7 +126,6 @@
         max-height: 300px;
         overflow-y: auto;
         overflow-x: auto;
-        border: 1px solid #dee2e6;
         padding: 10px;
         border-radius: 4px;
     }
@@ -209,13 +208,88 @@
     };
 
     $(document).ready(function() {
-        // Add form submission handler
-        $('#change-plan-location-form').on('submit', function(e) {
+        // Initialize form validation
+        $('#change-plan-location-form').validate({
+            errorPlacement: function(error, element) {
+                error.insertAfter(element);
+            }
+        });
+
+        // Define success callback first
+        window.onSuccessExecute = function(data) {
+            // Check for success - handle both string "0" and number 0
+            var isSuccess = (data.statusCode == 0) || (data.statusCode === "0") ||
+                           (data.statusText && data.statusText.indexOf('Request Processed Successfully') > -1);
+
+            if (isSuccess) {
+                // Show success message in parent window (outside the popup)
+                if (parent && parent.showSuccessAlert) {
+                    parent.showSuccessAlert(parent.$('body'), data.statusText || 'Plan switched and address updated successfully');
+                }
+
+                // Clear session storage
+                sessionStorage.removeItem('availablePlansForNewLocation');
+                sessionStorage.removeItem('addressUpdateData');
+                sessionStorage.removeItem('currentPlanName');
+                sessionStorage.removeItem('newCity');
+
+                // Close popup immediately
+                closePopup('plan-selection-dialog');
+
+                // Refresh the parent page to show updated data
+                setTimeout(function() {
+                    if (parent && parent.location) {
+                        parent.location.reload();
+                    }
+                }, 2000);
+            } else {
+                // Re-enable the submit button on failure
+                $('#submitBtn').prop('disabled', false);
+
+                // Show error message in parent window
+                if (parent && parent.showErrorAlert) {
+                    parent.showErrorAlert(parent.$('body'), data.statusText || 'Failed to update. Please try again.');
+                } else {
+                    showErrorAlert($('#change-plan-location-form'), data.statusText || 'Failed to update. Please try again.');
+                }
+            }
+        };
+
+        window.onErrorExecute = function(data) {
+            // Re-enable the submit button on error
+            $('#submitBtn').prop('disabled', false);
+
+            // Show error message in parent window
+            if (parent && parent.showErrorAlert) {
+                if (data && data.statusText) {
+                    parent.showErrorAlert(parent.$('body'), data.statusText);
+                } else {
+                    parent.showErrorAlert(parent.$('body'), 'An error occurred. Please try again.');
+                }
+            } else {
+                // Fallback to local error alert if parent function not available
+                if (data && data.statusText) {
+                    showErrorAlert($('#change-plan-location-form'), data.statusText);
+                } else {
+                    showErrorAlert($('#change-plan-location-form'), 'An error occurred. Please try again.');
+                }
+            }
+        };
+
+        // Add a pre-submit handler to add address data and disable button
+        $('#change-plan-location-form').on('submit.address', function(e) {
+            // Disable the submit button to prevent multiple clicks
+            $('#submitBtn').prop('disabled', true);
+
+            // Add address data before the AJAX submission
             beforeFormSubmit();
+            // Let the form continue to submit via AJAX
         });
 
         // Initialize AJAX form submission with custom callbacks
-        makeAjaxSubmit('change-plan-location-form', false, true, onSuccessExecute, onErrorExecute);
+        // This must be called AFTER any other submit handlers
+        // Pass customMsgFlag as true (6th parameter) to prevent automatic success message
+        makeAjaxSubmit('change-plan-location-form', false, true, window.onSuccessExecute, window.onErrorExecute, true);
 
         // Handle plan selection change
         $("#productIndex").change(function() {
@@ -274,44 +348,6 @@
             }
         });
     });
-
-
-
-    function onSuccessExecute(data) {
-        // Check for success - handle both string "0" and number 0
-        var isSuccess = (data.statusCode == 0) || (data.statusCode === "0") || 
-                       (data.statusText && data.statusText.indexOf('Request Processed Successfully') > -1);
-        
-        if (isSuccess) {
-            // Clear session storage
-            sessionStorage.removeItem('availablePlansForNewLocation');
-            sessionStorage.removeItem('addressUpdateData');
-            sessionStorage.removeItem('currentPlanName');
-            sessionStorage.removeItem('newCity');
-
-            // Close popup after 2 seconds, then click update button
-            setTimeout(function() {
-                closePopup('plan-selection-dialog');
-                
-                // Click the update button in parent updateUsers.jsp
-                setTimeout(function() {
-                    if (parent && parent.$("#u1").length > 0) {
-                        parent.$("#u1").click();
-                    }
-                }, 300);
-            }, 2000);
-        } else {
-            showErrorAlert($('#change-plan-location-form'), data.statusText || 'Failed to update. Please try again.');
-        }
-    }
-
-    function onErrorExecute(data) {
-        if (data && data.statusText) {
-            showErrorAlert($('#change-plan-location-form'), data.statusText);
-        } else {
-            showErrorAlert($('#change-plan-location-form'), 'An error occurred. Please try again.');
-        }
-    }
 </script>
 
 <alepo-core:div class="plan-selection-container">

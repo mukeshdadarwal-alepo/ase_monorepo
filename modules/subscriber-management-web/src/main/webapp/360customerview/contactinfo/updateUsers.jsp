@@ -65,29 +65,6 @@ String operationComment=request.getParameter("operationComment");
 			window.enableUpdateButton = function() {
 				$("#u1").prop('disabled', false);
 			};
-
-			// Monitor parent window for success alerts
-			var checkInterval = setInterval(function() {
-				try {
-					// Check if there's a success alert in the parent window
-					var successAlert = parent.window.jQuery('.alert-success:visible');
-					if (successAlert.length > 0) {
-						console.log('Success alert detected in parent, closing popup');
-						clearInterval(checkInterval);
-						// Wait a bit for user to see the message
-						setTimeout(function() {
-							$('[name=popup-close]').click();
-						}, 1000);
-					}
-				} catch (e) {
-					console.error('Error checking for success:', e);
-				}
-			}, 500); // Check every 500ms
-
-			// Stop checking after 30 seconds to prevent memory leak
-			setTimeout(function() {
-				clearInterval(checkInterval);
-			}, 30000);
 	    });
 		
 	

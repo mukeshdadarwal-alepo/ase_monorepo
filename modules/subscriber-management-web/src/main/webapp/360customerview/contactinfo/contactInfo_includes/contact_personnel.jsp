@@ -110,7 +110,7 @@ jQuery(document).ready(function() {
 		}
 	};
 
-	makeAjaxSubmit('personneldetails-fm', false, true, onPersonnelUpdateSuccess);
+	makeAjaxSubmit('personneldetails-fm', false, true, window.onPersonnelUpdateSuccess);
 	Tags('#myTags', subscriberTagsArray,availableGlobalTagsArray,'tags');
 
 

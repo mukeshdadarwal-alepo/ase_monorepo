@@ -182,7 +182,7 @@
             	};
 
             	// Setup AJAX form with error handling enabled
-            	makeAjaxSubmit('addressdetails-fm', false, true, onAddressUpdateSuccess, null, false, null, true);
+            	makeAjaxSubmit('addressdetails-fm', false, true, window.onAddressUpdateSuccess, null, false, null, true);
 
                   // Convert JSP countries list to JavaScript array for country dropdowns
                   var companyCountries = [
