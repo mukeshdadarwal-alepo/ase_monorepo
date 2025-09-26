@@ -207,43 +207,7 @@
                 $wrapper = $input.wrap('<div class="phone-input-wrapper" style="position: relative;"></div>').parent();
             }
 
-            // Add character counter element (initially hidden)
-            const $counter = $('<span class="phone-char-counter"></span>');
-
-            // Apply inline styles based on whether it's in an input group or not
-            if ($inputGroup.length > 0) {
-                // For input groups
-                $counter.css({
-                    'position': 'absolute',
-                    'right': '3%',
-                    'top': '30%',
-                    'transform': 'translateY(-50%)',
-                    'font-size': '12px',
-                    'color': '#999',
-                    'display': 'none',
-                    'pointer-events': 'none',
-                    'background': 'white',
-                    'padding': '0 3px',
-                    'z-index': '10'
-                });
-            } else {
-                // For standalone inputs
-                $counter.css({
-                    'position': 'absolute',
-                    'right': '9%',
-                    'top': '48%',
-                    'transform': 'translateY(-50%)',
-                    'font-size': '12px',
-                    'color': '#999',
-                    'display': 'none',
-                    'pointer-events': 'none',
-                    'background': 'white',
-                    'padding': '0 3px',
-                    'z-index': '10'
-                });
-            }
-
-            $wrapper.append($counter);
+            // Counter element removed - no longer needed
             if ($hiddenInput) {
                 $wrapper.append($hiddenInput);
             }
@@ -251,41 +215,9 @@
             // Track if user has interacted with the field
             let hasUserInteracted = false;
 
-            // Update counter
+            // Counter function removed - no longer needed
             function updateCounter() {
-                const cleaned = $input.val().replace(/\D/g, '');
-                const maxLength = config && config.length > 0 ? config.length : 10;
-
-                // Only show counter if user has interacted
-                if (hasUserInteracted) {
-                    $counter.text(cleaned.length + '/' + maxLength);
-                    $counter.show();
-
-                    // Adjust position based on jQuery Validate error presence
-                    const hasJQueryValidateError = $input.hasClass('error') ||
-                                                  $input.attr('aria-invalid') === 'true' ||
-                                                  $input.closest('.form-group').find('label.error').length > 0;
-
-                    // For standalone inputs, adjust top position when error is shown
-                    if (!$inputGroup.length) {
-                        if (hasJQueryValidateError) {
-                            $counter.css('top', '30%'); // Move up when error is shown
-                        } else {
-                            $counter.css('top', '48%'); // Normal position
-                        }
-                    }
-
-                    // Update counter color based on validity
-                    if (validatePhoneNumber($input.val(), config)) {
-                        $counter.css('color', '#28a745'); // Green for valid
-                    } else if (cleaned.length > 0) {
-                        $counter.css('color', '#ffc107'); // Yellow for incomplete
-                    } else {
-                        $counter.css('color', '#999'); // Gray for empty
-                    }
-                } else {
-                    $counter.hide();
-                }
+                // Function kept for compatibility but does nothing
             }
 
             // Handle focus event
@@ -305,32 +237,20 @@
                     // Reset interaction state if empty
                     hasUserInteracted = false;
 
-                    // Hide counter
-                    $counter.hide();
-                    $counter.text('0/' + (config && config.length > 0 ? config.length : 10));
-                    $counter.css('color', '#999');
+                    // Counter removed - no action needed
 
-                    // Remove validation states
-                    $wrapper.find('.validation-feedback').remove();
-                    $wrapper.removeClass('has-validation');
-                    $input.removeClass('is-valid is-invalid error');
+                    // Remove any error states
+                    $input.removeClass('error');
                     $input.removeAttr('aria-invalid');
 
-                    // Reset counter position to default
-                    if (!$inputGroup.length) {
-                        $counter.css('top', '48%');
-                    }
+                    // Counter removed - no action needed
 
                     // Reset hidden input
                     if ($hiddenInput) {
                         $hiddenInput.val('');
                     }
                 } else if (!hasUserInteracted) {
-                    // Hide counter if user hasn't interacted but field has value
-                    $counter.hide();
-                    $wrapper.find('.validation-feedback').remove();
-                    $wrapper.removeClass('has-validation');
-                    $input.removeClass('is-valid is-invalid');
+                    // No validation needed
                 }
             });
 
@@ -448,86 +368,10 @@
                 }
             });
 
-            // Update validation state
+            // Update validation state - simplified to not add any classes
             function updateValidationState() {
-                // Only show validation if user has interacted
-                if (!hasUserInteracted) {
-                    $input.removeClass('is-valid is-invalid');
-                    $wrapper.find('.validation-feedback').remove();
-                    $wrapper.removeClass('has-validation');
-                    return;
-                }
-
-                // Check if jQuery Validate is showing an error for this field
-                const hasJQueryValidateError = $input.hasClass('error') ||
-                                              $input.attr('aria-invalid') === 'true' ||
-                                              $input.closest('.form-group').find('label.error').length > 0;
-
-                // If jQuery Validate is showing an error, don't show inline validation
-                if (hasJQueryValidateError) {
-                    $wrapper.find('.validation-feedback').remove();
-                    $wrapper.removeClass('has-validation');
-                    return;
-                }
-
-                const isValid = validatePhoneNumber($input.val(), config);
-
-                if ($input.val().length === 0) {
-                    // Empty field - remove validation classes
-                    $input.removeClass('is-valid is-invalid');
-                    $wrapper.find('.validation-feedback').remove();
-                    $wrapper.removeClass('has-validation');
-                } else if (isValid) {
-                    // Valid phone number
-                    $input.removeClass('is-invalid').addClass('is-valid');
-                    $wrapper.find('.validation-feedback').remove();
-
-                    // Don't show inline success if jQuery Validate will handle it
-                    if (!$input.hasClass('phoneTenant') || !hasJQueryValidateError) {
-                        // Different positioning for input groups
-                        const validationStyle = $inputGroup.length > 0
-                            ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
-                            : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
-
-                        // Country-specific success message
-                        const successMsg = config && config.countryName
-                            ? '✓ Valid ' + config.countryName + ' phone number'
-                            : '✓ Valid phone number';
-
-                        $wrapper.append('<span class="validation-feedback text-success" style="' + validationStyle + '">' + successMsg + '</span>');
-                        $wrapper.addClass('has-validation');
-                    }
-                } else {
-                    // Don't show inline error if jQuery Validate will handle it
-                    if ($input.hasClass('phoneTenant')) {
-                        // jQuery Validate will show the error, so just remove inline feedback
-                        $input.removeClass('is-valid');
-                        $wrapper.find('.validation-feedback').remove();
-                        $wrapper.removeClass('has-validation');
-                    } else {
-                        // Show inline error for non-validated fields
-                        $input.removeClass('is-valid').addClass('is-invalid');
-                        $wrapper.find('.validation-feedback').remove();
-
-                        // Different positioning for input groups
-                        const validationStyle = $inputGroup.length > 0
-                            ? 'font-size: 12px; display: block; position: absolute; top: 60%; left: 0; margin-top: 2px;'
-                            : 'font-size: 12px; display: block; position: absolute; top: 100%; left: 0; margin-top: 2px;';
-
-                        // Country-specific error message
-                        let errorMsg = 'Invalid phone number format';
-                        if (config) {
-                            if (config.length > 0) {
-                                errorMsg = 'Phone number must be ' + config.length + ' digits';
-                            } else if (config.format) {
-                                errorMsg = 'Format: ' + config.format;
-                            }
-                        }
-
-                        $wrapper.append('<span class="validation-feedback text-danger" style="' + validationStyle + '">' + errorMsg + '</span>');
-                        $wrapper.addClass('has-validation');
-                    }
-                }
+                // Function kept for compatibility but no longer adds validation classes
+                // All validation feedback and classes have been removed
             }
 
             // Format initial value if present (without showing validation)
@@ -563,23 +407,11 @@
                         // Reset interaction state
                         hasUserInteracted = false;
 
-                        // Remove all validation classes
-                        $input.removeClass('is-valid is-invalid error');
+                        // Remove error classes
+                        $input.removeClass('error');
                         $input.removeAttr('aria-invalid');
 
-                        // Remove validation feedback
-                        $wrapper.find('.validation-feedback').remove();
-                        $wrapper.removeClass('has-validation');
-
-                        // Hide and reset counter
-                        $counter.hide();
-                        $counter.text('0/' + (config && config.length > 0 ? config.length : 10));
-                        $counter.css('color', '#999');
-
-                        // Reset counter position to default
-                        if (!$inputGroup.length) {
-                            $counter.css('top', '48%');
-                        }
+                        // Counter removed - no action needed
 
                         // Remove any jQuery Validate error labels
                         $wrapper.find('label.error').remove();
