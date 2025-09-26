@@ -656,9 +656,10 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@c
 JavaProcessor@|@com.alepo.se.crm.provisioning.processor.ExternalSystemCallProcessor@|@PCRF
 
 [getProductList][This operation getting list of products]
+JavaProcessor@|@com.alepo.se.crm.pc.processor.LocationPreProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PlanWeekDayFilterProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.reseller.model.Affiliates","sourceColumn":"affiliateName","destinationColumn":"affiliateIndex"}
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"AVAILABLEONDAYS:(AVAILABLEONDAYS & [WEEKNUMBER]):ne;location:systemconfigurations.CONFIGKEY:eq;contractType:billingpolicies.ISPREPAID:eq;affiliateIndex:affiliateplans.affiliateIndex:in;","response":"Plans.planIndex:planIndex;Plans.allowedRoles:planRoles;plans.planName:planName;plans.DESCRIPTION:description;affiliateplans.affiliateIndex:affiliateIndex;plans.customInfo1:customInfo1;plans.customInfo2:customInfo2;plans.customInfo3:customInfo3;plans.customInfo4:customInfo4;dp.FixedDiscount:FixedDiscount;dp.PercentDiscount:percentDiscount;dp.discountPolicyName:discountPolicyName;dp.description as discountPolicyDescription:discountPolicyDescription;","query":"products.list","maxresultset":"1000","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"AVAILABLEONDAYS:(AVAILABLEONDAYS & [WEEKNUMBER]):ne;location:systemconfigurations.CONFIGKEY:in;contractType:billingpolicies.ISPREPAID:eq;affiliateIndex:affiliateplans.affiliateIndex:in;","response":"systemconfigurations.CONFIGKEY:location;Plans.planIndex:planIndex;Plans.allowedRoles:planRoles;plans.planName:planName;plans.DESCRIPTION:description;affiliateplans.affiliateIndex:affiliateIndex;plans.customInfo1:customInfo1;plans.customInfo2:customInfo2;plans.customInfo3:customInfo3;plans.customInfo4:customInfo4;dp.FixedDiscount:FixedDiscount;dp.PercentDiscount:percentDiscount;dp.discountPolicyName:discountPolicyName;dp.description as discountPolicyDescription:discountPolicyDescription;","query":"products.list","maxresultset":"1000","orderby":"ASC"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.FilterPlansBasedOnUserRoles@|@
 
 [approveSubscriber][This operation activate unapproved subscriber]
@@ -995,7 +996,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [addPlan][This operation is used to add Plan and Tags and tokens for Plan]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.BillingPolicy","sourceColumn":"billingPolicyName","destinationColumn":"billingPolicyIndex"}
-JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"productLocations":"All","productAffiliates":"All","availableOnDays":"254","active":"true"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"productLocations":"0","productAffiliates":"All","availableOnDays":"254","active":"true"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PlanProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Plan","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"planName"}
 
 [deleteCUGMembers][This operation is used to update CUG]
