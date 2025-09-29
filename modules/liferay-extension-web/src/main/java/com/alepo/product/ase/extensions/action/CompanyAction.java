@@ -20,6 +20,7 @@ import com.liferay.expando.kernel.model.ExpandoColumnConstants;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
@@ -148,7 +149,8 @@ public class CompanyAction extends GenericCRUDPortlet
                 Map<String, Object> responseData = new HashMap<>();
                 responseData.put("logoPath", uploadResult.get("logoPath"));
                 responseData.put("absolutePath", uploadResult.get("absolutePath"));
-                return new ActionResponseClass(0, LiferayExtensionErrorKeys.KEY_LOGO_UPLOAD_SUCCESS, responseData);
+                return new ActionResponseClass(0, LanguageUtil.get(PortalUtil.getLocale(req), LiferayExtensionErrorKeys.KEY_LOGO_UPLOAD_SUCCESS),
+                        responseData);
             }
             else
             {
@@ -281,7 +283,7 @@ public class CompanyAction extends GenericCRUDPortlet
                     ParamUtil.getString(req, "timeZone", "UTC"));
             sendTenantCreationNotification(company, req);
             logger.info("Successfully created new company: " + webId);
-            return new ActionResponseClass(0, LiferayExtensionErrorKeys.KEY_TENANT_ADD_SUCCESS, company);
+            return new ActionResponseClass(0, LanguageUtil.get(PortalUtil.getLocale(req), LiferayExtensionErrorKeys.KEY_TENANT_ADD_SUCCESS), company);
         }
         catch (Exception ex)
         {
@@ -324,7 +326,8 @@ public class CompanyAction extends GenericCRUDPortlet
             updateColorScheme(companyId, ParamUtil.getString(req, "colorScheme"));
             updateCustomFields(company, req);
             updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "UTC"));
-            return new ActionResponseClass(0, LiferayExtensionErrorKeys.KEY_TENANT_UPDATE_SUCCESS, company);
+            return new ActionResponseClass(0, LanguageUtil.get(PortalUtil.getLocale(req), LiferayExtensionErrorKeys.KEY_TENANT_UPDATE_SUCCESS),
+                    company);
         }
         catch (Exception ex)
         {

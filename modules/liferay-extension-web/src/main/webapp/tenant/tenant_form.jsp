@@ -678,9 +678,9 @@
     function initFormBehavior() {
         var recordId = "${recordId}";
         if (recordId != 0) {
-            makeAjaxSubmit('alepo-tenant-fm', false, true);
+            makeAjaxSubmit('alepo-tenant-fm', false, true, null, null, null, null, true);
         } else {
-            makeAjaxSubmit('alepo-tenant-fm', true, true);
+            makeAjaxSubmit('alepo-tenant-fm', true, true, null, null, null, null, true);
         }
     }
    
@@ -792,6 +792,11 @@ function onSuccessExecute(data) {
             }, 3000); 
         }
     }
+}
+
+function onErrorExecute(data) {
+    hideLoadingOverlay();
+    showErrorAlert('', data.statusText);
 }
 
 function showLoadingOverlay() {
