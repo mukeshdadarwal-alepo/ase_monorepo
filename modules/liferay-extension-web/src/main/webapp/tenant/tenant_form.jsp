@@ -20,7 +20,6 @@
 <%@page import="com.alepo.se.administrator.service.persistence.SystemConfigurationsPK"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 
-
 <style>
     /* Loading overlay styles */
     .loading-overlay {
@@ -357,7 +356,7 @@
                                     </alepo-core:span>
                                 </div>
                                 <div class="row">
-                                    <alepo-core:input id="webId" name="webId" maxchars="75" class="form-control required" pattern="[a-zA-Z0-9]+" title="Invalid format: Only alphanumeric values are allowed." />
+                                    <alepo-core:input id="webId" name="webId" maxchars="75" class="form-control required" />
                                 </div>
                             </c:otherwise>
                         </c:choose>
@@ -561,7 +560,7 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="phone" id="phoneInput" maxchars="17" class="form-control" value="${phone}" placeholder="+1 (xxx) xxx-xxxx" pattern="\+1 \([0-9]{3}\) [0-9]{3}-[0-9]{4}" />
+                            <alepo-core:input name="phone" id="phoneInput" maxchars="14" class="form-control phone-format" value="${phone}" />
                         </div>
                     </alepo-core:div>
                     
@@ -681,6 +680,21 @@
             makeAjaxSubmit('alepo-tenant-fm', false, true, null, null, null, null, true);
         } else {
             makeAjaxSubmit('alepo-tenant-fm', true, true, null, null, null, null, true);
+
+            // Add custom validation rules after form is initialized
+            setTimeout(function() {
+                if ($.validator) {
+                    // Add custom validation method for alphanumeric
+                    $.validator.addMethod("alphanumeric", function(value, element) {
+                        return this.optional(element) || /^[a-zA-Z0-9]+$/.test(value);
+                    }, "Invalid format: Only alphanumeric values are allowed.");
+
+                    // Add alphanumeric validation rule to webId field
+                    $('#webId').rules('add', {
+                        alphanumeric: true
+                    });
+                }
+            }, 100);
         }
     }
    
@@ -734,7 +748,7 @@
             $('#hiddenRegionId').val(regionId);
         });
         
-        jQuery('#save-button').on('click', function() {
+        jQuery('#save-button').on('click', function(e) {
             if (jQuery('#alepo-tenant-fm').valid()) {
                 showLoadingOverlay();
             }

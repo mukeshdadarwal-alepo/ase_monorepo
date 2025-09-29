@@ -503,11 +503,13 @@ public class CompanyAction extends GenericCRUDPortlet
      */
     private void updateCompanyProperties(Company company, String virtualHost, String mx, int maxUsers, boolean active) throws Exception
     {
-        if (!company.getVirtualHostname().equals(virtualHost))
+        String currentVirtualHost = company.getVirtualHostname();
+        if (currentVirtualHost == null || !currentVirtualHost.equals(virtualHost))
         {
             company.setVirtualHostname(virtualHost);
         }
-        if (!company.getMx().equals(mx))
+        String currentMx = company.getMx();
+        if (currentMx == null || !currentMx.equals(mx))
         {
             company.setMx(mx);
         }
@@ -519,7 +521,13 @@ public class CompanyAction extends GenericCRUDPortlet
         {
             company.setActive(active);
         }
-        CompanyLocalServiceUtil.updateCompany(company);
+        CompanyLocalServiceUtil.updateCompany(
+            company.getCompanyId(),
+            virtualHost,
+            mx,
+            maxUsers,
+            active
+        );
         logger.info("Successfully updated company: " + company.getWebId());
     }
 
