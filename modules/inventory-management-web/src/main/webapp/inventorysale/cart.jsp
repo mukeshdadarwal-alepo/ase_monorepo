@@ -477,7 +477,7 @@
 							}
 						}%>
                                         <input type="hidden" id="isMSISDNMandatory" value="<%=isMandatory%>">
-                                        <input class="textbox form-control <%= isMandatory ? " required " : " " %>" type="text" name="mobileNo" id="mobileNo"></div>
+                                        <input class="textbox form-control phone-format <%= isMandatory ? " required " : " " %>" type="text" name="mobileNo" id="mobileNo" maxlength="14"></div>
                             </div>
                             <div class='row'>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><%=LanguageUtil.get(locale_, "REMARK") %></div>
