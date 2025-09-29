@@ -54,4 +54,11 @@ public interface LiferayExtensionErrorKeys extends BasicErrorCodes
     public static final String KEY_FAILED_TO_UPDATE_PASSWORD = "FAILED_TO_UPDATE_PASSWORD";
     public static final String KEY_FAILED_TO_ADD_TENANT = "FAILED_TO_ADD_TENANT";
     public static final String KEY_FAILED_TO_UPDATE_TENANT = "FAILED_TO_UPDATE_TENANT";
+    public static final String KEY_DUPLICATE_TENANT_ERROR = "DUPLICATE_TENANT_ERROR";
+    public static final String KEY_TENANT_ADD_SUCCESS = "TENANT_ADD_SUCCESS";
+    public static final String KEY_FAILED_TO_UPLOAD_LOGO = "FAILED_TO_UPLOAD_LOGO";
+    public static final String KEY_LOGO_UPLOAD_SUCCESS = "LOGO_UPLOAD_SUCCESS";
+    public static final String KEY_FAILED_TO_REMOVE_LOGO = "FAILED_TO_REMOVE_LOGO";
+    public static final String KEY_FAILED_TO_CHECK_LOGO = "FAILED_TO_CHECK_LOGO";
+    public static final String KEY_TENANT_UPDATE_SUCCESS = "TENANT_UPDATE_SUCCESS";
 }
