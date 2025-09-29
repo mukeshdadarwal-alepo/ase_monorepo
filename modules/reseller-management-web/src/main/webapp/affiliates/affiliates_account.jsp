@@ -241,33 +241,8 @@
   		return ret;
   	}
 
-	function checkPhoneNumbers()
-	{	
-  		var phone = document.getElementById('phone').value;
-  		if (phone != "" && !isValidPhone('Phone', phone)) {
-	  		return false;
-  		}
-  		return true;
-	}
-
-	function isValidPhone(element,phonenumber){
-		 if (phonenumber != "" && phonenumber.length > 5 && phonenumber.length < 17 ){
-			  var validCharacters = "+-1234567890"
-			  for (i = 0; i < phonenumber.length; i++){   
-					var c = phonenumber.charAt(i);
-					if (validCharacters.indexOf(c) < 0){
-					var errorMsg = "Only Numbers, +, - allowed in " + element;
-					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">'+errorMsg+'</label>');	
-					return false;
-					}
-			 }
-			  return true;
-			 }else{
-					var errorMsg = "Invalid Length for "+element +" (Must be between 6 and 16 Digits)";
-					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">'+errorMsg+'</label>');	
-					return false;
-				}				
-		 
+	function checkPhoneNumbers() {
+		return true;
 	}
 
 	function onSuccessExecute(data)
@@ -578,7 +553,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <label><alepo-core:message key="PHONE" dependson="phone"  /></label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                    <alepo-core:input  name="phone" id="phone" maxlength="14" class="digits"  value="<%=affiliates.getPhone() %>"/>
+                    <alepo-core:input  name="phone" id="phone" maxlength="14" class="phone-format"  value="<%=affiliates.getPhone() %>"/>
                 </alepo-core:div>
             </alepo-core:div>
 
