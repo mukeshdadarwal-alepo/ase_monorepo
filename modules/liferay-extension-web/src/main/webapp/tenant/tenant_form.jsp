@@ -20,7 +20,6 @@
 <%@page import="com.alepo.se.administrator.service.persistence.SystemConfigurationsPK"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 
-
 <style>
     /* Loading overlay styles */
     .loading-overlay {
@@ -561,7 +560,7 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="phone" id="phoneInput" maxchars="17" class="form-control" value="${phone}" placeholder="+1 (xxx) xxx-xxxx" pattern="\+1 \([0-9]{3}\) [0-9]{3}-[0-9]{4}" />
+                            <alepo-core:input name="phone" id="phoneInput" maxchars="14" class="form-control phone-format" value="${phone}" />
                         </div>
                     </alepo-core:div>
                     

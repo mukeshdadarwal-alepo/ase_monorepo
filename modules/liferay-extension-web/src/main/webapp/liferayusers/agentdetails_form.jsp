@@ -421,7 +421,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text" name="mobile" value="<%=selectedUserMobile.getNumber() %>" maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<alepo-core:input type="text" name="mobile" value="<%=selectedUserMobile.getNumber() %>" maxlength="14" id="mobile" class="phone-format required"/>
 					<%if(!createUser &&  selectedUserMobile.getNumber().isEmpty()){%>
                        	<liferay-ui:icon-help message="phoneNumber3-help" />
                     <%}%>
@@ -437,7 +437,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="homePhoneNumber" name="<portlet:namespace/>phonehome" value="<%=selectedUserHome.getNumber() %>" maxlength="16" class="phoneNumbers" />
+					<input type="text" id="homePhoneNumber" name="<portlet:namespace/>phonehome" value="<%=selectedUserHome.getNumber() %>" maxlength="14" class="phone-format" />
 					<input type="hidden" name="<portlet:namespace/>phoneNumber1" value="<%=selectedUserHome.getNumber() %>" maxlength="16"/>
 					<input type="hidden" name="<portlet:namespace/>phoneTypeId1" value="<%=phoneTypeMap.get("personal") %>" />
 					<input type="hidden" name="<portlet:namespace/>phoneId1" value="<%=selectedUserHome.getPhoneId() %>" />
@@ -452,7 +452,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="businessPhoneNumber" name="<portlet:namespace/>phonework" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
+					<input type="text" id="businessPhoneNumber" name="<portlet:namespace/>phonework" value="<%=selectedUserBusiness.getNumber() %>" maxlength="14" class="phone-format" />
 					<input type="hidden" name="<portlet:namespace/>phoneNumber2" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers"/>
 					<input type="hidden" name="<portlet:namespace/>phoneTypeId2" value="<%=phoneTypeMap.get("business") %>" />
 					<input type="hidden" name="<portlet:namespace/>phoneId2" value="<%=selectedUserBusiness.getPhoneId() %>" />
