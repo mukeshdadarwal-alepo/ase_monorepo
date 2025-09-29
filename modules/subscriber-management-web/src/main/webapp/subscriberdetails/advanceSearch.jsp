@@ -5,13 +5,6 @@
 <%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 
-<!-- Include Tenant Country Configuration -->
-<%@ include file="../tenant-country-config.jsp" %>
-
-<!-- Include Phone Formatter CSS and JavaScript -->
-<link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/css/phone-formatter.css">
-<script src="<%=request.getContextPath()%>/js/phone-formats-config.js"></script>
-<script src="<%=request.getContextPath()%>/js/phone-formatter-generic.js"></script>
 <%
 	// Set the company context for the entire page
 	long currentCompanyId = themeDisplay.getCompanyId();
@@ -270,7 +263,7 @@
                         <option value="ne">Not Equals</option>
                      </select>
                   </div>
-                  <input class="search mobile phoneTenant phone-format" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile" maxlength="14" id="mobileSearch">
+                  <input class="search mobile phone-format" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile" maxlength="14" id="mobileSearch">
                </div>
             </alepo-core:div>
             <alepo-core:div class="col-md-4" dependson="USERACTIVE">
