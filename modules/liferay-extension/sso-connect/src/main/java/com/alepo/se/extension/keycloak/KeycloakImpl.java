@@ -1046,10 +1046,19 @@ public class KeycloakImpl implements KeycloakService
         JSONObject responseObj = null;
         try
         {
-            String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + clientSecret + "&username=" + username + "&password="
+            String realm = getRealmName();
+            String requestTokenURL = tokenURL;
+            String requestClientSecret = clientSecret;
+            if (!realm.isEmpty() && !clientRealm.equalsIgnoreCase(realm))
+            {
+                requestTokenURL = serverURL + "/realms/" + realm.toLowerCase() + "/protocol/openid-connect/token";
+                requestClientSecret = getClientSecret(realm);
+                _log.info("Authenticating " + username + " against realm " + realm);
+            }
+            String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + requestClientSecret + "&username=" + username + "&password="
                     + password;
             java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
-            HttpRequest request1 = HttpRequest.newBuilder(new URI(tokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
+            HttpRequest request1 = HttpRequest.newBuilder(new URI(requestTokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
                     .header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(post_body)).build();
             java.net.http.HttpResponse<String> response = client.send(request1, BodyHandlers.ofString());
             if (response.statusCode() != 200)
