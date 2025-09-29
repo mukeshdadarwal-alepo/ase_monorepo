@@ -4589,4 +4589,24 @@
 	<changeSet author='adarsh.kotian' id='24September2025_16:29:6_tag'>
 		<tagDatabase tag='14.0.0_24September2025_16:29:6' />
 	</changeSet>
+	<changeSet author='shubham.mahajan' id='29September2025_16:38:39'>
+        <comment>SBN-819: FailedAccountingLog Table : Columns "DESTINATIONHOST", "DESTINATIONREALM" should be defined with DEFAULT NULL to make OCS insertion successful.</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE FailedAccountingLog MODIFY COLUMN DESTINATIONHOST varchar(52) DEFAULT NULL;
+                ALTER TABLE FailedAccountingLog MODIFY COLUMN DESTINATIONREALM varchar(52) DEFAULT NULL;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE FailedAccountingLog MODIFY COLUMN DESTINATIONHOST varchar(52) NOT NULL;
+                    ALTER TABLE FailedAccountingLog MODIFY COLUMN DESTINATIONREALM varchar(52) NOT NULL;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='29September2025_16:38:39_tag'>
+        <tagDatabase tag='14.0.0_29September2025_16:38:39' />
+    </changeSet>
 </databaseChangeLog>
