@@ -96,36 +96,30 @@ public class CompanyAction extends GenericCRUDPortlet
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         String cmd = ParamUtil.getString(req, "CMD", "");
-        try
+        if (cmd.equalsIgnoreCase("uploadLogo"))
         {
-            if (cmd.equalsIgnoreCase("uploadLogo"))
-            {
-                return uploadLogo(req);
-            }
-            else if (cmd.equalsIgnoreCase("removeLogo"))
-            {
-                return removeLogo(req);
-            }
-            else if (cmd.equalsIgnoreCase("checkLogo"))
-            {
-                return checkLogo(req);
-            }
-            else if (cmd.equalsIgnoreCase("addTenant"))
-            {
-                return createCompany(req);
-            }
-            else if (cmd.equalsIgnoreCase("editTenant"))
-            {
-                return updateCompany(req);
-            }
+            return uploadLogo(req);
         }
-        catch (Exception ex)
+        else if (cmd.equalsIgnoreCase("removeLogo"))
         {
-            logger.error("Error processing company action: " + ex.getMessage(), ex);
-            throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    LanguageUtil.get(PortalUtil.getUser(req).getLocale(), "company-operation-failed"));
+            return removeLogo(req);
         }
-        return null;
+        else if (cmd.equalsIgnoreCase("checkLogo"))
+        {
+            return checkLogo(req);
+        }
+        else if (cmd.equalsIgnoreCase("addTenant"))
+        {
+            return createCompany(req);
+        }
+        else if (cmd.equalsIgnoreCase("editTenant"))
+        {
+            return updateCompany(req);
+        }
+        else
+        {
+            return super.processSpecific(req, url, entity);
+        }
     }
 
 
@@ -155,19 +149,23 @@ public class CompanyAction extends GenericCRUDPortlet
                 Map<String, Object> responseData = new HashMap<>();
                 responseData.put("logoPath", uploadResult.get("logoPath"));
                 responseData.put("absolutePath", uploadResult.get("absolutePath"));
-                return new ActionResponseClass(0, "Logo uploaded successfully to both file system and Document and Media", responseData);
+                return new ActionResponseClass(0, LanguageUtil.get(PortalUtil.getLocale(req), LiferayExtensionErrorKeys.KEY_LOGO_UPLOAD_SUCCESS),
+                        responseData);
             }
             else
             {
-                throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPLOAD_LOGO,
                         (String) uploadResult.get("errorMessage"));
             }
         }
         catch (Exception e)
         {
-            logger.error("Error uploading logo", e);
-            throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    "Failed to upload logo: " + e.getMessage());
+            logger.error("Error uploading logo:" + e.getMessage(), e);
+            if (e instanceof AlepoCustomException)
+            {
+                throw e;
+            }
+            throw new AlepoCustomException("uploadLogo", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPLOAD_LOGO, e.getMessage());
         }
     }
 
@@ -194,14 +192,18 @@ public class CompanyAction extends GenericCRUDPortlet
             }
             else
             {
-                return new ActionResponseClass(1, (String) removeResult.get("errorMessage"), null);
+                throw new AlepoCustomException("removeLogo", LiferayExtensionErrorKeys.KEY_FAILED_TO_REMOVE_LOGO,
+                        (String) removeResult.get("errorMessage"));
             }
         }
         catch (Exception e)
         {
-            logger.error("Error removing logo", e);
-            throw new AlepoCustomException("removeLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    "Failed to remove logo: " + e.getMessage());
+            logger.error("Error removing logo:" + e.getMessage(), e);
+            if (e instanceof AlepoCustomException)
+            {
+                throw e;
+            }
+            throw new AlepoCustomException("removeLogo", LiferayExtensionErrorKeys.KEY_FAILED_TO_REMOVE_LOGO, e.getMessage());
         }
     }
 
@@ -232,15 +234,18 @@ public class CompanyAction extends GenericCRUDPortlet
             }
             else
             {
-                throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
+                throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_FAILED_TO_CHECK_LOGO,
                         (String) checkResult.get("errorMessage"));
             }
         }
         catch (Exception e)
         {
-            logger.error("Error checking logo", e);
-            throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_USER_GROUP_OPERATION_FAILED,
-                    "Failed to check logo: " + e.getMessage());
+            logger.error("Error checking logo:" + e.getMessage(), e);
+            if (e instanceof AlepoCustomException)
+            {
+                throw e;
+            }
+            throw new AlepoCustomException("checkLogo", LiferayExtensionErrorKeys.KEY_FAILED_TO_CHECK_LOGO, e.getMessage());
         }
     }
 
@@ -261,7 +266,7 @@ public class CompanyAction extends GenericCRUDPortlet
             Company existingCompany = getCompanyByWebId(webId);
             if (existingCompany != null)
             {
-                throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
+                throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_DUPLICATE_TENANT_ERROR, webId);
             }
             Company company = CompanyLocalServiceUtil.addCompany(
                     GetterUtil.getLong(PropsUtil.get("alepo.counter.initial.value.com.liferay.portal.kernel.model.Company"), 0)
@@ -278,12 +283,16 @@ public class CompanyAction extends GenericCRUDPortlet
                     ParamUtil.getString(req, "timeZone", "UTC"));
             sendTenantCreationNotification(company, req);
             logger.info("Successfully created new company: " + webId);
-            return new ActionResponseClass(0, "Tenant Added Successfully", company);
+            return new ActionResponseClass(0, LanguageUtil.get(PortalUtil.getLocale(req), LiferayExtensionErrorKeys.KEY_TENANT_ADD_SUCCESS), company);
         }
         catch (Exception ex)
         {
             logger.error("Failed to create company: " + ex.getMessage(), ex);
-            throw ex;
+            if (ex instanceof AlepoCustomException)
+            {
+                throw ex;
+            }
+            throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
         }
     }
 
@@ -317,7 +326,8 @@ public class CompanyAction extends GenericCRUDPortlet
             updateColorScheme(companyId, ParamUtil.getString(req, "colorScheme"));
             updateCustomFields(company, req);
             updateLanguageAndTimeZone(companyId, ParamUtil.getString(req, "selectedLanguage", "en_US"), ParamUtil.getString(req, "timeZone", "UTC"));
-            return new ActionResponseClass(0, "Tenant Updated Successfully", company);
+            return new ActionResponseClass(0, LanguageUtil.get(PortalUtil.getLocale(req), LiferayExtensionErrorKeys.KEY_TENANT_UPDATE_SUCCESS),
+                    company);
         }
         catch (Exception ex)
         {
