@@ -254,13 +254,46 @@ jQuery(document).ready(function() {
 
 					var visibleCount = 0;
 					var hiddenCount = 0;
+					var dataRowCount = 0;
 
+					// First, hide any existing "No data" messages and count actual data rows
+					$('#oTableInvoices-table tbody tr').each(function() {
+						var $row = $(this);
+						if($row.hasClass('dataTables_empty_row') || $row.find('.dataTables_empty').length > 0) {
+							$row.hide(); // Hide instead of remove
+						} else {
+							dataRowCount++;
+						}
+					});
+
+					// If there are no data rows at all, show "No data" message
+					if(dataRowCount === 0) {
+						// Check if "No data" row already exists
+						var noDataRow = $('#oTableInvoices-table tbody tr.dataTables_empty_row');
+						if(noDataRow.length === 0) {
+							// Check for DataTable's default empty message
+							var emptyRow = $('#oTableInvoices-table tbody tr .dataTables_empty').parent('tr');
+							if(emptyRow.length > 0) {
+								emptyRow.addClass('dataTables_empty_row').show();
+							} else {
+								// Create a "No data available" row
+								var colCount = $('#oTableInvoices-table thead tr th').length;
+								var noDataHtml = '<tr class="odd dataTables_empty_row"><td valign="top" colspan="' + colCount + '" class="dataTables_empty">No data available in table</td></tr>';
+								$('#oTableInvoices-table tbody').append(noDataHtml);
+							}
+						} else {
+							noDataRow.show();
+						}
+						$('.dataTables_info').text('Showing 0 to 0 of 0 entries');
+						return; // Exit early as there's no data to filter
+					}
+
+					// Process data rows for filtering
 					$('#oTableInvoices-table tbody tr').each(function() {
 						var $row = $(this);
 
 						// Skip "No data" rows
 						if($row.hasClass('dataTables_empty_row') || $row.find('.dataTables_empty').length > 0) {
-							$row.remove(); // Remove any existing "No data" rows before processing
 							return true; // Continue to next iteration
 						}
 
@@ -343,18 +376,11 @@ jQuery(document).ready(function() {
 							hiddenCount++;
 						}
 					});
-					
-					// Update the info text to show filtered count
-					var visibleRows = $('#oTableInvoices-table tbody tr:visible').length;
-					var totalRows = $('#oTableInvoices-table tbody tr').length;
 
-					// Check if we need to show "No data" message
-					if(visibleRows === 0 && totalRows > 0) {
-						// All rows are hidden, need to show "No data" message
-						// First hide all existing rows
-						$('#oTableInvoices-table tbody tr').hide();
-
-						// Check if "No data" row already exists
+					// Check if we need to show "No data" message after filtering
+					if(visibleCount === 0) {
+						// All data rows are hidden, need to show "No data" message
+						// Check if "No data" row already exists (hidden earlier)
 						var noDataRow = $('#oTableInvoices-table tbody tr.dataTables_empty_row');
 						if(noDataRow.length === 0) {
 							// Create a "No data available" row
@@ -366,14 +392,14 @@ jQuery(document).ready(function() {
 							noDataRow.show();
 						}
 						$('.dataTables_info').text('Showing 0 to 0 of 0 entries');
-					} else if(visibleRows > 0) {
-						// Remove "No data" row if it exists
-						$('#oTableInvoices-table tbody tr.dataTables_empty_row').remove();
+					} else {
+						// We have visible rows, ensure "No data" message is hidden
+						$('#oTableInvoices-table tbody tr.dataTables_empty_row').hide();
 
 						// Update the info text
 						var startEntry = 1;
-						var endEntry = Math.min(10, visibleRows); // Assuming 10 per page
-						$('.dataTables_info').text('Showing ' + startEntry + ' to ' + endEntry + ' of ' + visibleRows + ' entries');
+						var endEntry = Math.min(10, visibleCount); // Assuming 10 per page
+						$('.dataTables_info').text('Showing ' + startEntry + ' to ' + endEntry + ' of ' + visibleCount + ' entries');
 					}
 				}
 			});
