@@ -151,7 +151,7 @@
     				return true;
     			},
     			success: function(data) {
-    			    var formattedtotalBilledAmount = formatNumberWithCommas(data.totalBilledAmountForTenant,2);
+    			    var formattedtotalBilledAmount = formatNumberWithCommas(data.totalBilledAmountForTenant, 2);
     				$('#totalBilledAmount').html('<label class="font-size-label"><%=defaultCurrencySymbol%>' +
     												formattedtotalBilledAmount +
     												'</label>');
@@ -200,8 +200,9 @@
 				return true;
 			}, 
 			success: function(data) {
-				$('#totalActiveUsers').html('<label class="font-size-label">' + 
-										data.totalActiveUsers + 
+			    var formattedTotalActiveUsers = formatNumberWithCommas(data.totalActiveUsers);
+				$('#totalActiveUsers').html('<label class="font-size-label">' +
+										formattedTotalActiveUsers +
 										'</label>');
 				$('#totalActiveUsers-show').css('visibility', '');
 				$('#totalActiveUsers-refresh').css('visibility', '');
