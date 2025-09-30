@@ -124,16 +124,15 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
                     String planName = tempMap.get("planName");
                     long productIndex = Long.parseLong(tempMap.get("planIndex"));
                     String planTags = TagsAndTokensLocalServiceUtil.getTag(productIndex, Plan.class);
-                    // Determine if the plan is location-specific based on the
-                    // locationIndex
-                    // If locationIndex is not provided or contains only "0" (All
-                    // location), it's not location-specific
-                    String locationIndexValue = ctx.containsKey("locationIndex") ? String.valueOf(ctx.getValue("locationIndex")) : "0";
+                    // Determine if the plan is location-specific based on the plan's
+                    // locationIndex from locationplanmappings table
+                    // If planLocationIndex is "0" or null, it's not location-specific
+                    // (All locations)
+                    // Otherwise, it's location-specific (e.g., "3" for Pune, "4" for
+                    // Mumbai)
+                    String planLocationIndex = tempMap.get("planLocationIndex");
                     String isLocationSpecific = "false";
-                    // Check if locationIndex contains values other than "0"
-                    // locationIndex format: "5,0" (location-specific) or "0" (All
-                    // locations only)
-                    if (locationIndexValue != null && !locationIndexValue.equals("0"))
+                    if (planLocationIndex != null && !planLocationIndex.equals("0") && !planLocationIndex.trim().isEmpty())
                     {
                         isLocationSpecific = "true";
                     }
