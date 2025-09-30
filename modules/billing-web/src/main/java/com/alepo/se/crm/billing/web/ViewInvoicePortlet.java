@@ -69,7 +69,7 @@ public class ViewInvoicePortlet extends GenericPortlet
             if (cmd.equals("sendInvoice") || cmd.equals("downloadFile"))
             {
                 long billIndex = ParamUtil.getLong(actionRequest, "billIndex");
-                String designFile = "invoice.rptdesign";
+                String designFile = GetterUtil.getString(actionRequest.getParameter("templateName"));
                 logger.info("designFile " + designFile);
                 long userIndex;
                 Date createDate;
