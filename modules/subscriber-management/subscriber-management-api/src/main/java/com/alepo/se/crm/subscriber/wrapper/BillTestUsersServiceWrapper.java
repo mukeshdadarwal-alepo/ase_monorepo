@@ -86,15 +86,6 @@ public class BillTestUsersServiceWrapper extends BillTestUsersLocalServiceWrappe
     }
 
 
-    // Custom Methods from LocalServiceImpl
-    @Override
-    public List<BillTestUsers> getRelationsByTargetIndex(long targetIndex) throws SystemException
-    {
-        DynamicQuery query = DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery());
-        return super.dynamicQuery(query);
-    }
-
-
     // CRUD Operations
     @Override
     public BillTestUsers addBillTestUsers(BillTestUsers billTestUsers) throws SystemException
