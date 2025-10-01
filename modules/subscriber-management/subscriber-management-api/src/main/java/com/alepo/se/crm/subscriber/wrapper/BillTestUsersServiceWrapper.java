@@ -1,7 +1,6 @@
 package com.alepo.se.crm.subscriber.wrapper;
 
 import com.alepo.se.administrator.query.DynamicQueryUtil;
-import com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException;
 import com.alepo.se.crm.subscriber.model.BillTestUsers;
 import com.alepo.se.crm.subscriber.service.BillTestUsersLocalService;
 import com.alepo.se.crm.subscriber.service.BillTestUsersLocalServiceWrapper;
@@ -93,26 +92,6 @@ public class BillTestUsersServiceWrapper extends BillTestUsersLocalServiceWrappe
     {
         DynamicQuery query = DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery());
         return super.dynamicQuery(query);
-    }
-
-
-    @Override
-    public BillTestUsers getRelationsByTargetIndexAndUserId(long targetIndex, long userIIndex) throws NoSuchBillTestUsersException, SystemException
-    {
-        try
-        {
-            DynamicQuery query = DynamicQueryUtil.addCompanyIdRestriction(super.dynamicQuery());
-            List<BillTestUsers> results = super.dynamicQuery(query);
-            if (results.isEmpty())
-            {
-                throw new NoSuchBillTestUsersException("No relation found for target " + targetIndex + " and user " + userIIndex);
-            }
-            return results.get(0);
-        }
-        catch (Exception e)
-        {
-            throw new SystemException(e);
-        }
     }
 
 
