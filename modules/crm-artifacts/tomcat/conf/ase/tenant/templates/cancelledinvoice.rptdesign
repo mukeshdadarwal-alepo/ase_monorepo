@@ -295,7 +295,7 @@
 	bs.billindex as billIndex,
     bs.Charge AS Charge,
     sys.name,
-    bs.remark,
+    bs.remark as REMARK,
     inventoryrepository.inventoryitem AS IMEI,
     USERDETAILS.ISMBR,
     USERDETAILS.PAYMENTRESPONSIBLE
