@@ -605,7 +605,7 @@ public class GenericPortlet extends MVCPortlet
      */
     private void convertDatesToSystemTimezone(DelegateContext ctx)
     {
-        String dateKeysConfig = SystemConfigurationsLocalServiceUtil.get("dateKeys");
+        String dateKeysConfig = ConfUtil.get("dateKeys", StringPoolExt.BLANK);
         if (StringUtils.isBlank(dateKeysConfig))
         {
             return;
