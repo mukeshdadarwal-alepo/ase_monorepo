@@ -556,89 +556,83 @@
     function validateColorScheme(content) {
         // Remove leading/trailing whitespace
         content = content.trim();
-        
+
         if (!content) {
             return { valid: true, message: '' }; // Empty is allowed
         }
-        
+
         // Pattern to match color scheme format like 'mariner': { '50': '#hexcolor', ... }
-        // This regex checks for the overall structure
         var colorSchemePattern = /^'[a-z-]+'\s*:\s*\{[\s\S]*\}$/;
-        
-        // Pattern to match individual color entries like '50': '#edfaff'
-        var colorEntryPattern = /^\s*'(\d{2,3}|950)'\s*:\s*'#[0-9a-fA-F]{6}'\s*,?\s*$/;
-        
+
+        // Pattern to match individual color entries - comma is now REQUIRED
+        var colorEntryPattern = /^\s*'(\d{2,3}|950)'\s*:\s*'#[0-9a-fA-F]{6}'\s*,\s*$/;
+
         // Check if it matches the basic structure
         if (!colorSchemePattern.test(content)) {
-            return { 
-                valid: false, 
-                message: 'Invalid format. Expected format: \'color-name\': { \'50\': \'#hexcolor\', ... }'
+            return {
+                valid: false,
+                message: 'Invalid format. Expected format: \'color-name\': { \'50\': \'#hexcolor\', ... }. Ensure each entry has a comma.'
             };
         }
-        
+
         // Extract the color name and the object content
         var nameMatch = content.match(/^'([a-z-]+)'\s*:\s*\{([\s\S]*)\}$/);
         if (!nameMatch) {
-            return { 
-                valid: false, 
-                message: 'Invalid color scheme structure'
+            return {
+                valid: false,
+                message: 'Invalid color scheme structure. Ensure each entry has a comma.'
             };
         }
-        
+
         var colorName = nameMatch[1];
         var colorObject = nameMatch[2].trim();
-        
+
         // Split the object content into individual lines
-        var lines = colorObject.split('\n').filter(function(line) { 
-            return line.trim() !== ''; 
+        var lines = colorObject.split('\n').filter(function(line) {
+            return line.trim() !== '';
         });
-        
+
         // Validate each line
         var validShades = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
         var foundShades = [];
-        
+
         for (var i = 0; i < lines.length; i++) {
             var line = lines[i].trim();
-            
-            // Remove trailing comma if present
-            if (line.endsWith(',')) {
-                line = line.slice(0, -1);
-            }
-            
-            // Check if line matches the pattern
-            if (!colorEntryPattern.test(line + ',')) {
-                return { 
-                    valid: false, 
-                    message: 'Invalid entry at line ' + (i + 1) + ': ' + line + '. Expected format: \'shade\': \'#hexcolor\''
+
+            // Check if line matches the pattern (comma is required)
+            if (!colorEntryPattern.test(line)) {
+                return {
+                    valid: false,
+                    message: 'Invalid format. Expected format: \'shade\': \'#hexcolor\', - Ensure each entry has a comma.'
                 };
             }
-            
+
             // Extract shade number
             var shadeMatch = line.match(/'(\d{2,3}|950)'/);
             if (shadeMatch) {
                 var shade = shadeMatch[1];
                 if (validShades.indexOf(shade) === -1) {
-                    return { 
-                        valid: false, 
+                    return {
+                        valid: false,
                         message: 'Invalid shade value: ' + shade + '. Valid shades are: ' + validShades.join(', ')
                     };
                 }
                 foundShades.push(shade);
             }
         }
-        
+
         // Check if all required shades are present
         var missingShades = validShades.filter(function(shade) {
             return foundShades.indexOf(shade) === -1;
         });
-        
+
         if (missingShades.length > 0) {
-            return { 
-                valid: false, 
+            return {
+                valid: false,
                 message: 'Missing color shades: ' + missingShades.join(', ')
             };
         }
-        
+
         return { valid: true, message: '' };
     }
     
