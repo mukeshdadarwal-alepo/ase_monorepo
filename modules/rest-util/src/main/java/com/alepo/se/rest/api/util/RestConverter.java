@@ -1,7 +1,7 @@
 package com.alepo.se.rest.api.util;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.TimeZoneHelper;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.rest.api.pojo.RestResponse;
@@ -183,8 +183,8 @@ public class RestConverter
         restResponse.setErrorCode(responseObject.getErrorCode());
         restResponse.setErrorMessage(responseObject.getErrorMessage());
         KeyParam[] responseKeyParam = responseObject.getKeyParam();
-        Set<String> dateKeysSet = Arrays.stream(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(",")).map(String::toLowerCase)
-                .collect(Collectors.toSet());
+        Set<String> dateKeysSet = Arrays.stream(ConfUtil.get("dateKeys", StringPoolExt.BLANK).split(",")).filter(StringUtils::isNotBlank)
+                .map(String::toLowerCase).collect(Collectors.toSet());
         if (responseKeyParam != null)
         {
             JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
@@ -326,7 +326,7 @@ public class RestConverter
 
     private static void convertDatesToSystemTimeZone(DelegateContext context, TimeZone tenantTimeZone)
     {
-        List<String> dateKeysList = Arrays.asList(SystemConfigurationsLocalServiceUtil.get("dateKeys").split(StringPoolExt.COMMA));
+        List<String> dateKeysList = Arrays.asList(ConfUtil.get("dateKeys", StringPoolExt.BLANK).split(StringPoolExt.COMMA));
         for (String key : dateKeysList)
         {
             if (context.containsKey(key))
