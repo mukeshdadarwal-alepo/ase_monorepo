@@ -1,5 +1,6 @@
 package com.alepo.se.crm.subscriber.activity.constants;
 
+import com.alepo.se.administrator.custom.exception.AlepoException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
@@ -312,4 +313,5 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_INVALID_STATE_FOR_COUNTRY = "INVALID_STATE_FOR_COUNTRY";
     public static final String KEY_INVALID_COUNTRY = "INVALID_COUNTRY";
     public static final String KEY_INVALID_PLAN_FOR_CITY = "INVALID_PLAN_FOR_CITY";
+    public static final String KEY_PAYMENT_GATEWAY_NOT_FOUND = "PAYMENT_GATEWAY_NOT_FOUND";
 }
