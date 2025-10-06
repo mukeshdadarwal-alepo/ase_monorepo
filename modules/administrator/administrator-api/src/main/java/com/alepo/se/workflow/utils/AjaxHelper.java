@@ -52,6 +52,7 @@ public class AjaxHelper
 
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
     public static String DATABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
+    public static String OBJECT_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss.S";
     //
     public static String ORACLE_TO_MARIADB_DATE_FORMAT = "MMM dd, yyyy HH:mm:ss";
     public static String ORACLE_TO_JAVA_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
