@@ -3142,7 +3142,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 [updateSubscriberDetailPayment]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.PaymentGatewayDetailsProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.pg.processors.PaymentGatewayDetailsProcessor@|@
 
 [getPaymentsList][This operation will fetch the latest payment]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|Subscriber:subscriberId
