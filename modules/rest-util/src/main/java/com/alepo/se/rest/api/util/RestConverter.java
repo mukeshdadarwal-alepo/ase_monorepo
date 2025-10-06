@@ -14,6 +14,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.KeyParam;
 import com.alepo.se.workflow.pojo.KeyParamArray;
 import com.alepo.se.workflow.pojo.Response;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONArray;
@@ -183,6 +184,10 @@ public class RestConverter
         restResponse.setErrorCode(responseObject.getErrorCode());
         restResponse.setErrorMessage(responseObject.getErrorMessage());
         KeyParam[] responseKeyParam = responseObject.getKeyParam();
+        // Note: If 'dateKeys' is not configured, ConfUtil returns blank as fallback,
+        // disabling date conversion for all keys.
+        // Configure 'dateKeys' with comma-separated key names (e.g.,
+        // "createdDate,modifiedDate") to enable conversion for matching keys.
         Set<String> dateKeysSet = Arrays.stream(ConfUtil.get("dateKeys", StringPoolExt.BLANK).split(",")).filter(StringUtils::isNotBlank)
                 .map(String::toLowerCase).collect(Collectors.toSet());
         if (responseKeyParam != null)
@@ -235,21 +240,37 @@ public class RestConverter
         {
             return value;
         }
+        Date parsedDate = null;
+        // Attempt to parse using the OBJ date format (yyyy-MM-dd HH:mm:ss.S)
+        SimpleDateFormat sdf = new SimpleDateFormat(AjaxHelper.OBJECT_DATE_FORMAT);
+        sdf.setTimeZone(TimeZone.getDefault());
         try
         {
-            SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.S");
-            inputFormat.setTimeZone(TimeZone.getDefault());
-            Date date = inputFormat.parse(value);
-            if (tenantTimeZone != null)
+            parsedDate = sdf.parse(value);
+        }
+        catch (ParseException ignored)
+        {
+            // If OBJ format fails, attempt to parse using the configured date format
+            SimpleDateFormat sdf2 = new SimpleDateFormat(AjaxHelper.getConfigDateFormat());
+            sdf2.setTimeZone(TimeZone.getDefault());
+            try
             {
-                return TimeZoneHelper.convertDateToTenantPreferredTimeZone(date, tenantTimeZone);
+                parsedDate = sdf2.parse(value);
+            }
+            catch (ParseException e)
+            {
+                // Both parsing attempts failed; proceed without conversion
             }
         }
-        catch (ParseException e)
+        if (parsedDate != null && tenantTimeZone != null)
         {
-            logger_.warn("Timezone conversion failed - unable to convert date value " + value + " to tenant timezone: " + e.getMessage());
+            return TimeZoneHelper.convertDateToTenantPreferredTimeZone(parsedDate, tenantTimeZone).trim();
         }
-        return value;
+        if (parsedDate == null && tenantTimeZone != null)
+        {
+            logger_.warn("Timezone conversion failed - unable to convert date value " + value + " to tenant timezone");
+        }
+        return value.trim();
     }
 
 
