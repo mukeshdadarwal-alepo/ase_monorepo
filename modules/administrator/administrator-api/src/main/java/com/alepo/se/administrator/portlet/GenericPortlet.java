@@ -6,7 +6,6 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor;
 import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
@@ -45,7 +44,6 @@ import java.io.PrintWriter;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -605,7 +603,7 @@ public class GenericPortlet extends MVCPortlet
      */
     private void convertDatesToSystemTimezone(DelegateContext ctx)
     {
-        String dateKeysConfig = SystemConfigurationsLocalServiceUtil.get("dateKeys");
+        String dateKeysConfig = ConfUtil.get("dateKeys", StringPoolExt.BLANK);
         if (StringUtils.isBlank(dateKeysConfig))
         {
             return;
