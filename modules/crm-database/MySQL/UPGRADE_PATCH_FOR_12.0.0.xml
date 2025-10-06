@@ -4609,4 +4609,22 @@
     <changeSet author='shubham.mahajan' id='29September2025_16:38:39_tag'>
         <tagDatabase tag='14.0.0_29September2025_16:38:39' />
     </changeSet>
+    <changeSet author='mukesh.dadarwal' id='06Oct2025_19:30:00'>
+        <comment>SBN-698 : New Col added paymentGatewayIndex in usersdetails table seems misleading by name as system storing value as payment gateway name</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE userdetails MODIFY COLUMN paymentGatewayIndex bigint(20) DEFAULT NULL;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    ALTER TABLE userdetails MODIFY COLUMN paymentGatewayIndex varchar(50) DEFAULT NULL;
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='06Oct2025_19:30:00_tag'>
+        <tagDatabase tag='14.0.0_06Oct2025_19:30:00' />
+    </changeSet>
 </databaseChangeLog>
