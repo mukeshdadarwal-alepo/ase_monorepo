@@ -38,6 +38,8 @@
 <%@page import="java.util.HashSet"%>
 <%@ include file="../init.jsp" %>
 <%@ taglib uri="http://liferay.com/tld/aui" prefix="aui" %>
+<!-- Include Tenant Country Configuration for phone formatter -->
+<%@ include file="../tenant-country-config.jsp" %>
 
 <%	
     // Set the company context for the entire page
@@ -770,18 +772,19 @@ $(document).ready(function() {
     var regionSelect = $('#<portlet:namespace/>addressRegionId1');
     var countryNameInput = $('#<portlet:namespace/>countryName');
     var stateNameInput = $('#<portlet:namespace/>stateName');
-    
+
     // Handle country change
     countrySelect.on('change', function() {
         var selectedOption = $(this).find('option:selected');
         countryNameInput.val(selectedOption.text());
-        
+
         // Reset region dropdown
         regionSelect.empty().append('<option value="">-- Select --</option>');
         stateNameInput.val('');
-        
+
         var countryId = $(this).val();
         if (countryId) {
+            // Load regions for the selected country
             Liferay.Service(
                 '/region/get-regions',
                 {
@@ -798,7 +801,7 @@ $(document).ready(function() {
                                     .appendTo(regionSelect);
                             }
                         });
-                        
+
                         // Set the previously selected region if it exists
                         var selectedRegionId = '<%= selecteUserAddress.getRegionId() %>';
                         if (selectedRegionId > 0) {
@@ -811,13 +814,13 @@ $(document).ready(function() {
             );
         }
     });
-    
+
     // Handle region change
     regionSelect.on('change', function() {
         var selectedOption = $(this).find('option:selected');
         stateNameInput.val(selectedOption.text() || '');
     });
-    
+
     // Trigger initial country change if a country is selected
     if (countrySelect.val()) {
         countrySelect.trigger('change');
@@ -1036,23 +1039,33 @@ function resetFormLater(){
 		
 		$("[name=<portlet:namespace/>staticIps]").removeAttr("disabled");
 		
-		// Handle phones
+		// Handle phones - strip formatting before saving
 		var homePhone = $.trim($("#homePhoneNumber").val());
+		var homePhoneUnformatted = "";
 		if (homePhone == "") {
 			$("[name=<portlet:namespace/>phoneNumber1]").val("0");
 			$("[name=<portlet:namespace/>phonehome]").val("");
 		} else {
-			$("[name=<portlet:namespace/>phoneNumber1]").val(homePhone);
-			$("[name=<portlet:namespace/>phonehome]").val(homePhone);
+			// Strip formatting to get digits only
+			homePhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+				? PhoneFormatter.getUnformatted(homePhone)
+				: homePhone.replace(/\D/g, '');
+			$("[name=<portlet:namespace/>phoneNumber1]").val(homePhoneUnformatted);
+			$("[name=<portlet:namespace/>phonehome]").val(homePhoneUnformatted);
 		}
-		
+
 		var workPhone = $.trim($("#businessPhoneNumber").val());
+		var workPhoneUnformatted = "";
 		if (workPhone == "") {
 			$("[name=<portlet:namespace/>phoneNumber2]").val("0");
 			$("[name=<portlet:namespace/>phonework]").val("");
 		} else {
-			$("[name=<portlet:namespace/>phoneNumber2]").val(workPhone);
-			$("[name=<portlet:namespace/>phonework]").val(workPhone);
+			// Strip formatting to get digits only
+			workPhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+				? PhoneFormatter.getUnformatted(workPhone)
+				: workPhone.replace(/\D/g, '');
+			$("[name=<portlet:namespace/>phoneNumber2]").val(workPhoneUnformatted);
+			$("[name=<portlet:namespace/>phonework]").val(workPhoneUnformatted);
 		}
 		
 		// Update country and state names
