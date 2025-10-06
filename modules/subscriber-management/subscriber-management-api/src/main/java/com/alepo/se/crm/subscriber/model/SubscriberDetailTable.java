@@ -166,7 +166,7 @@ public class SubscriberDetailTable extends BaseTable<SubscriberDetailTable>
             Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, String> taxExemptionCode = createColumn("TaxExemptionCode", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
-    public final Column<SubscriberDetailTable, String> paymentGatewayIndex = createColumn("paymentGatewayIndex", String.class, Types.VARCHAR,
+    public final Column<SubscriberDetailTable, Long> paymentGatewayIndex = createColumn("paymentGatewayIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);
     public final Column<SubscriberDetailTable, Boolean> isAutoDebitEnabled = createColumn("isAutoDebitEnabled", Boolean.class, Types.BOOLEAN,
             Column.FLAG_DEFAULT);

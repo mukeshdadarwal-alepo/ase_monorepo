@@ -1813,8 +1813,7 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>, Shar
      *
      * @return the payment gateway index of this subscriber detail
      */
-    @AutoEscape
-    public String getPaymentGatewayIndex();
+    public Long getPaymentGatewayIndex();
 
 
     /**
@@ -1822,7 +1821,7 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail>, Shar
      *
      * @param paymentGatewayIndex the payment gateway index of this subscriber detail
      */
-    public void setPaymentGatewayIndex(String paymentGatewayIndex);
+    public void setPaymentGatewayIndex(Long paymentGatewayIndex);
 
 
     /**

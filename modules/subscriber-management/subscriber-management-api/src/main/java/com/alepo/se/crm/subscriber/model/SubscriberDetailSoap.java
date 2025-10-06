@@ -1451,13 +1451,13 @@ public class SubscriberDetailSoap implements Serializable
     }
 
 
-    public String getPaymentGatewayIndex()
+    public Long getPaymentGatewayIndex()
     {
         return _paymentGatewayIndex;
     }
 
 
-    public void setPaymentGatewayIndex(String paymentGatewayIndex)
+    public void setPaymentGatewayIndex(Long paymentGatewayIndex)
     {
         _paymentGatewayIndex = paymentGatewayIndex;
     }
@@ -1619,7 +1619,7 @@ public class SubscriberDetailSoap implements Serializable
     private String _tags;
     private String _userSubCategory;
     private String _taxExemptionCode;
-    private String _paymentGatewayIndex;
+    private Long _paymentGatewayIndex;
     private boolean _isAutoDebitEnabled;
     private String _paymentGatewayCustomerId;
     private String _paymentGatewayTokenId;

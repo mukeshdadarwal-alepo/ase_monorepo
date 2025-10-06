@@ -171,7 +171,7 @@
 		<column name="tags" type="String" db-name="tags" />
 		<column name="userSubCategory" type="String" db-name="UserSubCategory" />
 		<column name="taxExemptionCode" type="String" db-name="TaxExemptionCode" />
-		<column name="paymentGatewayIndex" type="String" db-name="paymentGatewayIndex" />
+		<column name="paymentGatewayIndex" type="Long"/>
 		<column name="isAutoDebitEnabled" type="boolean" db-name="isAutoDebitEnabled" />
 		<column name="paymentGatewayCustomerId" type="String" db-name="paymentGatewayCustomerId" />
 		<column name="paymentGatewayTokenId" type="String" db-name="paymentGatewayTokenId" />

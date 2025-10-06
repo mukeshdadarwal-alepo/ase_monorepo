@@ -988,14 +988,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             subscriberDetailImpl.setTaxExemptionCode(taxExemptionCode);
         }
-        if (paymentGatewayIndex == null)
-        {
-            subscriberDetailImpl.setPaymentGatewayIndex("");
-        }
-        else
-        {
-            subscriberDetailImpl.setPaymentGatewayIndex(paymentGatewayIndex);
-        }
+        subscriberDetailImpl.setPaymentGatewayIndex(paymentGatewayIndex);
         subscriberDetailImpl.setIsAutoDebitEnabled(isAutoDebitEnabled);
         if (paymentGatewayCustomerId == null)
         {
@@ -1132,7 +1125,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         tags = objectInput.readUTF();
         userSubCategory = objectInput.readUTF();
         taxExemptionCode = objectInput.readUTF();
-        paymentGatewayIndex = objectInput.readUTF();
+        paymentGatewayIndex = objectInput.readLong();
         isAutoDebitEnabled = objectInput.readBoolean();
         paymentGatewayCustomerId = objectInput.readUTF();
         paymentGatewayTokenId = objectInput.readUTF();
@@ -1771,14 +1764,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
         {
             objectOutput.writeUTF(taxExemptionCode);
         }
-        if (paymentGatewayIndex == null)
-        {
-            objectOutput.writeUTF("");
-        }
-        else
-        {
-            objectOutput.writeUTF(paymentGatewayIndex);
-        }
+        objectOutput.writeLong(paymentGatewayIndex);
         objectOutput.writeBoolean(isAutoDebitEnabled);
         if (paymentGatewayCustomerId == null)
         {
@@ -1909,7 +1895,7 @@ public class SubscriberDetailCacheModel implements CacheModel<SubscriberDetail>,
     public String tags;
     public String userSubCategory;
     public String taxExemptionCode;
-    public String paymentGatewayIndex;
+    public long paymentGatewayIndex;
     public boolean isAutoDebitEnabled;
     public String paymentGatewayCustomerId;
     public String paymentGatewayTokenId;
