@@ -262,18 +262,47 @@
 	}
 	
 	
-	// Handle country change to load regions
+	// Handle country change to load regions and update phone formatter
 	jQuery(function() {
 		// Handle country change
 		$('#country').on('change', function() {
 			var countryId = $(this).val();
 			var stateSelect = $('#state');
-			
+
 			// Clear state dropdown
 			stateSelect.empty().append('<option value="">-- Select --</option>');
-			
+
 			if (countryId && countryId !== "") {
-				// Use Liferay's region service to get regions
+				// First, get the country details to update phone formatter
+				Liferay.Service(
+					'/country/get-country',
+					{
+						countryId: parseInt(countryId)
+					},
+					function(country) {
+						if (country && country.a2) {
+							// Update global tenant country ISO for phone formatter
+							window.tenantCountryISO = country.a2;
+							$('#tenantCountryISO').val(country.a2);
+							$('meta[name="tenant-country-iso"]').attr('content', country.a2);
+
+							console.log('Phone formatter country changed to: ' + country.a2);
+
+							// Reinitialize phone formatter on all phone fields
+							$('.phone-format').each(function() {
+								$(this).removeData('phone-formatter-initialized');
+								$(this).removeData('phone-config');
+							});
+
+							// Reinitialize phone formatter
+							if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.init) {
+								PhoneFormatter.init('.phone-format');
+							}
+						}
+					}
+				);
+
+				// Then load regions for the selected country
 				Liferay.Service(
 					'/region/get-regions',
 					{

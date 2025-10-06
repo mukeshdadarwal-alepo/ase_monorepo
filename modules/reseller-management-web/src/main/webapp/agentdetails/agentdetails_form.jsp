@@ -803,6 +803,11 @@ function resetFormLater(){
 		else{
 				$("#businessPhoneNumber").val('<%=selecteUserBusiness.getNumber() %>');
 			}
+
+		// Reinitialize phone formatter after setting values
+		if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.init) {
+			PhoneFormatter.init('.phone-format');
+		}
 	}
 	function enableDisableOTP(val){
 		if(val=='0'){
@@ -908,18 +913,30 @@ function resetFormLater(){
 			$("[name=phoneNumber1]").val("0");
 
 		} else {
-			$("[name=phoneNumber1]").val($("#homePhoneNumber").val());
+			var homePhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+			? PhoneFormatter.getUnformatted($("#homePhoneNumber").val())
+			: $("#homePhoneNumber").val().replace(/\D/g, '');
+		$("[name=phoneNumber1]").val(homePhoneUnformatted);
 		}
 		phoneIndexes.push("1");
 		
 		if ($.trim($("#businessPhoneNumber").val()) == "") {
 			$("[name=_<%= pName %>_phoneNumber2]").val("0");
 	 	} else {
-			$("[name=_<%= pName %>_phoneNumber2]").val($("#businessPhoneNumber").val());
+			var workPhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+			? PhoneFormatter.getUnformatted($("#businessPhoneNumber").val())
+			: $("#businessPhoneNumber").val().replace(/\D/g, '');
+		$("[name=_<%= pName %>_phoneNumber2]").val(workPhoneUnformatted);
 		}
 		phoneIndexes.push("2");
 		
-		if ($.trim($("[name=_<%= pName %>_phoneNumber3]").val()) != "") {
+		// Handle mobile phone - strip formatting before saving
+		var mobilePhone = $.trim($("[name=_<%= pName %>_phoneNumber3]").val());
+		if (mobilePhone != "") {
+			var mobilePhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+				? PhoneFormatter.getUnformatted(mobilePhone)
+				: mobilePhone.replace(/\D/g, '');
+			$("[name=_<%= pName %>_phoneNumber3]").val(mobilePhoneUnformatted);
 			phoneIndexes.push("3");
 		}
 		$("[name=_<%= pName %>_phonesIndexes]").val(phoneIndexes);
