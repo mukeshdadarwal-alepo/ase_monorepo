@@ -303,7 +303,29 @@
     for (Map.Entry<String, String> entry : contactInfo.entrySet()) {
         request.setAttribute(entry.getKey(), entry.getValue());
     }
+
+    // Get country ISO code for phone formatter
+    String tenantCountryISO = "US"; // Default to US for new tenants
+    String savedCountryId = contactInfo.get("countryId");
+    if (savedCountryId != null && !savedCountryId.isEmpty()) {
+        try {
+            long countryIdLong = Long.parseLong(savedCountryId);
+            com.liferay.portal.kernel.model.Country country = com.liferay.portal.kernel.service.CountryLocalServiceUtil.getCountry(countryIdLong);
+            if (country != null) {
+                tenantCountryISO = country.getA2(); // Get 2-letter ISO code (IN, US, etc.)
+            }
+        } catch (Exception e) {
+            // Keep default US if error
+        }
+    }
 %>
+
+<!-- Set phone formatter country for tenant form -->
+<script type="text/javascript">
+    // Set tenant country ISO for phone formatter (from saved country or default US)
+    window.tenantCountryISO = '<%= tenantCountryISO %>';
+</script>
+
 <alepo-core:div id="loadingOverlay" class="loading-overlay">
     <alepo-core:div class="loading-message">
         <alepo-core:div class="loading-spinner">
@@ -734,8 +756,38 @@
         $('#<portlet:namespace/>country').change(function() {
             var countryId = $(this).val();
             $('#hiddenCountryId').val(countryId);
-            
+
             if(countryId) {
+                // SBN-1222: Update phone formatter when country changes
+                Liferay.Service(
+                    '/country/get-country',
+                    {
+                        countryId: parseInt(countryId)
+                    },
+                    function(country) {
+                        if (country && country.a2) {
+                            // Update tenant country ISO for phone formatter
+                            window.tenantCountryISO = country.a2;
+
+                            // Reinitialize phone formatter with new country
+                            $('.phone-format').each(function() {
+                                // Remove old validation rules
+                                if ($.validator && $(this).rules) {
+                                    $(this).rules('remove');
+                                }
+                                // Clear formatter data
+                                $(this).removeData('phone-formatter-initialized');
+                                $(this).removeData('phone-config');
+                            });
+
+                            // Reinitialize phone formatter with new country
+                            if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.init) {
+                                PhoneFormatter.init('.phone-format');
+                            }
+                        }
+                    }
+                );
+
                 setState(countryId);
             } else {
                 $('#<portlet:namespace/>state').empty().append('<option value=""></option>');
