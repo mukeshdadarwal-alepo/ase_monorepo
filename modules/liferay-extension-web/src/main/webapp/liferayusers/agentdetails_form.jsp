@@ -1199,10 +1199,7 @@ function resetFormLater(){
 $(document).ready(function() {
     // SBN-1222: Initialize phone formatter on form load
     if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.init) {
-        console.log('SBN-1222: Initializing phone formatter with country: ' + window.tenantCountryISO);
         PhoneFormatter.init('.phone-format');
-    } else {
-        console.warn('SBN-1222: PhoneFormatter not available');
     }
 
     // Cache jQuery selectors

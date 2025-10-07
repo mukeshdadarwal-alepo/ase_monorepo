@@ -769,8 +769,6 @@
                             // Update tenant country ISO for phone formatter
                             window.tenantCountryISO = country.a2;
 
-                            console.log('SBN-1222: Phone format changed to country: ' + country.a2);
-
                             // Reinitialize phone formatter with new country
                             $('.phone-format').each(function() {
                                 // Remove old validation rules
