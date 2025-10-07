@@ -574,7 +574,7 @@ public abstract class TableAjaxProcessor
             }
             if (resulrKey.startsWith("[d]"))
             {
-                logger.info("key=" + resulrKey + ", value=" + resultValue);
+                logger.trace("key=" + resulrKey + ", value=" + resultValue);
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
                 {
                     if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
@@ -600,7 +600,8 @@ public abstract class TableAjaxProcessor
         }
         catch (Exception e)
         {
-            logger.error(e);
+            logger.warn(e.getMessage());
+            logger.trace(e);
         }
         return resultValue;
     }
