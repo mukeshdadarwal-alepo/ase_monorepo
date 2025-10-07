@@ -53,13 +53,6 @@ try {
     // Set the tenant country ISO code as a global variable
     window.tenantCountryISO = '<%= tenantCountryISOCode %>';
     window.tenantCountryId = '<%= tenantCountryId %>'; // Keep for backward compatibility
-
-    // Debug logging (can be removed in production)
-    if (typeof console !== 'undefined' && console.log) {
-        console.log('Tenant Country ISO Code: ' + window.tenantCountryISO);
-        console.log('Tenant Country ID: ' + window.tenantCountryId);
-        console.log('Company ID: <%= tenantCompanyId %>');
-    }
 </script>
 
 <!-- Also set it as meta tags for alternative access -->
