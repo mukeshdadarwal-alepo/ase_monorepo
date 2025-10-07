@@ -671,7 +671,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
         {
             setTaxExemptionCode(taxExemptionCode);
         }
-        String paymentGatewayIndex = (String) attributes.get("paymentGatewayIndex");
+        Long paymentGatewayIndex = (Long) attributes.get("paymentGatewayIndex");
         if (paymentGatewayIndex != null)
         {
             setPaymentGatewayIndex(paymentGatewayIndex);
@@ -1751,7 +1751,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
      * @return the payment gateway index of this subscriber detail
      */
     @Override
-    public String getPaymentGatewayIndex()
+    public Long getPaymentGatewayIndex()
     {
         return model.getPaymentGatewayIndex();
     }
@@ -3237,7 +3237,7 @@ public class SubscriberDetailWrapper extends BaseModelWrapper<SubscriberDetail> 
      * @param paymentGatewayIndex the payment gateway index of this subscriber detail
      */
     @Override
-    public void setPaymentGatewayIndex(String paymentGatewayIndex)
+    public void setPaymentGatewayIndex(Long paymentGatewayIndex)
     {
         model.setPaymentGatewayIndex(paymentGatewayIndex);
     }

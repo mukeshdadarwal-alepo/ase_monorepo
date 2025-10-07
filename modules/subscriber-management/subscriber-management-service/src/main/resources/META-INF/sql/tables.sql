@@ -866,7 +866,7 @@ create table userdetails (
 	tags VARCHAR(75) null,
 	UserSubCategory VARCHAR(75) null,
 	TaxExemptionCode VARCHAR(75) null,
-	paymentGatewayIndex VARCHAR(75) null,
+	paymentGatewayIndex LONG,
 	isAutoDebitEnabled BOOLEAN,
 	paymentGatewayCustomerId VARCHAR(75) null,
 	paymentGatewayTokenId VARCHAR(75) null,
