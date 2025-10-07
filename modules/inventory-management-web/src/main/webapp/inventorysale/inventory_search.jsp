@@ -59,14 +59,14 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
             {
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","none");
-                $('fieldset[name*="'+tagName+'"]').css("display","block");
+                $('.alepotag[name*="'+tagName+'"]').css("display","block");
                 $('div[name*="'+inventoryType+'"]').css("display","block");
             }
             else if(tagName!='' && inventoryType==='')
             {
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","block");
-                $('fieldset[name*="'+tagName+'"]').css("display","block");
+                $('.alepotag[name*="'+tagName+'"]').css("display","block");
             }
             else if(tagName==='' && inventoryType!='')
             {
@@ -74,7 +74,7 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
                 $('.alepopanel').css("display","none");
                 var selector = 'div[name*="'+inventoryType+'"]';
                 $(selector).css("display","block");
-                $(selector).parent().css("display","block");
+                $(selector).closest('.alepotag').css("display","block");
             }
         });
     });
