@@ -9,6 +9,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.util.GetterUtil;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -75,12 +76,20 @@ public class PaymentGatewayDetailsProcessor extends RequestProcessorAbstract
             return;
         }
         ctx.setValue("oldSubscriberDetail", subscriberDetail);
-        boolean updated = false;
         if (ctx.containsKey("paymentGatewayIndex") && StringUtils.isNotBlank(ctx.getStringValue("paymentGatewayIndex")))
         {
             Long paymentGatewayIndex = GetterUtil.getLong(ctx.getStringValue("paymentGatewayIndex"));
-            subscriberDetail.setPaymentGatewayIndex(paymentGatewayIndex);
-            updated = true;
+            try
+            {
+                PaymentGatewayConfigLocalServiceUtil.getPaymentGatewayConfig(paymentGatewayIndex);
+                subscriberDetail.setPaymentGatewayIndex(paymentGatewayIndex);
+            }
+            catch (PortalException e)
+            {
+                logger_.error("Payment Gateway Config is not present for paymentGatewayIndex: " + paymentGatewayIndex, e);
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PAYMENT_GATEWAY_NOT_FOUND, String.valueOf(paymentGatewayIndex));
+                return;
+            }
         }
         else if (ctx.containsKey("paymentGatewayName") && StringUtils.isNotBlank(ctx.getStringValue("paymentGatewayName")))
         {
@@ -89,7 +98,6 @@ public class PaymentGatewayDetailsProcessor extends RequestProcessorAbstract
             {
                 PaymentGatewayConfig paymentGatewayConfig = PaymentGatewayConfigLocalServiceUtil.findByName(gatewayName);
                 subscriberDetail.setPaymentGatewayIndex(paymentGatewayConfig.getGatewayIndex());
-                updated = true;
             }
             catch (Exception e)
             {
@@ -113,7 +121,6 @@ public class PaymentGatewayDetailsProcessor extends RequestProcessorAbstract
             }
             boolean isAutoDebitEnabled = GetterUtil.getBoolean(autoDebitValue);
             subscriberDetail.setIsAutoDebitEnabled(isAutoDebitEnabled);
-            updated = true;
         }
         final String[] stringFields = {"paymentGatewayCustomerId", "paymentGatewayTokenId", "paymentTransactionIdentifier"};
         for (String field : stringFields)
@@ -121,22 +128,9 @@ public class PaymentGatewayDetailsProcessor extends RequestProcessorAbstract
             if (ctx.containsKey(field) && StringUtils.isNotBlank(ctx.getStringValue(field)))
             {
                 setValue(subscriberDetail, field, ctx.getStringValue(field));
-                updated = true;
             }
         }
-        if (updated)
-        {
-            try
-            {
-                SubscriberDetailLocalServiceUtil.updateSubscriberDetail(subscriberDetail);
-            }
-            catch (Exception e)
-            {
-                logger_.error("Error updating subscriber detail", e);
-                response.setStatusKey(operation, BasicErrorCodes.KEY_RECORD_NOT_FOUND);
-                return;
-            }
-        }
+        SubscriberDetailLocalServiceUtil.updateSubscriberDetail(subscriberDetail);
     }
 
 
