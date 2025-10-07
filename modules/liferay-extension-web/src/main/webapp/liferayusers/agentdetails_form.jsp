@@ -1197,12 +1197,20 @@ function resetFormLater(){
 
 <aui:script>
 $(document).ready(function() {
+    // SBN-1222: Initialize phone formatter on form load
+    if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.init) {
+        console.log('SBN-1222: Initializing phone formatter with country: ' + window.tenantCountryISO);
+        PhoneFormatter.init('.phone-format');
+    } else {
+        console.warn('SBN-1222: PhoneFormatter not available');
+    }
+
     // Cache jQuery selectors
     var countrySelect = $('#<portlet:namespace/>addressCountryId1');
     var regionSelect = $('#<portlet:namespace/>addressRegionId1');
     var countryNameInput = $('#<portlet:namespace/>countryName');
     var stateNameInput = $('#<portlet:namespace/>stateName');
-    
+
     // Handle country change
     countrySelect.on('change', function() {
         var selectedOption = $(this).find('option:selected');
