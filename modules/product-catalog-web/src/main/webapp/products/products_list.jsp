@@ -117,19 +117,6 @@ function toOnlyDateFormat(date){
 	}
 }
 
-	function removeLastZeroOfDate(date){
-	try
-	{
-		if (date == 0 || date == ""){
-			return "--";
-		}
-		return toOnlyDateFormat(date); 
-	}
-	catch(err){
-		return "--";
-	}
-
-}
 	
 function setDaysValues(){
 	var availabilityVal = 0;
@@ -258,15 +245,15 @@ getSearchCriteria = planSearchCriteria;
 			}else {
 			return "False";
 			}
-    </fnrender>	
-	
-	<fnrender columnIndex="6"> 
+    </fnrender>
+
+	<fnrender columnIndex="6">
         return removeLastZeroOfDate(row['startDate']);
-    </fnrender>	
-	
-	<fnrender columnIndex="7"> 
+    </fnrender>
+
+	<fnrender columnIndex="7">
         return removeLastZeroOfDate(row['endDate']);
-    </fnrender>	
+    </fnrender>
 
 	
 	<fnrender columnIndex="8"> 
