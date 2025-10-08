@@ -314,4 +314,9 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_INVALID_COUNTRY = "INVALID_COUNTRY";
     public static final String KEY_INVALID_PLAN_FOR_CITY = "INVALID_PLAN_FOR_CITY";
     public static final String KEY_PAYMENT_GATEWAY_NOT_FOUND = "PAYMENT_GATEWAY_NOT_FOUND";
+    public static final String KEY_INTERNAL_VMS_ERROR = "INTERNAL_VMS_ERROR";
+    public static final String KEY_INTERNAL_FFM_ERROR = "INTERNAL_FFM_ERROR";
+    public static final String KEY_INVALID_VOUCHER = "INVALID_VOUCHER";
+    public static final String KEY_OFFER_NOT_FOUND = "OFFER_NOT_FOUND";
+    public static final String KEY_INVALID_OFFER = "INVALID_OFFER";
 }
