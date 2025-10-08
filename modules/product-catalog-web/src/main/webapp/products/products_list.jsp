@@ -247,14 +247,6 @@ getSearchCriteria = planSearchCriteria;
 			}
     </fnrender>
 
-	<fnrender columnIndex="6">
-        return removeLastZeroOfDate(row['startDate']);
-    </fnrender>
-
-	<fnrender columnIndex="7">
-        return removeLastZeroOfDate(row['endDate']);
-    </fnrender>
-
 	
 	<fnrender columnIndex="8"> 
          if((row['isPrepaid'])==""){
