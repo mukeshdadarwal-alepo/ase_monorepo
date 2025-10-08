@@ -205,13 +205,6 @@ $("input[name=searchCouponCodes]").show();
 						<alepo-core:message key="AUTO_GENERATE_ID" /></label>
 				</alepo-core:div>
 
-				<alepo-core:div class="row py-2 px-0 pb-2 pt-3 mt-1">
-					<alepo-core:div class="col-6 px-0 pt-3 pb-2 mt-1" dependson="forceChangePassword">
-						<label for="forceChangePassword">
-						<alepo-core:check name="forceChangePassword" checked="false" value="false" class="" />
-						<alepo-core:message key="FORCE_CHANGE_PASSWORD" /></label>
-					</alepo-core:div>
-				</alepo-core:div>
 				<alepo-core:div class="row pb-2 pt-4 mt-1 px-0" dependson="itemizedBill">
 							<label for="itemizedBill">
 							<alepo-core:check checked="false" id="itemizedBill" name="itemizedBill"  class=""/>
