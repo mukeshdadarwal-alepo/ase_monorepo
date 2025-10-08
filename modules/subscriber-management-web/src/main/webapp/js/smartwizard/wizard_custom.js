@@ -349,6 +349,3 @@ function fetchProductsAndUpdateList(location,contractType,data){
 		}
 	});
 }
-
-// Remove the old conditional logic that follows
-}
