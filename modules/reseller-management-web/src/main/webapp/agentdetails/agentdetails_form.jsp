@@ -236,6 +236,7 @@
 				</div>
 				<div class="row">
 					<input type="text" id="systemUserEmail"   name="_<%= pName %>_email" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
+					<input type="hidden" name="_<%= pName %>_isFromGUI" value="true" />
 				</div>
 			</div>
 			 <% if(createUser){ %>
@@ -379,7 +380,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" type="text" name="_<%= pName %>_phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<input type="text" type="text" name="_<%= pName %>_phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="14" id="mobile" class="phone-format required"/>
 					<%if(!createUser &&  selecteUserMobile.getNumber().isEmpty()){%>
                        	<liferay-ui:icon-help message="phoneNumber3-help" />
                     <%}%>
@@ -395,7 +396,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="phoneNumbers" />
+					<input type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="14" class="phone-format" />
                     <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
                     <input type="hidden" name="_<%= pName %>_phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
                     <input type="hidden" name="_<%= pName %>_phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
@@ -409,7 +410,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
+					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="14" class="phone-format" />
                         <input type="hidden" name="_<%= pName %>_phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
                         <input type="hidden" name="_<%= pName %>_phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
                         <input type="hidden" name="_<%= pName %>_phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />
@@ -753,14 +754,7 @@ function resetFormLater(){
 		if(hideRole=='true'){
 			$('.roleIdWrapper').css('display','none');
 		}
-		
-		jQuery.validator.addMethod("phoneNumbers", function(value, element,regex) {			
-			var filter = /^[0-9-+]+$/;  
-			return this.optional(element) || filter.test(value); 
-		}, "Invalid Phone Number");		
-		jQuery.validator.addClassRules("phoneNumbers", {
-			phoneNumbers: true
-		});	
+
 		$.validator.messages.regex = 'Enter comma separated IP Addresses';
 		 
 		 
@@ -809,6 +803,11 @@ function resetFormLater(){
 		else{
 				$("#businessPhoneNumber").val('<%=selecteUserBusiness.getNumber() %>');
 			}
+
+		// Reinitialize phone formatter after setting values
+		if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.init) {
+			PhoneFormatter.init('.phone-format');
+		}
 	}
 	function enableDisableOTP(val){
 		if(val=='0'){
@@ -914,18 +913,30 @@ function resetFormLater(){
 			$("[name=phoneNumber1]").val("0");
 
 		} else {
-			$("[name=phoneNumber1]").val($("#homePhoneNumber").val());
+			var homePhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+			? PhoneFormatter.getUnformatted($("#homePhoneNumber").val())
+			: $("#homePhoneNumber").val().replace(/\D/g, '');
+		$("[name=phoneNumber1]").val(homePhoneUnformatted);
 		}
 		phoneIndexes.push("1");
 		
 		if ($.trim($("#businessPhoneNumber").val()) == "") {
 			$("[name=_<%= pName %>_phoneNumber2]").val("0");
 	 	} else {
-			$("[name=_<%= pName %>_phoneNumber2]").val($("#businessPhoneNumber").val());
+			var workPhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+			? PhoneFormatter.getUnformatted($("#businessPhoneNumber").val())
+			: $("#businessPhoneNumber").val().replace(/\D/g, '');
+		$("[name=_<%= pName %>_phoneNumber2]").val(workPhoneUnformatted);
 		}
 		phoneIndexes.push("2");
 		
-		if ($.trim($("[name=_<%= pName %>_phoneNumber3]").val()) != "") {
+		// Handle mobile phone - strip formatting before saving
+		var mobilePhone = $.trim($("[name=_<%= pName %>_phoneNumber3]").val());
+		if (mobilePhone != "") {
+			var mobilePhoneUnformatted = (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.getUnformatted)
+				? PhoneFormatter.getUnformatted(mobilePhone)
+				: mobilePhone.replace(/\D/g, '');
+			$("[name=_<%= pName %>_phoneNumber3]").val(mobilePhoneUnformatted);
 			phoneIndexes.push("3");
 		}
 		$("[name=_<%= pName %>_phonesIndexes]").val(phoneIndexes);
