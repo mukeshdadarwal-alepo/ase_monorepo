@@ -111,7 +111,7 @@
         return '<%=currencySymbol%>' + ' ' + row['transferFee'];
   </fnrender>
   <fnrender columnIndex="14">
-  	return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['historyIndex'] + '\');" ><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
+  	return '<a href="javascript: ;;"  onclick="downloadHistoryReciept(\''+ row['historyIndex'] + '\');" ><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
   </fnrender>
   
   <fnrender columnIndex="6">	
@@ -220,13 +220,18 @@
 </alepo-datatable:datatable>
 
 <script type="text/javascript">
+function downloadHistoryReciept(historyIndex){
+	window.open('<%=generateAirTimeInvoice%>&historyIndex='+historyIndex);
+	return false;
+}
+
 function openAirTimePopUp(historyIndex){
 	window.open('<%=generateAirTimeInvoice%>&historyIndex='+historyIndex);
 }
 
 jQuery(document).ready(function() {
     $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-});   
+});
 </script>
 
 <jsp:include page="airtimeReversals_list.jsp" />
