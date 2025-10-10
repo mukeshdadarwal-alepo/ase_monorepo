@@ -4655,7 +4655,7 @@
 		<rollback>
 			<sql>
 				<![CDATA[
-					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'EnableDocumentsUpload' AND SUBSYSTEMINDEX = 'admin' AND CONFIGGROUP = 'PrivacySettings';
+					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'EnableDocumentsUpload' AND SUBSYSTEMINDEX = '1' AND CONFIGGROUP = 'PrivacySettings';
 				]]>
 			</sql>
 		</rollback>
