@@ -2960,6 +2960,14 @@ this.queryText+=tempQuery;]]></method>
             <property name="overflow">hidden</property>
             <property name="width">7.90625in</property>
             <property name="dataSet">AirtimeTransfactionInfo</property>
+            <list-property name="paramBindings">
+                <structure>
+                    <property name="paramName">param_1</property>
+                    <simple-property-list name="expression">
+                        <value type="javascript">params["historyIndex"].value</value>
+                    </simple-property-list>
+                </structure>
+            </list-property>
             <list-property name="boundDataColumns">
                 <structure>
                     <property name="name">TRANSFERTYPE</property>
@@ -2976,7 +2984,11 @@ this.queryText+=tempQuery;]]></method>
                 <structure>
                     <property name="name">TAX</property>
                     <text-property name="displayName">TAX</text-property>
-                    <expression name="expression" type="javascript">BirtMath.roundUp(dataSetRow["TAX"] ,2)+"% Tax"</expression>
+                    <expression name="expression" type="javascript">var taxValue = dataSetRow["TAX"];
+if(taxValue == null || taxValue == "") {
+    taxValue = 0;
+}
+BirtMath.roundUp(taxValue, 2) + "% Tax"</expression>
                     <property name="dataType">string</property>
                 </structure>
                 <structure>
@@ -3100,7 +3112,11 @@ type</expression>
                 <structure>
                     <property name="name">Column Binding_1</property>
                     <text-property name="displayName">taxExclusiveAmount</text-property>
-                    <expression name="expression" type="javascript">BirtMath.round(dataSetRow["taxExclusiveAmount"]/dataSetRow["QUANTITY"],3)</expression>
+                    <expression name="expression" type="javascript">var taxEx = dataSetRow["taxExclusiveAmount"];
+var qty = dataSetRow["QUANTITY"];
+if(taxEx == null || taxEx == "") taxEx = 0;
+if(qty == null || qty == "" || qty == 0) qty = 1;
+BirtMath.round(taxEx/qty, 3)</expression>
                     <property name="dataType">string</property>
                 </structure>
                 <structure>
@@ -3178,13 +3194,16 @@ taxdesc;</expression>
                 <structure>
                     <property name="name">Column Binding_9</property>
                     <text-property name="displayName">TAX1AMOUNT</text-property>
-                    <expression name="expression" type="javascript">var taxAmount = '';&#13;
-if(dataSetRow["TAX1APPLYSTATE"]=='0' &amp; dataSetRow["TAX1RATE"] !='0')&#13;
+                    <expression name="expression" type="javascript">var taxAmount = 0;&#13;
+if(dataSetRow["TAX1APPLYSTATE"]=='0' &amp;&amp; dataSetRow["TAX1RATE"] !='0' &amp;&amp; dataSetRow["TAX1RATE"] != null)&#13;
 {&#13;
-	taxAmount = BirtMath.subtract(dataSetRow["taxExclusiveAmount"],dataSetRow["CALCULATEDDISCOUNT"]);&#13;
-	taxAmount = BirtMath.multiply(taxAmount,dataSetRow["TAX1RATE"]);&#13;
-	taxAmount = BirtMath.divide(taxAmount,'100');&#13;
-	taxAmount = BirtMath.round(taxAmount,3);&#13;
+	var taxEx = dataSetRow["taxExclusiveAmount"] || 0;&#13;
+	var disc = dataSetRow["CALCULATEDDISCOUNT"] || 0;&#13;
+	var rate = dataSetRow["TAX1RATE"] || 0;&#13;
+	taxAmount = BirtMath.subtract(taxEx, disc);&#13;
+	taxAmount = BirtMath.multiply(taxAmount, rate);&#13;
+	taxAmount = BirtMath.divide(taxAmount, '100');&#13;
+	taxAmount = BirtMath.round(taxAmount, 3);&#13;
 	if(taxAmount &lt; 0)&#13;
 	{&#13;
 		taxAmount = 0;&#13;
@@ -3196,13 +3215,16 @@ taxAmount;</expression>
                 <structure>
                     <property name="name">Column Binding_10</property>
                     <text-property name="displayName">TAX2AMOUNT</text-property>
-                    <expression name="expression" type="javascript">var taxAmount = '';&#13;
-if(dataSetRow["TAX2APPLYSTATE"]=='0' &amp; dataSetRow["TAX2RATE"] !='0')&#13;
+                    <expression name="expression" type="javascript">var taxAmount = 0;&#13;
+if(dataSetRow["TAX2APPLYSTATE"]=='0' &amp;&amp; dataSetRow["TAX2RATE"] !='0' &amp;&amp; dataSetRow["TAX2RATE"] != null)&#13;
 {&#13;
-	taxAmount = BirtMath.subtract(dataSetRow["taxExclusiveAmount"],dataSetRow["CALCULATEDDISCOUNT"]);&#13;
-	taxAmount = BirtMath.multiply(taxAmount,dataSetRow["TAX2RATE"]);&#13;
-	taxAmount = BirtMath.divide(taxAmount,'100');&#13;
-	taxAmount = BirtMath.round(taxAmount,3);&#13;
+	var taxEx = dataSetRow["taxExclusiveAmount"] || 0;&#13;
+	var disc = dataSetRow["CALCULATEDDISCOUNT"] || 0;&#13;
+	var rate = dataSetRow["TAX2RATE"] || 0;&#13;
+	taxAmount = BirtMath.subtract(taxEx, disc);&#13;
+	taxAmount = BirtMath.multiply(taxAmount, rate);&#13;
+	taxAmount = BirtMath.divide(taxAmount, '100');&#13;
+	taxAmount = BirtMath.round(taxAmount, 3);&#13;
 	if(taxAmount &lt; 0)&#13;
 	{&#13;
 		taxAmount = 0;&#13;
@@ -3214,13 +3236,16 @@ taxAmount;</expression>
                 <structure>
                     <property name="name">Column Binding_11</property>
                     <text-property name="displayName">TAX3AMOUNT</text-property>
-                    <expression name="expression" type="javascript">var taxAmount = '';&#13;
-if(dataSetRow["TAX3APPLYSTATE"]=='0' &amp; dataSetRow["TAX3RATE"] !='0')&#13;
+                    <expression name="expression" type="javascript">var taxAmount = 0;&#13;
+if(dataSetRow["TAX3APPLYSTATE"]=='0' &amp;&amp; dataSetRow["TAX3RATE"] !='0' &amp;&amp; dataSetRow["TAX3RATE"] != null)&#13;
 {&#13;
-	taxAmount = BirtMath.subtract(dataSetRow["taxExclusiveAmount"],dataSetRow["CALCULATEDDISCOUNT"]);&#13;
-	taxAmount = BirtMath.multiply(taxAmount,dataSetRow["TAX3RATE"]);&#13;
-	taxAmount = BirtMath.divide(taxAmount,'100');&#13;
-	taxAmount = BirtMath.round(taxAmount,3);&#13;
+	var taxEx = dataSetRow["taxExclusiveAmount"] || 0;&#13;
+	var disc = dataSetRow["CALCULATEDDISCOUNT"] || 0;&#13;
+	var rate = dataSetRow["TAX3RATE"] || 0;&#13;
+	taxAmount = BirtMath.subtract(taxEx, disc);&#13;
+	taxAmount = BirtMath.multiply(taxAmount, rate);&#13;
+	taxAmount = BirtMath.divide(taxAmount, '100');&#13;
+	taxAmount = BirtMath.round(taxAmount, 3);&#13;
 	if(taxAmount &lt; 0)&#13;
 	{&#13;
 		taxAmount = 0;&#13;
