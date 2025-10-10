@@ -4649,13 +4649,13 @@
 		<comment>SBN-1007 : Removing the document upload functionality from our default product Saas BSS</comment>
 		<sql>
 			<![CDATA[
-				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('EnableDocumentsUpload', 'false', 'text', 'admin', 'PrivacySettings', 'Enable or disable the Documents Upload tab in Customer 360 view', NULL, '0', '0');
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('EnableDocumentsUpload', 'false', 'text', '1', 'PrivacySettings', 'Enable or disable the Documents Upload tab in Customer 360 view', '', '0', '0');
 			]]>
 		</sql>
 		<rollback>
 			<sql>
 				<![CDATA[
-					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'EnableDocumentsUpload' AND SUBSYSTEMINDEX = 'admin' AND CONFIGGROUP = 'PrivacySettings';
+					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'EnableDocumentsUpload' AND SUBSYSTEMINDEX = '1' AND CONFIGGROUP = 'PrivacySettings';
 				]]>
 			</sql>
 		</rollback>
