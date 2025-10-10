@@ -114,7 +114,6 @@
 			},
 			success:    function(data) {
 
-				data.statusCode=0;
 				if(data.statusCode == 0)
 				{
 

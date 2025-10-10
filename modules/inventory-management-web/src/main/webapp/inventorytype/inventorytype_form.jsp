@@ -235,14 +235,14 @@
                                     <alepo-core:input type="text" name="cost" min="0" max="9999999999" value="${inventoryType.cost}" class="number" />
                                 </alepo-core:div>
                             </alepo-core:div>
-                            <alepo-core:div class="col-md-6 pb-2"  dependson="saleableTag" style="display:${showSaleableTag}" >
+                            <alepo-core:div class="col-md-6 pb-2 saleableTag"  dependson="saleableTag" style="display:${showSaleableTag}" >
                                 <alepo-core:div class="row">
                                     <label>
                                         <alepo-core:message key="SaleableTag" />
                                     </label>
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
-                                    <alepo-core:input type="text" name="saleableTag" value="${inventoryType.saleableTag}" maxlength="50"/>
+                                    <alepo-core:input type="text" id="saleableTag" name="saleableTag" value="${inventoryType.saleableTag}" maxlength="50"/>
                                 </alepo-core:div>
                             </alepo-core:div>
 							<%if(isShowable("isAutoAccept")){%>
