@@ -1,4 +1,18 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.liferay.portal.kernel.model.Country"%>
+<%@page import="com.liferay.portal.kernel.model.Region"%>
+<%@page import="com.liferay.portal.kernel.service.CountryLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
+
+<%
+	// Set the company context for the entire page
+	long currentCompanyId = themeDisplay.getCompanyId();
+	CompanyThreadLocal.setCompanyId(currentCompanyId);
+
+	// Fetch countries for the current company
+	List<Country> countries = CountryLocalServiceUtil.getCompanyCountries(currentCompanyId, true);
+%>
 
 <alepo-core:div class="taglib-search-iterator">
     <alepo-core:div class="row px-4" id="alepo-liferay-tabs">
@@ -7,6 +21,47 @@
                 <liferay-ui:section> 
 
 					<alepo-core:div class="row px-1">
+						<alepo-core:div class="col-md-4 pb-2">
+						    <label>
+						 	   <liferay-ui:message key="ADVANCESEARCH_COUNTRY"/>
+						    </label>
+						    <br/>
+						    <div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+								<div class="input-group-prepend">
+								    <select id="countryCheck" class="customer-search-input-group d-none">
+									    <option value="eq">Is</option>
+								    </select>
+							    </div>
+							    <select name="<portlet:namespace/>country" class="form-control inp-bdr-rad" id="<portlet:namespace/>country">
+									<option value="">-- Select --</option>
+									<% for (Country country : countries) { %>
+										<option value="<%= country.getCountryId() %>">
+											<%= country.getName(locale) %>
+										</option>
+									<% } %>
+								</select>
+								<input type="hidden" name="table.UserDetailsHistory.Country" id="countryValue" class="search" searchCondition="countryCheck" />
+							</div>
+						</alepo-core:div>
+
+						<alepo-core:div class="col-md-4 pb-2">
+						    <label>
+						 	   <liferay-ui:message key="ADVANCESEARCH_STATE"/>
+						    </label>
+						    <br/>
+						    <div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+								<div class="input-group-prepend">
+									<select id="stateCheck" class="customer-search-input-group d-none">
+										<option value="eq">Is</option>
+									</select>
+							    </div>
+							    <select id="<portlet:namespace/>state" class="form-control inp-bdr-rad" name="<portlet:namespace/>state">
+									<option value="">-- Select --</option>
+								</select>
+								<input type="hidden" name="table.UserDetailsHistory.State" id="stateValue" class="search" searchCondition="stateCheck" />
+						    </div>
+						</alepo-core:div>
+
                         <alepo-core:div class="col-md-4 pb-2">
                             <label>
 								<liferay-ui:message key="ADVANCESEARCH_CITY"/>
@@ -14,7 +69,7 @@
 							<br/>
 							<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
 								<div class="input-group-prepend">
-                     		    	<select id="cityCheck" class="form-control append-right mr-2">  
+                     		    	<select id="cityCheck" class="form-control append-right mr-2">
 										<option value="eq">Is</option>
 								   		<option value="sw">StartsWith</option>
 									   	<option value="ew">EndsWith</option>
@@ -23,42 +78,8 @@
 							    </div>
 							    <input class="search form-control" type="text" maxlength="253" name="table.UserDetailsHistory.City" searchCondition="cityCheck"/>
 						    </div>
-						</alepo-core:div>					
-						<alepo-core:div class="col-md-4 pb-2">
-						    <label>
-						 	   <liferay-ui:message key="ADVANCESEARCH_STATE"/>
-						    </label>
-						    <br/>
-						    <div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-								<div class="input-group-prepend">
-								<select id="stateCheck" class="append-right mr-2">
-								    <option value="eq">Is</option>
-								    <option value="sw">StartsWith</option>
-								    <option value="ew">EndsWith</option>
-								    <option value="like">Contains</option>
-								</select>
-							    </div>
-							    <input class="search form-control" type="text" maxlength="253" name="table.UserDetailsHistory.State"  searchCondition="stateCheck"/>
-						    </div>
 						</alepo-core:div>
 
-					    <alepo-core:div class="col-md-4 pb-2">
-					        <label>
-						 	   <liferay-ui:message key="ADVANCESEARCH_COUNTRY"/>
-						    </label>
-						    <br/>
-						    <div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
-								<div class="input-group-prepend">
-								    <select id="countryCheck" class="append-right mr-2">
-									    <option value="eq">Is</option>
-								    	<option value="sw">StartsWith</option>
-									    <option value="ew">EndsWith</option>
-									    <option value="like">Contains</option>
-								    </select>
-							    </div>
-							    <input class="search form-control" type="text" maxlength="253" name="table.UserDetailsHistory.Country" searchCondition="countryCheck"/>
-							</div>
-						</alepo-core:div>
 						<alepo-core:div class="col-md-4 pb-2">
 						    <label>
 							    <liferay-ui:message key="ADVANCESEARCH_ZIP"/>
@@ -297,4 +318,49 @@
 			</liferay-ui:tabs>
 		</alepo-core:div>
 	</alepo-core:div>
-</alepo-core:div>  
+</alepo-core:div>
+
+<script type="text/javascript">
+	// Handle country change to load regions
+	$(document).ready(function() {
+		// Handle country change
+		$('#<portlet:namespace/>country').on('change', function() {
+			var countryId = $(this).val();
+			var stateSelect = $('#<portlet:namespace/>state');
+
+			// Update hidden field with country value
+			$('#countryValue').val(countryId);
+
+			// Clear state dropdown
+			stateSelect.empty().append('<option value="">-- Select --</option>');
+			$('#stateValue').val('');
+
+			if (countryId && countryId !== "") {
+				// Use Liferay's region service to get regions
+				Liferay.Service(
+					'/region/get-regions',
+					{
+						countryId: parseInt(countryId)
+					},
+					function(regions) {
+						if (regions && regions.length > 0) {
+							$.each(regions, function(index, region) {
+								if (region.active) {
+									stateSelect.append(
+										'<option value="' + region.regionId + '">' +
+										region.name + '</option>'
+									);
+								}
+							});
+						}
+					}
+				);
+			}
+		});
+
+		// Handle state change to update hidden field
+		$('#<portlet:namespace/>state').on('change', function() {
+			$('#stateValue').val($(this).val());
+		});
+	});
+</script>  
