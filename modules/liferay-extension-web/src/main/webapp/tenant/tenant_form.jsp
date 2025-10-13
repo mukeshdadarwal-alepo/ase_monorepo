@@ -521,13 +521,26 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <select name="selectedCurrency" id="selectedCurrency" class="form-control required">
-                                <c:forEach items="${availableCurrenciesMap}" var="currency">
-                                    <option value="${currency.key}" <c:if test="${selectedCurrency eq currency.key}">selected</c:if>>
-                                        ${currency.key}
-                                    </option>
-                                </c:forEach>
-                            </select>
+                            <c:choose>
+                                <c:when test="${recordId!=0}">
+                                    <select name="selectedCurrency" id="selectedCurrency" class="form-control required" disabled>
+                                        <c:forEach items="${availableCurrenciesMap}" var="currency">
+                                            <option value="${currency.key}" <c:if test="${selectedCurrency eq currency.key}">selected</c:if>>
+                                                ${currency.key}
+                                            </option>
+                                        </c:forEach>
+                                    </select>
+                                </c:when>
+                                <c:otherwise>
+                                    <select name="selectedCurrency" id="selectedCurrency" class="form-control required">
+                                        <c:forEach items="${availableCurrenciesMap}" var="currency">
+                                            <option value="${currency.key}" <c:if test="${selectedCurrency eq currency.key}">selected</c:if>>
+                                                ${currency.key}
+                                            </option>
+                                        </c:forEach>
+                                    </select>
+                                </c:otherwise>
+                            </c:choose>
                         </div>
                     </alepo-core:div>
                     
