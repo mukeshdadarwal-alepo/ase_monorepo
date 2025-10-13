@@ -20,9 +20,13 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.util.Validator;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -279,6 +283,102 @@ public abstract class Notification
         }
         getResultMap().put("RESPONSEDATAITEMS", new HashMap<String, Object>());
         getResultMap().put("IMAGESOURCE", "src");
+
+        // Populate tenant-specific information
+        populateTenantInfo();
+    }
+
+
+    /**
+     * Populates tenant-specific information in the result map. This method retrieves the
+     * tenant's Company object and extracts key tenant information including Web ID,
+     * Virtual Host, Mail Domain, and Company Name.
+     *
+     * The following variables are added to the result map:
+     * - TENANT_WEBID: The tenant's web identifier (e.g., "smartel")
+     * - TENANT_VIRTUALHOST: The tenant's virtual hostname (e.g., "smartel.bss.alepo.com")
+     * - TENANT_MAILDOMAIN: The tenant's mail domain (e.g., "smartel.com")
+     * - TENANT_NAME: The tenant's company name for display purposes
+     * - TENANT_DOMAIN: Alias for TENANT_VIRTUALHOST
+     * - COMPANY_NAME: Alias for TENANT_NAME
+     *
+     * Note: Email templates should use https://[TENANT_VIRTUALHOST]:1335 format where
+     * protocol (http/https) and port (:1335) are hardcoded in templates and can be
+     * changed via SQL UPDATE queries if needed.
+     *
+     * @author adarsh.kotian
+     */
+    private void populateTenantInfo()
+    {
+        try
+        {
+            // Step 1: Attempt to get companyId from data items in result map
+            long companyId = 0;
+
+            if (getResultMap().containsKey("COMPANYID"))
+            {
+                companyId = GetterUtil.getLong(String.valueOf(getResultMap().get("COMPANYID")));
+                logger.debug("CompanyId found in result map: " + companyId);
+            }
+
+            // Step 2: Fall back to CompanyThreadLocal if not found in result map
+            if (companyId == 0)
+            {
+                companyId = CompanyThreadLocal.getCompanyId();
+                logger.debug("CompanyId retrieved from CompanyThreadLocal: " + companyId);
+            }
+
+            // Step 3: If still no companyId, log warning and return
+            if (companyId == 0)
+            {
+                logger.warn("Unable to determine companyId for notification. Tenant-specific parameters will not be populated.");
+                return;
+            }
+
+            // Step 4: Retrieve Company object from Liferay
+            Company company = CompanyLocalServiceUtil.getCompany(companyId);
+
+            if (company == null)
+            {
+                logger.warn("Company not found for companyId: " + companyId);
+                return;
+            }
+
+            // Step 5: Extract tenant information from Company object
+            String webId = company.getWebId();
+            String virtualHostname = company.getVirtualHostname();
+            String mailDomain = company.getMx();
+            String companyName = company.getName();
+
+            // Step 6: Add all tenant-specific variables to result map
+            // Primary parameters - only hostname, protocol and port are in email templates
+            getResultMap().put("TENANT_WEBID", Validator.isNotNull(webId) ? webId : "");
+            getResultMap().put("TENANT_VIRTUALHOST", Validator.isNotNull(virtualHostname) ? virtualHostname : "");
+            getResultMap().put("TENANT_MAILDOMAIN", Validator.isNotNull(mailDomain) ? mailDomain : "");
+            getResultMap().put("TENANT_NAME", Validator.isNotNull(companyName) ? companyName : "");
+
+            // Aliases for backward compatibility and convenience
+            getResultMap().put("TENANT_DOMAIN", Validator.isNotNull(virtualHostname) ? virtualHostname : "");
+            getResultMap().put("COMPANY_NAME", Validator.isNotNull(companyName) ? companyName : "");
+
+            // Log success
+            logger.debug("Populated tenant information for companyId " + companyId + ": " +
+                    "webId=" + webId + ", " +
+                    "virtualHost=" + virtualHostname + ", " +
+                    "mailDomain=" + mailDomain);
+        }
+        catch (PortalException e)
+        {
+            logger.error("PortalException while populating tenant information: " + e.getMessage(), e);
+        }
+        catch (SystemException e)
+        {
+            logger.error("SystemException while populating tenant information: " + e.getMessage(), e);
+        }
+        catch (Exception e)
+        {
+            logger.error("Unexpected exception while populating tenant information: " + e.getMessage(), e);
+        }
     }
 
 
