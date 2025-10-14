@@ -5664,7 +5664,7 @@ else&#13;
                     <label id="4580">
                         <property name="fontSize">11pt</property>
                         <property name="textAlign">center</property>
-                        <text-property name="text">Thanks you for your purchase !</text-property>
+                        <text-property name="text">Thank you for your purchase !</text-property>
                     </label>
                     <label id="4581">
                         <property name="fontSize">9pt</property>
