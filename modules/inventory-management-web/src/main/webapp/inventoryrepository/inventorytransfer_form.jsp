@@ -39,7 +39,6 @@
 	} else {
 		serviceProviderName = "rootISP";
 	}
-	String operatorAdmin = PropsUtil.get("ServiceProviderName");
     Map<String,String>  affiliateMap=new LinkedHashMap<String,String>();
     affiliateMap.put(serviceProviderName,serviceProviderName);
 	long policyIndex=0,affiliateIndex=0;
@@ -209,8 +208,8 @@
 	}
 
 	function validateIsAutoAccept(transferTo)
-	{		
-		var serviceProviderName = '<%=operatorAdmin%>';	
+	{
+		var serviceProviderName = '<%=serviceProviderName%>';
 		if( '<%=isDifferentAutoAccept%>' === 'true' && transferTo != serviceProviderName)
 		{
 			alert("Please select inventory items with the same auto accept value and try again.");
