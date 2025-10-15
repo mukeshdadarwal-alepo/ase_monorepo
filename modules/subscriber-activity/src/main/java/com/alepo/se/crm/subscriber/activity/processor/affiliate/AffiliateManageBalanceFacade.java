@@ -17,6 +17,9 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
@@ -82,6 +85,42 @@ public final class AffiliateManageBalanceFacade
         return new AffiliateManageBalanceFacade(operation);
     }
 
+    /**
+     * Get tenant-specific ISP affiliate name using CompanyThreadLocal.
+     * Multi-tenant: Constructs ISP name from company webId (e.g., "samsung" -> "samsungISP")
+     *
+     * @return ISP affiliate name for the current tenant
+     */
+    private String getIspAffiliateName()
+    {
+        try
+        {
+            long companyId = CompanyThreadLocal.getCompanyId();
+            Company company = CompanyLocalServiceUtil.getCompany(companyId);
+            String webId = company.getWebId();
+            if (webId != null)
+            {
+                StringBuilder builder = new StringBuilder();
+                int dotIndex = webId.indexOf('.');
+                if (dotIndex > 0)
+                {
+                    builder.append(webId, 0, dotIndex);
+                }
+                else
+                {
+                    builder.append(webId);
+                }
+                builder.append("ISP");
+                return builder.toString();
+            }
+        }
+        catch (Exception e)
+        {
+            logger_.error("Error getting ISP affiliate name for companyId: " + CompanyThreadLocal.getCompanyId(), e);
+        }
+        return "rootISP";
+    }
+
 
     /**
      * Debits the balance of an affiliate subscriber based on the provided context. This
@@ -100,7 +139,7 @@ public final class AffiliateManageBalanceFacade
             String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
                     "associateAffiliateWithPlan");
             boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-            String ispName = PropsUtil.get("ServiceProviderName");
+            String ispName = getIspAffiliateName();
             String transferFrom = String.valueOf(ctx.getValue("transferFrom"));
             String transferTo = String.valueOf(ctx.getValue("transferTo"));
             double inventoryCostTotal = GetterUtil.getDouble(ctx.getStringValue("chargeAmount"), 0d);
@@ -185,7 +224,7 @@ public final class AffiliateManageBalanceFacade
             boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
             String transferFrom = String.valueOf(ctx.getValue("transferFrom"));
             String transferTo = String.valueOf(ctx.getValue("transferTo"));
-            String ispName = PropsUtil.get("ServiceProviderName");
+            String ispName = getIspAffiliateName();
             Affiliates transferFromAffiliate = AffiliatesLocalServiceUtil.getAffiliates(transferFrom);
             Affiliates transferToAffiliate = AffiliatesLocalServiceUtil.getAffiliates(transferTo);
             boolean debitBalanceForPartnerType = debitBalanceForSourceAndDestPartnerType(transferFromAffiliate.getPartnerType(),

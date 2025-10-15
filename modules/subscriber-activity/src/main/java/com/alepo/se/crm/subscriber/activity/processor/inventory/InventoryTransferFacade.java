@@ -45,7 +45,9 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
@@ -112,6 +114,43 @@ public class InventoryTransferFacade
         return new InventoryTransferFacade();
     }
 
+    /**
+     * Get tenant-specific ISP affiliate name using CompanyThreadLocal.
+     * Multi-tenant: Constructs ISP name from company webId (e.g., "samsung" -> "samsungISP")
+     *
+     * @return ISP affiliate name for the current tenant
+     */
+    private String getIspAffiliateName()
+    {
+        Log logger = LogFactoryUtil.getLog(this.getClass());
+        try
+        {
+            long companyId = CompanyThreadLocal.getCompanyId();
+            Company company = CompanyLocalServiceUtil.getCompany(companyId);
+            String webId = company.getWebId();
+            if (webId != null)
+            {
+                StringBuilder builder = new StringBuilder();
+                int dotIndex = webId.indexOf('.');
+                if (dotIndex > 0)
+                {
+                    builder.append(webId, 0, dotIndex);
+                }
+                else
+                {
+                    builder.append(webId);
+                }
+                builder.append("ISP");
+                return builder.toString();
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Error getting ISP affiliate name for companyId: " + CompanyThreadLocal.getCompanyId(), e);
+        }
+        return "rootISP";
+    }
+
 
     /**
      * Facilitates the transfer of inventory from one location to another. This method
@@ -149,7 +188,7 @@ public class InventoryTransferFacade
         ctx.setValue("validateAutoAccept", true);
         try
         {
-            if (PropsUtil.get("ServiceProviderName").equalsIgnoreCase(transferTo))
+            if (getIspAffiliateName().equalsIgnoreCase(transferTo))
             {
                 ctx.setValue("validateAutoAccept", false);
             }
@@ -703,7 +742,7 @@ public class InventoryTransferFacade
                         : CounterLocalServiceUtil.increment(StockTransferNotes.class.getName());
                 ctx.setValue("noteIndex", noteIndex);
                 ctx.setValue("subscriberId", ctx.getStringValue("transferTo"));
-                if (PropsUtil.get("ServiceProviderName").equalsIgnoreCase(ctx.getStringValue("transferTo")))
+                if (getIspAffiliateName().equalsIgnoreCase(ctx.getStringValue("transferTo")))
                 {
                     logger_.info("skipping charges for Transfer to : warehouse" + ctx.getStringValue("transferTo"));
                     return;
@@ -783,16 +822,7 @@ public class InventoryTransferFacade
     {
         double chargeAmount = GetterUtil.getDouble(ctx.getStringValue("chargeAmount"));
         Subscriber subscriber = null;
-        String ispName = StringPool.BLANK;
-        try
-        {
-            ispName = PropsUtil.get("ServiceProviderName");
-        }
-        catch (Exception e)
-        {
-            logger_.error(e.getMessage());
-            throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED);
-        }
+        String ispName = getIspAffiliateName();
         double currentBalance = 0d;
         try
         {
