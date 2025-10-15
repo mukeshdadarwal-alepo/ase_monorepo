@@ -19,7 +19,7 @@
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
 
 	if (loggedInAffiliateIndex > 0) {
-	logger.info(loggedInAffiliateIndex);
+		logger.info(loggedInAffiliateIndex);
 	}
 
 	// Multi-tenant: Construct ISP affiliate name from webId instead of portal-ext.properties

@@ -34,11 +34,8 @@
 	SubscriberDetail mainUserDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(GetterUtil.getLong(request.getParameter("recId")));
 	Map<String,String> mbrUserMap = new HashMap<String,String>();
 	if(mainUserDetails.getIsMbr()){
-		String customerQuery = "select users.userIndex,users.userid from users users, userDetails userDetails, plans plans, billingpolicies billingpolicies  "+
-		" where userDetails.userIndex=users.userIndex "+		
-		"	and plans.planindex = users.planindex  "+
-		"	and billingpolicies.billingpolicyindex = users.billingpolicyindex  "+
-		"	and userdetails.mbrUserIndex = "+mainUser.getSubscriberIndex();
+		String customerQuery = SqlQueriesUtil.getInstance().getQuery("RESELLER.USER_DOCUMENTS.SELECT_MBR_USERS");
+		customerQuery = customerQuery.replace("${MBR_USER_INDEX}", String.valueOf(mainUser.getSubscriberIndex()));
 		
 		List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(customerQuery, 0, 10000);
 		 for (Object item : items)

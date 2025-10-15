@@ -52,6 +52,8 @@
 <%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.crm.inventory.service.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
+<!-- Include Tenant Country Configuration for phone formatter -->
+<%@ include file="tenant-country-config.jsp" %>
 
 <%
 	String ctxPath = request.getContextPath();

@@ -1,6 +1,14 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
+<%@page import="com.liferay.portal.kernel.model.Country"%>
+<%@page import="com.liferay.portal.kernel.model.Region"%>
+<%@page import="com.liferay.portal.kernel.service.CountryLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.service.RegionServiceUtil"%>
+<%@page import="java.util.ArrayList"%>
 <%@include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.model.Company"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
@@ -200,6 +208,19 @@
 	parentAffiliateRenderURL.setParameter("CMD", "parentAffiliate");
 	parentAffiliateRenderURL.setParameter("affiliateELE", "#parentAffiliateName");
 	parentAffiliateRenderURL.setParameter("affiliateIndex",String.valueOf(recordId));
+	
+	// Set the company context for the entire page
+	long currentCompanyId = themeDisplay.getCompanyId();
+	CompanyThreadLocal.setCompanyId(currentCompanyId);
+	
+	// Fetch countries for the current company
+	List<Country> countries = CountryLocalServiceUtil.getCompanyCountries(currentCompanyId, true);
+	
+	// Fetch regions for the selected country if editing
+	List<Region> regions = new ArrayList<Region>();
+	if(recordId != 0L && affiliates.getCountry() > 0) {
+		regions = RegionServiceUtil.getRegions(affiliates.getCountry(), true);
+	}
 %>
 
 <script type="text/javascript">
@@ -256,33 +277,8 @@
   		return ret;
   	}
 
-	function checkPhoneNumbers()
-	{	
-  		var phone = document.getElementById('phone').value;
-  		if (phone != "" && !isValidPhone('Phone', phone)) {
-	  		return false;
-  		}
-  		return true;
-	}
-
-	function isValidPhone(element,phonenumber){
-		 if (phonenumber != "" && phonenumber.length > 5 && phonenumber.length < 17 ){
-			  var validCharacters = "+-1234567890"
-			  for (i = 0; i < phonenumber.length; i++){   
-					var c = phonenumber.charAt(i);
-					if (validCharacters.indexOf(c) < 0){
-					var errorMsg = "Only Numbers, +, - allowed in " + element;
-					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">'+errorMsg+'</label>');	
-					return false;
-					}
-			 }
-			  return true;
-			 }else{
-					var errorMsg = "Invalid Length for "+element +" (Must be between 6 and 16 Digits)";
-					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">'+errorMsg+'</label>');	
-					return false;
-				}				
-		 
+	function checkPhoneNumbers() {
+		return true;
 	}
 
 	function onSuccessExecute(data)
@@ -302,21 +298,67 @@
 	}
 	
 	
+	// Handle country change to load regions and update phone formatter
 	jQuery(function() {
-		new Liferay.DynamicSelect([ {
-			
-			select : "country",
-			selectId : "countryId",
-			selectDesc : "nameCurrentValue",
-			selectVal :  "<%=affiliates.getCountry()%>",
-			selectData : Liferay.Address.getCountries
-		}, {
-			select : "state",
-			selectId : "regionId",
-			selectDesc : "name",
-			selectVal : "<%=affiliates.getState() %>",
-			selectData : Liferay.Address.getRegions
-		} ]);
+		// Handle country change
+		$('#country').on('change', function() {
+			var countryId = $(this).val();
+			var stateSelect = $('#state');
+
+			// Clear state dropdown
+			stateSelect.empty().append('<option value="">-- Select --</option>');
+
+			if (countryId && countryId !== "") {
+				// First, get the country details to update phone formatter
+				Liferay.Service(
+					'/country/get-country',
+					{
+						countryId: parseInt(countryId)
+					},
+					function(country) {
+						if (country && country.a2) {
+							// Update global tenant country ISO for phone formatter
+							window.tenantCountryISO = country.a2;
+							$('#tenantCountryISO').val(country.a2);
+							$('meta[name="tenant-country-iso"]').attr('content', country.a2);
+
+							console.log('Phone formatter country changed to: ' + country.a2);
+
+							// Reinitialize phone formatter on all phone fields
+							$('.phone-format').each(function() {
+								$(this).removeData('phone-formatter-initialized');
+								$(this).removeData('phone-config');
+							});
+
+							// Reinitialize phone formatter
+							if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.init) {
+								PhoneFormatter.init('.phone-format');
+							}
+						}
+					}
+				);
+
+				// Then load regions for the selected country
+				Liferay.Service(
+					'/region/get-regions',
+					{
+						countryId: parseInt(countryId)
+					},
+					function(regions) {
+						if (regions && regions.length > 0) {
+							$.each(regions, function(index, region) {
+								if (region.active) {
+									stateSelect.append(
+										'<option value="' + region.regionId + '">' +
+										region.name + '</option>'
+									);
+								}
+							});
+						}
+					}
+				);
+			}
+		});
 	});	
 	
 	
@@ -520,6 +562,12 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                 </alepo-core:div>
                 <alepo-core:div class="row"  >
                     <alepo-core:select name="country"  id="country" class="" >
+                        <option value="">-- Select --</option>
+                        <% for (Country country : countries) { %>
+                            <option value="<%= country.getCountryId() %>" <%= affiliates.getCountry() == country.getCountryId() ? "selected" : "" %>>
+                                <%= country.getName(locale) %>
+                            </option>
+                        <% } %>
                     </alepo-core:select>
                 </alepo-core:div>
             </alepo-core:div>
@@ -538,6 +586,29 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                 </alepo-core:div>
                 <alepo-core:div class="row" >
                     <alepo-core:select name="state"  id="state" class="" >
+                        <option value="">-- Select --</option>
+                        <% 
+                        // Convert stored state (regionId as String) to Long for comparison
+                        Long storedStateId = 0L;
+                        try {
+                            if(affiliates.getState() != null && !affiliates.getState().isEmpty()) {
+                                storedStateId = Long.parseLong(affiliates.getState());
+                            }
+                        } catch(NumberFormatException e) {
+                            // State might be stored as name, handle gracefully
+                            storedStateId = 0L;
+                        }
+                        
+                        for (Region region : regions) { 
+                            if(region.isActive()) {
+                        %>
+                            <option value="<%= region.getRegionId() %>" <%= storedStateId == region.getRegionId() ? "selected" : "" %>>
+                                <%= region.getName() %>
+                            </option>
+                        <% 
+                            }
+                        } 
+                        %>
                     </alepo-core:select>
                 </alepo-core:div>
             </alepo-core:div>
@@ -547,7 +618,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <label><alepo-core:message key="PHONE" dependson="phone"  /></label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                    <alepo-core:input  name="phone" id="phone" maxlength="14" class="digits"  value="<%=affiliates.getPhone() %>"/>
+                    <alepo-core:input  name="phone" id="phone" maxlength="14" class="phone-format"  value="<%=affiliates.getPhone() %>"/>
                 </alepo-core:div>
             </alepo-core:div>
 
