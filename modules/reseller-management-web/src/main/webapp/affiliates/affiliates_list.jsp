@@ -15,14 +15,31 @@
 	Map<String, String> affiliateStateMap = new HashMap<String, String>();
 
 	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
-	String pushVariables="";			
-	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();	
-	
-	if (loggedInAffiliateIndex > 0) {	    
-	logger.info(loggedInAffiliateIndex);		
-	}		
-			
-	Affiliates ispAffiliate = AffiliatesLocalServiceUtil.getAffiliates(PropsUtil.get("ServiceProviderName"));
+	String pushVariables="";
+	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
+
+	if (loggedInAffiliateIndex > 0) {
+	logger.info(loggedInAffiliateIndex);
+	}
+
+	// Multi-tenant: Construct ISP affiliate name from webId instead of portal-ext.properties
+	// Note: 'company' variable is already available from <liferay-theme:defineObjects />
+	String ispName;
+	String webId = company.getWebId();
+	if (webId != null) {
+		StringBuilder builder = new StringBuilder();
+		int dotIndex = webId.indexOf('.');
+		if (dotIndex > 0) {
+			builder.append(webId, 0, dotIndex);
+		} else {
+			builder.append(webId);
+		}
+		builder.append("ISP");
+		ispName = builder.toString();
+	} else {
+		ispName = "rootISP";
+	}
+	Affiliates ispAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ispName);
 	AffiliateState[] values = AffiliateState.values();
 	for (AffiliateState affiliateStatus : values)
     {
