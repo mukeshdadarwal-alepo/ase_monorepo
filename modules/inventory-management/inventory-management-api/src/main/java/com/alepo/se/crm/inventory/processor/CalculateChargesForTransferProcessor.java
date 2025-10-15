@@ -14,8 +14,10 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.text.DecimalFormat;
 import java.util.Map;
@@ -62,6 +64,41 @@ public class CalculateChargesForTransferProcessor extends RequestProcessor
         super(null, false);
     }
 
+    /**
+     * Get tenant-specific ISP affiliate name using CompanyThreadLocal.
+     * Multi-tenant: Constructs ISP name from company webId (e.g., "samsung" -> "samsungISP")
+     *
+     * @return ISP affiliate name for the current tenant
+     */
+    private String getIspAffiliateName()
+    {
+        try
+        {
+            long companyId = CompanyThreadLocal.getCompanyId();
+            Company company = CompanyLocalServiceUtil.getCompany(companyId);
+            String webId = company.getWebId();
+            if (webId != null)
+            {
+                StringBuilder builder = new StringBuilder();
+                int dotIndex = webId.indexOf('.');
+                if (dotIndex > 0)
+                {
+                    builder.append(webId, 0, dotIndex);
+                }
+                else
+                {
+                    builder.append(webId);
+                }
+                builder.append("ISP");
+                return builder.toString();
+            }
+        }
+        catch (Exception e)
+        {
+            logger_.error("Error getting ISP affiliate name for companyId: " + CompanyThreadLocal.getCompanyId(), e);
+        }
+        return "rootISP";
+    }
 
     /**
      * Processes the incoming request and calculates the charges for a fund transfer
@@ -91,7 +128,7 @@ public class CalculateChargesForTransferProcessor extends RequestProcessor
                 noteIndex = CounterLocalServiceUtil.increment(StockTransferNotes.class.getName());
                 ctx.setValue("noteIndex", noteIndex);
                 ctx.setValue("subscriberId", ctx.getStringValue("transferTo"));
-                if (PropsUtil.get("ServiceProviderName").equalsIgnoreCase(ctx.getStringValue("transferTo")))
+                if (getIspAffiliateName().equalsIgnoreCase(ctx.getStringValue("transferTo")))
                 {
                     logger_.info("skipping charges for Transfer to : warehouse" + ctx.getStringValue("transferTo"));
                     response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_SUCCESS);
