@@ -4729,6 +4729,27 @@
 	<changeSet author='adarsh.kotian' id='13October2025_14:57:29_tag'>
         <tagDatabase tag='14.0.0_13October2025_14:57:29' />
     </changeSet>
+	<changeSet author='mukesh.dadarwal' id='16Oct2025_16:30:00'>
+        <comment>SBN-978 : Integrate AI Agent Assist with CRM</comment>
+        <sql>
+            <![CDATA[
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('AgentAssistEnabled', 'false', 'text', '1', 'AgentAssist', 'AgentAssistEnabled configuration is used to enable or disable the agent assist .', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('AgentAssistSupportedRoles', 'Administrator,co-admin', 'text', '1', 'AgentAssist', 'This configuration is used to specify the user roles for which Agent Assist is supported. When a list of roles is provided, Agent Assist will only be available to users with those roles. If this configuration is left empty or disabled, Agent Assist will be enabled for all roles by default.', '0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('aiAssistantDomain', 'https://app.fifthelement.ai', 'text', '1', 'AgentAssist', 'This configuration is used to define the domain or endpoint URL of the AI Assistant service.','0', '0');
+                INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('aiAssistantSlug', 'agent-asist-slug', 'text', '1', 'AgentAssist', 'This configuration is used to specify the unique slug identifier for the AI Assistant. The slug typically represents a specific assistant instance or configuration and is used to route requests appropriately within the AI Assistant service.', '0', '0');
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    delete from systemconfigurations where CONFIGGROUP='AgentAssist';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='mukesh.dadarwal' id='16Oct2025_16:30:00_tag'>
+        <tagDatabase tag='14.0.0_16Oct2025_16:30:00' />
+    </changeSet>
 	<changeSet author='adarsh.kotian' id='14October2025_16:18:16'>
 		<comment>SBN-1340 : Not able to see any system user in Select Assign To filter while filtering the trouble tickets . SBN-1341 : Not able to see any user in TicketRaisedFor  filter while filtering the trouble tickets . </comment>
 		<sql>
