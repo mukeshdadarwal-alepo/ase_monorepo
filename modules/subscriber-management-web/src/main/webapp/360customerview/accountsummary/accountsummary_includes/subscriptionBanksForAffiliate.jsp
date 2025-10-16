@@ -9,7 +9,25 @@
 	String identifierName=(String)request.getParameter("identifierName");
 	String identifierVal=(String)request.getParameter("identifierVal");
 	String recID=(String)request.getParameter("recId");
-	String serviceProviderName=PropsUtil.get("ServiceProviderName");
+
+	// Multi-tenant: Construct ISP affiliate name from webId instead of portal-ext.properties
+	// Note: 'company' variable is already available from <liferay-theme:defineObjects />
+	String serviceProviderName;
+	String webId = company.getWebId();
+	if (webId != null) {
+		StringBuilder builder = new StringBuilder();
+		int dotIndex = webId.indexOf('.');
+		if (dotIndex > 0) {
+			builder.append(webId, 0, dotIndex);
+		} else {
+			builder.append(webId);
+		}
+		builder.append("ISP");
+		serviceProviderName = builder.toString();
+	} else {
+		serviceProviderName = "rootISP";
+	}
+
 	Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(recID, 0));
 	boolean enableBankOperations = serviceProviderName.equalsIgnoreCase(subscriber.getSubscriberId());
 	
