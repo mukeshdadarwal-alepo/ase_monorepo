@@ -1,6 +1,7 @@
 package com.alepo.se.theme;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -33,6 +34,7 @@ import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -76,7 +78,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("globalTimeFormat", globalTimeFormat());
         contextObjects.put("globalServerDateTime", globalServerDateTime());
         contextObjects.put("calendarDateFormat", calendarDateFormat());
-        contextObjects.put("user_roles", getRoles(themeDisplay.getUser()));
+        String userRoles = getRoles(themeDisplay.getUser());
+        contextObjects.put("user_roles", userRoles);
         contextObjects.put("last_login_time", getLastLogin(themeDisplay.getUser()));
         contextObjects.put("toastTimeProperty", getToastTimeProperty());
         contextObjects.put("logo_light_path", getLogoUrl(themeDisplay, "logo-light"));
@@ -92,12 +95,41 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             contextObjects.put("license_expiration_message",
                     GetterUtil.getString(session.getAttribute("license_expiration_message_session"), StringPool.BLANK));
+            prepareAgentAssistContext(contextObjects, userRoles);
         }
         else
         {
             contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
         }
         assignColors(contextObjects);
+    }
+
+
+    private void prepareAgentAssistContext(Map<String, Object> contextObjects, String userRoles)
+    {
+        boolean isAgentAssistEnabled = GetterUtil
+                .getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AgentAssist", "AgentAssistEnabled"), false);
+        String aiAssistantSlug = GetterUtil.getString(
+                SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AgentAssist", "aiAssistantSlug"), StringPoolExt.BLANK);
+        String aiAssistantDomain = GetterUtil.getString(
+                SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AgentAssist", "aiAssistantDomain"), StringPoolExt.BLANK);
+        if (isAgentAssistEnabled && StringUtils.isNotBlank(aiAssistantSlug) && StringUtils.isNotBlank(aiAssistantDomain))
+        {
+            String[] agentAssistSupportedRoles = GetterUtil
+                    .getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AgentAssist", "AgentAssistSupportedRoles"),
+                            StringPoolExt.BLANK)
+                    .split(StringPoolExt.COMMA);
+            String[] roles = userRoles.split(StringPoolExt.COMMA);
+            boolean rolesMatch = (agentAssistSupportedRoles.length == 0 || agentAssistSupportedRoles[0].isEmpty())
+                    || Arrays.stream(roles).map(String::trim).anyMatch(
+                            role -> Arrays.stream(agentAssistSupportedRoles).map(String::trim).anyMatch(supportedRole -> supportedRole.equals(role)));
+            if (rolesMatch)
+            {
+                contextObjects.put("is_aiAgentAssist_enabled", true);
+                contextObjects.put("ai_assistant_slug", aiAssistantSlug);
+                contextObjects.put("ai_assistant_domain", aiAssistantDomain);
+            }
+        }
     }
 
 
