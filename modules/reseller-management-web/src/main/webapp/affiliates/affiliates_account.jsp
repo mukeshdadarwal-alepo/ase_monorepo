@@ -7,7 +7,9 @@
 <%@page import="java.util.ArrayList"%>
 <%@include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.model.Company"%>
 <%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
+
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(0L);
@@ -85,10 +87,10 @@
 	 	affiliates = AffiliatesLocalServiceUtil.getAffiliates(recordId);
 	 	affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliates.getAffiliateIndex());
 	 	subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(String.valueOf(affiliates.getUserIndex())));
-	 	
+
 	 	bankTableRenderURL = PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagement", plidVal ,PortletRequest.RENDER_PHASE);
 	 	bankTableRenderURL.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/subscriptionBanksForAffiliate.jsp");
-	 	bankTableRenderURL.setParameter("CMD", "subscriptionBanksForAffiliate"); 
+	 	bankTableRenderURL.setParameter("CMD", "subscriptionBanksForAffiliate");
 	 	bankTableRenderURL.setWindowState(LiferayWindowState.POP_UP);
 	 	bankTableRenderURL.setParameter("recId", String.valueOf(affiliates.getUserIndex()));
 		walletBalance =BankInstancesLocalServiceUtil.getWalletBalance(affiliates.getUserIndex());
@@ -97,8 +99,25 @@
 		updateAccountStatusRenderURL.setParameter("mvcPath", "/affiliates/update_AccountStatus.jsp");
 		updateAccountStatusRenderURL.setParameter("CMD", "updateAccountStatus");
 		updateAccountStatusRenderURL.setParameter("affiliateName", affiliates.getAffiliateName());
-		
-		serviceProviderNameFlag = PropsUtil.get("ServiceProviderName").equalsIgnoreCase(affiliates.getAffiliateName());
+
+		// Multi-tenant: Construct ISP affiliate name from webId instead of portal-ext.properties
+		// Note: 'company' variable is already available from <liferay-theme:defineObjects />
+		String webId = company.getWebId();
+		String serviceProviderName;
+		if (webId != null) {
+			StringBuilder builder = new StringBuilder();
+			int dotIndex = webId.indexOf('.');
+			if (dotIndex > 0) {
+				builder.append(webId, 0, dotIndex);
+			} else {
+				builder.append(webId);
+			}
+			builder.append("ISP");
+			serviceProviderName = builder.toString();
+		} else {
+			serviceProviderName = "rootISP";
+		}
+		serviceProviderNameFlag = serviceProviderName.equalsIgnoreCase(affiliates.getAffiliateName());
 		activeScreenNamesMap = AffiliatesLocalServiceUtil.fetchActiveSystemUsersByAffiliateIndex(affiliates.getAffiliateIndex());
 	}
 	
@@ -153,9 +172,26 @@
 		}
 		}
 	}catch(Exception e){
-	    
+
 	}
-	String ispName = (company.getWebId() != null ? company.getWebId() : "root") + "ISP";
+
+	// Multi-tenant: Construct ISP affiliate name from webId instead of portal-ext.properties
+	// Note: 'company' variable is already available from <liferay-theme:defineObjects />
+	String ispName;
+	String tenantWebId = company.getWebId();
+	if (tenantWebId != null) {
+		StringBuilder builder = new StringBuilder();
+		int dotIndex = tenantWebId.indexOf('.');
+		if (dotIndex > 0) {
+			builder.append(tenantWebId, 0, dotIndex);
+		} else {
+			builder.append(tenantWebId);
+		}
+		builder.append("ISP");
+		ispName = builder.toString();
+	} else {
+		ispName = "rootISP";
+	}
 	Affiliates ispAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ispName);
 	
 	boolean haveSystemUsers = false;
