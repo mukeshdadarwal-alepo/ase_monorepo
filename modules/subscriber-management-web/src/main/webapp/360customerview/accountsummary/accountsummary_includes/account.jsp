@@ -511,6 +511,7 @@
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6  userId">
 						${cusPojo.subscriber.subscriberId}
+						<input type="hidden" name="subscriberId" id="subscriberId" value="${cusPojo.subscriber.subscriberId}">
 						<input type="hidden" name='firstName' class='firstName' value="${cusPojo.subscriberDetail.firstName}">
 						<input type="hidden" name='lastName' class='lastName' value="${cusPojo.subscriberDetail.lastName}">
 					</div>
