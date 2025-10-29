@@ -11,69 +11,89 @@
 
 	<@liferay_util["include"] page=top_head_include />
 <style>
-  /* AI Sidebar Container - Completely hidden when collapsed */
   #ai-sidebar-container {
     position: fixed;
     top: 0;
-    right: -650px; /* Completely off-screen when collapsed */
+    right: 0;
     height: 100vh;
-    width: 650px;
-    transition: right 0.3s ease;
+    width: 20vw;
+    min-width: 300px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
     z-index: 99999;
     background: white;
     box-shadow: -2px 0 10px rgba(0,0,0,0.1);
   }
 
-  /* Expanded state - slide in from right */
-  #ai-sidebar-container.expanded {
-    right: 0; /* Slide into view */
+  #ai-sidebar-container.dragging {
+    transition: none;
   }
 
-  /* Toggle button - Always visible, flush against right edge */
+  #ai-sidebar-container.expanded {
+    transform: translateX(0);
+  }
+
   #sidebar-toggle {
     position: fixed;
-    right: 0; /* Flush against right edge */
-    top: 300px;
-    width: 20px;
-    height: 60px;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 50px;
     background: #007bff;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    border-radius: 8px 0 0 8px;
+    border-radius: 6px 0 0 6px;
     box-shadow: -2px 0 5px rgba(0,0,0,0.2);
-    transition: all 0.3s ease;
-    z-index: 100001; /* Higher than sidebar */
+    transition: right 0.3s ease;
+    z-index: 100001;
+    user-select: none;
   }
 
-  /* Move arrow with sidebar when expanded */
-  #ai-sidebar-container.expanded ~ #sidebar-toggle,
+  #sidebar-toggle.dragging {
+    transition: none;
+  }
+
   body:has(#ai-sidebar-container.expanded) #sidebar-toggle {
-    right: 650px; /* Move to the left edge of expanded sidebar */
+    transform: translateY(-50%) translateX(calc(-1 * var(--sidebar-width, 20vw)));
   }
 
   #sidebar-toggle:hover {
     background: #0056b3;
-    padding-left: 5px;
   }
 
-  /* Arrow styling */
+  #drag-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    cursor: ew-resize;
+    background: transparent;
+    z-index: 100002;
+  }
+
+  #drag-handle:hover {
+    background: rgba(0, 123, 255, 0.4);
+    width: 6px;
+  }
+
   #toggle-arrow {
     color: white;
     font-size: 20px;
     font-weight: bold;
   }
 
-  /* Sidebar content area */
   #sidebar-content {
     width: 100%;
     height: 100%;
     background: white;
     overflow: hidden;
+    position: relative;
   }
 
-  /* Ensure iframe fills the content area */
   #sidebar-content #sidebar-div-wrapper {
     width: 100% !important;
     height: 100% !important;
@@ -85,31 +105,32 @@
     width: 100% !important;
     height: 100% !important;
     border: none !important;
+    pointer-events: auto;
   }
 
-  /* Main content - no margin by default */
+  #sidebar-content.dragging iframe {
+    pointer-events: none;
+  }
+
   #content {
     transition: margin-right 0.3s ease;
-    margin-right: 0 !important; /* No margin when sidebar is collapsed */
+    margin-right: 0 !important;
   }
 
-  /* Content adjustment when sidebar is expanded */
-  body:has(#ai-sidebar-container.expanded) #content,
-  #ai-sidebar-container.expanded ~ * #content {
-    margin-right: 650px !important;
+  body:has(#ai-sidebar-container.expanded) #content {
+    margin-right: var(--sidebar-width, 20vw) !important;
   }
 
-  /* Remove any body margin overrides */
   body {
     margin: 0 !important;
     padding: 0 !important;
     overflow-x: hidden;
   }
 
-  /* Mobile responsive */
   @media (max-width: 768px) {
     #ai-sidebar-container {
       width: 100%;
+      min-width: unset;
       right: -100%;
     }
     
@@ -125,13 +146,14 @@
     #ai-sidebar-container.expanded ~ #sidebar-toggle {
       right: calc(100% - 35px);
     }
-  }
 
-  /* Hide old elements */
-  #chat-toggle-btn,
-  #sidebar-close-btn,
-  #sidebar-overlay {
-    display: none !important;
+    #drag-handle {
+      display: none;
+    }
+
+    body:has(#ai-sidebar-container.expanded) #content {
+      margin-right: 0 !important;
+    }
   }
 </style>
 </head>
@@ -288,142 +310,110 @@
 
 
 <#if is_signed_in && (is_aiAgentAssist_enabled!false)>
-<!-- Toggle arrow outside of container so it's always visible -->
-<div id="sidebar-toggle" onclick="toggleSidebar()">
+<div id="sidebar-toggle">
   <span id="toggle-arrow">&lt;</span>
 </div>
 
-<!-- AI Assistant Sidebar -->
 <div id="ai-sidebar-container">
-  <!-- Toggle arrow that floats on top -->
-  <div id="sidebar-toggle" onclick="toggleSidebar()">
-    <span id="toggle-arrow">&lt;</span>
-  </div>
-  
-  <!-- The actual sidebar content -->
-  <div id="sidebar-content">
-    <!-- Widget will be loaded here -->
-  </div>
+  <div id="drag-handle"></div>
+  <div id="sidebar-content"></div>
 </div>
 
 <script>
 (function() {
-  // Check if already initialized to prevent duplicate execution
-  if (window.aiSidebarInitialized) {
-    return;
+  if (window.aiSidebarInit) return;
+  window.aiSidebarInit = true;
+
+  var expanded = false, widgetLoaded = false, dragging = false, startX = 0;
+  var container = document.getElementById('ai-sidebar-container');
+  var toggleBtn = document.getElementById('sidebar-toggle');
+  var arrow = document.getElementById('toggle-arrow');
+  var dragHandle = document.getElementById('drag-handle');
+  var content = document.getElementById('sidebar-content');
+  var main = document.querySelector('#content');
+
+  function setWidth(px) {
+    var w = Math.max(300, Math.min(window.innerWidth * 0.9, px));
+    document.documentElement.style.setProperty('--sidebar-width', w + 'px');
+    container.style.width = w + 'px';
+    if (expanded && main) main.style.marginRight = w + 'px';
   }
-  window.aiSidebarInitialized = true;
 
-  // Use window properties instead of let to avoid redeclaration
-  window.sidebarExpanded = false;
-  window.widgetInitialized = false;
-
-  window.toggleSidebar = function() {
-    const container = document.getElementById('ai-sidebar-container');
-    const arrow = document.getElementById('toggle-arrow');
-    const mainContent = document.querySelector('#content');
-    
-    if (!window.sidebarExpanded) {
-      // Expand sidebar
+  toggleBtn.onclick = function() {
+    if (!expanded) {
       container.classList.add('expanded');
       arrow.innerHTML = '&gt;';
-      window.sidebarExpanded = true;
-      
-      // Initialize widget on first expansion
-      if (!window.widgetInitialized) {
-        initializeWidget();
-        window.widgetInitialized = true;
-      }
-      
-      // Adjust main content
-      if (mainContent) {
-        mainContent.style.marginRight = '650px';
-        mainContent.style.transition = 'margin-right 0.3s ease';
+      expanded = true;
+      setWidth(window.innerWidth * 0.2);
+      if (!widgetLoaded) {
+        widgetLoaded = true;
+        window.chatArgsFrame = {slug: "${ai_assistant_slug!''}", domain: "${ai_assistant_domain!''}"};
+        var s = document.createElement('script');
+        s.src = "${ai_assistant_domain!''}/widget/frame.js";
+        s.crossOrigin = 'anonymous';
+        s.onload = function() {
+          setTimeout(function check() {
+            var w = document.getElementById('sidebar-div-wrapper');
+            if (w && content) {
+              content.appendChild(w);
+              w.style.cssText = 'position:relative;right:0;width:100%;height:100%;display:block';
+            } else setTimeout(check, 500);
+          }, 500);
+        };
+        document.body.appendChild(s);
       }
     } else {
-      // Collapse sidebar
       container.classList.remove('expanded');
       arrow.innerHTML = '&lt;';
-      window.sidebarExpanded = false;
-      
-      // Reset main content
-      if (mainContent) {
-        mainContent.style.marginRight = '0';
-      }
+      expanded = false;
+      if (main) main.style.marginRight = '0';
     }
-  }
+  };
 
-  function initializeWidget() {
-    window.chatArgsFrame = {
-      slug: "${ai_assistant_slug!''}",
-      domain: "${ai_assistant_domain!''}",
-    };
-    
-    var s = document.createElement('script');
-    s.setAttribute('src', '${ai_assistant_domain!''}/widget/frame.js');
-    s.setAttribute('crossorigin', 'anonymous');
-    
-    s.onload = function() {
-      setTimeout(function() {
-        var wrapper = document.getElementById('sidebar-div-wrapper');
-        var sidebarContent = document.getElementById('sidebar-content');
-        
-        if (wrapper && sidebarContent) {
-          sidebarContent.appendChild(wrapper);
-          wrapper.style.position = 'relative';
-          wrapper.style.right = '0';
-          wrapper.style.width = '100%';
-          wrapper.style.display = 'block';
-        }
-      }, 500);
-    };
-    
-    document.body.appendChild(s);
-  }
+  dragHandle.onmousedown = dragHandle.ontouchstart = function(e) {
+    if (!expanded) return;
+    dragging = true;
+    startX = e.clientX || e.touches[0].clientX;
+    container.classList.add('dragging');
+    toggleBtn.classList.add('dragging');
+    content.classList.add('dragging');
+    if (main) main.style.transition = 'none';
+    document.body.style.cssText += 'cursor:ew-resize;user-select:none';
+    e.preventDefault();
+  };
 
-  // Clean up any existing observers before creating new ones
-  if (window.aiSidebarObserver) {
-    window.aiSidebarObserver.disconnect();
-  }
+  document.onmousemove = document.ontouchmove = function(e) {
+    if (!dragging) return;
+    var x = e.clientX || e.touches[0].clientX;
+    setWidth(container.offsetWidth + (startX - x));
+    startX = x;
+    e.preventDefault();
+  };
 
-  // Use DOMContentLoaded or immediate execution if DOM is ready
-  function setupObserver() {
-    window.aiSidebarObserver = new MutationObserver(() => {
-      if (document.body.style.marginRight && document.body.style.marginRight !== 'auto') {
-        document.body.style.margin = '0';
-      }
-    });
-    
-    window.aiSidebarObserver.observe(document.body, {
-      attributes: true,
-      attributeFilter: ['style']
-    });
-  }
+  document.onmouseup = document.ontouchend = function() {
+    if (!dragging) return;
+    dragging = false;
+    container.classList.remove('dragging');
+    toggleBtn.classList.remove('dragging');
+    content.classList.remove('dragging');
+    if (main) main.style.transition = 'margin-right 0.3s ease';
+    document.body.style.cssText = document.body.style.cssText.replace(/cursor:[^;]+;?/g,'').replace(/user-select:[^;]+;?/g,'');
+  };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupObserver);
-  } else {
-    setupObserver();
-  }
+  window.onresize = function() {
+    if (expanded) setWidth(container.offsetWidth);
+  };
 })();
 </script>
 </#if>
 <script>
-    // Place this at the end of your body or wrap in DOMContentLoaded
-    document.body.style.cssText = 'margin: auto; width: auto !important;';
-</script>
-<script>
+document.body.style.cssText = 'margin: auto; width: auto !important;';
 document.addEventListener('DOMContentLoaded', function() {
-    const observer = new MutationObserver(() => {
+    new MutationObserver(function() {
         if (document.body.style.marginRight && document.body.style.marginRight !== 'auto') {
             document.body.style.margin = 'auto';
         }
-    });
-    
-    observer.observe(document.body, {
-        attributes: true,
-        attributeFilter: ['style']
-    });
+    }).observe(document.body, {attributes: true, attributeFilter: ['style']});
 });
 </script>
 </body>
