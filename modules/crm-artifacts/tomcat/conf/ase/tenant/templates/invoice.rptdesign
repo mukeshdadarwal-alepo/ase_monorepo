@@ -1219,6 +1219,7 @@ WHERE
 </model:DesignValues>]]></xml-property>
         </oda-data-set>
         <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="CompanyDetails_DS" id="5104">
+            <property name="nullsOrdering">nulls lowest</property>
             <list-property name="columnHints">
                 <structure>
                     <property name="columnName">companyName1</property>
@@ -1231,6 +1232,24 @@ WHERE
                     <property name="analysis">dimension</property>
                     <text-property name="displayName">companyName2</text-property>
                     <text-property name="heading">companyName2</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">companyName</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">companyName</text-property>
+                    <text-property name="heading">companyName</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">onlineId</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">onlineId</text-property>
+                    <text-property name="heading">onlineId</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">domain</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">domain</text-property>
+                    <text-property name="heading">domain</text-property>
                 </structure>
                 <structure>
                     <property name="columnName">addressLine1</property>
@@ -1302,36 +1321,51 @@ WHERE
                     </structure>
                     <structure>
                         <property name="position">3</property>
-                        <property name="name">addressLine1</property>
+                        <property name="name">companyName</property>
                         <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">4</property>
-                        <property name="name">addressLine2</property>
+                        <property name="name">onlineId</property>
                         <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">5</property>
-                        <property name="name">city</property>
+                        <property name="name">domain</property>
                         <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">6</property>
-                        <property name="name">zipCode</property>
+                        <property name="name">addressLine1</property>
                         <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">7</property>
-                        <property name="name">phone</property>
+                        <property name="name">addressLine2</property>
                         <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">8</property>
-                        <property name="name">contactName</property>
+                        <property name="name">city</property>
                         <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">9</property>
+                        <property name="name">zipCode</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">phone</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">contactName</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
                         <property name="name">primaryEmail</property>
                         <property name="dataType">string</property>
                     </structure>
@@ -1355,48 +1389,69 @@ WHERE
                 </structure>
                 <structure>
                     <property name="position">3</property>
+                    <property name="name">companyName</property>
+                    <property name="nativeName">companyName</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">onlineId</property>
+                    <property name="nativeName">onlineId</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">domain</property>
+                    <property name="nativeName">domain</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
                     <property name="name">addressLine1</property>
                     <property name="nativeName">addressLine1</property>
                     <property name="dataType">string</property>
                     <property name="nativeDataType">12</property>
                 </structure>
                 <structure>
-                    <property name="position">4</property>
+                    <property name="position">7</property>
                     <property name="name">addressLine2</property>
                     <property name="nativeName">addressLine2</property>
                     <property name="dataType">string</property>
                     <property name="nativeDataType">12</property>
                 </structure>
                 <structure>
-                    <property name="position">5</property>
+                    <property name="position">8</property>
                     <property name="name">city</property>
                     <property name="nativeName">city</property>
                     <property name="dataType">string</property>
                     <property name="nativeDataType">12</property>
                 </structure>
                 <structure>
-                    <property name="position">6</property>
+                    <property name="position">9</property>
                     <property name="name">zipCode</property>
                     <property name="nativeName">zipCode</property>
                     <property name="dataType">string</property>
                     <property name="nativeDataType">12</property>
                 </structure>
                 <structure>
-                    <property name="position">7</property>
+                    <property name="position">10</property>
                     <property name="name">phone</property>
                     <property name="nativeName">phone</property>
                     <property name="dataType">string</property>
                     <property name="nativeDataType">12</property>
                 </structure>
                 <structure>
-                    <property name="position">8</property>
+                    <property name="position">11</property>
                     <property name="name">contactName</property>
                     <property name="nativeName">contactName</property>
                     <property name="dataType">string</property>
                     <property name="nativeDataType">12</property>
                 </structure>
                 <structure>
-                    <property name="position">9</property>
+                    <property name="position">12</property>
                     <property name="name">primaryEmail</property>
                     <property name="nativeName">primaryEmail</property>
                     <property name="dataType">string</property>
@@ -1411,6 +1466,9 @@ WHERE
             ELSE ''
         END
     END), '') AS companyName2,
+    IFNULL(MAX(c.webId), '') AS companyName,
+    IFNULL(MAX(CONCAT(c.webId, '.bss.alepo.com')), '') AS onlineId,
+    IFNULL(MAX(c.mx), '') AS domain,
     IFNULL(MAX(CASE WHEN ec.name = 'addressLine1' THEN ev.data_ END), '') AS addressLine1,
     IFNULL(MAX(CASE WHEN ec.name = 'addressLine2' THEN ev.data_ END), '') AS addressLine2,
     IFNULL(MAX(CASE WHEN ec.name = 'city' THEN ev.data_ END), '') AS city,
@@ -1423,6 +1481,8 @@ INNER JOIN expandocolumn ec
     ON ev.columnId = ec.columnId
 INNER JOIN bills b
     ON ev.companyId = b.companyId
+INNER JOIN company c
+    ON c.companyId = b.companyId
 WHERE b.BILLINDEX = ?
     AND ec.companyId = b.companyId
     AND ev.companyId = b.companyId
@@ -3386,7 +3446,7 @@ WHERE
                             <structure>
                                 <property name="name">ThankYouMsg</property>
                                 <text-property name="displayName">ThankYouMsg</text-property>
-                                <expression name="expression" type="javascript">"Thank you for choosing " + dataSetRow["companyName1"] + " " + dataSetRow["companyName2"] + "."</expression>
+                                <expression name="expression" type="javascript">"Thank you for choosing " + dataSetRow["companyName"] + "."</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
@@ -3400,7 +3460,7 @@ WHERE
                             <structure>
                                 <property name="name">onlineVal</property>
                                 <text-property name="displayName">onlineVal</text-property>
-                                <expression name="expression" type="javascript">dataSetRow["companyName1"]+dataSetRow["companyName2"]+".com"</expression>
+                                <expression name="expression" type="javascript">dataSetRow["onlineId"]</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
@@ -3586,7 +3646,7 @@ WHERE
                             <structure>
                                 <property name="name">FooterNote1</property>
                                 <text-property name="displayName">FooterNote2</text-property>
-                                <expression name="expression" type="javascript">"Please make checks or money orders payable to " + dataSetRow["companyName1"] + " " + dataSetRow["companyName2"] + " and include your account number on the payment. For your security, please do not send cash."</expression>
+                                <expression name="expression" type="javascript">"Please make checks or money orders payable to " + dataSetRow["companyName"] + " and include your account number on the payment. For your security, please do not send cash."</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
@@ -3639,7 +3699,7 @@ WHERE
                             <structure>
                                 <property name="name">CompanyAdd1</property>
                                 <text-property name="displayName">CompanyAdd1</text-property>
-                                <expression name="expression" type="javascript">dataSetRow["addressLine2"] + ", " + dataSetRow["city"] + ", " + dataSetRow["zipCode"]</expression>
+                                <expression name="expression" type="javascript">dataSetRow["addressLine1"] + dataSetRow["addressLine2"] + ", " + dataSetRow["city"] + ", " + dataSetRow["zipCode"]</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
@@ -4228,28 +4288,28 @@ WHERE
                             <structure>
                                 <property name="name">Note1</property>
                                 <text-property name="displayName">Note1</text-property>
-                                <expression name="expression" type="javascript">"Residential Service Agreements provide special pricing and/or incentives with longer term agreements. Early termination fees up to $25 per month may apply. Please visit https://www." + dataSetRow["companyName1"] +dataSetRow["companyName2"] + ".com for further details."</expression>
+                                <expression name="expression" type="javascript">"Residential Service Agreements provide special pricing and/or incentives with longer term agreements. Early termination fees up to $25 per month may apply. Please visit " + dataSetRow["onlineId"] + " for further details."</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
                             <structure>
                                 <property name="name">Note2</property>
                                 <text-property name="displayName">Note2</text-property>
-                                <expression name="expression" type="javascript">"Online: Visit https://www."+ dataSetRow["companyName1"] + dataSetRow["companyName2"] +".com/customer to pay online."</expression>
+                                <expression name="expression" type="javascript">"Online: Visit "+ dataSetRow["onlineId"] +"/customer to pay online."</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
                             <structure>
                                 <property name="name">Note3</property>
                                 <text-property name="displayName">Note3</text-property>
-                                <expression name="expression" type="javascript">"The Terms and Conditions of Service ("+dataSetRow["companyName1"] +" T&amp;C) that govern services between "+dataSetRow["companyName1"] +" and its customers are on its website, https://www."+dataSetRow["companyName1"] + dataSetRow["companyName2"]+".com/legal. "+dataSetRow["companyName1"] +" T&amp;C are subject to change; please consult the "+dataSetRow["companyName1"] +" website for the most current version. Continued use of "+dataSetRow["companyName1"] +" services constitutes acceptance of the current version of the "+dataSetRow["companyName1"] +" T&amp;C. Overdue accounts are subject to a late fee, and failure to pay in full all charges is grounds for disconnection. Returned checks will be charged a service fee of $35.00."</expression>
+                                <expression name="expression" type="javascript">"The Terms and Conditions of Service ("+ dataSetRow["companyName"] +" T&amp;C) that govern services between "+dataSetRow["companyName"] +" and its customers are on its website, "+ dataSetRow["onlineId"] +"/legal. "+ dataSetRow["companyName"] +" T&amp;C are subject to change; please consult the "+ dataSetRow["onlineId"] +" website for the most current version. Continued use of "+ dataSetRow["companyName"] +" services constitutes acceptance of the current version of the "+ dataSetRow["companyName"] +" T&amp;C. Overdue accounts are subject to a late fee, and failure to pay in full all charges is grounds for disconnection. Returned checks will be charged a service fee of $35.00."</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
                             <structure>
                                 <property name="name">Note4</property>
                                 <text-property name="displayName">Note4</text-property>
-                                <expression name="expression" type="javascript">"If you have questions about a program not being closed captioned, please contact " + dataSetRow["contactName"]+ ", Senior Executive Assistant, by fac at 419.724.7074, by telephone at "+dataSetRow["phone"]+", by email at closedcaption@"+dataSetRow["companyName1"] + dataSetRow["companyName2"]+".com, or by U.S. Mail at 2700 Oregon Rd., Northwood, Ohio 43619."</expression>
+                                <expression name="expression" type="javascript">"If you have questions about a program not being closed captioned, please contact " + dataSetRow["contactName"]+ ", Senior Executive Assistant, by fac at 419.724.7074, by telephone at "+dataSetRow["phone"]+", by email at closedcaption@"+ dataSetRow["domain"] +", or by U.S. Mail at " + dataSetRow["addressLine1"] + " " + dataSetRow["addressLine2"] + "."</expression>
                                 <property name="dataType">string</property>
                                 <property name="allowExport">true</property>
                             </structure>
