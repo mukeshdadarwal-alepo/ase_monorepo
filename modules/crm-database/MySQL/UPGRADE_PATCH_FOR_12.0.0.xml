@@ -4790,4 +4790,22 @@
 	<changeSet author='adarsh.kotian' id='24October2025_12:18:44_tag'>
 		<tagDatabase tag='14.0.0_24October2025_12:18:44' />
 	</changeSet>
+	<changeSet author='shubham.mahajan' id='29October2025_14:00:00'>
+        <comment>SCN-126: Updated GETSTATESLIST sql query by adding join on country table so that query can return states list based on country name</comment>
+        <sql>
+            <![CDATA[
+                UPDATE sqlquery SET SQLQUERY='select [SELECT_CLAUSE] from region JOIN country on region.countryId = country.countryId where region.companyId = ${CompanyId} and 1=1 [WHERE_CLAUSE] order by region.name [ORDERBY_CLAUSE]' WHERE QUERYID='GETSTATESLIST';
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE sqlquery SET SQLQUERY='select [SELECT_CLAUSE] from region where companyId = ${CompanyId} and 1=1 [WHERE_CLAUSE] order by region.name [ORDERBY_CLAUSE]' WHERE QUERYID='GETSTATESLIST';
+                ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='29October2025_14:00:00_tag'>
+        <tagDatabase tag='14.0.0_29October2025_14:00:00' />
+    </changeSet>
 </databaseChangeLog>
