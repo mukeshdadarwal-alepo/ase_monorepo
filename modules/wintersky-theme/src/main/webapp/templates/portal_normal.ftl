@@ -344,7 +344,7 @@
       container.classList.add('expanded');
       arrow.innerHTML = '&gt;';
       expanded = true;
-      setWidth(window.innerWidth * 0.2);
+      setWidth(window.innerWidth * 0.3);
       if (!widgetLoaded) {
         widgetLoaded = true;
         window.chatArgsFrame = {slug: "${ai_assistant_slug!''}", domain: "${ai_assistant_domain!''}"};
