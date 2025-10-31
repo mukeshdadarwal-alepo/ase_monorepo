@@ -4790,9 +4790,6 @@
 	<changeSet author='adarsh.kotian' id='24October2025_12:18:44_tag'>
 		<tagDatabase tag='14.0.0_24October2025_12:18:44' />
 	</changeSet>
-	<changeSet author='adarsh.kotian' id='28October2025_16:13:4_tag'>
-		<tagDatabase tag='14.0.0_28October2025_16:13:4' />
-	</changeSet>
 	<changeSet author='adarsh.kotian' id='28October2025_16:13:4'>
 		<comment>SBN-1344: QR Code is not sent to end user through Email after eSIM activation</comment>
 		<sql>
@@ -4810,4 +4807,7 @@
 			</sql>
 		</rollback>
 	</changeSet>
+    <changeSet author='adarsh.kotian' id='28October2025_16:13:4_tag'>
+        <tagDatabase tag='14.0.0_28October2025_16:13:4' />
+    </changeSet>
 </databaseChangeLog>
