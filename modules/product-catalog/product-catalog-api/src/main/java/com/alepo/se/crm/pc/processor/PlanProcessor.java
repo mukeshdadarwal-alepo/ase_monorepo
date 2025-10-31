@@ -219,11 +219,10 @@ public class PlanProcessor extends GenericEntityProcessor
                         int subscriberCount = getActiveSubscriberCount(planObj.getPlanIndex(), locationIndex);
                         if (subscriberCount > 0)
                         {
-                            String cityName = getCityName(locationIndex);
-                            logger_.error("Cannot remove city " + cityName + " from plan " + planObj.getPlanName() + " as it has " + subscriberCount
-                                    + " active subscribers");
+                            logger_.error("Cannot remove location from plan " + planObj.getPlanName() + " as it has " + subscriberCount
+                                    + " active subscribers. Location Index: " + locationIndex);
                             throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_CANNOT_REMOVE_CITY_ACTIVE_SUBSCRIBERS,
-                                    cityName, String.valueOf(subscriberCount));
+                                    String.valueOf(subscriberCount));
                         }
                     }
                 }
@@ -337,47 +336,5 @@ public class PlanProcessor extends GenericEntityProcessor
             logger_.error("Failed to get subscriber count for plan " + planIndex + " and location " + locationIndex, e);
         }
         return 0;
-    }
-
-
-    /**
-     * Gets the city name for a location index.
-     * 
-     * @param locationIndex The location index
-     * @return City name or location index as string if name not found
-     */
-    private String getCityName(Long locationIndex)
-    {
-        try
-        {
-            String query = SqlQueriesUtil.getInstance().getQuery("PRODUCT_CATALOG.LOCATION_PLAN.GET_CITY_NAME");
-            if (query == null || query.isEmpty())
-            {
-                logger_.warn("Query PRODUCT_CATALOG.LOCATION_PLAN.GET_CITY_NAME not found");
-                return "Location " + locationIndex;
-            }
-            // Replace parameters in query
-            long companyId = CompanyThreadLocal.getCompanyId();
-            query = query.replace("${COMPANY_ID}", String.valueOf(companyId));
-            query = query.replace("${LOCATION_INDEX}", String.valueOf(locationIndex));
-            List<Object> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
-            if (!results.isEmpty() && results.get(0) != null)
-            {
-                Object firstResult = results.get(0);
-                if (firstResult instanceof String)
-                {
-                    return (String) firstResult;
-                }
-                else
-                {
-                    return firstResult.toString();
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            logger_.warn("Failed to get city name for location " + locationIndex, e);
-        }
-        return "Location " + locationIndex;
     }
 }
