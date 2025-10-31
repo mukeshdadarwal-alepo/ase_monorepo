@@ -231,7 +231,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         }
         catch (AlepoRollBackException e)
         {
-            if (e.getErrorKey() == "DUPLICATE_SUBSCRIBER_ID")
+            if ("DUPLICATE_SUBSCRIBER_ID".equals(e.getErrorKey()))
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATEID_NOT_AVAILABLE, e);
             }
@@ -239,7 +239,8 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         }
         catch (RuntimeException e)
         {
-            if (e.getCause().getMessage().contains("UQ_affiliates_phone"))
+            if (e.getCause() != null && e.getCause().getMessage() != null &&
+                e.getCause().getMessage().contains("UQ_AFFILIATES_PHONE_COMPANY"))
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
             }
@@ -377,11 +378,12 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         }
         catch (RuntimeException e)
         {
-            if (e.getCause().getMessage().contains("UQ_affiliates_phone"))
+            if (e.getCause() != null && e.getCause().getMessage() != null &&
+                e.getCause().getMessage().contains("UQ_AFFILIATES_PHONE_COMPANY"))
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
             }
-            else if (e.getCause() instanceof ORMException)
+            else if (e.getCause() != null && e.getCause() instanceof ORMException)
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_COLUMN_LEN_ISSUE, e, e.getCause().getMessage());
             }
