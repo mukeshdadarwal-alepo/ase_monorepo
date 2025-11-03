@@ -22,8 +22,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.EventType","generatePrimaryKey":"false","command":"add"}
 
 [GetStatesList][This will provide the list of users who has done recharge multiple times on same date with same type of voucher]
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"response":"region.regionId:stateIndex;region.name:stateName;region.countryId:countryIndex","query":"GetStatesList","request":"countryIndex:region.countryId:eq","orderby":"asc","maxresultset":"100","withoutWhereClause":"false"}
-
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"response":"region.regionId:stateIndex;region.name:stateName;region.countryId:countryIndex;region.regionCode:stateCode","query":"GetStatesList","request":"countryIndex:region.countryId:eq;country:country.a2:eq","orderby":"asc","maxresultset":"100","withoutWhereClause":"false"}
 
 [getConfiguration][This processor deletes the sub category attached to a category in trouble ticket.]
 JavaProcessor@|@com.alepo.se.administrator.processor.generic.SystemConfigurationProcessor@|@
