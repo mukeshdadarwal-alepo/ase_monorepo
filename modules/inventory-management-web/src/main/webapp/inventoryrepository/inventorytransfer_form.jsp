@@ -24,8 +24,21 @@
 	Set<String> partnerTypeSet = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "PartnerType").keySet();
 	String transferFrom=request.getParameter("origAffiliateName").split(",")[0];
 	String isDifferentAutoAccept = request.getParameter("isDifferentAutoAccept");
-	String  serviceProviderName=PropsUtil.get("ServiceProviderName");
-	String operatorAdmin = PropsUtil.get("ServiceProviderName");
+	String  serviceProviderName;
+	String webId = company.getWebId();
+	if (webId != null) {
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
+	    }
+	    builder.append("ISP");
+	    serviceProviderName = builder.toString();
+	} else {
+		serviceProviderName = "rootISP";
+	}
     Map<String,String>  affiliateMap=new LinkedHashMap<String,String>();
     affiliateMap.put(serviceProviderName,serviceProviderName);
 	long policyIndex=0,affiliateIndex=0;
@@ -100,7 +113,6 @@
 			},
 			success:    function(data) {
 
-				data.statusCode=0;
 				if(data.statusCode == 0)
 				{
 
@@ -196,8 +208,8 @@
 	}
 
 	function validateIsAutoAccept(transferTo)
-	{		
-		var serviceProviderName = '<%=operatorAdmin%>';	
+	{
+		var serviceProviderName = '<%=serviceProviderName%>';
 		if( '<%=isDifferentAutoAccept%>' === 'true' && transferTo != serviceProviderName)
 		{
 			alert("Please select inventory items with the same auto accept value and try again.");

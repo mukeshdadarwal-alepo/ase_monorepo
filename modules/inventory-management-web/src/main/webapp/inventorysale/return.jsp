@@ -113,7 +113,7 @@ String[] returnRemarks=request.getParameterValues("returnRemarks[]");
 				<div class="row"><div class="col-lg-12 col-md-12 col-xs-12 nowrap"></div></div>
 				<div class="row">
 					<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">Mobile Number<label style="color:red">*</label></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 nowrap"><input type="text" id="mobileNo" name="mobileNo" class="textbox"> </div>
+					<div class="col-lg-6 col-md-6 col-xs-6 nowrap"><input type="text" id="mobileNo" name="mobileNo" class="textbox phone-format" maxlength="14"> </div>
 				</div>	
 				<div class="row">
 					<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">Remark<label style="color:red">*</label></div>

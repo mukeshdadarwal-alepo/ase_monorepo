@@ -27,7 +27,21 @@
 	actionURL.setParameter("notesInsertFlag","");
 	actionURL.setParameter("ENTITY",InventoryRepository.class.getName());	
 		
-	String  serviceProviderName=PropsUtil.get("ServiceProviderName");
+	String serviceProviderName;
+	String webId = company.getWebId();
+	if (webId != null) {
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
+	    }
+	    builder.append("ISP");
+	    serviceProviderName = builder.toString();
+	} else {
+		serviceProviderName = "rootISP";
+	}
 	if(RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){
 	    serviceProviderName=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER));
 	}

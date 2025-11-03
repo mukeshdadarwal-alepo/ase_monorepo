@@ -16,7 +16,20 @@
     }
 	else
 	{
-		origAffiliateName = PropsUtil.get("ServiceProviderName");
+		String webId = company.getWebId();
+		if (webId != null) {
+		    StringBuilder builder = new StringBuilder();
+		    int dotIndex = webId.indexOf('.');
+		    if (dotIndex > 0) {
+		        builder.append(webId, 0, dotIndex);
+		    } else {
+		        builder.append(webId);
+		    }
+		    builder.append("ISP");
+		    origAffiliateName = builder.toString();
+		} else {
+			origAffiliateName = "rootISP";
+		}
 	}
 	
 	PortletURL transferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);

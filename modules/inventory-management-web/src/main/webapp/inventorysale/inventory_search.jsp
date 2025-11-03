@@ -7,10 +7,8 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
 <script type="text/javascript">
     var affiliateName='<%=affiliateName%>';
     $(document).ready(function() {
-    	var ele = $('#search-button');
     	var res=$('#searchresult');
         $('#search-button').click(function() {
-        	var downloading;
             var serialNumber=$('#serialNumber').val();
             var tagName=$('#searchTags').val();
             var inventoryType = $('#inventoryTypeID').val();
@@ -25,6 +23,9 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
 
             }else{
                 $('#searchresult').css("display", "block");
+                var $button = $(this);
+                var $icon = $button.find('i');
+                var originalIconClass = $icon.attr('class');
                 $.ajax({
                     type: "GET",
                     url: url,
@@ -33,18 +34,21 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
                     data: {'serialNumber':serialNumber,"affiliateName":affiliateName},
                     beforeSend: function()
                     {
-                        downloading = ele.html();
-                        ele.html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
+                        $button.prop('disabled', true);
+                        $icon.attr('class', 'spin-icon fa fa-spinner fa-spin mr-1');
                     },
                     success: function(data)
                     {
-                        console.log('success');
                         res.html(data);
                     },
                     error: function(data)
                     {
-                        console.log('error');
                         res.html('Error occurred!');
+                    },
+                    complete: function()
+                    {
+                        $button.prop('disabled', false);
+                        $icon.attr('class', originalIconClass);
                     }
                 });
             }
@@ -55,14 +59,14 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
             {
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","none");
-                $('fieldset[name*="'+tagName+'"]').css("display","block");
+                $('.alepotag[name*="'+tagName+'"]').css("display","block");
                 $('div[name*="'+inventoryType+'"]').css("display","block");
             }
             else if(tagName!='' && inventoryType==='')
             {
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","block");
-                $('fieldset[name*="'+tagName+'"]').css("display","block");
+                $('.alepotag[name*="'+tagName+'"]').css("display","block");
             }
             else if(tagName==='' && inventoryType!='')
             {
@@ -70,7 +74,7 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
                 $('.alepopanel').css("display","none");
                 var selector = 'div[name*="'+inventoryType+'"]';
                 $(selector).css("display","block");
-                $(selector).parent().css("display","block");
+                $(selector).closest('.alepotag').css("display","block");
             }
         });
     });

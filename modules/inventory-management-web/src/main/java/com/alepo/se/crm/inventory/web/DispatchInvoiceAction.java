@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+import com.alepo.se.utils.constants.AdminConstants;
 
 import java.io.File;
 import java.io.IOException;
@@ -33,7 +34,6 @@ public class DispatchInvoiceAction extends GenericPortlet
 {
 
     private static final Log log = LogFactoryUtil.getLog(DispatchInvoiceAction.class);
-
 
     /*
      * (non-Javadoc)
@@ -166,7 +166,7 @@ public class DispatchInvoiceAction extends GenericPortlet
         {
             try
             {
-                String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                String globalFilePath = AdminConstants.getTemplatesFolderPath();
                 String outputFilePath = globalFilePath + File.separator + "dispatch" + File.separator;
                 String templateFileName = globalFilePath + File.separator + "dispatchorder.rptdesign";
                 long dispatchOrderIndex = ParamUtil.getLong(actionRequest, "dispatchOrderIndex");
@@ -188,7 +188,7 @@ public class DispatchInvoiceAction extends GenericPortlet
         {
             try
             {
-                String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                String globalFilePath = AdminConstants.getTemplatesFolderPath();
                 String outputFilePath = globalFilePath + File.separator + "salereturn" + File.separator;
                 String templateFileName = globalFilePath + File.separator + "salereturn.rptdesign";
                 long returnIndex = ParamUtil.getLong(actionRequest, "returnIndex");

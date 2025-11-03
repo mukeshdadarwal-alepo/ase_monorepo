@@ -10,8 +10,21 @@ var transferTypeMap = new Map();
 	generateStockNote.setParameter("downloadRequest", "downloadRequest");
 	generateStockNote.setParameter("fileName", "fileName");
 	generateStockNote.setParameter("responseAttribute", "pdfFile");
-	
-	String serviceProviderName=PropsUtil.get("ServiceProviderName");
+	String serviceProviderName;
+	String webId = company.getWebId();
+	if (webId != null) {
+	    StringBuilder builder = new StringBuilder();
+	    int dotIndex = webId.indexOf('.');
+	    if (dotIndex > 0) {
+	        builder.append(webId, 0, dotIndex);
+	    } else {
+	        builder.append(webId);
+	    }
+	    builder.append("ISP");
+	    serviceProviderName = builder.toString();
+	} else {
+		serviceProviderName = "rootISP";
+	}
 	PortletURL sendStockNoteMail = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	sendStockNoteMail.setParameter("CMD", "sendStockNoteMail");
 	
