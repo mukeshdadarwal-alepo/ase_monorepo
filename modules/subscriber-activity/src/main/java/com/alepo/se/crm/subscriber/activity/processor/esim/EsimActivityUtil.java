@@ -60,6 +60,12 @@ public class EsimActivityUtil
         validateESimServiceParameters(ctx.getOperationCode(), eSimServiceParameters);
         String eidValue = eSimServiceParameters.get(StringPoolExt.EID);
         String iccidValue = eSimServiceParameters.get(StringPoolExt.ICCID);
+        String msisdnValue = eSimServiceParameters.get(StringPoolExt.MSISDN);
+        if (StringUtils.isBlank(msisdnValue) && ctx.getOperationCode().equalsIgnoreCase(PipelineOperationsConstants.ADDSUBSCRIBER))
+        {
+            InventoryRepository msisdnInventory = selectRandomMSISDN(ctx.getOperationCode(), ctx);
+            eSimServiceParameters.put(StringPoolExt.MSISDN, msisdnInventory.getInventoryItem());
+        }
         if (isLocalInventoryFlow())
         {
             processLocalInventory(eidValue, iccidValue, ctx, eSimServiceParameters, serviceRequest);
@@ -173,6 +179,12 @@ public class EsimActivityUtil
 
     private static InventoryRepository selectRandomICCID(String operation, DelegateContext ctx)
     {
+        return selectRandomInventory(operation, ctx, StringPoolExt.ICCID);
+    }
+
+
+    private static InventoryRepository selectRandomInventory(String operation, DelegateContext ctx, String inventoryTypeName)
+    {
         try
         {
             String queryId = StringPool.BLANK;
@@ -198,27 +210,33 @@ public class EsimActivityUtil
             }
             Map<String, Object> filterClause = new HashMap<>();
             Map<String, String> placeholders = new HashMap<>();
-            InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(StringPoolExt.ICCID);
+            InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(inventoryTypeName);
             filterClause.put("inventorytype.inventorytypeindex", inventoryType.getInventoryTypeIndex());
             placeholders.put("@userIndex@", ctx.getStringValue("subscriberIndex"));
             List<InventoryRepository> inventoryRepositoryList = InventoryRepositoryLocalServiceUtil.getInventoryRepositoryListByCustomQuery(queryId,
                     filterClause, placeholders);
             if (inventoryRepositoryList.size() <= 0)
             {
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_UNAVAILABLE, StringPoolExt.ICCID);
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_UNAVAILABLE, inventoryTypeName);
             }
             return inventoryRepositoryList.get(0);
         }
         catch (NoSuchInventoryTypeException e)
         {
-            logger.error("Inventory type ICCID does not exist: " + e.getMessage(), e);
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_TYPE_DOES_NOT_EXIST, StringPoolExt.ICCID);
+            logger.error("Inventory type " + inventoryTypeName + " does not exist: " + e.getMessage(), e);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVENTORY_TYPE_DOES_NOT_EXIST, inventoryTypeName);
         }
         catch (SystemException e)
         {
-            logger.error("Failed to get Inventory type ICCID: " + e.getMessage(), e);
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_ALLOCATE_RANDOM_INVENTORY, StringPoolExt.ICCID);
+            logger.error("Failed to get Inventory type " + inventoryTypeName + ": " + e.getMessage(), e);
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_FAILED_TO_ALLOCATE_RANDOM_INVENTORY, inventoryTypeName);
         }
+    }
+
+
+    private static InventoryRepository selectRandomMSISDN(String operation, DelegateContext ctx)
+    {
+        return selectRandomInventory(operation, ctx, StringPoolExt.MSISDN);
     }
 
 
@@ -251,7 +269,8 @@ public class EsimActivityUtil
         }
         if (StringUtils.isBlank(msisdnValue))
         {
-            if (!operation.equalsIgnoreCase(PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE)
+            if (!operation.equalsIgnoreCase(PipelineOperationsConstants.ADDSUBSCRIBER)
+                    && !operation.equalsIgnoreCase(PipelineOperationsConstants.UPDATESUBSCRIBERSERVICE)
                     && !operation.equalsIgnoreCase(PipelineOperationsConstants.REPLACESIM))
             {
                 throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_MSISDN_NOT_FOUND_OR_IS_EMPTY);
