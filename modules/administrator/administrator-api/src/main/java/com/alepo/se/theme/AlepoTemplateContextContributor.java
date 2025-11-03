@@ -95,7 +95,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             contextObjects.put("license_expiration_message",
                     GetterUtil.getString(session.getAttribute("license_expiration_message_session"), StringPool.BLANK));
-            prepareAgentAssistContext(contextObjects, userRoles);
+            prepareAgentAssistContext(contextObjects, userRoles, session, httpServletRequest);
         }
         else
         {
@@ -105,7 +105,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     }
 
 
-    private void prepareAgentAssistContext(Map<String, Object> contextObjects, String userRoles)
+    private void prepareAgentAssistContext(Map<String, Object> contextObjects, String userRoles, HttpSession session, HttpServletRequest request)
     {
         boolean isAgentAssistEnabled = GetterUtil
                 .getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AgentAssist", "AgentAssistEnabled"), false);
@@ -128,6 +128,17 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
                 contextObjects.put("is_aiAgentAssist_enabled", true);
                 contextObjects.put("ai_assistant_slug", aiAssistantSlug);
                 contextObjects.put("ai_assistant_domain", aiAssistantDomain);
+                String accessToken = (String) session.getAttribute("accessToken");
+                if (StringUtils.isNotBlank(accessToken))
+                {
+                    contextObjects.put("authToken", accessToken);
+                }
+                else
+                {
+                    LOGGER.warn("No token found in session for AI Assistant.");
+                }
+                contextObjects.put("company_domain", request.getServerName());
+                contextObjects.put("server_port", request.getServerPort());
             }
         }
     }
