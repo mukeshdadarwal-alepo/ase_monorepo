@@ -128,6 +128,17 @@
                                         </c:forEach>
                                     </alepo-core:select>
                                 </c:when>
+                                <c:when test="${inventoryRepository.status==9}">
+                                    <alepo-core:select name="status" class="">
+                                        <c:forEach items="${states}" var="statesEntry">
+                                            <c:if test="${(statesEntry.key =='0') || (statesEntry.key =='2')  || (statesEntry.key =='3')||(statesEntry.key=='9')}">
+                                                <option value="${statesEntry.key}"
+                                                    <c:out value="${statesEntry.key =='9'?'selected':''}"/>>${statesEntry.value}
+                                                </option>
+                                            </c:if>
+                                        </c:forEach>
+                                    </alepo-core:select>
+                                </c:when>
                                 <c:otherwise>
                                     <c:set var="message" scope="request" value="Status of Allocated inventory cannot be changed. To change the status,first  release the inventory."/>
                                     <c:out value="${message}"/>
