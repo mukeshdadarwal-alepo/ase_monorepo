@@ -347,7 +347,7 @@
       setWidth(window.innerWidth * 0.3);
       if (!widgetLoaded) {
         widgetLoaded = true;
-        window.chatArgsFrame = {slug: "${ai_assistant_slug!''}", domain: "${ai_assistant_domain!''}"};
+        window.chatArgsFrame = {slug: "${ai_assistant_slug!''}", domain: "${ai_assistant_domain!''}", authToken: "${authToken!''}", companyDomain: "${company_domain!''}", port: "${server_port!''}"};
         var s = document.createElement('script');
         s.src = "${ai_assistant_domain!''}/widget/frame.js";
         s.crossOrigin = 'anonymous';
