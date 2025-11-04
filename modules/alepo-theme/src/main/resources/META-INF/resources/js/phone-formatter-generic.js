@@ -505,6 +505,26 @@
                 }
             }
 
+            // Watch for programmatic value changes (for search form submissions/resets)
+            // This handles cases where the value is set via JavaScript or server-side
+            if (isSearchField) {
+                // Periodically check if value changed and reformat
+                // This handles cases where values are set programmatically after page load
+                setInterval(function() {
+                    var currentValue = $input[0].value; // Use native property, not jQuery
+                    if (currentValue) {
+                        var unformatted = currentValue.replace(/\D/g, '');
+                        var formatted = formatPhoneNumber(currentValue, config);
+
+                        // Only update if formatting changed
+                        if (formatted !== currentValue && unformatted.length > 0) {
+                            $input[0].value = formatted;
+                            $input.attr('data-unformatted', unformatted);
+                        }
+                    }
+                }, 500); // Check every 500ms for programmatic changes
+            }
+
             // Handle form reset
             const $form = $input.closest('form');
             if ($form.length > 0) {
@@ -585,6 +605,30 @@
         return value.replace(/\D/g, '');
     }
 
+    /**
+     * Reformat all phone fields on the page
+     * Useful after AJAX updates or programmatic value changes
+     */
+    function reformatAll() {
+        $('.phone-format, .phone-format-us, .phoneTenant').each(function() {
+            var $field = $(this);
+            var value = $field.val();
+            if (value) {
+                var config = getCountryConfig();
+                var formatted = formatPhoneNumber(value, config);
+                $field.val(formatted);
+
+                // Update hidden field or data attribute
+                var unformatted = formatted.replace(/\D/g, '');
+                var hiddenFieldName = $field.attr('data-original-name');
+                if (hiddenFieldName) {
+                    $('input[name="' + hiddenFieldName + '"]').val(unformatted);
+                }
+                $field.attr('data-unformatted', unformatted);
+            }
+        });
+    }
+
     // Export for global use
     window.PhoneFormatter = {
         format: formatPhoneNumber,
@@ -594,7 +638,8 @@
         runCustomValidation: runCustomValidation,
         init: initPhoneFormatter,
         getUnformatted: getUnformattedValue,
-        getCountryConfig: getCountryConfig
+        getCountryConfig: getCountryConfig,
+        reformatAll: reformatAll  // New method for manual reformatting
     };
 
     /**
