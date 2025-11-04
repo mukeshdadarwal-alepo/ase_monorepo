@@ -12,6 +12,7 @@ var PhoneFormatsConfig = {
         placeholder: '(555) 123-4567',
         length: 10,
         regex: /^\d{10}$/,
+        invalidPrefixes: ['000'],  // Invalid area codes
         formatFunction: function(value) {
             // Remove all non-digits
             var cleaned = value.replace(/\D/g, '');
@@ -35,6 +36,7 @@ var PhoneFormatsConfig = {
         placeholder: '(416) 123-4567',
         length: 10,
         regex: /^\d{10}$/,
+        invalidPrefixes: ['000'],  // Invalid area codes
         formatFunction: function(value) {
             // Same as US format
             var cleaned = value.replace(/\D/g, '');
@@ -56,6 +58,7 @@ var PhoneFormatsConfig = {
         placeholder: '0207 123 4567',
         length: 11,
         regex: /^\d{11}$/,
+        invalidPrefixes: ['0000'],  // Invalid prefixes (4 digits for UK)
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 4) {
@@ -171,6 +174,7 @@ var PhoneFormatsConfig = {
         placeholder: '(11) 98765-4321',
         length: 11,
         regex: /^\d{11}$/,
+        invalidPrefixes: ['00'],  // Invalid area codes (2 digits for Brazil)
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 2) {
@@ -211,6 +215,7 @@ var PhoneFormatsConfig = {
         placeholder: '082 123 4567',
         length: 10,
         regex: /^\d{10}$/,
+        invalidPrefixes: ['000'],  // Invalid prefixes
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 3) {
@@ -251,6 +256,7 @@ var PhoneFormatsConfig = {
         placeholder: '612 34 56 78',
         length: 9,
         regex: /^\d{9}$/,
+        invalidPrefixes: ['000'],  // Invalid prefixes
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 3) {
@@ -320,6 +326,72 @@ function getPhoneFormatConfig(countryCode) {
     // Default to US format if country not found or not configured
     return PhoneFormatsConfig['US'];
 }
+
+/**
+ * GUIDE: How to Add More Restrictions in the Future
+ * ===================================================
+ *
+ * OPTION 1 - Simple Prefix Restriction (Recommended for most cases):
+ * ------------------------------------------------------------------
+ * Just add more values to the invalidPrefixes array in the country config above.
+ *
+ * Example - Restrict multiple prefixes for US:
+ *   'US': {
+ *       ...
+ *       invalidPrefixes: ['000', '111', '555', '999'],  // Add as many as needed
+ *       ...
+ *   }
+ *
+ * OPTION 2 - Custom Validation Function (For complex rules):
+ * -----------------------------------------------------------
+ * Add a customValidation function to any country config.
+ *
+ * Example - Prevent repeating digits (e.g., 1111111111):
+ *   'US': {
+ *       ...
+ *       invalidPrefixes: ['000'],
+ *       customValidation: function(cleaned) {
+ *           // Prevent all same digits (e.g., 1111111111, 2222222222)
+ *           if (/^(\d)\1+$/.test(cleaned)) {
+ *               return { valid: false, message: "Phone number cannot be all same digits" };
+ *           }
+ *
+ *           // Prevent sequential numbers (e.g., 1234567890)
+ *           var isSequential = true;
+ *           for (var i = 0; i < cleaned.length - 1; i++) {
+ *               if (parseInt(cleaned[i]) + 1 !== parseInt(cleaned[i + 1])) {
+ *                   isSequential = false;
+ *                   break;
+ *               }
+ *           }
+ *           if (isSequential) {
+ *               return { valid: false, message: "Sequential numbers are not allowed" };
+ *           }
+ *
+ *           // All checks passed
+ *           return { valid: true };
+ *       },
+ *       ...
+ *   }
+ *
+ * OPTION 3 - Pattern-Based Restriction (Using regex):
+ * ----------------------------------------------------
+ * Add invalidPatterns array for regex-based restrictions.
+ *
+ * Example - Block emergency numbers or special patterns:
+ *   'US': {
+ *       ...
+ *       invalidPrefixes: ['000', '911'],
+ *       invalidPatterns: [
+ *           { pattern: /^(\d)\1{9}$/, message: "Repeating digits not allowed" },
+ *           { pattern: /^(123|321|555)/, message: "Test number patterns not allowed" }
+ *       ],
+ *       ...
+ *   }
+ *
+ * After adding any of these, the phone-formatter-generic.js will automatically
+ * pick them up and enforce the restrictions in real-time.
+ */
 
 // Export for use in other files
 if (typeof module !== 'undefined' && module.exports) {
