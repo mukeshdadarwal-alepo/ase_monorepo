@@ -377,7 +377,15 @@
 
           if (!window.aiSidebarWidgetLoaded) {
             window.aiSidebarWidgetLoaded = true;
-            window.chatArgsFrame = {slug: "${ai_assistant_slug!''}", domain: "${ai_assistant_domain!''}", authToken: "${authToken!''}", companyDomain: "${company_domain!''}", port: "${server_port!''}"};
+            window.chatArgsFrame = {
+            	slug: "${ai_assistant_slug!''}",
+            	domain: "${ai_assistant_domain!''}",
+            	userData: {
+            		authToken: "${authToken!''}",
+            		companyDomain: "${company_domain!''}",
+            		port: "${server_port!''}"
+            		}
+            	};
             var s = document.createElement('script');
             s.src = "${ai_assistant_domain!''}/widget/frame.js";
             s.crossOrigin = 'anonymous';
