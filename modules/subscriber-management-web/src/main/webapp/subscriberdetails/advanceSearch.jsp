@@ -196,29 +196,29 @@
 	    // Initialize phone formatter for mobile search field
 	    setTimeout(function() {
 	    	$('#mobileSearch').phoneFormatter();
+	    	// Initial format of any pre-populated values
+	    	if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.reformatAll) {
+	    		PhoneFormatter.reformatAll();
+	    	}
 	    }, 500);
 
-	    // Hook into the search process to use unformatted numbers
-	    // Override getValue for mobile field to return unformatted value
-	    var originalGetValue = $.fn.val;
-	    $.fn.val = function(value) {
-	    	if (arguments.length === 0 && this.attr('id') === 'mobileSearch' && this.attr('data-unformatted')) {
-	    		// Return unformatted value for search
-	    		return this.attr('data-unformatted');
-	    	}
-	    	return originalGetValue.apply(this, arguments);
-	    };
+	    // Reformat phone fields after any search/filter operation
+	    // This ensures fields stay formatted after page reload with query params
+	    $(document).ajaxComplete(function() {
+	    	setTimeout(function() {
+	    		if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.reformatAll) {
+	    			PhoneFormatter.reformatAll();
+	    		}
+	    	}, 100);
+	    });
 
-	    // Alternative: intercept the search value extraction
-	    $(document).on('click', '.search-button, .dataTables_filter button', function() {
-	    	var $mobileField = $('#mobileSearch');
-	    	if ($mobileField.length > 0 && $mobileField.attr('data-unformatted')) {
-	    		// Temporarily set the actual value to unformatted for search
-	    		var formatted = $mobileField.val();
-	    		var unformatted = $mobileField.attr('data-unformatted');
-	    		$mobileField.val(unformatted);
+	    // Reformat on page visibility change (handles browser back button)
+	    $(document).on('visibilitychange', function() {
+	    	if (!document.hidden) {
 	    		setTimeout(function() {
-	    			$mobileField.val(formatted);
+	    			if (typeof PhoneFormatter !== 'undefined' && PhoneFormatter.reformatAll) {
+	    				PhoneFormatter.reformatAll();
+	    			}
 	    		}, 100);
 	    	}
 	    });
