@@ -46,17 +46,11 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
-        // Check provisioning and legacy mode flags
-        boolean provisioningLegacyEnabled = GetterUtil.getBoolean(PropsUtil.get("provisioning.legacy.application"), false);
-        boolean legacyEnabled = GetterUtil.getBoolean(PropsUtil.get("legacy.application"), true);
-        if (provisioningLegacyEnabled)
+        // Check webhook flags
+        boolean webhookEnabled = GetterUtil.getBoolean(PropsUtil.get("webhook.application"), true);
+        if (!webhookEnabled)
         {
-            logger.info("Provisioning is enabled (provisioning.legacy.application=true), skipping webhook workflow.");
-            return;
-        }
-        if (legacyEnabled)
-        {
-            logger.info("Legacy mode is not enabled (legacy.application=false), skipping webhook workflow.");
+            logger.info("Webhook is disabled (webhook.application=false), skipping webhook workflow.");
             return;
         }
         try
