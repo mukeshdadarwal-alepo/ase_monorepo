@@ -50,7 +50,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
         boolean webhookEnabled = GetterUtil.getBoolean(PropsUtil.get("webhook.application"), true);
         if (!webhookEnabled)
         {
-            logger.info("Webhook is disabled (webhook.application=true), skipping webhook workflow.");
+            logger.info("Webhook is disabled (webhook.application=false), skipping webhook workflow.");
             return;
         }
         try
