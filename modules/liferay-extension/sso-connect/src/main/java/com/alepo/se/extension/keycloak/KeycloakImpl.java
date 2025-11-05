@@ -1582,7 +1582,7 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (Exception e)
         {
-            _log.error("Failed to authenticate token: " + e.getMessage(), e);
+            _log.error("Failed to authenticate token: " + e.getMessage());
             throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "Token verification failed.");
         }
     }
