@@ -3,10 +3,10 @@ package com.alepo.se.extension.keycloak;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.automation.api.OpenIdConfigHelper;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.security.EncryptDecrypt;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -47,6 +47,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
@@ -101,6 +103,8 @@ public class KeycloakImpl implements KeycloakService
     private String realmUrl;
     private Keycloak keycloak;
     private PublicKey realmPublicKey;
+    private static final Map<String, PublicKey> realmUrlPublicKeyCache = new ConcurrentHashMap<>();
+    private static final Map<Long, String> companyIdIssuerUrlCache = new ConcurrentHashMap<>();
     private boolean isSSOEnabled = false;
     public static KeycloakImpl instance;
     @SuppressWarnings("rawtypes")
@@ -112,9 +116,7 @@ public class KeycloakImpl implements KeycloakService
     // Updated property keys for common configuration
     private static final String PROP_SSO_ENABLED = "alepo.sso.enabled";
     private static final String PROP_SSO_PROVIDER = "alepo.sso.provider";
-    private static final String PROP_SSO_ISSUER_URL = "alepo.sso.issuerURL";
     private static final String PROP_SSO_CLIENT_ID = "alepo.sso.openIdConnectClientId";
-    private static final String PROP_SSO_CLIENT_SECRET = "alepo.sso.openIdConnectClientSecret";
     private static final String PROP_SSO_PROVIDER_NAME = "alepo.sso.providerName";
     private static final String PROP_SSO_ADMIN_USER = "alepo.sso.adminstrator.user";
     private static final String PROP_SSO_ADMIN_PASSWORD = "alepo.sso.adminstrator.password";
@@ -265,6 +267,7 @@ public class KeycloakImpl implements KeycloakService
                 JSONObject providerMetadataJSON = JSONFactoryUtil.createJSONObject(findOpenIdConnectProvider.getOIDCProviderMetadata().toString());
                 String issuerURL = providerMetadataJSON.get("issuer").toString();
                 _log.debug(" issuerURL " + issuerURL);
+                companyIdIssuerUrlCache.put(CompanyThreadLocal.getCompanyId(), issuerURL);
                 clientId = findOpenIdConnectProvider.getClientId();
                 clientRealm = issuerURL.substring(issuerURL.lastIndexOf('/') + 1);
                 serverURL = issuerURL.substring(0, issuerURL.lastIndexOf("auth") + 4);
@@ -272,6 +275,7 @@ public class KeycloakImpl implements KeycloakService
                 tokenURL = serverURL + "/realms/" + clientRealm + "/protocol/openid-connect/token";
                 realmUrl = serverURL + "/realms/" + clientRealm;
                 realmPublicKey = retrieveActivePublicKeyFromPublicRealmEndpoint(realmUrl);
+                realmUrlPublicKeyCache.put(realmUrl, realmPublicKey);
                 _log.debug("Keycloak clientId :" + clientId + ", clientRealm" + clientRealm + " serverURL :" + serverURL + " realmUrl: " + realmUrl);
                 _log.trace("Keycloak publicKey fetched : " + realmPublicKey);
                 _log.info("Keycloak client configuration read successfully!");
@@ -901,8 +905,15 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public String getUserName(String tokenString) throws VerificationException
     {
-        AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString, realmPublicKey, realmUrl, false, false);
-        return tokenParsed.getPreferredUsername();
+        try
+        {
+            AccessToken tokenParsed = verifyToken(tokenString);
+            return tokenParsed.getPreferredUsername();
+        }
+        catch (AlepoCustomException e)
+        {
+            throw new VerificationException(e);
+        }
     }
 
 
@@ -1055,8 +1066,8 @@ public class KeycloakImpl implements KeycloakService
                 requestClientSecret = getClientSecret(realm);
                 _log.info("Authenticating " + username + " against realm " + realm);
             }
-            String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + requestClientSecret + "&username=" + username + "&password="
-                    + password;
+            String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + requestClientSecret + "&username=" + username
+                    + "&password=" + password;
             java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
             HttpRequest request1 = HttpRequest.newBuilder(new URI(requestTokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
                     .header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(post_body)).build();
@@ -1113,13 +1124,8 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString, realmPublicKey, realmUrl, false, false);
+            AccessToken tokenParsed = verifyToken(tokenString);
             return tokenParsed.getPreferredUsername();
-        }
-        catch (VerificationException e)
-        {
-            _log.error("Failed to authenticate: " + e.getMessage());
-            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
         catch (Exception e)
         {
@@ -1558,12 +1564,58 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            return RSATokenVerifier.verifyToken(tokenString, realmPublicKey, realmUrl, false, false);
+            long companyId = CompanyThreadLocal.getCompanyId();
+            String configuredIssuerUrl = companyIdIssuerUrlCache.computeIfAbsent(companyId, this::getIssuerUrlForCompany);
+            Objects.requireNonNull(configuredIssuerUrl, "OpenId provider not configured for the company or failed to retrieve issuer URL.");
+            PublicKey publicKey = realmUrlPublicKeyCache.computeIfAbsent(configuredIssuerUrl, this::retrieveActivePublicKeyFromPublicRealmEndpoint);
+            Objects.requireNonNull(publicKey, "Could not retrieve public key for realm url: " + configuredIssuerUrl);
+            String[] chunks = tokenString.split("\\.");
+            if (chunks.length < 2)
+            {
+                throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "Invalid JWT token");
+            }
+            java.util.Base64.Decoder decoder = java.util.Base64.getUrlDecoder();
+            String payload = new String(decoder.decode(chunks[1]));
+            JSONObject payloadJson = JSONFactoryUtil.createJSONObject(payload);
+            String actualIssuerUrl = payloadJson.getString("iss");
+            return RSATokenVerifier.verifyToken(tokenString, publicKey, actualIssuerUrl, false, false);
         }
         catch (Exception e)
         {
-            _log.error("Failed to authenticate: " + e.getMessage());
-            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+            _log.error("Failed to authenticate token: " + e.getMessage(), e);
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "Token verification failed.");
         }
+    }
+
+
+    private String getIssuerUrlForCompany(long companyId)
+    {
+        try
+        {
+            Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry.getOpenIdConnectProviderNames(companyId);
+            if (openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
+            {
+                _log.error("No OpenId Connect Provider found for companyId: " + companyId);
+                return null;
+            }
+            String providerName = openIdConnectProviderNames.iterator().next();
+            OpenIdConnectProvider findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(companyId, providerName);
+            JSONObject providerMetadataJSON = JSONFactoryUtil.createJSONObject(findOpenIdConnectProvider.getOIDCProviderMetadata().toString());
+            String issuerURL = providerMetadataJSON.getString("issuer");
+            _log.info("Discovered issuer URL '" + issuerURL + "' for companyId: " + companyId);
+            return issuerURL;
+        }
+        catch (Exception e)
+        {
+            _log.error("Failed to retrieve issuer URL for companyId: " + companyId, e);
+            return null;
+        }
+    }
+
+
+    public static void clearCache()
+    {
+        companyIdIssuerUrlCache.clear();
+        realmUrlPublicKeyCache.clear();
     }
 }

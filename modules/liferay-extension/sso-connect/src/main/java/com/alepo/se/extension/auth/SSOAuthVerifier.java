@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.AccessControlContext;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.security.auth.verifier.AuthVerifier;
 import com.liferay.portal.kernel.security.auth.verifier.AuthVerifierResult;
 import com.liferay.portal.kernel.service.UserLocalService;
@@ -139,7 +140,7 @@ public class SSOAuthVerifier implements AuthVerifier
     {
         try
         {
-            return _userLocalService.getUserByScreenName(_portal.getDefaultCompanyId(), screenName);
+            return _userLocalService.getUserByScreenName(CompanyThreadLocal.getCompanyId(), screenName);
         }
         catch (Exception e)
         {
@@ -189,9 +190,9 @@ public class SSOAuthVerifier implements AuthVerifier
         try
         {
             OAuth2Authorization auth = OAuth2AuthorizationLocalServiceUtil.createOAuth2Authorization(CounterLocalServiceUtil.increment());
-            OAuth2Application oAuthApp = OAuth2ApplicationLocalServiceUtil.getOAuth2Application(_portal.getDefaultCompanyId(),
+            OAuth2Application oAuthApp = OAuth2ApplicationLocalServiceUtil.getOAuth2Application(CompanyThreadLocal.getCompanyId(),
                     tokenInfo.getIssuedFor());
-            auth.setCompanyId(_portal.getDefaultCompanyId());
+            auth.setCompanyId(CompanyThreadLocal.getCompanyId());
             auth.setUserId(user.getUserId());
             auth.setUserName(user.getFullName());
             auth.setAccessTokenContent(token);
