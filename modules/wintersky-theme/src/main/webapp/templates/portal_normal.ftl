@@ -320,90 +320,134 @@
 </div>
 
 <script>
-(function() {
-  if (window.aiSidebarInit) return;
-  window.aiSidebarInit = true;
+  function initializeAiSidebar() {
+    var container = document.getElementById('ai-sidebar-container');
+    if (!container || container.dataset.aiSidebarInitialized) {
+      return;
+    }
+    container.dataset.aiSidebarInitialized = 'true';
 
-  var expanded = false, widgetLoaded = false, dragging = false, startX = 0;
-  var container = document.getElementById('ai-sidebar-container');
-  var toggleBtn = document.getElementById('sidebar-toggle');
-  var arrow = document.getElementById('toggle-arrow');
-  var dragHandle = document.getElementById('drag-handle');
-  var content = document.getElementById('sidebar-content');
-  var main = document.querySelector('#content');
+    var toggleBtn = document.getElementById('sidebar-toggle'),
+        arrow = document.getElementById('toggle-arrow'),
+        dragHandle = document.getElementById('drag-handle'),
+        content = document.getElementById('sidebar-content'),
+        main = document.querySelector('#content');
 
-  function setWidth(px) {
-    var w = Math.max(300, Math.min(window.innerWidth * 0.9, px));
-    document.documentElement.style.setProperty('--sidebar-width', w + 'px');
-    container.style.width = w + 'px';
-    if (expanded && main) main.style.marginRight = w + 'px';
+    var expanded = container.classList.contains('expanded'),
+        dragging = false,
+        startX = 0;
+    
+    window.aiSidebarWidgetLoaded = window.aiSidebarWidgetLoaded || false;
+
+    function setWidth(px) {
+      var w = Math.max(300, Math.min(window.innerWidth * 0.9, px));
+      document.documentElement.style.setProperty('--sidebar-width', w + 'px');
+      if(container) container.style.width = w + 'px';
+      if (expanded && main) main.style.marginRight = w + 'px';
+    }
+
+    function ensureContentIsPresent() {
+      setTimeout(function check() {
+        var w = document.getElementById('sidebar-div-wrapper');
+        if (w && content) {
+          content.appendChild(w);
+          w.style.cssText = 'position:relative;right:0;width:100%;height:100%;display:block';
+        } else if (window.aiSidebarWidgetLoaded) {
+          setTimeout(check, 500);
+        }
+      }, 500);
+    }
+
+    if (toggleBtn) {
+      toggleBtn.onclick = function() {
+        expanded = !container.classList.contains('expanded');
+        if (expanded) {
+          container.classList.add('expanded');
+          if (arrow) arrow.innerHTML = '&gt;';
+          setWidth(window.innerWidth * 0.3);
+
+          var widgetWrapper = document.getElementById('sidebar-div-wrapper');
+          if (window.aiSidebarWidgetLoaded && !widgetWrapper) {
+            window.aiSidebarWidgetLoaded = false;
+            var scriptTag = document.querySelector('script[src*="/widget/frame.js"]');
+            if (scriptTag) {
+              scriptTag.remove();
+            }
+          }
+
+          if (!window.aiSidebarWidgetLoaded) {
+            window.aiSidebarWidgetLoaded = true;
+            window.chatArgsFrame = {
+            	slug: "${ai_assistant_slug!''}",
+            	domain: "${ai_assistant_domain!''}",
+            	userData: {
+            		authToken: "${authToken!''}",
+            		companyDomain: "${company_domain!''}",
+            		port: "${server_port!''}"
+            		}
+            	};
+            var s = document.createElement('script');
+            s.src = "${ai_assistant_domain!''}/widget/frame.js";
+            s.crossOrigin = 'anonymous';
+            s.onload = ensureContentIsPresent;
+            document.body.appendChild(s);
+          } else {
+            ensureContentIsPresent();
+          }
+        } else {
+          container.classList.remove('expanded');
+          if (arrow) arrow.innerHTML = '&lt;';
+          if (main) main.style.marginRight = '0';
+        }
+      };
+    }
+
+    if(dragHandle) {
+        dragHandle.onmousedown = dragHandle.ontouchstart = function(e) {
+            if (!container.classList.contains('expanded')) return;
+            dragging = true;
+            startX = e.clientX || e.touches[0].clientX;
+            if(container) container.classList.add('dragging');
+            if(toggleBtn) toggleBtn.classList.add('dragging');
+            if(content) content.classList.add('dragging');
+            if (main) main.style.transition = 'none';
+            document.body.style.cssText += 'cursor:ew-resize;user-select:none';
+            e.preventDefault();
+        };
+    }
+
+    document.onmousemove = document.ontouchmove = function(e) {
+      if (!dragging) return;
+      var x = e.clientX || e.touches[0].clientX;
+      if(container) setWidth(container.offsetWidth + (startX - x));
+      startX = x;
+      e.preventDefault();
+    };
+
+    document.onmouseup = document.ontouchend = function() {
+      if (!dragging) return;
+      dragging = false;
+      if(container) container.classList.remove('dragging');
+      if(toggleBtn) toggleBtn.classList.remove('dragging');
+      if(content) content.classList.remove('dragging');
+      if (main) main.style.transition = 'margin-right 0.3s ease';
+      document.body.style.cssText = document.body.style.cssText.replace(/cursor:[^;]+;?/g,'').replace(/user-select:[^;]+;?/g,'');
+    };
+    
+    window.onresize = function() {
+        if (container && container.classList.contains('expanded')) setWidth(container.offsetWidth);
+    };
   }
 
-  toggleBtn.onclick = function() {
-    if (!expanded) {
-      container.classList.add('expanded');
-      arrow.innerHTML = '&gt;';
-      expanded = true;
-      setWidth(window.innerWidth * 0.3);
-      if (!widgetLoaded) {
-        widgetLoaded = true;
-        window.chatArgsFrame = {slug: "${ai_assistant_slug!''}", domain: "${ai_assistant_domain!''}"};
-        var s = document.createElement('script');
-        s.src = "${ai_assistant_domain!''}/widget/frame.js";
-        s.crossOrigin = 'anonymous';
-        s.onload = function() {
-          setTimeout(function check() {
-            var w = document.getElementById('sidebar-div-wrapper');
-            if (w && content) {
-              content.appendChild(w);
-              w.style.cssText = 'position:relative;right:0;width:100%;height:100%;display:block';
-            } else setTimeout(check, 500);
-          }, 500);
-        };
-        document.body.appendChild(s);
-      }
-    } else {
-      container.classList.remove('expanded');
-      arrow.innerHTML = '&lt;';
-      expanded = false;
-      if (main) main.style.marginRight = '0';
-    }
-  };
+  if (typeof Liferay !== 'undefined') {
+    Liferay.on('endNavigate', initializeAiSidebar);
+  }
 
-  dragHandle.onmousedown = dragHandle.ontouchstart = function(e) {
-    if (!expanded) return;
-    dragging = true;
-    startX = e.clientX || e.touches[0].clientX;
-    container.classList.add('dragging');
-    toggleBtn.classList.add('dragging');
-    content.classList.add('dragging');
-    if (main) main.style.transition = 'none';
-    document.body.style.cssText += 'cursor:ew-resize;user-select:none';
-    e.preventDefault();
-  };
-
-  document.onmousemove = document.ontouchmove = function(e) {
-    if (!dragging) return;
-    var x = e.clientX || e.touches[0].clientX;
-    setWidth(container.offsetWidth + (startX - x));
-    startX = x;
-    e.preventDefault();
-  };
-
-  document.onmouseup = document.ontouchend = function() {
-    if (!dragging) return;
-    dragging = false;
-    container.classList.remove('dragging');
-    toggleBtn.classList.remove('dragging');
-    content.classList.remove('dragging');
-    if (main) main.style.transition = 'margin-right 0.3s ease';
-    document.body.style.cssText = document.body.style.cssText.replace(/cursor:[^;]+;?/g,'').replace(/user-select:[^;]+;?/g,'');
-  };
-
-  window.onresize = function() {
-    if (expanded) setWidth(container.offsetWidth);
-  };
-})();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeAiSidebar);
+  } else {
+    initializeAiSidebar();
+  }
 </script>
 </#if>
 <script>
