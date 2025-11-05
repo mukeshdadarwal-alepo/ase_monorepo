@@ -618,7 +618,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <label><alepo-core:message key="PHONE" dependson="phone"  /></label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                    <alepo-core:input  name="phone" id="phone" maxlength="14" class="phone-format"  value="<%=affiliates.getPhone() %>"/>
+                    <alepo-core:input  name="phone" id="phone" maxlength="14" class="phoneTenant phone-format"  value="<%=affiliates.getPhone() %>"/>
                 </alepo-core:div>
             </alepo-core:div>
 

@@ -380,7 +380,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" type="text" name="_<%= pName %>_phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="14" id="mobile" class="phone-format required"/>
+					<input type="text" type="text" name="_<%= pName %>_phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="14" id="mobile" class="phoneTenant phone-format required"/>
 					<%if(!createUser &&  selecteUserMobile.getNumber().isEmpty()){%>
                        	<liferay-ui:icon-help message="phoneNumber3-help" />
                     <%}%>
@@ -396,7 +396,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="14" class="phone-format" />
+					<input type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="14" class="phoneTenant phone-format" />
                     <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
                     <input type="hidden" name="_<%= pName %>_phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
                     <input type="hidden" name="_<%= pName %>_phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
@@ -410,7 +410,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="14" class="phone-format" />
+					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="14" class="phoneTenant phone-format" />
                         <input type="hidden" name="_<%= pName %>_phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
                         <input type="hidden" name="_<%= pName %>_phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
                         <input type="hidden" name="_<%= pName %>_phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />
