@@ -154,10 +154,14 @@
 </div>
 
 <script>
+  /**
+   * Initializes the Agent Assist sidebar, including its toggle and drag functionalities.
+   * This function is designed to run once the DOM is ready and can be re-triggered by Liferay's navigation events.
+   */
   function initializeAiSidebar() {
     var container = document.getElementById('ai-sidebar-container');
-    if (!container || container.dataset.aiSidebarInitialized) {
-      return;
+    if (!container || container.dataset.aiSidebarInitialized === 'true') {
+      return; // Already initialized or container not found
     }
     container.dataset.aiSidebarInitialized = 'true';
 
@@ -168,40 +172,72 @@
         main = document.querySelector('#content');
 
     if (!toggleBtn || !arrow || !dragHandle || !content || !main) {
-      console.error('AI Assistant sidebar elements not found.');
+      console.error('Agent Assist: One or more required sidebar elements are missing from the DOM.');
       return;
     }
 
-    var expanded = container.classList.contains('expanded'),
-        dragging = false,
+    var dragging = false,
         startX = 0;
     
     window.aiSidebarWidgetLoaded = window.aiSidebarWidgetLoaded || false;
 
+    /**
+     * Sets the width of the sidebar and adjusts the margin of the main content area.
+     * @param {number} px - The target width in pixels.
+     */
     function setWidth(px) {
       var w = Math.max(300, Math.min(window.innerWidth * 0.9, px));
       document.documentElement.style.setProperty('--sidebar-width', w + 'px');
       container.style.width = w + 'px';
-      if (expanded) {
+      if (container.classList.contains('expanded')) {
         main.style.marginRight = w + 'px';
       }
     }
 
+    /**
+     * Waits for the chat widget's wrapper to be available in the DOM and moves it into the sidebar.
+     * This is necessary because the external script creates the widget at the top level of the document.
+     * It will poll for a few seconds before timing out.
+     */
     function ensureContentIsPresent() {
-      setTimeout(function check() {
-        var w = document.getElementById('sidebar-div-wrapper');
-        if (w && content) {
-          content.appendChild(w);
-          w.style.cssText = 'position:relative;right:0;width:100%;height:100%;display:block';
-        } else if (window.aiSidebarWidgetLoaded) {
-          setTimeout(check, 500);
+      var startTime = Date.now();
+      var timeout = 5000; // 5 seconds
+      var interval = 250; // check every 250ms
+
+      function check() {
+        var widgetWrapper = document.getElementById('sidebar-div-wrapper');
+        if (widgetWrapper && content) {
+          content.appendChild(widgetWrapper);
+          widgetWrapper.style.cssText = 'position:relative;right:0;width:100%;height:100%;display:block';
+        } else if (Date.now() - startTime < timeout) {
+          setTimeout(check, interval);
+        } else {
+          console.error('Agent Assist: Timed out waiting for chat widget content to appear.');
+          content.innerHTML = '<div style="padding: 20px; text-align: center; color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: .25rem;">Could not load Agent Assist content. Please try again.</div>';
         }
-      }, 500);
+      }
+      check();
     }
 
+    /**
+     * Loads the external chat widget script and initializes the iframe with necessary parameters.
+     * It ensures that the widget is not loaded multiple times and handles potential script loading failures.
+     * It also resets its state after SPA navigations if the widget's DOM has been removed.
+     */
     function loadChatWidget() {
-      if (!window.aiSidebarWidgetLoaded) {
-        window.aiSidebarWidgetLoaded = true;
+      // After SPA navigation, the widget's DOM might be gone but the flag still true.
+      // We check for the widget's main container. If it's missing, we reset the flag to force reload.
+      var widgetWrapper = document.getElementById('sidebar-div-wrapper');
+      if (window.aiSidebarWidgetLoaded && (!widgetWrapper || !document.body.contains(widgetWrapper))) {
+        window.aiSidebarWidgetLoaded = false;
+      }
+      
+      if (window.aiSidebarWidgetLoaded) {
+        return; // Already loaded and present
+      }
+
+      window.aiSidebarWidgetLoaded = true;
+      try {
         window.chatArgsFrame = {
         	slug: "${ai_assistant_slug!''}",
         	domain: "${ai_assistant_domain!''}",
@@ -209,38 +245,55 @@
         		authToken: "${authToken!''}",
         		companyDomain: "${company_domain!''}",
         		port: "${server_port!''}"
-        		}
-        	};
+        	}
+        };
+
         var s = document.createElement('script');
         s.setAttribute('src', window.chatArgsFrame.domain + '/widget/frame.js');
         s.setAttribute('crossorigin', 'anonymous');
+        
         s.onload = function() {
           ensureContentIsPresent();
           var iframe = document.querySelector('iframe[src^="' + window.chatArgsFrame.domain + '"]');
           if (iframe) {
             iframe.allow = "clipboard-write; microphone " + window.chatArgsFrame.domain;
-            var currentSrc = iframe.src;
-            var timestamp = new Date().getTime();
-            var separator = currentSrc.indexOf('?') > -1 ? '&' : '?';
-            if (window.chatArgsFrame.userData) {
-                var userDataParam = 'user-data=' + encodeURIComponent(JSON.stringify(window.chatArgsFrame.userData));
-                iframe.src = currentSrc + separator + userDataParam + '&t=' + timestamp;
-            } else {
-                iframe.src = currentSrc + separator + 't=' + timestamp;
+            try {
+                var url = new URL(iframe.src);
+                if (window.chatArgsFrame.userData && !url.searchParams.has('user-data')) {
+                    url.searchParams.set('user-data', JSON.stringify(window.chatArgsFrame.userData));
+                }
+                url.searchParams.set('t', new Date().getTime());
+                iframe.src = url.toString();
+            } catch (e) {
+                console.error('Agent Assist: Error constructing the iframe URL.', e);
             }
+          } else {
+            console.warn('Agent Assist: Chat widget script loaded, but the iframe was not found.');
           }
         };
+
+        s.onerror = function() {
+          console.error('Agent Assist: Failed to load chat widget script from ' + s.src);
+          window.aiSidebarWidgetLoaded = false;
+          content.innerHTML = '<div style="padding: 20px; text-align: center; color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: .25rem;">Failed to load Agent Assist. Please check your connection and try again.</div>';
+        };
+
         document.body.appendChild(s);
-      } else {
-        ensureContentIsPresent();
+
+      } catch (err) {
+        console.error("Agent Assist: A critical error occurred during initialization.", err);
+        window.aiSidebarWidgetLoaded = false;
+        content.innerHTML = '<div style="padding: 20px; text-align: center; color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: .25rem;">An unexpected error occurred.</div>';
       }
     }
 
+    /**
+     * Toggles the sidebar's visibility.
+     */
     function toggleSidebar() {
-      expanded = !container.classList.contains('expanded');
-      container.classList.toggle('expanded');
+      var isExpanded = container.classList.toggle('expanded');
       
-      if (expanded) {
+      if (isExpanded) {
         arrow.innerHTML = '&gt;';
         setWidth(window.innerWidth * 0.3);
         loadChatWidget();
@@ -250,8 +303,12 @@
       }
     }
 
+    /**
+     * Initiates the drag-to-resize functionality for the sidebar.
+     * @param {MouseEvent|TouchEvent} e - The mouse or touch event.
+     */
     function startDrag(e) {
-      if (!expanded) return;
+      if (!container.classList.contains('expanded')) return;
       dragging = true;
       startX = e.clientX || e.touches[0].clientX;
       container.classList.add('dragging');
@@ -262,6 +319,10 @@
       e.preventDefault();
     }
 
+    /**
+     * Handles the dragging movement to resize the sidebar.
+     * @param {MouseEvent|TouchEvent} e - The mouse or touch event.
+     */
     function doDrag(e) {
       if (!dragging) return;
       var x = e.clientX || e.touches[0].clientX;
@@ -270,6 +331,9 @@
       e.preventDefault();
     }
 
+    /**
+     * Concludes the drag-to-resize operation.
+     */
     function stopDrag() {
       if (!dragging) return;
       dragging = false;
@@ -280,6 +344,7 @@
       document.body.style.cssText = document.body.style.cssText.replace(/cursor:[^;]+;?/g,'').replace(/user-select:[^;]+;?/g,'');
     }
 
+    // --- Event Listeners ---
     toggleBtn.onclick = toggleSidebar;
     dragHandle.onmousedown = startDrag;
     dragHandle.ontouchstart = startDrag;
@@ -290,12 +355,14 @@
     document.addEventListener('touchend', stopDrag);
     
     window.onresize = function() {
-        if (expanded) {
+        if (container.classList.contains('expanded')) {
           setWidth(container.offsetWidth);
         }
     };
   }
 
+  // --- Initialization ---
+  // Handles both standard page loads and Liferay's single-page application navigation.
   if (typeof Liferay !== 'undefined') {
     Liferay.on('endNavigate', initializeAiSidebar);
   }
@@ -303,6 +370,7 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initializeAiSidebar);
   } else {
+    // DOM is already ready
     initializeAiSidebar();
   }
 </script>
