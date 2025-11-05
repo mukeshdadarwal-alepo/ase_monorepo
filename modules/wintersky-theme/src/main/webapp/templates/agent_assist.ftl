@@ -1,0 +1,308 @@
+<style>
+  #ai-sidebar-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 20vw;
+    min-width: 300px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 99999;
+    background: white;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+  }
+
+  #ai-sidebar-container.dragging {
+    transition: none;
+  }
+
+  #ai-sidebar-container.expanded {
+    transform: translateX(0);
+  }
+
+  #sidebar-toggle {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 50px;
+    background: #007bff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px 0 0 6px;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+    transition: right 0.3s ease;
+    z-index: 100001;
+    user-select: none;
+  }
+
+  #sidebar-toggle.dragging {
+    transition: none;
+  }
+
+  body:has(#ai-sidebar-container.expanded) #sidebar-toggle {
+    transform: translateY(-50%) translateX(calc(-1 * var(--sidebar-width, 20vw)));
+  }
+
+  #sidebar-toggle:hover {
+    background: #0056b3;
+  }
+
+  #drag-handle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    cursor: ew-resize;
+    background: transparent;
+    z-index: 100002;
+  }
+
+  #drag-handle:hover {
+    background: rgba(0, 123, 255, 0.4);
+    width: 6px;
+  }
+
+  #toggle-arrow {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  #sidebar-content {
+    width: 100%;
+    height: 100%;
+    background: white;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #sidebar-content #sidebar-div-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    right: 0 !important;
+  }
+
+  #sidebar-content iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    pointer-events: auto;
+  }
+
+  #sidebar-content.dragging iframe {
+    pointer-events: none;
+  }
+
+  #content {
+    transition: margin-right 0.3s ease;
+    margin-right: 0 !important;
+  }
+
+  body:has(#ai-sidebar-container.expanded) #content {
+    margin-right: var(--sidebar-width, 20vw) !important;
+  }
+
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+  }
+
+  @media (max-width: 768px) {
+    #ai-sidebar-container {
+      width: 100%;
+      min-width: unset;
+      right: -100%;
+    }
+    
+    #ai-sidebar-container.expanded {
+      right: 0;
+    }
+    
+    #sidebar-toggle {
+      width: 35px;
+      height: 60px;
+    }
+    
+    #ai-sidebar-container.expanded ~ #sidebar-toggle {
+      right: calc(100% - 35px);
+    }
+
+    #drag-handle {
+      display: none;
+    }
+
+    body:has(#ai-sidebar-container.expanded) #content {
+      margin-right: 0 !important;
+    }
+  }
+</style>
+<div id="sidebar-toggle">
+  <span id="toggle-arrow">&lt;</span>
+</div>
+
+<div id="ai-sidebar-container">
+  <div id="drag-handle"></div>
+  <div id="sidebar-content"></div>
+</div>
+
+<script>
+  function initializeAiSidebar() {
+    var container = document.getElementById('ai-sidebar-container');
+    if (!container || container.dataset.aiSidebarInitialized) {
+      return;
+    }
+    container.dataset.aiSidebarInitialized = 'true';
+
+    var toggleBtn = document.getElementById('sidebar-toggle'),
+        arrow = document.getElementById('toggle-arrow'),
+        dragHandle = document.getElementById('drag-handle'),
+        content = document.getElementById('sidebar-content'),
+        main = document.querySelector('#content');
+
+    if (!toggleBtn || !arrow || !dragHandle || !content || !main) {
+      console.error('AI Assistant sidebar elements not found.');
+      return;
+    }
+
+    var expanded = container.classList.contains('expanded'),
+        dragging = false,
+        startX = 0;
+    
+    window.aiSidebarWidgetLoaded = window.aiSidebarWidgetLoaded || false;
+
+    function setWidth(px) {
+      var w = Math.max(300, Math.min(window.innerWidth * 0.9, px));
+      document.documentElement.style.setProperty('--sidebar-width', w + 'px');
+      container.style.width = w + 'px';
+      if (expanded) {
+        main.style.marginRight = w + 'px';
+      }
+    }
+
+    function ensureContentIsPresent() {
+      setTimeout(function check() {
+        var w = document.getElementById('sidebar-div-wrapper');
+        if (w && content) {
+          content.appendChild(w);
+          w.style.cssText = 'position:relative;right:0;width:100%;height:100%;display:block';
+        } else if (window.aiSidebarWidgetLoaded) {
+          setTimeout(check, 500);
+        }
+      }, 500);
+    }
+
+    function loadChatWidget() {
+      if (!window.aiSidebarWidgetLoaded) {
+        window.aiSidebarWidgetLoaded = true;
+        window.chatArgsFrame = {
+        	slug: "${ai_assistant_slug!''}",
+        	domain: "${ai_assistant_domain!''}",
+        	userData: {
+        		authToken: "${authToken!''}",
+        		companyDomain: "${company_domain!''}",
+        		port: "${server_port!''}"
+        		}
+        	};
+        var s = document.createElement('script');
+        s.setAttribute('src', window.chatArgsFrame.domain + '/widget/frame.js');
+        s.setAttribute('crossorigin', 'anonymous');
+        s.onload = function() {
+          ensureContentIsPresent();
+          var iframe = document.querySelector('iframe[src^="' + window.chatArgsFrame.domain + '"]');
+          if (iframe) {
+            iframe.allow = "clipboard-write; microphone " + window.chatArgsFrame.domain;
+            var currentSrc = iframe.src;
+            var timestamp = new Date().getTime();
+            var separator = currentSrc.indexOf('?') > -1 ? '&' : '?';
+            if (window.chatArgsFrame.userData) {
+                var userDataParam = 'user-data=' + encodeURIComponent(JSON.stringify(window.chatArgsFrame.userData));
+                iframe.src = currentSrc + separator + userDataParam + '&t=' + timestamp;
+            } else {
+                iframe.src = currentSrc + separator + 't=' + timestamp;
+            }
+          }
+        };
+        document.body.appendChild(s);
+      } else {
+        ensureContentIsPresent();
+      }
+    }
+
+    function toggleSidebar() {
+      expanded = !container.classList.contains('expanded');
+      container.classList.toggle('expanded');
+      
+      if (expanded) {
+        arrow.innerHTML = '&gt;';
+        setWidth(window.innerWidth * 0.3);
+        loadChatWidget();
+      } else {
+        arrow.innerHTML = '&lt;';
+        main.style.marginRight = '0';
+      }
+    }
+
+    function startDrag(e) {
+      if (!expanded) return;
+      dragging = true;
+      startX = e.clientX || e.touches[0].clientX;
+      container.classList.add('dragging');
+      toggleBtn.classList.add('dragging');
+      content.classList.add('dragging');
+      main.style.transition = 'none';
+      document.body.style.cssText += 'cursor:ew-resize;user-select:none';
+      e.preventDefault();
+    }
+
+    function doDrag(e) {
+      if (!dragging) return;
+      var x = e.clientX || e.touches[0].clientX;
+      setWidth(container.offsetWidth + (startX - x));
+      startX = x;
+      e.preventDefault();
+    }
+
+    function stopDrag() {
+      if (!dragging) return;
+      dragging = false;
+      container.classList.remove('dragging');
+      toggleBtn.classList.remove('dragging');
+      content.classList.remove('dragging');
+      main.style.transition = 'margin-right 0.3s ease';
+      document.body.style.cssText = document.body.style.cssText.replace(/cursor:[^;]+;?/g,'').replace(/user-select:[^;]+;?/g,'');
+    }
+
+    toggleBtn.onclick = toggleSidebar;
+    dragHandle.onmousedown = startDrag;
+    dragHandle.ontouchstart = startDrag;
+
+    document.addEventListener('mousemove', doDrag);
+    document.addEventListener('touchmove', doDrag);
+    document.addEventListener('mouseup', stopDrag);
+    document.addEventListener('touchend', stopDrag);
+    
+    window.onresize = function() {
+        if (expanded) {
+          setWidth(container.offsetWidth);
+        }
+    };
+  }
+
+  if (typeof Liferay !== 'undefined') {
+    Liferay.on('endNavigate', initializeAiSidebar);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeAiSidebar);
+  } else {
+    initializeAiSidebar();
+  }
+</script>

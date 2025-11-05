@@ -149,6 +149,10 @@
 
 <@liferay_util["include"] page=bottom_include />
 
+<#if is_aiAgentAssist_enabled!false>
+	<#include "${full_templates_path}/agent_assist.ftl" />
+</#if>
+
 </body>
 
 </html>
