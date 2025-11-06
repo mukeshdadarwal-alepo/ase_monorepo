@@ -134,7 +134,8 @@ public class WebhookProcessor
                 if (eventMessage.getModelData().containsKey("subscriberIndex"))
                 {
                     long userIndex = GetterUtil.getLong(eventMessage.getModelData().get("subscriberIndex"));
-                    try
+                    boolean subscriberDataFetched = false;
+		    try
                     {
                         CompanyThreadLocal.setCompanyId(eventMessage.getCompanyId());
                         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(userIndex);
@@ -176,10 +177,22 @@ public class WebhookProcessor
                         }
                         context.putAll(WebhookCommonUtil.addJSONContext(extractSubscriberModelData(subscriber), "subscriber"));
                         context.putAll(WebhookCommonUtil.addJSONContext(subscriberDetails.getModelAttributes(), "subscriberDetail"));
-                    }
+                    	subscriberDataFetched = true;
+		    }
                     catch (Exception e)
                     {
                         _log.error("unable to fetch subscriber: " + e.getMessage());
+                    }
+		    // FIX for SBN-1412: If subscriber data fetch failed (e.g., for deleteSubscriber operation where subscriber is already deleted),
+                    // use the subscriber data that was passed in the eventMessage modelData
+                    if (!subscriberDataFetched && eventMessage.getModelData().containsKey("subscriberId"))
+                    {
+                        _log.info("Subscriber fetch failed, using data from eventMessage modelData for webhook: " + webhook.getName());
+                        Map<String, Object> subscriberData = new HashMap<>();
+                        subscriberData.put("subscriberIndex", eventMessage.getModelData().get("subscriberIndex"));
+                        subscriberData.put("subscriberId", eventMessage.getModelData().get("subscriberId"));
+                        // Add any other subscriber-related data from modelData
+                        context.putAll(WebhookCommonUtil.addJSONContext(subscriberData, "subscriber"));
                     }
                 }
                 WebhookCommonUtil.ProcessedWebhookData processedData = WebhookCommonUtil.processWebhookTemplates(webhook, context);
