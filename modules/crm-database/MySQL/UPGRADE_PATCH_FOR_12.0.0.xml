@@ -4864,4 +4864,22 @@
 	<changeSet author="adarsh.kotian" id="5November2025_18:1:10_tag">
 		<tagDatabase tag="14.0.0_5November2025_18:1:10"/>
 	</changeSet>
+	<changeSet author="mukesh.dadarwal" id="6Nov2025_16:1:10">
+		<comment>SBN-1419 : CRM : Exposed an API to return the provisioning logs record of the subscriber </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION, EXPORTENABLED, companyId) VALUES ('getProvisioningLogs', 'SELECT [SELECT_CLAUSE] FROM PROVISIONINGLOGS JOIN PROVISIONINGTARGETS ON PROVISIONINGTARGETS.companyId = PROVISIONINGLOGS.companyId AND PROVISIONINGTARGETS.PROVISIONINGTARGETINDEX = PROVISIONINGLOGS.PROVISIONINGTARGETINDEX JOIN USERS ON PROVISIONINGLOGS.companyId = USERS.companyId AND PROVISIONINGLOGS.USERINDEX = USERS.USERINDEX WHERE PROVISIONINGLOGS.companyId = ${CompanyId} [WHERE_CLAUSE]', 'ALL', 'This query is used to fetch the subscribers provisioning Logs', '0', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'getProvisioningLogs';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="mukesh.dadarwal" id="6Nov2025_16:1:10_tag">
+		<tagDatabase tag="14.0.0_6Nov2025_16:1:10"/>
+	</changeSet>
 </databaseChangeLog>
