@@ -6,18 +6,17 @@
     'use strict';
 
     /**
-     * Get the country configuration for phone formatting
+     * Get country configuration for phone formatting
      */
     function getCountryConfig() {
-        // Try to get country ISO code from various sources
         var countryISO = null;
 
-        // Method 1: Check if ISO code is set as a global variable (preferred)
+        // Check global variable
         if (typeof window.tenantCountryISO !== 'undefined' && window.tenantCountryISO) {
             countryISO = window.tenantCountryISO;
         }
 
-        // Method 2: Check hidden input field with id="tenantCountryISO"
+        // Check hidden input field
         if (!countryISO) {
             var $hiddenCountryISO = $('#tenantCountryISO');
             if ($hiddenCountryISO.length > 0) {
@@ -25,7 +24,7 @@
             }
         }
 
-        // Method 3: Check meta tag for ISO code
+        // Check meta tag
         if (!countryISO) {
             var $metaCountryISO = $('meta[name="tenant-country-iso"]');
             if ($metaCountryISO.length > 0) {
@@ -33,7 +32,7 @@
             }
         }
 
-        // Method 4: Check if it's in a data attribute on the page
+        // Check data attribute
         if (!countryISO) {
             var $tenantData = $('#tenantData');
             if ($tenantData.length > 0) {
@@ -110,8 +109,7 @@
     }
 
     /**
-     * Check if phone number starts with an invalid prefix
-     * Returns the invalid prefix if found, or null if valid
+     * Check if phone number has invalid prefix
      */
     function hasInvalidPrefix(value, config) {
         config = config || getCountryConfig();
@@ -131,8 +129,7 @@
     }
 
     /**
-     * Check if phone number matches any invalid patterns
-     * Supports future extension with regex patterns
+     * Check if phone number matches invalid patterns
      */
     function hasInvalidPattern(value, config) {
         config = config || getCountryConfig();
@@ -152,8 +149,7 @@
     }
 
     /**
-     * Run custom validation if defined in config
-     * Supports future extension with custom validation functions
+     * Run custom validation if defined
      */
     function runCustomValidation(value, config) {
         config = config || getCountryConfig();
@@ -168,28 +164,26 @@
     }
 
     /**
-     * Validate phone number based on country configuration
-     * Returns object with validation result and optional error message
+     * Validate phone number
      */
     function validatePhoneNumber(value, config) {
         config = config || getCountryConfig();
         var cleaned = value.replace(/\D/g, '');
 
-        // Check for invalid prefixes first
+        // Check invalid prefixes
         var invalidPrefix = hasInvalidPrefix(value, config);
         if (invalidPrefix) {
-            // Dynamic error message showing the actual blocked prefix
             var message = "Phone numbers starting with '" + invalidPrefix + "' are not allowed";
             return { valid: false, message: message };
         }
 
-        // Check for invalid patterns (future extension support)
+        // Check invalid patterns
         var patternCheck = hasInvalidPattern(value, config);
         if (patternCheck.invalid) {
             return { valid: false, message: patternCheck.message };
         }
 
-        // Run custom validation if defined (future extension support)
+        // Run custom validation
         var customCheck = runCustomValidation(value, config);
         if (customCheck.valid === false) {
             return { valid: false, message: customCheck.message };
@@ -198,12 +192,10 @@
         // Check length and format
         if (config) {
             if (config.length > 0) {
-                // Specific length requirement
                 if (cleaned.length !== config.length) {
                     return { valid: false };
                 }
             } else if (config.regex) {
-                // Use regex validation
                 if (!config.regex.test(cleaned)) {
                     return { valid: false };
                 }
@@ -382,12 +374,10 @@
                 const requiredLength = config && config.length > 0 ? config.length : 10;
                 const previousDigitCount = oldDigitCount > requiredLength ? requiredLength : oldDigitCount;
 
-                // If we just reached the exact required length, force validation update with a small delay
+                // Force validation when reaching required length
                 if (unformattedValue.length === requiredLength && previousDigitCount < requiredLength) {
-                    // Use setTimeout to ensure DOM is updated and validation runs after formatting
                     setTimeout(function() {
                         updateValidationState();
-                        // Trigger a change event to ensure jQuery Validate also updates
                         $input.trigger('change');
                     }, 10);
                 } else {
@@ -448,7 +438,7 @@
                     return;
                 }
 
-                // Ensure that it is a number and stop the keypress
+                // Block non-numeric keys
                 if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
                     e.preventDefault();
                 }
@@ -461,7 +451,7 @@
                     const unformattedValue = $input.val().replace(/\D/g, '');
                     const requiredLength = config && config.length > 0 ? config.length : 10;
 
-                    // If we have exactly the required length, ensure validation shows
+                    // Validate when required length reached
                     if (unformattedValue.length === requiredLength) {
                         setTimeout(function() {
                             updateValidationState();
@@ -579,7 +569,7 @@
         });
     };
 
-    // Auto-initialize on elements with class 'phone-format', 'phone-format-us', or 'phoneTenant'
+    // Auto-initialize phone formatter
     $(document).ready(function() {
         $('.phone-format, .phone-format-us, .phoneTenant').phoneFormatter();
     });
@@ -592,8 +582,7 @@
     }
 
     /**
-     * Reformat all phone fields on the page
-     * Useful after AJAX updates or programmatic value changes
+     * Reformat all phone fields
      */
     function reformatAll() {
         $('.phone-format, .phone-format-us, .phoneTenant').each(function() {
@@ -629,75 +618,18 @@
     };
 
     /**
-     * DEVELOPER GUIDE: Adding Phone Number Restrictions
-     * ==================================================
-     *
-     * This module automatically enforces phone number restrictions defined in phone-formats-config.js
-     *
-     * IMPORTANT: Search Fields Behavior
-     * ---------------------------------
-     * Search fields are EXEMPT from validation to allow:
-     * - Partial phone number searches (e.g., "555" to find all numbers with 555)
-     * - Contains/StartsWith search operations
-     * - Any prefix including blocked ones (e.g., "000" for searching)
-     *
-     * A field is considered a search field if it has:
-     * - Class "search"
-     * - Is inside element with class containing "search"
-     * - Is inside ".search-field-group"
-     *
-     * TO ADD NEW RESTRICTIONS (For Add/Edit Forms Only):
-     *
-     * 1. SIMPLE PREFIX BLOCKING (Most Common):
-     *    Open: phone-formats-config.js
-     *    Find your country config (e.g., 'US')
-     *    Add to invalidPrefixes array:
-     *
-     *    'US': {
-     *        ...
-     *        invalidPrefixes: ['000', '111', '999'],  // Just add more here!
-     *        ...
-     *    }
-     *
-     * 2. PATTERN BLOCKING (Regex):
-     *    Add invalidPatterns array:
-     *
-     *    'US': {
-     *        ...
-     *        invalidPatterns: [
-     *            { pattern: /^(\d)\1{9}$/, message: "Repeating digits not allowed" }
-     *        ],
-     *        ...
-     *    }
-     *
-     * 3. CUSTOM LOGIC:
-     *    Add customValidation function:
-     *
-     *    'US': {
-     *        ...
-     *        customValidation: function(cleaned) {
-     *            if (cleaned === '1234567890') {
-     *                return { valid: false, message: "Test number not allowed" };
-     *            }
-     *            return { valid: true };
-     *        },
-     *        ...
-     *    }
-     *
-     * NO CODE CHANGES NEEDED HERE - Just update the config file!
-     *
-     * See phone-formats-config.js for detailed examples and documentation.
+     * Phone number restrictions are enforced from phone-formats-config.js
+     * Search fields are exempt from validation to allow partial searches
      */
 
-    // jQuery Validate Integration for Tenant-Based Phone Validation
+    // jQuery Validate Integration
     $(document).ready(function() {
         if (typeof $.validator !== 'undefined') {
 
-            // Create tenant-based phone validator
+            // Phone validator
             $.validator.addMethod("phoneTenant", function(value, element) {
-                // Allow empty values for non-required fields
+                // Allow empty for non-required fields
                 if (!value || value.trim() === '') {
-                    // If field is not required, empty is valid
                     if (!$(element).hasClass('required') &&
                         $(element).attr('required') !== 'required' &&
                         $(element).prop('required') !== true) {
@@ -705,16 +637,12 @@
                     }
                 }
 
-                // If value is present, validate it
+                // Validate if value present
                 if (value && value.trim() !== '') {
-                    // Get tenant's country configuration
                     var config = getCountryConfig();
-
-                    // Validate using country-specific rules (now returns object)
                     var validationResult = validatePhoneNumber(value, config);
 
                     if (!validationResult.valid) {
-                        // Store error message for display
                         $(element).data('phone-validation-error', validationResult.message || null);
                         return false;
                     }
@@ -786,7 +714,7 @@
                         }
                     }
                 });
-            }, 500); // Small delay to ensure forms are initialized
+            }, 500); // Delay for form initialization
         }
     });
 
