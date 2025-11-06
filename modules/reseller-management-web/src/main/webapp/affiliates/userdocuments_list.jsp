@@ -1,15 +1,15 @@
 <%@ include	file="../init.jsp"%>
 <jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
-<div id="securityNoticeModal" style="display:none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
-  <div style="background-color: #fefefe; margin: 5% auto; padding: 0; border: 1px solid #888; width: 60%; max-width: 800px; border-radius: 5px;">
-    <div style="padding: 15px; border-bottom: 1px solid #e5e5e5;">
-      <h5 style="margin: 0;">
-        <i class="fa fa-exclamation-triangle" style="color: hsl(45, 100%, 51%);"></i>
+<div id="securityNoticeModal" class="security-modal-overlay">
+  <div class="security-modal-container">
+    <div class="security-modal-header">
+      <h5>
+        <i class="fa fa-exclamation-triangle security-modal-icon"></i>
         <liferay-ui:message key="SECURITY_NOTICE_TITLE" /><liferay-ui:message key="PERSONAL_IDENTIFICATION_DOCUMENT_UPLOAD" /></strong>
       </h5>
     </div>
-    <div style="padding: 20px;">
+    <div class="security-modal-body">
       <p><liferay-ui:message key="YOU_ARE_ABOUT_TO_UPLOAD_SENSITIVE_PII" /></p>
       <ul>
         <li><liferay-ui:message key="EXPLICIT_CUSTOMER_CONSENT_REQUIRED" /></li>
@@ -23,8 +23,8 @@
       </div>
       <p class="mt-3"><strong><liferay-ui:message key="CONFIRM_COMPLIANCE_MESSAGE" /></strong></p>
     </div>
-    <div style="padding: 15px; border-top: 1px solid #e5e5e5; text-align: right;">
-      <button type="button" class="cancel-button" onclick="window.history.back();" style="margin-right: 10px;">
+    <div class="security-modal-footer">
+      <button type="button" class="cancel-button" onclick="window.history.back();">
         <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
       </button>
       <button type="button" class="save-button" onclick="acknowledgeSecurityNotice();">
