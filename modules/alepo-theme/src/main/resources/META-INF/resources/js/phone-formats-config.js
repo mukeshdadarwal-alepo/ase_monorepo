@@ -12,6 +12,7 @@ var PhoneFormatsConfig = {
         placeholder: '(555) 123-4567',
         length: 10,
         regex: /^\d{10}$/,
+        invalidPrefixes: ['000'],  // Invalid area codes
         formatFunction: function(value) {
             // Remove all non-digits
             var cleaned = value.replace(/\D/g, '');
@@ -35,6 +36,7 @@ var PhoneFormatsConfig = {
         placeholder: '(416) 123-4567',
         length: 10,
         regex: /^\d{10}$/,
+        invalidPrefixes: ['000'],  // Invalid area codes
         formatFunction: function(value) {
             // Same as US format
             var cleaned = value.replace(/\D/g, '');
@@ -56,6 +58,7 @@ var PhoneFormatsConfig = {
         placeholder: '0207 123 4567',
         length: 11,
         regex: /^\d{11}$/,
+        invalidPrefixes: ['0000'],  // Invalid prefixes (4 digits for UK)
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 4) {
@@ -171,6 +174,7 @@ var PhoneFormatsConfig = {
         placeholder: '(11) 98765-4321',
         length: 11,
         regex: /^\d{11}$/,
+        invalidPrefixes: ['00'],  // Invalid area codes (2 digits for Brazil)
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 2) {
@@ -211,6 +215,7 @@ var PhoneFormatsConfig = {
         placeholder: '082 123 4567',
         length: 10,
         regex: /^\d{10}$/,
+        invalidPrefixes: ['000'],  // Invalid prefixes
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 3) {
@@ -251,6 +256,7 @@ var PhoneFormatsConfig = {
         placeholder: '612 34 56 78',
         length: 9,
         regex: /^\d{9}$/,
+        invalidPrefixes: ['000'],  // Invalid prefixes
         formatFunction: function(value) {
             var cleaned = value.replace(/\D/g, '');
             if (cleaned.length <= 3) {
@@ -320,6 +326,13 @@ function getPhoneFormatConfig(countryCode) {
     // Default to US format if country not found or not configured
     return PhoneFormatsConfig['US'];
 }
+
+/**
+ * To add more restrictions:
+ * 1. Add to invalidPrefixes array: invalidPrefixes: ['000', '111', '999']
+ * 2. Add customValidation function for complex rules
+ * 3. Add invalidPatterns array for regex-based restrictions
+ */
 
 // Export for use in other files
 if (typeof module !== 'undefined' && module.exports) {
