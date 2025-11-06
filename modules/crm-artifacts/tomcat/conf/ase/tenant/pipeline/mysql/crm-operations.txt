@@ -3157,4 +3157,5 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [getProvisioningLogs][this is used the retrieve the subscriber provisioning log details]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"true","request":"subscriberId:USERS.USERID:eq;errorCode:provisioninglogs.ERRORCODE:eq;","response":"provisioninglogs.DATEOFPROVISIONING:DATEOFPROVISIONING;provisioningtargets.PROVISIONINGTARGETNAME:PROVISIONINGTARGETNAME;provisioninglogs.ERRORMESSAGE:ERRORMESSAGE;provisioninglogs.COMMAND:COMMAND;provisioninglogs.COMMANDNAME:COMMANDNAME;","query":"getProvisioningLogs","maxresultset":"100","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"true","request":"subscriberId:USERS.USERID:eq;errorCode:provisioninglogs.ERRORCODE:eq;","response":"provisioninglogs.DATEOFPROVISIONING:DATEOFPROVISIONING;provisioningtargets.PROVISIONINGTARGETNAME:PROVISIONINGTARGETNAME;provisioninglogs.ERRORMESSAGE:ERRORMESSAGE;provisioninglogs.COMMAND:COMMAND;provisioninglogs.COMMANDNAME:COMMANDNAME;provisioninglogs.ERRORCODE:ERRORCODE;","query":"getProvisioningLogs","maxresultset":"100","orderby":"ASC"}
+
