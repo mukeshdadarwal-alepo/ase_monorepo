@@ -1,4 +1,5 @@
 <%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 <%
 		long currentTime = System.currentTimeMillis();
 		long recordId = GetterUtil.getLong(request.getParameter("recId"),0);
@@ -125,6 +126,35 @@
 
 		}
 	%>
+
+<%!
+	public boolean isAffiliateDocumentsUploadShowable(String tabName)
+	{
+		// Check if this is the Affiliate Documents Upload tab
+		if(!"AFFILIATEDOCUMENTS".equalsIgnoreCase(tabName)){
+			return true; // Allow all other tabs
+		}
+
+		// For Affiliate Documents Upload tab, check system configuration
+		try{
+			String enableAffiliateDocumentsUpload = SystemConfigurationsLocalServiceUtil
+				.getSystemConfigurationValue("admin", "PrivacySettings", "EnableAffiliateDocumentsUpload");
+
+			if(enableAffiliateDocumentsUpload == null || enableAffiliateDocumentsUpload.trim().isEmpty()){
+				return false; // Hidden by default for privacy
+			}
+
+			boolean isEnabled = "true".equalsIgnoreCase(enableAffiliateDocumentsUpload.trim()) || "1".equals(enableAffiliateDocumentsUpload.trim());
+			return isEnabled;
+		}catch(Exception e){
+			// On any error, default to hidden for privacy
+			Log logger = LogFactoryUtil.getLog("affiliates_form.jsp");
+			logger.error("Error checking Affiliate Documents Upload configuration: " + e.getMessage(), e);
+			return false;
+		}
+	}
+%>
+
 <script type="text/javascript">
 
 AUI().use('liferay-loader', function(A) {
@@ -236,7 +266,7 @@ jQuery(document).ready(function(){
 	<% if(isShowable("SERVICEORDER") && IsServiceOrderShowable){%>
 		<li><a id='tab-7' href="<%=affiliateServiceOrderURL%>"><liferay-ui:message key="WORKFLOW_STATUS"/></a></li>
 	<%} %>
-	<% if(isShowable("AFFILIATEDOCUMENTS")){%>
+	<% if(isShowable("AFFILIATEDOCUMENTS") && isAffiliateDocumentsUploadShowable("AFFILIATEDOCUMENTS")){%>
 		<li><a id='tab-8' href="<%=affiliatesUserdocumentsURL%>"><liferay-ui:message key="AFFILIATES_USERDOCUMENTS"/></a></li>
 	<%} %>
 	  <% if(isShowable("TROUBLETICKETS")){%>

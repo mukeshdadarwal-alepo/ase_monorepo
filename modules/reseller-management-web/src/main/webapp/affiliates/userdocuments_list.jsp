@@ -1,6 +1,39 @@
 <%@ include	file="../init.jsp"%>
 <jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
+<div id="securityNoticeModal" class="security-modal-overlay">
+  <div class="security-modal-container">
+    <div class="security-modal-header">
+      <h5>
+        <i class="fa fa-exclamation-triangle security-modal-icon"></i>
+        <liferay-ui:message key="SECURITY_NOTICE_TITLE" /><liferay-ui:message key="PERSONAL_IDENTIFICATION_DOCUMENT_UPLOAD" /></strong>
+      </h5>
+    </div>
+    <div class="security-modal-body">
+      <p><liferay-ui:message key="YOU_ARE_ABOUT_TO_UPLOAD_SENSITIVE_PII" /></p>
+      <ul>
+        <li><liferay-ui:message key="EXPLICIT_CUSTOMER_CONSENT_REQUIRED" /></li>
+        <li><liferay-ui:message key="DOCUMENT_NECESSARY_FOR_VERIFICATION" /></li>
+        <li><liferay-ui:message key="VERIFIED_CUSTOMER_IDENTITY" /></li>
+        <li><liferay-ui:message key="REDACT_UNNECESSARY_DETAILS" /></li>
+      </ul>
+      <div>
+        <p><strong><liferay-ui:message key="THIS_ACTION_WILL_BE_LOGGED" /></strong></p>
+        <p><liferay-ui:message key="UNAUTHORIZED_ACCESS_CONSEQUENCES" /></p>
+      </div>
+      <p class="mt-3"><strong><liferay-ui:message key="CONFIRM_COMPLIANCE_MESSAGE" /></strong></p>
+    </div>
+    <div class="security-modal-footer">
+      <button type="button" class="cancel-button" onclick="window.history.back();">
+        <i class="fa-solid fa-xmark btn-outline-icon"></i> <liferay-ui:message key="CANCEL" />
+      </button>
+      <button type="button" class="save-button" onclick="acknowledgeSecurityNotice();">
+        <i class="fa-solid fa-check btn-icon"></i> <liferay-ui:message key="I_UNDERSTAND_PROCEED" />
+      </button>
+    </div>
+  </div>
+</div>
+
 <%
 
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
@@ -36,7 +69,20 @@
 	Map<String,String> userDocumentsVerificationStatus = ConfUtil.getConfiguration("admin","","UserDocuments_VerificationStatus");
 %>
 <script type="text/javascript">
+    // Security notice acknowledgment tracking
+    var securityNoticeAcknowledged = sessionStorage.getItem('affiliateDocumentsSecurityAcknowledged');
+
+    function acknowledgeSecurityNotice() {
+        sessionStorage.setItem('affiliateDocumentsSecurityAcknowledged', 'true');
+        document.getElementById('securityNoticeModal').style.display = 'none';
+    }
+
 $(document).ready(function() {
+	// Show security notice modal on page load if not already acknowledged in this session
+	if (!securityNoticeAcknowledged) {
+		document.getElementById('securityNoticeModal').style.display = 'block';
+	}
+
 	// Add event listener for opening and closing details
 	$('#oTableAffiliateDocument-table tbody').on('click', 'td.dt-control', function() {
 		var tr = $(this).closest('tr');
