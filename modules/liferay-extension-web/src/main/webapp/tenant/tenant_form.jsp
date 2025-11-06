@@ -595,7 +595,7 @@
                             </alepo-core:span>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="phone" id="phoneInput" maxchars="14" class="form-control phone-format" value="${phone}" />
+                            <alepo-core:input name="phone" id="phoneInput" maxchars="14" class="form-control phoneTenant phone-format" value="${phone}" />
                         </div>
                     </alepo-core:div>
                     
