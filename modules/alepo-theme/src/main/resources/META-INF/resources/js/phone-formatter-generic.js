@@ -41,17 +41,9 @@
             }
         }
 
-        // Debug logging
-        if (typeof console !== 'undefined' && console.log) {
-            console.log('Phone Formatter - Country ISO Code detected: ' + countryISO);
-        }
-
         // Get configuration based on country ISO code
         if (typeof getPhoneFormatConfig === 'function') {
             var config = getPhoneFormatConfig(countryISO);
-            if (typeof console !== 'undefined' && console.log) {
-                console.log('Phone Formatter - Using format for: ' + (config ? config.countryName : 'Default (US)'));
-            }
             return config;
         }
 
@@ -364,9 +356,6 @@
                     if (invalidPrefix) {
                         // Clear the input or keep the last valid state
                         newValue = '';
-                        if (typeof console !== 'undefined' && console.log) {
-                            console.log('Phone Formatter - Invalid prefix "' + invalidPrefix + '" detected and prevented');
-                        }
                     }
                 }
 
@@ -424,9 +413,6 @@
                     if (invalidPrefix) {
                         // Don't paste invalid numbers
                         formatted = '';
-                        if (typeof console !== 'undefined' && console.log) {
-                            console.log('Phone Formatter - Invalid prefix "' + invalidPrefix + '" detected in pasted content');
-                        }
                     }
                 }
 
@@ -772,9 +758,6 @@
 
                     // Skip validation for search fields - they need to allow partial input
                     if (isSearchField) {
-                        if (typeof console !== 'undefined' && console.log) {
-                            console.log('Phone Formatter - Skipping validation for search field:', $input.attr('name'));
-                        }
                         return; // Don't add validation to search fields
                     }
 
@@ -800,7 +783,6 @@
                             $input.rules('add', rules);
                         } catch(e) {
                             // Form validator might not be initialized yet
-                            console.log('Could not add validation rule to', $input.attr('name'));
                         }
                     }
                 });

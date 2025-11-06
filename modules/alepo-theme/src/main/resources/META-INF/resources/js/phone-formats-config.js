@@ -328,69 +328,10 @@ function getPhoneFormatConfig(countryCode) {
 }
 
 /**
- * GUIDE: How to Add More Restrictions in the Future
- * ===================================================
- *
- * OPTION 1 - Simple Prefix Restriction (Recommended for most cases):
- * ------------------------------------------------------------------
- * Just add more values to the invalidPrefixes array in the country config above.
- *
- * Example - Restrict multiple prefixes for US:
- *   'US': {
- *       ...
- *       invalidPrefixes: ['000', '111', '555', '999'],  // Add as many as needed
- *       ...
- *   }
- *
- * OPTION 2 - Custom Validation Function (For complex rules):
- * -----------------------------------------------------------
- * Add a customValidation function to any country config.
- *
- * Example - Prevent repeating digits (e.g., 1111111111):
- *   'US': {
- *       ...
- *       invalidPrefixes: ['000'],
- *       customValidation: function(cleaned) {
- *           // Prevent all same digits (e.g., 1111111111, 2222222222)
- *           if (/^(\d)\1+$/.test(cleaned)) {
- *               return { valid: false, message: "Phone number cannot be all same digits" };
- *           }
- *
- *           // Prevent sequential numbers (e.g., 1234567890)
- *           var isSequential = true;
- *           for (var i = 0; i < cleaned.length - 1; i++) {
- *               if (parseInt(cleaned[i]) + 1 !== parseInt(cleaned[i + 1])) {
- *                   isSequential = false;
- *                   break;
- *               }
- *           }
- *           if (isSequential) {
- *               return { valid: false, message: "Sequential numbers are not allowed" };
- *           }
- *
- *           // All checks passed
- *           return { valid: true };
- *       },
- *       ...
- *   }
- *
- * OPTION 3 - Pattern-Based Restriction (Using regex):
- * ----------------------------------------------------
- * Add invalidPatterns array for regex-based restrictions.
- *
- * Example - Block emergency numbers or special patterns:
- *   'US': {
- *       ...
- *       invalidPrefixes: ['000', '911'],
- *       invalidPatterns: [
- *           { pattern: /^(\d)\1{9}$/, message: "Repeating digits not allowed" },
- *           { pattern: /^(123|321|555)/, message: "Test number patterns not allowed" }
- *       ],
- *       ...
- *   }
- *
- * After adding any of these, the phone-formatter-generic.js will automatically
- * pick them up and enforce the restrictions in real-time.
+ * To add more restrictions:
+ * 1. Add to invalidPrefixes array: invalidPrefixes: ['000', '111', '999']
+ * 2. Add customValidation function for complex rules
+ * 3. Add invalidPatterns array for regex-based restrictions
  */
 
 // Export for use in other files
