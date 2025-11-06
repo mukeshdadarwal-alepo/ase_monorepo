@@ -123,6 +123,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             if (subscriber != null)
             {
                 modelData.put("subscriberIndex", subscriber.getSubscriberIndex());
+		modelData.put("subscriberId", subscriber.getSubscriberId());
             }
             addOperationDetails(ctx, modelData);
             publishEvent(eventName, modelName, modelData, subscriber.getCompanyId());
