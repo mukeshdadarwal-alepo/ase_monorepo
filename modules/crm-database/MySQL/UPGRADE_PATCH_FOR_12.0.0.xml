@@ -4846,4 +4846,22 @@
     <changeSet author='shubham.mahajan' id='29October2025_14:00:00_tag'>
         <tagDatabase tag='14.0.0_29October2025_14:00:00' />
     </changeSet>
+	<changeSet author="adarsh.kotian" id="5November2025_18:1:10">
+		<comment>SBN-1394 : Affiliate - Removing the document upload functionality from our default product Saas BSS</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate) VALUES ('EnableAffiliateDocumentsUpload', 'false', 'text', '1', 'PrivacySettings', 'Enable or disable the Documents Upload tab in Affiliate 360 view', '', '0', '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DELETE FROM systemconfigurations WHERE CONFIGKEY = 'EnableAffiliateDocumentsUpload' AND CONFIGGROUP = 'PrivacySettings';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="adarsh.kotian" id="5November2025_18:1:10_tag">
+		<tagDatabase tag="14.0.0_5November2025_18:1:10"/>
+	</changeSet>
 </databaseChangeLog>
