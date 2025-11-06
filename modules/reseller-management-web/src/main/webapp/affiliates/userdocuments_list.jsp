@@ -1,7 +1,6 @@
 <%@ include	file="../init.jsp"%>
 <jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
-<!-- Security Notice Modal -->
 <div id="securityNoticeModal" style="display:none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4);">
   <div style="background-color: #fefefe; margin: 5% auto; padding: 0; border: 1px solid #888; width: 60%; max-width: 800px; border-radius: 5px;">
     <div style="padding: 15px; border-bottom: 1px solid #e5e5e5;">
