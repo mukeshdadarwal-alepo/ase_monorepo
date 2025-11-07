@@ -196,6 +196,43 @@
       
       window.aiSidebarWidgetLoaded = window.aiSidebarWidgetLoaded || false;
 
+      window.chatArgsFrame = {
+        slug: "${ai_assistant_slug!''}",
+        domain: "${ai_assistant_domain!''}",
+        getUserData: function() {
+          return {
+            authToken: "${authToken!''}",
+            companyDomain: "${company_domain!''}",
+            port: "${server_port!''}",
+            timestamp: new Date().toISOString(),
+            page_url: window.location.href
+          };
+        }
+      };
+
+      /**
+       * Handles messages from the iframe, specifically for requesting user data.
+       * @param {MessageEvent} event - The message event from the iframe.
+       */
+      function handleIframeMessage(event) {
+        if (event.origin !== window.chatArgsFrame.domain) return;
+        if (event.data && event.data.type === 'USER_DATA_REQUEST') {
+          var userData = {};
+          try {
+            if (window.chatArgsFrame && typeof window.chatArgsFrame.getUserData === 'function') {
+              userData = window.chatArgsFrame.getUserData();
+            }
+          } catch (error) {
+            console.error("Error calling getUserData:", error);
+          }
+          event.source.postMessage({
+            type: 'USER_DATA_RESPONSE',
+            messageId: event.data.messageId,
+            userData: userData
+          }, event.origin);
+        }
+      }
+
       /**
        * Sets the width of the sidebar and adjusts the margin of the main content area.
        * @param {number} px - The target width in pixels.
@@ -251,16 +288,6 @@
 
         window.aiSidebarWidgetLoaded = true;
         try {
-          window.chatArgsFrame = {
-            slug: "${ai_assistant_slug!''}",
-            domain: "${ai_assistant_domain!''}",
-            userData: {
-              authToken: "${authToken!''}",
-              companyDomain: "${company_domain!''}",
-              port: "${server_port!''}"
-            }
-          };
-
           var s = document.createElement('script');
           s.setAttribute('src', window.chatArgsFrame.domain + '/widget/frame.js');
           s.setAttribute('crossorigin', 'anonymous');
@@ -270,18 +297,9 @@
             var iframe = document.querySelector('iframe[src^="' + window.chatArgsFrame.domain + '"]');
             if (iframe) {
               iframe.allow = "clipboard-write; microphone " + window.chatArgsFrame.domain;
-              try {
-                  var url = new URL(iframe.src);
-                  const params = new URLSearchParams(url.search);
-                  if (window.chatArgsFrame.userData) {
-                      params.set('user-data', JSON.stringify(window.chatArgsFrame.userData));
-                  }
-                  params.set('t', new Date().getTime());
-                  url.search = params.toString();
-                  iframe.src = url.toString();
-              } catch (e) {
-                  console.error('Agent Assist: Error constructing the iframe URL.', e);
-              }
+              var currentSrc = iframe.src;
+              var timestamp = new Date().getTime();
+              iframe.src = currentSrc + (currentSrc.indexOf('?') > -1 ? '&t=' : '?t=') + timestamp;
             } else {
               console.warn('Agent Assist: Chat widget script loaded, but the iframe was not found.');
             }
@@ -383,6 +401,7 @@
       document.addEventListener('touchend', stopDrag);
       
       window.addEventListener('resize', handleResize);
+      window.addEventListener('message', handleIframeMessage);
 
       // Cleanup function to remove listeners and prevent memory leaks.
       window.destroyAgentAssist = function() {
@@ -394,6 +413,7 @@
         document.removeEventListener('mouseup', stopDrag);
         document.removeEventListener('touchend', stopDrag);
         window.removeEventListener('resize', handleResize);
+        window.removeEventListener('message', handleIframeMessage);
         if (container) container.dataset.agentAssistInitialized = 'false';
       }
     }
