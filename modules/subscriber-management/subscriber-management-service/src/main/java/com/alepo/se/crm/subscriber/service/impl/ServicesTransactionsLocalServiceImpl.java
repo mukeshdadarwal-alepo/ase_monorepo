@@ -183,7 +183,6 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         }
     }
 
-
     /**
      * Adds a new service transaction for a subscriber with the specified details and
      * service options. This method creates a record of a service transaction, capturing
@@ -450,8 +449,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                         });
                 List<ServicesTransactions> expiredServicesList = getExpiredServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(),
                         subscriber.getProductIndex()).stream()
-                                .filter(servicesTransactions -> servicesTransactions.getState() == ServiceState.ACTIVE.getIntValue())
-                                .collect(Collectors.toList());
+                        .filter(servicesTransactions -> servicesTransactions.getState() == ServiceState.ACTIVE.getIntValue())
+                        .collect(Collectors.toList());
                 if (expiredServicesList != null)
                 {
                     logger.info("expired servicesCount" + expiredServicesList.size());
@@ -4073,5 +4072,51 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             subscriberPersistence.closeSession(session);
         }
         return compareResult;
+    }
+
+
+    /**
+     * Retrieves the value of a specific service parameter for a subscriber by searching
+     * their active services.
+     *
+     * This method iterates through the subscriber's active service transactions, checks
+     * for a parameter with the given name, and returns the value from the first
+     * transaction where it is found.
+     *
+     * @param subscriber The subscriber object.
+     * @param parameterName The name of the parameter to retrieve (e.g., "MSISDN").
+     * @return The parameter value as a String, or null if not found.
+     */
+    public String getServiceParameterValue(Subscriber subscriber, String parameterName)
+    {
+        try
+        {
+            List<ServicesTransactions> activeTransactions = getActiveServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(),
+                    subscriber.getProductIndex());
+            for (ServicesTransactions transaction : activeTransactions)
+            {
+                ServiceParameters serviceParameter = ServiceParametersLocalServiceUtil.findParameterServiceAndServiceOptions(
+                        parameterName, transaction.getServiceIndex(), transaction.getServiceOptionIndex());
+
+                if (serviceParameter != null && StringUtils.isNotEmpty(serviceParameter.getServiceTransactionColumn()))
+                {
+                    String parameterColumnName = serviceParameter.getServiceTransactionColumn();
+                    Object value = UIHelper.getValue(transaction, parameterColumnName);
+
+                    if (value instanceof String && StringUtils.isNotEmpty((String) value))
+                    {
+                        logger.info("Found value for parameter '" + parameterName + "': " + value);
+                        return (String) value; // Return the first one found
+                    }
+                }
+            }
+        } catch (PortalException | SystemException e)
+        {
+            logger.error("Error fetching service parameter '" + parameterName + "' for subscriber "
+                    + subscriber.getSubscriberId() + ": " + e.getMessage());
+        }
+
+        logger.warn("Service parameter '" + parameterName + "' not found for subscriber " + subscriber.getSubscriberId());
+        return null; // Parameter not found
     }
 }

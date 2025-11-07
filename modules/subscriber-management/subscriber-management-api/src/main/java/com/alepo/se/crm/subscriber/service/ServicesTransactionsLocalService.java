@@ -756,6 +756,22 @@ public interface ServicesTransactionsLocalService extends BaseLocalService, Pers
 
 
     /**
+     * Retrieves the value of a specific service parameter for a subscriber by searching
+     * their active services.
+     *
+     * This method iterates through the subscriber's active service transactions, checks
+     * for a parameter with the given name, and returns the value from the first
+     * transaction where it is found.
+     *
+     * @param subscriber The subscriber object.
+     * @param parameterName The name of the parameter to retrieve (e.g., "MSISDN").
+     * @return The parameter value as a String, or null if not found.
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public String getServiceParameterValue(Subscriber subscriber, String parameterName);
+
+
+    /**
      * Retrieves all service transactions associated with a subscriber and product. This
      * method includes all states of transactions, whether active, pending, expired, or
      * otherwise.
