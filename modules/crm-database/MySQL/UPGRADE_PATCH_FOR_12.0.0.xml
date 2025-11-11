@@ -4909,4 +4909,22 @@
     <changeSet author='shubham.mahajan' id='6November2025_18:1:10_tag'>
         <tagDatabase tag='14.0.0_6November2025_18:1:10' />
     </changeSet>
+	<changeSet author='jitendra.jaware' id='11November2025_19:56:00'>
+		<comment>SCN-75 : Corrected the query, removed unnecessary joins and tables</comment>
+		<sql>
+			<![CDATA[
+				UPDATE SQLQUERY SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM payments p JOIN users u ON p.UserIndex = u.UserIndex AND p.companyId = u.companyId WHERE p.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY p.createDate DESC' WHERE QUERYID='GETPAYMENTLIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					-- No rollback needed as previous query value is not available
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='jitendra.jaware' id='11November2025_19:56:00_tag'>
+		<tagDatabase tag='14.0.0_11November2025_19:56:00' />
+	</changeSet>
 </databaseChangeLog>
