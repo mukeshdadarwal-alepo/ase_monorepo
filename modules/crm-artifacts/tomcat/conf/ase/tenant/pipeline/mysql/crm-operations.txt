@@ -1834,7 +1834,7 @@ JavaProcessor@|@com.alepo.se.crm.rc.processor.MediationEDRPostProcessor@|@
 
 [fetchLastPayment][This operation will fetch the latest payment]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|Subscriber:subscriberId
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;","response":"p.paymentNumber:paymentNumber;p.paymentMethod:paymentMethod;p.amount:amount;p.transactionFee:transactionFee;p.paymentReceiver:paymentReceiver;p.remark:remark;p.CREATEDATE[d]:PaymentAppliedDate","query":"GETPAYMENTLIST","maxresultset":"1","orderby":"DESC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;","response":"p.paymentNumber:paymentNumber;s2.configValue as paymentMethod:paymentMethod;p.amount:amount;p.transactionFee:transactionFee;p.paymentReceiver:paymentReceiver;p.remark:remark;p.CREATEDATE[d]:PaymentAppliedDate","query":"GETPAYMENTLIST","maxresultset":"1","orderby":"DESC"}
 
 [createTroubleTicket] [This operation is used to create trouble ticket only with problem description it will need changes in default processor value]
 JavaProcessor@|@com.alepo.se.crm.tt.processor.DefaultTroubleTicketCategoryProcessor@|@{'synopsis':'WhatsApp Ticket','Severity':'High','Priority':'2','status':'1','TTCategoryName':'WhatsAppTicket','TTSubcategoryName':'WhatsAppSubTicket'}
