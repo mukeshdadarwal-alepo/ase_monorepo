@@ -4910,10 +4910,10 @@
         <tagDatabase tag='14.0.0_6November2025_18:1:10' />
     </changeSet>
 	<changeSet author='jitendra.jaware' id='11November2025_19:56:00'>
-		<comment>SCN-75 : Corrected the query, removed unnecessary joins and tables</comment>
+		<comment>SCN-75 : Corrected the query to add payment method from configuration</comment>
 		<sql>
 			<![CDATA[
-				UPDATE SQLQUERY SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM payments p JOIN users u ON p.UserIndex = u.UserIndex AND p.companyId = u.companyId WHERE p.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY p.createDate DESC' WHERE QUERYID='GETPAYMENTLIST';
+			UPDATE SQLQUERY SET `SQLQUERY`='SELECT [SELECT_CLAUSE] FROM payments p JOIN users u ON p.UserIndex = u.UserIndex AND p.companyId = u.companyId Join UserDetails On UserDetails.UserIndex =u.UserIndex AND UserDetails.companyId = u.companyId Join SystemConfigurations s On (s.configGroup=\'UserCategory\' and s.configkey = UserDetails.UserCategory) AND p.companyId = s.companyId JOIN systemconfigurations s2 ON s2.ConfigGroup=\'paymentMethods\' AND p.companyId = s2.companyId AND s2.configKey=p.paymentMethod WHERE p.companyId = ${CompanyId} [WHERE_CLAUSE] ORDER BY p.createDate DESC' WHERE QUERYID='GETPAYMENTLIST';
 			]]>
 		</sql>
 		<rollback>
