@@ -266,6 +266,7 @@ public class CompanyAction extends GenericCRUDPortlet
             Company existingCompany = getCompanyByWebId(webId);
             if (existingCompany != null)
             {
+                logger.warn("Attempt to create duplicate tenant | WebID='" + webId + "' | CompanyID=" + existingCompany.getCompanyId());
                 throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_DUPLICATE_TENANT_ERROR, webId);
             }
             Company company = CompanyLocalServiceUtil.addCompany(
@@ -287,12 +288,17 @@ public class CompanyAction extends GenericCRUDPortlet
         }
         catch (Exception ex)
         {
-            logger.error("Failed to create company: " + ex.getMessage(), ex);
             if (ex instanceof AlepoCustomException)
             {
+                String errorMsg = ((AlepoCustomException) ex).getErrorMessage();
+                logger.error("Failed to create company | WebID='" + webId + "' | Error: " + errorMsg);
                 throw ex;
             }
-            throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
+            else
+            {
+                logger.error("Failed to create company | WebID='" + webId + "' | Error: " + ex.getMessage(), ex);
+                throw new AlepoCustomException("addTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_ADD_TENANT, webId);
+            }
         }
     }
 
@@ -331,7 +337,15 @@ public class CompanyAction extends GenericCRUDPortlet
         }
         catch (Exception ex)
         {
-            logger.error("Failed to update company: " + ex.getMessage(), ex);
+            if (ex instanceof AlepoCustomException)
+            {
+                String errorMsg = ((AlepoCustomException) ex).getErrorMessage();
+                logger.error("Failed to update company | WebID='" + webId + "' | Error: " + errorMsg);
+            }
+            else
+            {
+                logger.error("Failed to update company | WebID='" + webId + "' | Error: " + ex.getMessage(), ex);
+            }
             throw new AlepoCustomException("updateTenant", LiferayExtensionErrorKeys.KEY_FAILED_TO_UPDATE_TENANT, webId);
         }
     }
@@ -587,7 +601,14 @@ public class CompanyAction extends GenericCRUDPortlet
         }
         catch (Exception ex)
         {
-            logger.error("Error checking/updating format settings: " + ex.getMessage(), ex);
+            if (ex instanceof AlepoCustomException)
+            {
+                logger.error("Error checking/updating format settings: " + ((AlepoCustomException) ex).getErrorMessage());
+            }
+            else
+            {
+                logger.error("Error checking/updating format settings: " + ex.getMessage(), ex);
+            }
         }
         finally
         {
@@ -624,7 +645,14 @@ public class CompanyAction extends GenericCRUDPortlet
         }
         catch (Exception ex)
         {
-            logger.error("Error retrieving format settings for company " + companyId + ": " + ex.getMessage(), ex);
+            if (ex instanceof AlepoCustomException)
+            {
+                logger.error("Error retrieving format settings for company " + companyId + ": " + ((AlepoCustomException) ex).getErrorMessage());
+            }
+            else
+            {
+                logger.error("Error retrieving format settings for company " + companyId + ": " + ex.getMessage(), ex);
+            }
         }
         return formatSettings;
     }
