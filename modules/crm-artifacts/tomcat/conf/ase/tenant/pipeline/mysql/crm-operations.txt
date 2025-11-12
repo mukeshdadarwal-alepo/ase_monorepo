@@ -3146,7 +3146,7 @@ JavaProcessor@|@com.alepo.se.crm.pg.processors.PaymentGatewayDetailsProcessor@|@
 
 [getPaymentsList][This operation will fetch the latest payment]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberByAttributeProcessor@|@SubscriberDetail:mobile|Subscriber:subscriberId
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;","response":"p.paymentNumber:paymentNumber;p.paymentMethod:paymentMethod;p.amount:amount;p.transactionFee:transactionFee;p.paymentReceiver:paymentReceiver;p.remark:remark;p.CREATEDATE[d]:PaymentAppliedDate","query":"GETPAYMENTLIST","maxresultset":"5","orderby":"DESC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:u.userId:eq;fromCreateDate:p.CreateDate[d]:ge;toCreateDate:p.CreateDate[d]:le;","response":"p.paymentNumber:paymentNumber;s2.configValue as paymentMethod:paymentMethod;p.amount:amount;p.transactionFee:transactionFee;p.paymentReceiver:paymentReceiver;p.remark:remark;p.CREATEDATE[d]:PaymentAppliedDate","query":"GETPAYMENTLIST","maxresultset":"999","orderby":"DESC"}
 
 [getTroubleTicketCategory]
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"tttype:troubleticketcategory.tttype:eq","response":"troubleticketcategory.ttcategoryindex:ttcategoryindex;troubleticketcategory.tttype:tttype;troubleticketcategory.ttcategoryname:ttcategoryname;troubleticketcategory.ttcategorydescription:ttcategorydescription;troubleticketcategory.ttApplicableFor:ttApplicableFor","query":"GETTTCATEGORYLIST","maxresultset":"","orderby":"ASC"}
