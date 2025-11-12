@@ -102,7 +102,7 @@ public class WalletTokenProcessor extends RequestProcessorAbstract
         // Get configured parameters
         List<PaymentGatewayParameters> parameters = PaymentGatewayParametersLocalServiceUtil.getPaymentGatewayParameterses(0, Integer.MAX_VALUE);
         // Find token endpoint from parameters
-        String tokenEndpoint = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "TOKEN_ENDPOINT");
+        String tokenEndpoint = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "token_endpoint");
         if (StringUtils.isEmpty(tokenEndpoint))
         {
             tokenEndpoint = "token"; // Default fallback
@@ -111,28 +111,43 @@ public class WalletTokenProcessor extends RequestProcessorAbstract
         // Get client credentials
         String clientId = gatewayConfig.getClientId();
         String secretKey = gatewayConfig.getSecretkey();
-        if (StringUtils.isEmpty(clientId) || StringUtils.isEmpty(secretKey))
-        {
-            logger_.error("Gateway configuration incomplete: clientId or secretKey missing");
-            return null;
-        }
+
         // Get header names from configuration
         Map<String, String> headers = new HashMap<>();
         
         String clientIdHeader = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "CLIENT_ID_HEADER");
-        if (StringUtils.isEmpty(clientIdHeader))
+        if (StringUtils.isNotEmpty(clientIdHeader))
         {
-            clientIdHeader = "user-key-api"; // Default for Wortispay
+            headers.put(clientIdHeader, clientId);
         }
         
         String secretKeyHeader = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "SECRET_KEY_HEADER");
-        if (StringUtils.isEmpty(secretKeyHeader))
+        if (StringUtils.isNotEmpty(secretKeyHeader))
         {
-            secretKeyHeader = "user-numc-key"; // Default for Wortispay
+            headers.put(secretKeyHeader, secretKey);
         }
         
-        headers.put(clientIdHeader, clientId);
-        headers.put(secretKeyHeader, secretKey);
+        for (PaymentGatewayParameters headerParam : parameters)
+        {
+            if (headerParam.getGatewayIndex() != gatewayConfig.getGatewayIndex())
+            {
+                continue;
+            }
+            
+            String parameterName = headerParam.getParameterName();
+            if (StringUtils.endsWithIgnoreCase(parameterName, "_HEADER")
+                    && !StringUtils.equalsIgnoreCase(parameterName, "CLIENT_ID_HEADER")
+                    && !StringUtils.equalsIgnoreCase(parameterName, "SECRET_KEY_HEADER"))
+            {
+                String headerName = parameterName.substring(0, parameterName.length() - "_HEADER".length());
+                String headerValue = headerParam.getParameterValue();
+                
+                if (StringUtils.isNotEmpty(headerName) && StringUtils.isNotEmpty(headerValue))
+                {
+                    headers.put(headerName, headerValue);
+                }
+            }
+        }
         // Empty body for Wortispay token request
         String requestBody = "";
         logger_.info("Requesting token from: " + url);

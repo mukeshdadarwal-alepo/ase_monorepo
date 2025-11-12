@@ -34,7 +34,9 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.LocaleUtil;
 
 import java.io.IOException;
 import java.net.URI;
@@ -121,6 +123,24 @@ public class PaymentGatewayUtil
             }
         }
         return processedMap;
+    }
+
+
+    public static String getMessage(String key, Object... args)
+    {
+        try
+        {
+            if (args != null && args.length > 0)
+            {
+                return LanguageUtil.format(LocaleUtil.getDefault(), key, args, false);
+            }
+            return LanguageUtil.get(LocaleUtil.getDefault(), key);
+        }
+        catch (Exception e)
+        {
+            logger_.warn("Missing language key: " + key, e);
+            return key;
+        }
     }
 
 
