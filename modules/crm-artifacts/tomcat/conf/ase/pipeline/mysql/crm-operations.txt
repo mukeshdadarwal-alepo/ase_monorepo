@@ -3069,14 +3069,14 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberPr
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.PaymentGatewayDetailsProcessor@|@
 
 [initiateWalletPayPayment][Initiate mobile money payment through WalletPay]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,mobileNumber,amount
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,mobileNumber,amount,gatewayIdentifier
+JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@mobileNumber
 JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletTokenProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletPaymentProcessor@|@
 
 [fetchPaymentStatus]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"transactionId:p.txn_ref:eq;subscriberIndex:p.userIndex:eq;","response":"p.paymentLogIndex:paymentLogIndex;\np.gatewayIndex:gatewayIndex;\np.userindex:userindex;\nu.userid:userId;\np.amount:amount;\np.paymentDate:paymentDate;\np.lastProcessingDate:lastProcessingDate;\np.paymentGatewayCode:paymentGatewayCode;\np.paymentGatewayMessage:paymentGatewayMessage;\np.txn_ref:txn_ref;\ng.gatewayIdentifier:gatewayIdentifier;\ng.gatewayIdentifier:gatewayIdentifier;","query":"fetchPaymentLog","maxresultset":"","orderby":"ASC"}
-
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"transactionId:p.txn_ref:eq;subscriberIndex:p.userIndex:eq;","response":"p.paymentLogIndex:paymentLogIndex;\np.gatewayIndex:gatewayIndex;\np.userindex:userindex;\nu.userid:userId;\np.amount:amount;\np.paymentDate:paymentDate;\np.lastProcessingDate:lastProcessingDate;\np.paymentGatewayCode:paymentGatewayCode;\np.paymentGatewayMessage:paymentGatewayMessage;\np.txn_ref:txn_ref;\ng.gatewayIdentifier:gatewayIdentifier;\np.paymentStatus:paymentStatus;","query":"fetchPaymentLog","maxresultset":"","orderby":"ASC"}
 
 [checkWalletPayPaymentStatus][WalletPay payment gateway callback]
 JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletStatusCheckProcessor@|@
