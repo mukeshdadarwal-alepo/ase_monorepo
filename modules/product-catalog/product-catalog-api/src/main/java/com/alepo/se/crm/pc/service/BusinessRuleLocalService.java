@@ -11,6 +11,9 @@
  */
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.*;
+import com.alepo.se.crm.pc.exception.NoSuchBusinessRuleException;
 import com.alepo.se.crm.pc.model.BusinessRule;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -47,7 +50,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface BusinessRuleLocalService extends BaseLocalService, PersistedModelLocalService
 {
     /*
@@ -269,9 +272,11 @@ public interface BusinessRuleLocalService extends BaseLocalService, PersistedMod
 
     /**
      * Gets a business rule by its rule ID.
+     *
+     * @throws NoSuchBusinessRuleException
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public BusinessRule getBusinessRuleByRuleId(String ruleId, long companyId) throws SystemException;
+    public BusinessRule getBusinessRuleByRuleId(String ruleId, long companyId) throws NoSuchBusinessRuleException, SystemException;
 
 
     /**

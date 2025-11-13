@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalService;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;

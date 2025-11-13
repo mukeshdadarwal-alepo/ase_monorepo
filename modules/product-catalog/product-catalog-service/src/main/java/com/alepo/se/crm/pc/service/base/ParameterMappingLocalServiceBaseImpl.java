@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.ParameterMapping;
 import com.alepo.se.crm.pc.service.ParameterMappingLocalService;
 import com.alepo.se.crm.pc.service.ParameterMappingLocalServiceUtil;

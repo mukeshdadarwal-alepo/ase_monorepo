@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
 import com.alepo.se.crm.pc.service.TagsAndTokensService;
 import com.alepo.se.crm.pc.service.TagsAndTokensServiceUtil;

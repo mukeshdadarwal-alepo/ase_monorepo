@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service.impl;
 
+import com.alepo.se.crm.pc.exception.NoSuchBusinessRuleException;
 import com.alepo.se.crm.pc.model.BusinessRule;
 import com.alepo.se.crm.pc.service.base.BusinessRuleLocalServiceBaseImpl;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -123,8 +124,10 @@ public class BusinessRuleLocalServiceImpl extends BusinessRuleLocalServiceBaseIm
 
     /**
      * Gets a business rule by its rule ID.
+     * 
+     * @throws NoSuchBusinessRuleException
      */
-    public BusinessRule getBusinessRuleByRuleId(String ruleId, long companyId) throws SystemException
+    public BusinessRule getBusinessRuleByRuleId(String ruleId, long companyId) throws SystemException, NoSuchBusinessRuleException
     {
         return businessRulePersistence.findByRuleId(ruleId, companyId);
     }

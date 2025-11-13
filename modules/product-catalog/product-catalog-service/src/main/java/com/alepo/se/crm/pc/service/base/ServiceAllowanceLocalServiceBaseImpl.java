@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.ServiceAllowance;
 import com.alepo.se.crm.pc.service.ServiceAllowanceLocalService;
 import com.alepo.se.crm.pc.service.ServiceAllowanceLocalServiceUtil;

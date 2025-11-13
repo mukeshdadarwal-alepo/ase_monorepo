@@ -306,10 +306,12 @@ public class BusinessRuleLocalServiceWrapper implements BusinessRuleLocalService
 
     /**
      * Gets a business rule by its rule ID.
+     *
+     * @throws NoSuchBusinessRuleException
      */
     @Override
     public com.alepo.se.crm.pc.model.BusinessRule getBusinessRuleByRuleId(String ruleId, long companyId)
-            throws com.liferay.portal.kernel.exception.SystemException
+            throws com.alepo.se.crm.pc.exception.NoSuchBusinessRuleException, com.liferay.portal.kernel.exception.SystemException
     {
         return _businessRuleLocalService.getBusinessRuleByRuleId(ruleId, companyId);
     }

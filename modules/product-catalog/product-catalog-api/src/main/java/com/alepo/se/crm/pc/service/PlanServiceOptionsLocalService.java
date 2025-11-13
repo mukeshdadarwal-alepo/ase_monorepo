@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException;
 import com.alepo.se.crm.pc.model.PlanServiceOptions;
 import com.alepo.se.crm.pc.model.ServiceOptions;
@@ -50,7 +51,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface PlanServiceOptionsLocalService extends BaseLocalService, PersistedModelLocalService
 {
     /*

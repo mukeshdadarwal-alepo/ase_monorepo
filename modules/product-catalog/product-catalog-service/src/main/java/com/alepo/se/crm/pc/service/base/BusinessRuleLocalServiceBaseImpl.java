@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.BusinessRule;
 import com.alepo.se.crm.pc.service.BusinessRuleLocalService;
 import com.alepo.se.crm.pc.service.BusinessRuleLocalServiceUtil;

@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.LocationMapping;
 import com.alepo.se.crm.pc.service.LocationMappingLocalService;
 import com.alepo.se.crm.pc.service.LocationMappingLocalServiceUtil;

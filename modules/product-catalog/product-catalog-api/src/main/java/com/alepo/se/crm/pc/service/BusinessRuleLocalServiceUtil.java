@@ -295,8 +295,11 @@ public class BusinessRuleLocalServiceUtil
 
     /**
      * Gets a business rule by its rule ID.
+     *
+     * @throws NoSuchBusinessRuleException
      */
-    public static BusinessRule getBusinessRuleByRuleId(String ruleId, long companyId) throws SystemException
+    public static BusinessRule getBusinessRuleByRuleId(String ruleId, long companyId)
+            throws com.alepo.se.crm.pc.exception.NoSuchBusinessRuleException, SystemException
     {
         return getService().getBusinessRuleByRuleId(ruleId, companyId);
     }

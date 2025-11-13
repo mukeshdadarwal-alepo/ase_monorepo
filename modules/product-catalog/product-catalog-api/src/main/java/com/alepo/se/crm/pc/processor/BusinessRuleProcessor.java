@@ -55,13 +55,11 @@ public class BusinessRuleProcessor extends GenericEntityProcessor
         {
             String ruleId = GetterUtil.getString(ctx.getValue("ruleId"));
             long companyId = CompanyThreadLocal.getCompanyId();
-
             // Validate required fields
             if (ruleId == null || ruleId.trim().isEmpty())
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_PRINTMESSAGE, "Rule ID is required");
             }
-
             // Check if rule ID already exists
             try
             {
@@ -76,13 +74,10 @@ public class BusinessRuleProcessor extends GenericEntityProcessor
             {
                 // Rule doesn't exist, which is good for creation
             }
-
             // Use the parent class method to add entity data
             DelegateResponse delegateResponse = addEntityData(ctx, entity, true);
-
             logger_.debug("Business rule created successfully: " + ruleId);
             delegateResponse.setValue("entity", ctx.getValue("entity"));
-
             return delegateResponse;
         }
         catch (AlepoCustomException alepoException)
@@ -118,10 +113,8 @@ public class BusinessRuleProcessor extends GenericEntityProcessor
         {
             // Use the parent class method to update entity data
             DelegateResponse delegateResponse = updateData(ctx, entityClass);
-
             long businessRuleIndex = GetterUtil.getLong(ctx.getValue("businessRuleIndex"));
             logger_.debug("Business rule updated successfully with index: " + businessRuleIndex);
-
             return delegateResponse;
         }
         catch (AlepoCustomException alepoException)
