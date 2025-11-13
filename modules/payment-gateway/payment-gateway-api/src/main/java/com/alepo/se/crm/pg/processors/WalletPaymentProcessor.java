@@ -125,7 +125,6 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
             WebPaymentLogs paymentLog = null;
             try
             {
-                logger_.info("Creating payment log with params: " + paymentLogParams);
                 paymentLog = PaymentGatewayUtil.getInstance().createPaymentLog(paymentLogParams);
                 // Update with our transaction reference
                 paymentLog.setTxn_ref(txnRef);

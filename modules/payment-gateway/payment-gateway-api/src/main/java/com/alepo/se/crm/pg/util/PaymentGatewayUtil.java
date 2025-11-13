@@ -25,6 +25,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -551,7 +552,7 @@ public class PaymentGatewayUtil
                 if (statusCode != HttpStatus.SC_OK)
                 {
                     logger_.error("Method failed: " + method.getStatusLine());
-                    throw new AlepoCustomException("", PaymentGatewayCodes.CODE_PAYMENT_FAILED, method.getStatusLine().toString());
+                    throw new AlepoCustomException(StringPoolExt.BLANK, PaymentGatewayCodes.CODE_PAYMENT_FAILED, method.getStatusLine().toString());
                 }
                 String response = new String(method.getResponseBody(), Charset.defaultCharset());
                 logger_.debug("Payment Retry Response " + response);
@@ -586,7 +587,7 @@ public class PaymentGatewayUtil
                         Collections.addAll(pendingCodes, GetterUtil.getString(gatewayConfig.getResponsePendingCodes()).split(","));
                         if (cancelCodes.contains(paymentResponseValue))
                         {
-                            throw new AlepoCustomException("", PaymentGatewayCodes.CODE_PAYMENT_CANCELLED, "Payment cancelled by user");
+                            throw new AlepoCustomException(StringPoolExt.BLANK, PaymentGatewayCodes.CODE_PAYMENT_CANCELLED, "Payment cancelled by user");
                         }
                         paymentLog.setPaymentGatewayCode(paymentResponseValue);
                         paymentLog.setPaymentGatewayMessage(paymentResponseMessage);
@@ -605,19 +606,19 @@ public class PaymentGatewayUtil
                         }
                         else
                         {
-                            throw new AlepoCustomException("", PaymentGatewayCodes.CODE_PAYMENT_FAILED,
+                            throw new AlepoCustomException(StringPoolExt.BLANK, PaymentGatewayCodes.CODE_PAYMENT_FAILED,
                                     paymentResponseValue + " :: failed to process payment, please try again.");
                         }
                     }
                     else
                     {
-                        throw new AlepoCustomException("", PaymentGatewayCodes.CODE_PAYMENT_FAILED,
+                        throw new AlepoCustomException(StringPoolExt.BLANK, PaymentGatewayCodes.CODE_PAYMENT_FAILED,
                                 responseCodeStructure + " not present in response");
                     }
                 }
                 else
                 {
-                    throw new AlepoCustomException("", PaymentGatewayCodes.CODE_PAYMENT_FAILED, "Response Map is empty.");
+                    throw new AlepoCustomException(StringPoolExt.BLANK, PaymentGatewayCodes.CODE_PAYMENT_FAILED, "Response Map is empty.");
                 }
             }
             catch (URISyntaxException ex)
