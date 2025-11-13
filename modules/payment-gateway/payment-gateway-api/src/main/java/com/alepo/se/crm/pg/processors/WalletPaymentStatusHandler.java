@@ -633,13 +633,11 @@ public final class WalletPaymentStatusHandler
     public static void scheduleStatusCheck(PaymentGatewayConfig gatewayConfig, String transactionId, WebPaymentLogs paymentLog, Subscriber subscriber,
             SubscriberDetail subscriberDetail)
     {
-        long companyId = paymentLog.getCompanyId();
         String logTransactionId = paymentLog.getTxn_ref();
         CompletableFuture.runAsync(() -> {
             long previousCompanyId = CompanyThreadLocal.getCompanyId();
             try
             {
-                CompanyThreadLocal.setCompanyId(companyId);
                 performStatusCheckWithRetry(gatewayConfig, paymentLog, subscriber, subscriberDetail, logTransactionId);
             }
             finally
