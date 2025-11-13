@@ -476,20 +476,21 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     /**
      * Validates plan eligibility using the business rules engine.
      * This replaces the old location-based validation with a flexible rules system.
+     *
+     * The business rule engine evaluates rules directly against form data in the DelegateContext,
+     * making it suitable for addSubscriber flow where no Subscriber entity exists yet.
      */
     private void validatePlanEligibilityUsingBusinessRules(Plan plan, DelegateContext ctx) throws AlepoRollBackException
     {
         try
         {
-            // Create temporary subscriber object with provided data
-            Subscriber tempSubscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
-
-            // Set subscriber in context for rule evaluation
-            ctx.setValue(Subscriber.class.getName(), tempSubscriber);
+            // Set plan information in context for rule evaluation
+            // Note: Form data (city, state, dateOfBirth, customFields, etc.) is already in context
             ctx.setValue(Plan.class.getName(), plan);
             ctx.setValue("planIndex", plan.getPlanIndex());
 
             // Call business rule evaluation processor
+            // The processor will evaluate rules against form data directly from context
             com.alepo.se.crm.subscriber.activity.processor.businessrule.BusinessRuleEvaluationProcessor ruleProcessor =
                 new com.alepo.se.crm.subscriber.activity.processor.businessrule.BusinessRuleEvaluationProcessor();
 
@@ -506,6 +507,11 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             }
 
             logger_.info("Plan eligibility validation successful for plan: " + plan.getPlanName());
+        }
+        catch (AlepoRollBackException e)
+        {
+            // Re-throw AlepoRollBackException as-is
+            throw e;
         }
         catch (Exception e)
         {

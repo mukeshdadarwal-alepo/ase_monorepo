@@ -1,12 +1,10 @@
 package com.alepo.se.crm.subscriber.activity.processor.businessrule;
 
 import com.alepo.se.crm.pc.model.BusinessRule;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
-import com.liferay.portal.kernel.exception.PortalException;
+import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.Validator;
 
 import java.math.BigDecimal;
@@ -17,11 +15,18 @@ import java.util.Date;
 
 
 /**
- * Core rule evaluation engine that evaluates business rules against subscriber data.
+ * Core rule evaluation engine that evaluates business rules against subscriber data from DelegateContext.
  *
- * Supports operators: - Comparison: =, !=, >, <, >=, <= - Set operations: IN, NOT_IN,
- * BETWEEN - String operations: CONTAINS, STARTS_WITH, ENDS_WITH - Date functions:
- * AGE_GREATER_THAN, AGE_LESS_THAN, AGE_BETWEEN
+ * This engine is decoupled from the Subscriber entity and works with form data in the context,
+ * making it suitable for both new subscriber creation (addSubscriber) and existing subscriber updates.
+ *
+ * Form data keys match the column names from Subscriber and SubscriberDetail entities in service.xml.
+ *
+ * Supported operators:
+ * - Comparison: =, !=, >, <, >=, <=
+ * - Set operations: IN, NOT_IN, BETWEEN
+ * - String operations: CONTAINS, STARTS_WITH, ENDS_WITH
+ * - Date functions: AGE_GREATER_THAN, AGE_LESS_THAN, AGE_BETWEEN
  */
 public class RuleEngine
 {
@@ -30,18 +35,24 @@ public class RuleEngine
 
 
     /**
-     * Evaluates a single business rule against subscriber data
+     * Evaluates a single business rule against subscriber data from DelegateContext.
+     *
+     * @param rule The business rule to evaluate
+     * @param ctx The delegate context containing subscriber form data
+     * @return true if the rule passes, false otherwise
      */
-    public static boolean evaluateRule(BusinessRule rule, Subscriber subscriber)
+    public static boolean evaluateRule(BusinessRule rule, DelegateContext ctx)
     {
         try
         {
-            // Extract attribute value from subscriber
-            Object attributeValue = extractAttributeValue(rule.getAttributeName(), subscriber);
+            // Extract attribute value from context
+            Object attributeValue = extractAttributeValue(rule.getAttributeName(), ctx);
+
             // Get rule value and type
             String ruleValue = rule.getValue();
             String valueType = rule.getValueType();
             String operator = rule.getOperator();
+
             // Perform comparison
             return performComparison(attributeValue, ruleValue, valueType, operator);
         }
@@ -54,367 +65,432 @@ public class RuleEngine
 
 
     /**
-     * Extracts the attribute value from subscriber based on attribute name
-     * 
-     * @throws PortalException
+     * Extracts the attribute value from DelegateContext based on attribute name.
+     * Column names match those defined in Subscriber and SubscriberDetail entities.
+     *
+     * @param attributeName The name of the attribute to extract (matches column name from service.xml)
+     * @param ctx The delegate context containing form data
+     * @return The attribute value, or null if not found
      */
-    private static Object extractAttributeValue(String attributeName, Subscriber subscriber) throws PortalException
+    private static Object extractAttributeValue(String attributeName, DelegateContext ctx)
     {
-        if (Validator.isNull(attributeName) || subscriber == null)
+        if (Validator.isNull(attributeName) || ctx == null)
         {
             return null;
         }
-        SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-        // Location attributes
-        if ("city".equalsIgnoreCase(attributeName))
+
+        // Direct lookup from context using column name
+        Object value = ctx.getValue(attributeName);
+
+        // Handle special cases for age calculation
+        if ("age".equalsIgnoreCase(attributeName))
         {
-            return subscriberDetail.getCity();
+            // Age is calculated from dateOfBirth
+            Object dob = ctx.getValue("dateOfBirth");
+            if (dob != null)
+            {
+                Date dateOfBirth = null;
+                if (dob instanceof Date)
+                {
+                    dateOfBirth = (Date) dob;
+                }
+                else if (dob instanceof String)
+                {
+                    try
+                    {
+                        dateOfBirth = new SimpleDateFormat("yyyy-MM-dd").parse((String) dob);
+                    }
+                    catch (ParseException e)
+                    {
+                        _log.warn("Unable to parse dateOfBirth: " + dob);
+                    }
+                }
+                if (dateOfBirth != null)
+                {
+                    return calculateAge(dateOfBirth);
+                }
+            }
         }
-        else if ("state".equalsIgnoreCase(attributeName))
+
+        // Handle boolean conversion for lockout field
+        if ("lockout".equalsIgnoreCase(attributeName) || "lockoutFlag".equalsIgnoreCase(attributeName))
         {
-            return subscriberDetail.getState();
+            value = ctx.getValue("lockout");
+            if (value != null)
+            {
+                return GetterUtil.getBoolean(value);
+            }
         }
-        else if ("country".equalsIgnoreCase(attributeName))
+
+        // Handle subscriber state / active status
+        if ("subscriberState".equalsIgnoreCase(attributeName))
         {
-            return subscriberDetail.getCountryName();
+            // Check userActive field
+            Object userActive = ctx.getValue("userActive");
+            if (userActive != null)
+            {
+                boolean isActive = GetterUtil.getBoolean(userActive);
+                return isActive ? "ACTIVE" : "INACTIVE";
+            }
         }
-        else if ("zipCode".equalsIgnoreCase(attributeName))
-        {
-            return subscriberDetail.getZip();
-        }
-        // Demographic attributes
-        else if ("age".equalsIgnoreCase(attributeName))
-        {
-            return calculateAge(subscriberDetail.getDateOfBirth());
-        }
-        else if ("dateOfBirth".equalsIgnoreCase(attributeName))
-        {
-            return subscriberDetail.getDateOfBirth();
-        }
-        // Account status
-        else if ("subscriberState".equalsIgnoreCase(attributeName))
-        {
-            return subscriber.getAccountStatus();
-        }
-        else if ("lockoutFlag".equalsIgnoreCase(attributeName))
-        {
-            return subscriber.getLockout();
-        }
-        // Custom fields (1-10)
-        else if (attributeName.toLowerCase().startsWith("customfield"))
-        {
-            return extractCustomField(attributeName, subscriber);
-        }
-        else
-        {
-            _log.warn("Unknown attribute name: " + attributeName);
-            return null;
-        }
+
+        return value;
     }
 
 
     /**
-     * Performs comparison based on operator and value types
+     * Performs comparison based on operator and value type
      */
     private static boolean performComparison(Object attributeValue, String ruleValue, String valueType, String operator)
     {
         if (attributeValue == null)
         {
+            _log.debug("Attribute value is null, returning false");
             return false;
         }
-        if (Validator.isNull(valueType))
-        {
-            valueType = "STRING"; // Default to string
-        }
-        switch (valueType.toUpperCase())
-        {
-            case "STRING" :
-                return compareStrings(String.valueOf(attributeValue), ruleValue, operator);
-            case "INTEGER" :
-                return compareIntegers(attributeValue, ruleValue, operator);
-            case "DECIMAL" :
-                return compareDecimals(attributeValue, ruleValue, operator);
-            case "DATE" :
-                return compareDates(attributeValue, ruleValue, operator);
-            default :
-                _log.warn("Unknown value type: " + valueType);
-                return false;
-        }
-    }
 
-
-    private static boolean compareStrings(String actualValue, String expectedValue, String operator)
-    {
-        if (actualValue == null)
-            return false;
-        switch (operator)
-        {
-            case "=" :
-            case "EQUALS" :
-                return actualValue.equalsIgnoreCase(expectedValue);
-            case "!=" :
-            case "NOT_EQUALS" :
-                return !actualValue.equalsIgnoreCase(expectedValue);
-            case "IN" :
-                String[] values = expectedValue.split(",");
-                for (String val : values)
-                {
-                    if (actualValue.equalsIgnoreCase(val.trim()))
-                    {
-                        return true;
-                    }
-                }
-                return false;
-            case "NOT_IN" :
-                String[] notInValues = expectedValue.split(",");
-                for (String val : notInValues)
-                {
-                    if (actualValue.equalsIgnoreCase(val.trim()))
-                    {
-                        return false;
-                    }
-                }
-                return true;
-            case "CONTAINS" :
-                return actualValue.toLowerCase().contains(expectedValue.toLowerCase());
-            case "STARTS_WITH" :
-                return actualValue.toLowerCase().startsWith(expectedValue.toLowerCase());
-            case "ENDS_WITH" :
-                return actualValue.toLowerCase().endsWith(expectedValue.toLowerCase());
-            default :
-                return false;
-        }
-    }
-
-
-    private static boolean compareIntegers(Object actualValue, String expectedValue, String operator)
-    {
         try
         {
-            long actual = getLongValue(actualValue);
-            switch (operator)
+            switch (valueType.toUpperCase())
             {
-                case "=" :
-                case "EQUALS" :
-                    return actual == Long.parseLong(expectedValue);
-                case "!=" :
-                case "NOT_EQUALS" :
-                    return actual != Long.parseLong(expectedValue);
-                case ">" :
-                case "GREATER_THAN" :
-                    return actual > Long.parseLong(expectedValue);
-                case "<" :
-                case "LESS_THAN" :
-                    return actual < Long.parseLong(expectedValue);
-                case ">=" :
-                case "GREATER_THAN_OR_EQUAL" :
-                    return actual >= Long.parseLong(expectedValue);
-                case "<=" :
-                case "LESS_THAN_OR_EQUAL" :
-                    return actual <= Long.parseLong(expectedValue);
-                case "BETWEEN" :
-                    String[] range = expectedValue.split(",");
-                    long min = Long.parseLong(range[0].trim());
-                    long max = Long.parseLong(range[1].trim());
-                    return actual >= min && actual <= max;
-                case "IN" :
-                    String[] values = expectedValue.split(",");
-                    for (String val : values)
-                    {
-                        if (actual == Long.parseLong(val.trim()))
-                        {
-                            return true;
-                        }
-                    }
-                    return false;
-                default :
-                    return false;
-            }
-        }
-        catch (NumberFormatException e)
-        {
-            _log.error("Error parsing integer value", e);
-            return false;
-        }
-    }
-
-
-    private static boolean compareDecimals(Object actualValue, String expectedValue, String operator)
-    {
-        try
-        {
-            BigDecimal actual = getBigDecimalValue(actualValue);
-            switch (operator)
-            {
-                case "=" :
-                case "EQUALS" :
-                    return actual.compareTo(new BigDecimal(expectedValue)) == 0;
-                case "!=" :
-                case "NOT_EQUALS" :
-                    return actual.compareTo(new BigDecimal(expectedValue)) != 0;
-                case ">" :
-                case "GREATER_THAN" :
-                    return actual.compareTo(new BigDecimal(expectedValue)) > 0;
-                case "<" :
-                case "LESS_THAN" :
-                    return actual.compareTo(new BigDecimal(expectedValue)) < 0;
-                case ">=" :
-                case "GREATER_THAN_OR_EQUAL" :
-                    return actual.compareTo(new BigDecimal(expectedValue)) >= 0;
-                case "<=" :
-                case "LESS_THAN_OR_EQUAL" :
-                    return actual.compareTo(new BigDecimal(expectedValue)) <= 0;
-                case "BETWEEN" :
-                    String[] range = expectedValue.split(",");
-                    BigDecimal min = new BigDecimal(range[0].trim());
-                    BigDecimal max = new BigDecimal(range[1].trim());
-                    return actual.compareTo(min) >= 0 && actual.compareTo(max) <= 0;
-                default :
-                    return false;
-            }
-        }
-        catch (NumberFormatException e)
-        {
-            _log.error("Error parsing decimal value", e);
-            return false;
-        }
-    }
-
-
-    private static boolean compareDates(Object actualValue, String expectedValue, String operator)
-    {
-        try
-        {
-            Date actual = getDateValue(actualValue);
-            if (actual == null)
-                return false;
-            switch (operator)
-            {
-                case "AGE_GREATER_THAN" :
-                    int minAge = Integer.parseInt(expectedValue);
-                    int age = calculateAge(actual);
-                    return age > minAge;
-                case "AGE_LESS_THAN" :
-                    int maxAge = Integer.parseInt(expectedValue);
-                    int subscriberAge = calculateAge(actual);
-                    return subscriberAge < maxAge;
-                case "AGE_BETWEEN" :
-                    String[] ageRange = expectedValue.split(",");
-                    int minAgeRange = Integer.parseInt(ageRange[0].trim());
-                    int maxAgeRange = Integer.parseInt(ageRange[1].trim());
-                    int currentAge = calculateAge(actual);
-                    return currentAge >= minAgeRange && currentAge <= maxAgeRange;
-                default :
+                case "STRING":
+                    return compareStrings(String.valueOf(attributeValue), ruleValue, operator);
+                case "INTEGER":
+                    return compareIntegers(attributeValue, ruleValue, operator);
+                case "DECIMAL":
+                    return compareDecimals(attributeValue, ruleValue, operator);
+                case "DATE":
+                    return compareDates(attributeValue, ruleValue, operator);
+                default:
+                    _log.error("Unknown value type: " + valueType);
                     return false;
             }
         }
         catch (Exception e)
         {
-            _log.error("Error comparing dates", e);
+            _log.error("Error performing comparison", e);
             return false;
         }
     }
 
 
-    // Helper methods for type conversion
-    private static long getLongValue(Object value)
+    /**
+     * String comparison operations
+     */
+    private static boolean compareStrings(String actualValue, String expectedValue, String operator)
     {
-        if (value instanceof Long)
-            return (Long) value;
-        if (value instanceof Integer)
-            return ((Integer) value).longValue();
-        if (value instanceof String)
-            return Long.parseLong((String) value);
-        return 0L;
+        if (actualValue == null)
+        {
+            return false;
+        }
+
+        switch (operator.toUpperCase())
+        {
+            case "=":
+            case "EQUALS":
+                return actualValue.equalsIgnoreCase(expectedValue);
+
+            case "!=":
+            case "NOT_EQUALS":
+                return !actualValue.equalsIgnoreCase(expectedValue);
+
+            case "IN":
+                String[] values = expectedValue.split(",");
+                for (String value : values)
+                {
+                    if (actualValue.equalsIgnoreCase(value.trim()))
+                    {
+                        return true;
+                    }
+                }
+                return false;
+
+            case "NOT_IN":
+                String[] notInValues = expectedValue.split(",");
+                for (String value : notInValues)
+                {
+                    if (actualValue.equalsIgnoreCase(value.trim()))
+                    {
+                        return false;
+                    }
+                }
+                return true;
+
+            case "CONTAINS":
+                return actualValue.toLowerCase().contains(expectedValue.toLowerCase());
+
+            case "STARTS_WITH":
+                return actualValue.toLowerCase().startsWith(expectedValue.toLowerCase());
+
+            case "ENDS_WITH":
+                return actualValue.toLowerCase().endsWith(expectedValue.toLowerCase());
+
+            default:
+                _log.error("Unknown string operator: " + operator);
+                return false;
+        }
     }
 
 
-    private static BigDecimal getBigDecimalValue(Object value)
+    /**
+     * Integer/Long comparison operations
+     */
+    private static boolean compareIntegers(Object actualValue, String expectedValue, String operator)
     {
-        if (value instanceof BigDecimal)
-            return (BigDecimal) value;
-        if (value instanceof Double)
-            return BigDecimal.valueOf((Double) value);
-        if (value instanceof String)
-            return new BigDecimal((String) value);
-        return BigDecimal.ZERO;
+        long actual;
+        if (actualValue instanceof Number)
+        {
+            actual = ((Number) actualValue).longValue();
+        }
+        else
+        {
+            actual = GetterUtil.getLong(String.valueOf(actualValue));
+        }
+
+        switch (operator.toUpperCase())
+        {
+            case "=":
+            case "EQUALS":
+                return actual == Long.parseLong(expectedValue);
+
+            case "!=":
+            case "NOT_EQUALS":
+                return actual != Long.parseLong(expectedValue);
+
+            case ">":
+            case "GREATER_THAN":
+                return actual > Long.parseLong(expectedValue);
+
+            case "<":
+            case "LESS_THAN":
+                return actual < Long.parseLong(expectedValue);
+
+            case ">=":
+            case "GREATER_THAN_OR_EQUAL":
+                return actual >= Long.parseLong(expectedValue);
+
+            case "<=":
+            case "LESS_THAN_OR_EQUAL":
+                return actual <= Long.parseLong(expectedValue);
+
+            case "BETWEEN":
+                String[] range = expectedValue.split(",");
+                if (range.length == 2)
+                {
+                    long min = Long.parseLong(range[0].trim());
+                    long max = Long.parseLong(range[1].trim());
+                    return actual >= min && actual <= max;
+                }
+                return false;
+
+            case "IN":
+                String[] inValues = expectedValue.split(",");
+                for (String value : inValues)
+                {
+                    if (actual == Long.parseLong(value.trim()))
+                    {
+                        return true;
+                    }
+                }
+                return false;
+
+            default:
+                _log.error("Unknown integer operator: " + operator);
+                return false;
+        }
     }
 
 
-    private static Date getDateValue(Object value)
+    /**
+     * Decimal/Double comparison operations
+     */
+    private static boolean compareDecimals(Object actualValue, String expectedValue, String operator)
     {
-        if (value instanceof Date)
-            return (Date) value;
-        if (value instanceof String)
-            return parseDate((String) value);
-        return null;
+        BigDecimal actual;
+        if (actualValue instanceof BigDecimal)
+        {
+            actual = (BigDecimal) actualValue;
+        }
+        else if (actualValue instanceof Number)
+        {
+            actual = BigDecimal.valueOf(((Number) actualValue).doubleValue());
+        }
+        else
+        {
+            actual = new BigDecimal(String.valueOf(actualValue));
+        }
+
+        BigDecimal expected = new BigDecimal(expectedValue);
+
+        switch (operator.toUpperCase())
+        {
+            case "=":
+            case "EQUALS":
+                return actual.compareTo(expected) == 0;
+
+            case "!=":
+            case "NOT_EQUALS":
+                return actual.compareTo(expected) != 0;
+
+            case ">":
+            case "GREATER_THAN":
+                return actual.compareTo(expected) > 0;
+
+            case "<":
+            case "LESS_THAN":
+                return actual.compareTo(expected) < 0;
+
+            case ">=":
+            case "GREATER_THAN_OR_EQUAL":
+                return actual.compareTo(expected) >= 0;
+
+            case "<=":
+            case "LESS_THAN_OR_EQUAL":
+                return actual.compareTo(expected) <= 0;
+
+            case "BETWEEN":
+                String[] range = expectedValue.split(",");
+                if (range.length == 2)
+                {
+                    BigDecimal min = new BigDecimal(range[0].trim());
+                    BigDecimal max = new BigDecimal(range[1].trim());
+                    return actual.compareTo(min) >= 0 && actual.compareTo(max) <= 0;
+                }
+                return false;
+
+            default:
+                _log.error("Unknown decimal operator: " + operator);
+                return false;
+        }
     }
 
 
-    private static Date parseDate(String dateStr)
+    /**
+     * Date comparison operations (supports age-based comparisons)
+     */
+    private static boolean compareDates(Object actualValue, String expectedValue, String operator)
     {
-        // Support multiple date formats
-        SimpleDateFormat[] formats = {new SimpleDateFormat("yyyy-MM-dd"), new SimpleDateFormat("dd/MM/yyyy"), new SimpleDateFormat("MM/dd/yyyy")};
-        for (SimpleDateFormat format : formats)
+        Date actualDate = null;
+
+        if (actualValue instanceof Date)
+        {
+            actualDate = (Date) actualValue;
+        }
+        else if (actualValue instanceof Number)
+        {
+            // If it's an integer (age), convert to date
+            int age = ((Number) actualValue).intValue();
+            Calendar cal = Calendar.getInstance();
+            cal.add(Calendar.YEAR, -age);
+            actualDate = cal.getTime();
+        }
+        else if (actualValue instanceof String)
         {
             try
             {
-                return format.parse(dateStr);
+                actualDate = new SimpleDateFormat("yyyy-MM-dd").parse((String) actualValue);
             }
             catch (ParseException e)
             {
-                // Try next format
+                _log.warn("Unable to parse date: " + actualValue);
+                return false;
             }
         }
-        return null;
+
+        if (actualDate == null)
+        {
+            return false;
+        }
+
+        switch (operator.toUpperCase())
+        {
+            case "AGE_GREATER_THAN":
+                int minAge = Integer.parseInt(expectedValue);
+                int actualAge = calculateAge(actualDate);
+                return actualAge > minAge;
+
+            case "AGE_LESS_THAN":
+                int maxAge = Integer.parseInt(expectedValue);
+                actualAge = calculateAge(actualDate);
+                return actualAge < maxAge;
+
+            case "AGE_BETWEEN":
+                String[] ageRange = expectedValue.split(",");
+                if (ageRange.length == 2)
+                {
+                    int minAgeRange = Integer.parseInt(ageRange[0].trim());
+                    int maxAgeRange = Integer.parseInt(ageRange[1].trim());
+                    actualAge = calculateAge(actualDate);
+                    return actualAge >= minAgeRange && actualAge <= maxAgeRange;
+                }
+                return false;
+
+            case "=":
+            case "EQUALS":
+                try
+                {
+                    Date expected = new SimpleDateFormat("yyyy-MM-dd").parse(expectedValue);
+                    return actualDate.compareTo(expected) == 0;
+                }
+                catch (ParseException e)
+                {
+                    return false;
+                }
+
+            case ">":
+            case "AFTER":
+                try
+                {
+                    Date expected = new SimpleDateFormat("yyyy-MM-dd").parse(expectedValue);
+                    return actualDate.after(expected);
+                }
+                catch (ParseException e)
+                {
+                    return false;
+                }
+
+            case "<":
+            case "BEFORE":
+                try
+                {
+                    Date expected = new SimpleDateFormat("yyyy-MM-dd").parse(expectedValue);
+                    return actualDate.before(expected);
+                }
+                catch (ParseException e)
+                {
+                    return false;
+                }
+
+            default:
+                _log.error("Unknown date operator: " + operator);
+                return false;
+        }
     }
 
 
+    /**
+     * Calculates age from date of birth
+     */
     private static int calculateAge(Date dateOfBirth)
     {
         if (dateOfBirth == null)
+        {
             return 0;
-        Calendar birthDate = Calendar.getInstance();
-        birthDate.setTime(dateOfBirth);
+        }
+
+        Calendar birthCal = Calendar.getInstance();
+        birthCal.setTime(dateOfBirth);
+
         Calendar today = Calendar.getInstance();
-        int age = today.get(Calendar.YEAR) - birthDate.get(Calendar.YEAR);
-        if (today.get(Calendar.DAY_OF_YEAR) < birthDate.get(Calendar.DAY_OF_YEAR))
+
+        int age = today.get(Calendar.YEAR) - birthCal.get(Calendar.YEAR);
+
+        // Adjust if birthday hasn't occurred this year
+        if (today.get(Calendar.DAY_OF_YEAR) < birthCal.get(Calendar.DAY_OF_YEAR))
         {
             age--;
         }
+
         return age;
-    }
-
-
-    private static Object extractCustomField(String attributeName, Subscriber subscriber)
-    {
-        // Extract field number from "customField1", "customField2", etc.
-        String fieldNum = attributeName.toLowerCase().replace("customfield", "");
-        int fieldNumber = Integer.parseInt(fieldNum);
-        switch (fieldNumber)
-        {
-            case 1 :
-                return subscriber.getCustomField1();
-            case 2 :
-                return subscriber.getCustomField2();
-            case 3 :
-                return subscriber.getCustomField3();
-            case 4 :
-                return subscriber.getCustomField4();
-            case 5 :
-                return subscriber.getCustomField5();
-            case 6 :
-                return subscriber.getCustomField6();
-            case 7 :
-                return subscriber.getCustomField7();
-            case 8 :
-                return subscriber.getCustomField8();
-            case 9 :
-                return subscriber.getCustomField9();
-            case 10 :
-                return subscriber.getCustomField10();
-            default :
-                return null;
-        }
     }
 }
