@@ -111,37 +111,30 @@ public class WalletTokenProcessor extends RequestProcessorAbstract
         // Get client credentials
         String clientId = gatewayConfig.getClientId();
         String secretKey = gatewayConfig.getSecretkey();
-
         // Get header names from configuration
         Map<String, String> headers = new HashMap<>();
-        
         String clientIdHeader = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "CLIENT_ID_HEADER");
         if (StringUtils.isNotEmpty(clientIdHeader))
         {
             headers.put(clientIdHeader, clientId);
         }
-        
         String secretKeyHeader = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "SECRET_KEY_HEADER");
         if (StringUtils.isNotEmpty(secretKeyHeader))
         {
             headers.put(secretKeyHeader, secretKey);
         }
-        
         for (PaymentGatewayParameters headerParam : parameters)
         {
             if (headerParam.getGatewayIndex() != gatewayConfig.getGatewayIndex())
             {
                 continue;
             }
-            
             String parameterName = headerParam.getParameterName();
-            if (StringUtils.endsWithIgnoreCase(parameterName, "_HEADER")
-                    && !StringUtils.equalsIgnoreCase(parameterName, "CLIENT_ID_HEADER")
+            if (StringUtils.endsWithIgnoreCase(parameterName, "_HEADER") && !StringUtils.equalsIgnoreCase(parameterName, "CLIENT_ID_HEADER")
                     && !StringUtils.equalsIgnoreCase(parameterName, "SECRET_KEY_HEADER"))
             {
                 String headerName = parameterName.substring(0, parameterName.length() - "_HEADER".length());
                 String headerValue = headerParam.getParameterValue();
-                
                 if (StringUtils.isNotEmpty(headerName) && StringUtils.isNotEmpty(headerValue))
                 {
                     headers.put(headerName, headerValue);
@@ -158,16 +151,13 @@ public class WalletTokenProcessor extends RequestProcessorAbstract
         if (statusCode == 200 || statusCode == 201)
         {
             JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(responseBody);
-            
             // Get token field name from configuration
             String tokenFieldName = findParameterValue(parameters, gatewayConfig.getGatewayIndex(), "TOKEN_RESPONSE_FIELD");
             String accessToken = null;
-            
             if (StringUtils.isNotEmpty(tokenFieldName))
             {
                 accessToken = jsonResponse.getString(tokenFieldName);
             }
-            
             // Fallback to common field names if not configured or empty
             if (StringUtils.isEmpty(accessToken))
             {

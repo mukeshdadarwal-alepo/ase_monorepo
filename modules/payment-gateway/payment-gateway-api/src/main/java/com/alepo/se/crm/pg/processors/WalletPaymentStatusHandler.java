@@ -8,14 +8,16 @@ import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
 import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
 import com.alepo.se.crm.pg.model.WebPaymentLogs;
 import com.alepo.se.crm.pg.model.WebPaymentResponseParams;
+import com.alepo.se.crm.pg.response.S2STransactionResponse;
 import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentResponseParamsLocalServiceUtil;
 import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
+import com.alepo.se.crm.pg.util.WalletGatewayParameterUtil;
+import com.alepo.se.crm.pg.util.WalletPaymentPersistenceUtil;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -24,11 +26,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalClassLoaderUtil;
-import com.alepo.se.crm.pg.response.S2STransactionResponse;
-import com.alepo.se.crm.pg.util.WalletGatewayParameterUtil;
-import com.alepo.se.crm.pg.util.WalletPaymentPersistenceUtil;
-
 
 import java.util.Date;
 import java.util.HashMap;
@@ -43,12 +40,14 @@ import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
- * Handles wallet payment status determination and polling logic that can be reused across processors.
+ * Handles wallet payment status determination and polling logic that can be reused across
+ * processors.
  *
- * This helper centralizes the retry based status polling flow so that wallet payment initiation,
- * callback handlers, or any other API can reuse the same rules for evaluating transaction state,
- * updating payment logs, and notifying downstream systems.
+ * This helper centralizes the retry based status polling flow so that wallet payment
+ * initiation, callback handlers, or any other API can reuse the same rules for evaluating
+ * transaction state, updating payment logs, and notifying downstream systems.
  *
  * All methods are static to keep usage simple from existing processors.
  *
@@ -60,7 +59,9 @@ public final class WalletPaymentStatusHandler
     private static final Log logger = LogFactoryUtil.getLog(WalletPaymentStatusHandler.class);
     private static final ExecutorService STATUS_CHECK_EXECUTOR = Executors.newCachedThreadPool(new ThreadFactory()
     {
+
         private final ThreadFactory defaultFactory = Executors.defaultThreadFactory();
+
 
         @Override
         public Thread newThread(Runnable runnable)
@@ -72,6 +73,7 @@ public final class WalletPaymentStatusHandler
         }
     });
 
+
     private WalletPaymentStatusHandler()
     {
         // Utility class
@@ -79,7 +81,8 @@ public final class WalletPaymentStatusHandler
 
 
     /**
-     * Determines the initial payment status from the response body using configured mappings.
+     * Determines the initial payment status from the response body using configured
+     * mappings.
      */
     public static String determineInitialPaymentStatus(JSONObject responseBody, PaymentGatewayConfig gatewayConfig)
     {
@@ -90,7 +93,6 @@ public final class WalletPaymentStatusHandler
             {
                 statusField = "status";
             }
-
             String statusValue = "";
             if (responseBody.has(statusField))
             {
@@ -108,7 +110,6 @@ public final class WalletPaymentStatusHandler
             {
                 statusValue = responseBody.getString("httpResponseCode");
             }
-
             return mapStatusToInternal(statusValue, gatewayConfig);
         }
         catch (Exception e)
@@ -122,8 +123,8 @@ public final class WalletPaymentStatusHandler
     /**
      * Performs status check with retry logic based on gateway configuration.
      */
-    public static void performStatusCheckWithRetry(PaymentGatewayConfig gatewayConfig, WebPaymentLogs paymentLog,
-            Subscriber subscriber, SubscriberDetail subscriberDetail, String transactionId)
+    public static void performStatusCheckWithRetry(PaymentGatewayConfig gatewayConfig, WebPaymentLogs paymentLog, Subscriber subscriber,
+            SubscriberDetail subscriberDetail, String transactionId)
     {
         try
         {
@@ -132,9 +133,7 @@ public final class WalletPaymentStatusHandler
                 logger.warn("Cannot perform status check because transactionId is empty for payment log: " + paymentLog.getPaymentLogIndex());
                 return;
             }
-
-            int maxRetries = GetterUtil.getInteger(gatewayConfig.getNumberOfRetries(),0);
-      
+            int maxRetries = GetterUtil.getInteger(gatewayConfig.getNumberOfRetries(), 0);
             List<PaymentGatewayParameters> gatewayParameters = WalletGatewayParameterUtil.getParameters(gatewayConfig.getGatewayIndex());
             int pollingInterval = 30;
             String intervalStr = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "status_check_interval");
@@ -149,14 +148,11 @@ public final class WalletPaymentStatusHandler
                     logger.warn("Invalid status_check_interval value: " + intervalStr + ", using default 30 seconds");
                 }
             }
-
             logger.info("Starting status check for transaction: " + transactionId + " with max retries: " + maxRetries + ", interval: "
                     + pollingInterval + "s");
-
             int retryCount = 0;
             String finalStatus = "PENDING";
             JSONObject statusResponse = null;
-
             if (pollingInterval > 0)
             {
                 logger.info("Waiting " + pollingInterval + " seconds before first status check attempt.");
@@ -170,7 +166,6 @@ public final class WalletPaymentStatusHandler
                     logger.warn("Initial wait before status check was interrupted", ie);
                 }
             }
-
             while (retryCount < maxRetries && "PENDING".equals(finalStatus))
             {
                 try
@@ -180,11 +175,9 @@ public final class WalletPaymentStatusHandler
                         logger.info("Waiting " + pollingInterval + " seconds before retry " + retryCount + " of " + maxRetries);
                         TimeUnit.SECONDS.sleep(pollingInterval);
                     }
-
                     statusResponse = performSingleStatusCheck(gatewayConfig, transactionId, paymentLog, gatewayParameters);
                     finalStatus = determinePaymentStatusFromResponse(statusResponse, gatewayConfig, gatewayParameters, paymentLog);
                     logger.info("Status check attempt " + (retryCount + 1) + " returned status: " + finalStatus);
-
                     paymentLog.setRetryCount(retryCount + 1);
                     paymentLog.setLastProcessingDate(new Date());
                     WebPaymentLogsLocalServiceUtil.updateWebPaymentLogs(paymentLog);
@@ -201,7 +194,6 @@ public final class WalletPaymentStatusHandler
                     }
                 }
             }
-
             processFinalPaymentStatus(finalStatus, statusResponse, paymentLog, subscriber, subscriberDetail, gatewayConfig);
         }
         catch (Exception e)
@@ -222,28 +214,23 @@ public final class WalletPaymentStatusHandler
 
 
     public static JSONObject performSingleStatusCheck(PaymentGatewayConfig gatewayConfig, String transactionId, WebPaymentLogs paymentLog,
-            List<PaymentGatewayParameters> gatewayParameters)
-            throws Exception
+            List<PaymentGatewayParameters> gatewayParameters) throws Exception
     {
         String statusUrl = gatewayConfig.getRetryQueryURL();
         if (StringUtils.isEmpty(statusUrl))
         {
             throw new Exception("Status check URL not configured");
         }
-
         statusUrl = statusUrl.replace("{transactionId}", transactionId);
         statusUrl = statusUrl.replace("{txnId}", transactionId);
         statusUrl = statusUrl.replace("[transactionId]", transactionId);
-
         String method = gatewayConfig.getRetryRequestType();
         if (StringUtils.isEmpty(method))
         {
             method = "POST";
         }
-
         Map<String, String> headers = new HashMap<>();
         headers.put("Content-Type", "application/json");
-
         String token = getAuthenticationToken(gatewayConfig, paymentLog, gatewayParameters);
         if (StringUtils.isNotEmpty(token))
         {
@@ -254,16 +241,14 @@ public final class WalletPaymentStatusHandler
         {
             logger.warn("No authentication token available for status check, attempting without authentication");
         }
-
         logger.info("Calling status check API: " + statusUrl + " with method: " + method);
         JSONObject response;
         if ("POST".equalsIgnoreCase(method))
         {
-            String statusCheckFieldName = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "STATUS_CHECK_REQUEST_FIELD", "code_paiement");
-
+            String statusCheckFieldName = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "STATUS_CHECK_REQUEST_FIELD",
+                    "code_paiement");
             JSONObject requestBody = JSONFactoryUtil.createJSONObject();
             requestBody.put(statusCheckFieldName, transactionId);
-
             logger.info("Status check request body: " + requestBody);
             response = RestHttpClient.invokeRestAPI(statusUrl, requestBody.toString(), "POST", headers);
         }
@@ -271,7 +256,6 @@ public final class WalletPaymentStatusHandler
         {
             response = RestHttpClient.invokeRestAPI(statusUrl, null, "GET", headers);
         }
-
         logger.info("Status check response: " + response.toString());
         saveStatusCheckResponse(paymentLog, response);
         return response;
@@ -303,16 +287,14 @@ public final class WalletPaymentStatusHandler
                     JSONObject dataJson = (JSONObject) dataObject;
                     statusValue = extractStatusValue(dataJson, statusField);
                     paymentLog.setPaymentGatewayCode(statusValue);
-                   
-                        if (statusValue.equalsIgnoreCase("200"))
-                            {
-                                return "SUCCESS";
-                            }
-                        else
-                        {
-                            statusValue = extractStatusValue(dataJson, "status");
-                        }
-                    
+                    if (statusValue.equalsIgnoreCase("200"))
+                    {
+                        return "SUCCESS";
+                    }
+                    else
+                    {
+                        statusValue = extractStatusValue(dataJson, "status");
+                    }
                 }
             }
             if (StringUtils.isEmpty(statusValue))
@@ -339,10 +321,9 @@ public final class WalletPaymentStatusHandler
             {
                 responseBody = responseBody.substring(0, 3997) + "...";
             }
-            WalletPaymentPersistenceUtil.saveResponseParam(paymentLog,
-                    "retry_attempt_" + paymentLog.getRetryCount()+"_response", responseBody);
-            WalletPaymentPersistenceUtil.saveResponseParam(paymentLog,
-                    "retry_attempt_" + paymentLog.getRetryCount()+"_timestamp", String.valueOf(System.currentTimeMillis()));
+            WalletPaymentPersistenceUtil.saveResponseParam(paymentLog, "retry_attempt_" + paymentLog.getRetryCount() + "_response", responseBody);
+            WalletPaymentPersistenceUtil.saveResponseParam(paymentLog, "retry_attempt_" + paymentLog.getRetryCount() + "_timestamp",
+                    String.valueOf(System.currentTimeMillis()));
         }
         catch (Exception e)
         {
@@ -361,7 +342,6 @@ public final class WalletPaymentStatusHandler
             {
                 paymentLog.setPaymentStatus(0);
                 paymentLog.setPaymentGatewayMessage(PaymentGatewayUtil.getMessage("wallet-payment-status-success"));
-
                 try
                 {
                     Map<String, String> statusResponseParams = new HashMap<>();
@@ -381,16 +361,13 @@ public final class WalletPaymentStatusHandler
                         statusResponseParams.put("httpResponseCode", finalStatus);
                     }
                     Map<String, String> requestMap = WalletPaymentPersistenceUtil.loadRequestParameters(paymentLog.getPaymentLogIndex());
-                    
                     PaymentGatewayUtil.getInstance().processResponse(gatewayConfig, statusResponseParams, subscriber, subscriberDetail, paymentLog,
                             requestMap);
-
                     if (subscriber != null && subscriber.getState().equals(SubscriberState.PAYMENTPENDING) && subscriber.getUserPaymentBalance() >= 0)
                     {
                         subscriber.updatePaymentStatus();
                         SubscriberLocalServiceUtil.updateSubscriber(subscriber);
                     }
-
                     PaymentGatewayUtil.getInstance().setNotifications(gatewayConfig.getPaymentSuccessNotifications(), paymentLog, subscriber);
                 }
                 catch (Exception e)
@@ -430,7 +407,6 @@ public final class WalletPaymentStatusHandler
             dynamicQuery.add(RestrictionsFactoryUtil.eq("paymentLogIndex", paymentLog.getPaymentLogIndex()));
             dynamicQuery.add(RestrictionsFactoryUtil.eq("parameterName", "access_token"));
             List<WebPaymentResponseParams> tokenParams = WebPaymentResponseParamsLocalServiceUtil.dynamicQuery(dynamicQuery);
-
             if (!tokenParams.isEmpty())
             {
                 String savedToken = tokenParams.get(0).getParameterValue();
@@ -438,7 +414,6 @@ public final class WalletPaymentStatusHandler
                 timestampQuery.add(RestrictionsFactoryUtil.eq("paymentLogIndex", paymentLog.getPaymentLogIndex()));
                 timestampQuery.add(RestrictionsFactoryUtil.eq("parameterName", "access_token_timestamp"));
                 List<WebPaymentResponseParams> timestampParams = WebPaymentResponseParamsLocalServiceUtil.dynamicQuery(timestampQuery);
-
                 if (!timestampParams.isEmpty())
                 {
                     try
@@ -446,7 +421,6 @@ public final class WalletPaymentStatusHandler
                         long tokenTimestamp = Long.parseLong(timestampParams.get(0).getParameterValue());
                         long currentTime = System.currentTimeMillis();
                         long timeDiff = (currentTime - tokenTimestamp) / 1000;
-
                         String tokenExpiryStr = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "TOKEN_EXPIRY_SECONDS");
                         int tokenExpirySeconds = 290;
                         if (StringUtils.isNotEmpty(tokenExpiryStr))
@@ -460,7 +434,6 @@ public final class WalletPaymentStatusHandler
                                 logger.warn("Invalid TOKEN_EXPIRY_SECONDS value: " + tokenExpiryStr);
                             }
                         }
-
                         if (timeDiff < tokenExpirySeconds)
                         {
                             logger.info("Using saved authentication token for status check");
@@ -500,7 +473,6 @@ public final class WalletPaymentStatusHandler
                     }
                 }
             }
-
             return regenerateToken(gatewayConfig, paymentLog, gatewayParameters);
         }
         catch (Exception e)
@@ -520,50 +492,40 @@ public final class WalletPaymentStatusHandler
             String url = gatewayConfig.getGatewayURL() + tokenEndpoint;
             String clientId = gatewayConfig.getClientId();
             String secretKey = gatewayConfig.getSecretkey();
-
             Map<String, String> headers = new HashMap<>();
             String clientIdHeader = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "CLIENT_ID_HEADER");
             if (StringUtils.isNotEmpty(clientIdHeader))
             {
                 headers.put(clientIdHeader, clientId);
             }
-
             String secretKeyHeader = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "SECRET_KEY_HEADER");
             if (StringUtils.isNotEmpty(secretKeyHeader))
             {
                 headers.put(secretKeyHeader, secretKey);
             }
-
             for (PaymentGatewayParameters headerParam : gatewayParameters)
             {
                 String parameterName = headerParam.getParameterName();
-                if (StringUtils.endsWithIgnoreCase(parameterName, "_HEADER")
-                        && !StringUtils.equalsIgnoreCase(parameterName, "CLIENT_ID_HEADER")
+                if (StringUtils.endsWithIgnoreCase(parameterName, "_HEADER") && !StringUtils.equalsIgnoreCase(parameterName, "CLIENT_ID_HEADER")
                         && !StringUtils.equalsIgnoreCase(parameterName, "SECRET_KEY_HEADER"))
                 {
                     String headerName = parameterName.substring(0, parameterName.length() - "_HEADER".length());
                     String headerValue = headerParam.getParameterValue();
-
                     if (StringUtils.isNotEmpty(headerName) && StringUtils.isNotEmpty(headerValue))
                     {
                         headers.put(headerName, headerValue);
                     }
                 }
             }
-
             logger.info("Regenerating token from: " + url);
             JSONObject response = RestHttpClient.invokeRestAPI(url, "", "POST", headers);
-
             int statusCode = response.getInt("statusCode");
             String responseBody = response.getString("responseBody");
-
             if (statusCode == 200 || statusCode == 201)
             {
                 JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(responseBody);
-
                 String tokenFieldName = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "TOKEN_RESPONSE_FIELD");
                 String accessToken = null;
-
                 if (StringUtils.isNotEmpty(tokenFieldName))
                 {
                     accessToken = jsonResponse.getString(tokenFieldName);
@@ -580,7 +542,6 @@ public final class WalletPaymentStatusHandler
                 {
                     accessToken = jsonResponse.getString("accessToken");
                 }
-
                 if (StringUtils.isNotEmpty(accessToken))
                 {
                     WalletPaymentPersistenceUtil.saveResponseParam(paymentLog, "access_token", accessToken);
@@ -589,7 +550,6 @@ public final class WalletPaymentStatusHandler
                     return accessToken;
                 }
             }
-
             logger.error("Failed to regenerate token. Status: " + statusCode + ", Response: " + responseBody);
             return null;
         }
@@ -611,7 +571,6 @@ public final class WalletPaymentStatusHandler
         String successCodes = gatewayConfig.getResponseSuccessCodes();
         String pendingCodes = gatewayConfig.getResponsePendingCodes();
         String failedCodes = gatewayConfig.getResponseCancelCodes();
-
         if (StringUtils.isNotEmpty(successCodes) && isStatusInList(upperStatus, successCodes))
         {
             return "SUCCESS";
@@ -666,15 +625,15 @@ public final class WalletPaymentStatusHandler
 
 
     /**
-     * Schedules the status check execution on a background executor so the caller can return immediately.
+     * Schedules the status check execution on a background executor so the caller can
+     * return immediately.
      */
-    public static void scheduleStatusCheck(PaymentGatewayConfig gatewayConfig, String transactionId, WebPaymentLogs paymentLog,
-            Subscriber subscriber, SubscriberDetail subscriberDetail)
+    public static void scheduleStatusCheck(PaymentGatewayConfig gatewayConfig, String transactionId, WebPaymentLogs paymentLog, Subscriber subscriber,
+            SubscriberDetail subscriberDetail)
     {
         long companyId = paymentLog.getCompanyId();
         String logTransactionId = paymentLog.getTxn_ref();
-        CompletableFuture.runAsync(() ->
-        {
+        CompletableFuture.runAsync(() -> {
             long previousCompanyId = CompanyThreadLocal.getCompanyId();
             try
             {
@@ -685,12 +644,9 @@ public final class WalletPaymentStatusHandler
             {
                 CompanyThreadLocal.setCompanyId(previousCompanyId);
             }
-        }, STATUS_CHECK_EXECUTOR).exceptionally(throwable ->
-        {
+        }, STATUS_CHECK_EXECUTOR).exceptionally(throwable -> {
             logger.error("Asynchronous status check failed for transaction: " + logTransactionId, throwable);
             return null;
         });
     }
 }
-
-

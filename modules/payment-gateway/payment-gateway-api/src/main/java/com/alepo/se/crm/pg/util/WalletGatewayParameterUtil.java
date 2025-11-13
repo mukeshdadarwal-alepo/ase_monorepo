@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
  * Utility methods for working with wallet gateway parameters and placeholder resolution.
  */
@@ -30,8 +31,8 @@ public final class WalletGatewayParameterUtil
     public static List<PaymentGatewayParameters> getParameters(long gatewayIndex)
     {
         List<PaymentGatewayParameters> filtered = new ArrayList<>();
-        List<PaymentGatewayParameters> allParameters = PaymentGatewayParametersLocalServiceUtil
-                .getPaymentGatewayParameterses(QueryUtil.ALL_POS, QueryUtil.ALL_POS);
+        List<PaymentGatewayParameters> allParameters = PaymentGatewayParametersLocalServiceUtil.getPaymentGatewayParameterses(QueryUtil.ALL_POS,
+                QueryUtil.ALL_POS);
         for (PaymentGatewayParameters parameter : allParameters)
         {
             if (parameter.getGatewayIndex() == gatewayIndex)
@@ -72,11 +73,9 @@ public final class WalletGatewayParameterUtil
         values.put("amount", StringUtils.defaultString(amount));
         values.put("subscriberid", subscriber != null ? StringUtils.defaultString(subscriber.getSubscriberId()) : "");
         values.put("subscriberindex", subscriber != null ? String.valueOf(subscriber.getSubscriberIndex()) : "");
-
         String firstName = subscriberDetail != null ? StringUtils.defaultString(subscriberDetail.getFirstName()) : "";
         String lastName = subscriberDetail != null ? StringUtils.defaultString(subscriberDetail.getLastName()) : "";
         String fullName = (firstName + " " + lastName).trim();
-
         values.put("firstname", firstName);
         values.put("lastname", lastName);
         values.put("fullname", fullName);
@@ -91,27 +90,22 @@ public final class WalletGatewayParameterUtil
         {
             return template;
         }
-
         Pattern pattern = Pattern.compile("\\[([a-zA-Z0-9_]+)\\]");
         Matcher matcher = pattern.matcher(template);
         StringBuffer result = new StringBuffer();
-
         while (matcher.find())
         {
             String rawKey = matcher.group(1);
             String lowerKey = rawKey.toLowerCase();
             String replacement = baseValues.get(lowerKey);
-
             if (replacement == null)
             {
                 replacement = lookupGatewayParameter(gatewayParameters, rawKey);
             }
-
             if (replacement == null && config != null)
             {
                 replacement = lookupConfigValue(config, rawKey);
             }
-
             if (replacement == null)
             {
                 replacement = matcher.group(0);
@@ -120,10 +114,8 @@ public final class WalletGatewayParameterUtil
             {
                 replacement = Matcher.quoteReplacement(replacement);
             }
-
             matcher.appendReplacement(result, replacement);
         }
-
         matcher.appendTail(result);
         return result.toString();
     }
@@ -167,5 +159,3 @@ public final class WalletGatewayParameterUtil
         return null;
     }
 }
-
-

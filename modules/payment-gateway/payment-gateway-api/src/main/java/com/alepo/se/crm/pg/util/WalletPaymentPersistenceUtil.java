@@ -19,6 +19,7 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
  * Utility methods for persisting wallet payment request/response diagnostic data.
  */
@@ -26,6 +27,7 @@ public final class WalletPaymentPersistenceUtil
 {
 
     private static final Log _log = LogFactoryUtil.getLog(WalletPaymentPersistenceUtil.class);
+
 
     private WalletPaymentPersistenceUtil()
     {
@@ -36,7 +38,6 @@ public final class WalletPaymentPersistenceUtil
     {
         saveRequestParam(paymentLog, "request_url", url);
         saveRequestParam(paymentLog, "request_method", "POST");
-
         Iterator<String> keys = requestBody.keys();
         while (keys.hasNext())
         {
@@ -53,7 +54,6 @@ public final class WalletPaymentPersistenceUtil
             }
             saveRequestParam(paymentLog, key, valueStr);
         }
-
         for (Map.Entry<String, String> header : headers.entrySet())
         {
             if (!"x-access-tokens".equalsIgnoreCase(header.getKey()))
@@ -61,7 +61,6 @@ public final class WalletPaymentPersistenceUtil
                 saveRequestParam(paymentLog, "header_" + header.getKey(), header.getValue());
             }
         }
-
         String fullRequestBody = requestBody.toString();
         if (fullRequestBody.length() > 4000)
         {
@@ -75,7 +74,6 @@ public final class WalletPaymentPersistenceUtil
     {
         int httpCode = paymentResponse.getInt("httpResponseCode");
         saveResponseParam(paymentLog, "http_response_code", String.valueOf(httpCode));
-
         String responseBody = paymentResponse.getString("responseBody");
         if (StringUtils.isNotEmpty(responseBody))
         {
@@ -84,7 +82,6 @@ public final class WalletPaymentPersistenceUtil
                 responseBody = responseBody.substring(0, 3997) + "...";
             }
             saveResponseParam(paymentLog, "response_body", responseBody);
-
             try
             {
                 JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(responseBody);
@@ -164,5 +161,3 @@ public final class WalletPaymentPersistenceUtil
         }
     }
 }
-
-

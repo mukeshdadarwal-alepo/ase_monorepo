@@ -9,6 +9,7 @@ import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
 import com.alepo.se.crm.pg.model.WebPaymentLogs;
 import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.se.crm.pg.util.WalletGatewayParameterUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -21,21 +22,21 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONObject;
-import com.alepo.se.crm.pg.util.WalletGatewayParameterUtil;
-
 
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * Processor to trigger wallet payment status checks via API calls.
  *
- * This allows clients to invoke the status polling flow directly by providing the transactionId
- * (code_paiement) and optional gatewayIdentifier.
+ * This allows clients to invoke the status polling flow directly by providing the
+ * transactionId (code_paiement) and optional gatewayIdentifier.
  *
- * On completion, the processor responds with the latest payment status and gateway message.
+ * On completion, the processor responds with the latest payment status and gateway
+ * message.
  *
  * @author Alepo
  */
@@ -65,13 +66,11 @@ public class WalletStatusCheckProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_TRANSACTION_ID_REQUIRED);
                 return response;
             }
-
             String gatewayIdentifier = ctx.getStringValue("gatewayIdentifier");
             if (StringUtils.isEmpty(gatewayIdentifier))
             {
                 gatewayIdentifier = "WALLETPAY";
             }
-
             PaymentGatewayConfig gatewayConfig;
             try
             {
@@ -82,23 +81,20 @@ public class WalletStatusCheckProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_NOT_CONFIGURED);
                 return response;
             }
-
             if (!gatewayConfig.isIsEnabled() || gatewayConfig.getGatewayType() != 3)
             {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE);
                 return response;
             }
-
             WebPaymentLogs paymentLog = findPaymentLog(transactionId);
             if (paymentLog == null)
             {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_TRANSACTION_NOT_FOUND);
                 return response;
             }
-
             List<PaymentGatewayParameters> gatewayParameters = WalletGatewayParameterUtil.getParameters(gatewayConfig.getGatewayIndex());
-
-            JSONObject statusResponse = WalletPaymentStatusHandler.performSingleStatusCheck(gatewayConfig, transactionId, paymentLog, gatewayParameters);
+            JSONObject statusResponse = WalletPaymentStatusHandler.performSingleStatusCheck(gatewayConfig, transactionId, paymentLog,
+                    gatewayParameters);
             response.setValue("data", statusResponse.toString());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
@@ -149,5 +145,3 @@ public class WalletStatusCheckProcessor extends RequestProcessorAbstract
         }
     }
 }
-
-

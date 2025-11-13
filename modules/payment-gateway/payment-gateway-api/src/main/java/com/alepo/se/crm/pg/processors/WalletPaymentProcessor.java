@@ -3,6 +3,7 @@
  */
 package com.alepo.se.crm.pg.processors;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.RestHttpClient;
 import com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes;
 import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
@@ -10,14 +11,14 @@ import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
 import com.alepo.se.crm.pg.model.WebPaymentLogs;
 import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
+import com.alepo.se.crm.pg.util.WalletGatewayParameterUtil;
+import com.alepo.se.crm.pg.util.WalletPaymentPersistenceUtil;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
-import com.alepo.se.crm.pg.util.WalletGatewayParameterUtil;
-import com.alepo.se.crm.pg.util.WalletPaymentPersistenceUtil;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -25,7 +26,6 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.alepo.se.crm.subscriber.enums.SubscriberState;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -161,7 +161,6 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                 Object value = responseBodyJson.get(key);
                 response.setValue(key, value.toString());
             }
-            
             logger_.info("response.getKeyparamMap() Map : " + response.getKeyparamMap());
             // gatewayConfig.setResponseStatusKey(httpCode);
             Map<String, String> requestMap = WalletPaymentPersistenceUtil.loadRequestParameters(paymentLog.getPaymentLogIndex());
@@ -172,26 +171,26 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
             // status checking
             boolean shouldCheckStatus = false;
             String initialStatus = "UNKNOWN";
-            
             if (gatewayConfig.isRetryProcessingEnabled() && StringUtils.isNotEmpty(transactionId))
             {
                 // Check initial payment status to determine if we need to poll
                 initialStatus = WalletPaymentStatusHandler.determineInitialPaymentStatus(responseBodyJson, gatewayConfig);
                 logger_.info("Initial payment status: " + initialStatus);
-                
-                // For wallet payments, always treat initial response as PENDING if status check is enabled
+                // For wallet payments, always treat initial response as PENDING if status
+                // check is enabled
                 // The actual success/failure will be determined by the status check API
                 if ("PENDING".equalsIgnoreCase(initialStatus) || "SUCCESS".equalsIgnoreCase(initialStatus))
                 {
                     shouldCheckStatus = true;
-                    // Always set as PENDING initially for wallet payments with status check
+                    // Always set as PENDING initially for wallet payments with status
+                    // check
                     paymentLog.setPaymentStatus(5); // PENDING (correct value)
                     paymentLog.setPaymentGatewayMessage("Payment initiated, awaiting confirmation");
-                    
                     // Update the payment log immediately with initial response
                     try
                     {
-                        // Store the initial response parameters but don't process payment yet
+                        // Store the initial response parameters but don't process payment
+                        // yet
                         // Save transaction ID as response parameter
                         WebPaymentLogsLocalServiceUtil.updateWebPaymentLogs(paymentLog);
                         logger_.info("Payment log updated with initial PENDING status");
@@ -210,7 +209,6 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                     WebPaymentLogsLocalServiceUtil.updateWebPaymentLogs(paymentLog);
                 }
             }
-            
             // If status checking is needed, perform retry logic
             if (shouldCheckStatus)
             {
@@ -315,6 +313,4 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
         jsonResponse.put("responseBody", responseBody);
         return jsonResponse;
     }
-
-
 }
