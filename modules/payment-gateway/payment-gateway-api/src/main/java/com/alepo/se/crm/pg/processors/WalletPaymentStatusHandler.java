@@ -18,6 +18,7 @@ import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -72,6 +73,7 @@ public final class WalletPaymentStatusHandler
             return thread;
         }
     });
+    private static final String SUCCESS_STATUS = "SUCCESS";
 
 
     private WalletPaymentStatusHandler()
@@ -115,7 +117,7 @@ public final class WalletPaymentStatusHandler
         catch (Exception e)
         {
             logger.error("Error determining initial payment status", e);
-            return "UNKNOWN";
+            return S2STransactionResponse.PAYMENT_STATUS.NOTPROCESSED.name();
         }
     }
 
@@ -151,7 +153,7 @@ public final class WalletPaymentStatusHandler
             logger.info("Starting status check for transaction: " + transactionId + " with max retries: " + maxRetries + ", interval: "
                     + pollingInterval + "s");
             int retryCount = 0;
-            String finalStatus = "PENDING";
+            String finalStatus = S2STransactionResponse.PAYMENT_STATUS.PENDING.name();
             JSONObject statusResponse = null;
             if (pollingInterval > 0)
             {
@@ -166,7 +168,7 @@ public final class WalletPaymentStatusHandler
                     logger.warn("Initial wait before status check was interrupted", ie);
                 }
             }
-            while (retryCount < maxRetries && "PENDING".equals(finalStatus))
+            while (retryCount < maxRetries && S2STransactionResponse.PAYMENT_STATUS.PENDING.name().equalsIgnoreCase(finalStatus))
             {
                 try
                 {
@@ -189,7 +191,7 @@ public final class WalletPaymentStatusHandler
                     retryCount++;
                     if (retryCount >= maxRetries)
                     {
-                        finalStatus = "FAILED";
+                        finalStatus = S2STransactionResponse.PAYMENT_STATUS.FAILED.name();
                         break;
                     }
                 }
@@ -289,7 +291,7 @@ public final class WalletPaymentStatusHandler
                     paymentLog.setPaymentGatewayCode(statusValue);
                     if (statusValue.equalsIgnoreCase("200"))
                     {
-                        return "SUCCESS";
+                        return SUCCESS_STATUS;
                     }
                     else
                     {
@@ -306,7 +308,7 @@ public final class WalletPaymentStatusHandler
         catch (Exception e)
         {
             logger.error("Error determining status from response", e);
-            return "PENDING";
+            return S2STransactionResponse.PAYMENT_STATUS.PENDING.name();
         }
     }
 
@@ -338,7 +340,7 @@ public final class WalletPaymentStatusHandler
         try
         {
             logger.info("Processing final payment status: " + finalStatus + " for transaction: " + paymentLog.getTxn_ref());
-            if ("SUCCESS".equals(finalStatus))
+            if (SUCCESS_STATUS.equals(finalStatus))
             {
                 paymentLog.setPaymentStatus(0);
                 paymentLog.setPaymentGatewayMessage(PaymentGatewayUtil.getMessage("wallet-payment-status-success"));
@@ -375,7 +377,7 @@ public final class WalletPaymentStatusHandler
                     logger.error("Error processing successful payment response", e);
                 }
             }
-            else if ("FAILED".equals(finalStatus))
+            else if (S2STransactionResponse.PAYMENT_STATUS.FAILED.name().equalsIgnoreCase(finalStatus))
             {
                 paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.FAILED.getValue());
                 paymentLog.setPaymentGatewayMessage(PaymentGatewayUtil.getMessage("wallet-payment-status-failure"));
@@ -518,7 +520,7 @@ public final class WalletPaymentStatusHandler
                 }
             }
             logger.info("Regenerating token from: " + url);
-            JSONObject response = RestHttpClient.invokeRestAPI(url, "", "POST", headers);
+            JSONObject response = RestHttpClient.invokeRestAPI(url, StringPoolExt.BLANK, "POST", headers);
             int statusCode = response.getInt("statusCode");
             String responseBody = response.getString("responseBody");
             if (statusCode == 200 || statusCode == 201)
@@ -565,7 +567,7 @@ public final class WalletPaymentStatusHandler
     {
         if (StringUtils.isEmpty(externalStatus))
         {
-            return "UNKNOWN";
+            return S2STransactionResponse.PAYMENT_STATUS.NOTPROCESSED.name();
         }
         String upperStatus = externalStatus.toUpperCase().trim();
         String successCodes = gatewayConfig.getResponseSuccessCodes();
@@ -573,17 +575,17 @@ public final class WalletPaymentStatusHandler
         String failedCodes = gatewayConfig.getResponseCancelCodes();
         if (StringUtils.isNotEmpty(successCodes) && isStatusInList(upperStatus, successCodes))
         {
-            return "SUCCESS";
+            return SUCCESS_STATUS;
         }
         if (StringUtils.isNotEmpty(pendingCodes) && isStatusInList(upperStatus, pendingCodes))
         {
-            return "PENDING";
+            return S2STransactionResponse.PAYMENT_STATUS.PENDING.name();
         }
         if (StringUtils.isNotEmpty(failedCodes) && isStatusInList(upperStatus, failedCodes))
         {
-            return "FAILED";
+            return S2STransactionResponse.PAYMENT_STATUS.FAILED.name();
         }
-        return "PENDING";
+        return S2STransactionResponse.PAYMENT_STATUS.PENDING.name();
     }
 
 
@@ -593,7 +595,7 @@ public final class WalletPaymentStatusHandler
         {
             return false;
         }
-        String[] codes = codeList.split(",");
+        String[] codes = codeList.split(StringPoolExt.COMMA);
         for (String code : codes)
         {
             if (status.equalsIgnoreCase(code.trim()))
@@ -609,16 +611,16 @@ public final class WalletPaymentStatusHandler
     {
         if (jsonObject == null || StringUtils.isEmpty(fieldName))
         {
-            return "";
+            return StringPoolExt.BLANK;
         }
         if (!jsonObject.has(fieldName))
         {
-            return "";
+            return StringPoolExt.BLANK;
         }
         Object value = jsonObject.get(fieldName);
         if (value == null)
         {
-            return "";
+            return StringPoolExt.BLANK;
         }
         return String.valueOf(value);
     }
