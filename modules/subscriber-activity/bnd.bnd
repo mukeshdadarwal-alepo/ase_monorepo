@@ -62,6 +62,7 @@ Export-Package: \
     com.alepo.statemachine,\
     com.alepo.statemachine.activities,\
     com.alepo.statemachine.configurations,\
+    com.alepo.se.crm.subscriber.activity.processor.businessrule,\
     !org.json.*
 DynamicImport-Package: *
 -liferay-aggregate-resource-bundles:\

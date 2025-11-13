@@ -21,21 +21,21 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * Evaluates business rules for plan eligibility based on subscriber form data from DelegateContext.
+ * Evaluates business rules for plan eligibility based on subscriber form data from
+ * DelegateContext.
  *
- * This processor is decoupled from the Subscriber entity and works with form data directly,
- * making it suitable for both new subscriber creation (addSubscriber) and existing subscriber updates.
+ * This processor is decoupled from the Subscriber entity and works with form data
+ * directly, making it suitable for both new subscriber creation (addSubscriber) and
+ * existing subscriber updates.
  *
- * Input Context Parameters:
- * - planIndex (String/long) - Plan to check eligibility for
- * - Plan (Plan) - Optional: Pre-loaded plan object
- * - Form data fields: city, state, zipCode, dateOfBirth, customField1-10, etc.
- *   (Column names from Subscriber and SubscriberDetail entities in service.xml)
+ * Input Context Parameters: - planIndex (String/long) - Plan to check eligibility for -
+ * Plan (Plan) - Optional: Pre-loaded plan object - Form data fields: city, state,
+ * zipCode, dateOfBirth, customField1-10, etc. (Column names from Subscriber and
+ * SubscriberDetail entities in service.xml)
  *
- * Output Context Parameters:
- * - ruleEvaluationResult (boolean) - TRUE if plan is eligible, FALSE if not
- * - failedRules (List<String>) - List of rule IDs that failed
- * - decisionReason (String) - Human-readable reason for decision
+ * Output Context Parameters: - ruleEvaluationResult (boolean) - TRUE if plan is eligible,
+ * FALSE if not - failedRules (List<String>) - List of rule IDs that failed -
+ * decisionReason (String) - Human-readable reason for decision
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BusinessRuleEvaluationProcessor extends RequestProcessorAbstract
@@ -52,13 +52,11 @@ public class BusinessRuleEvaluationProcessor extends RequestProcessorAbstract
     {
         DelegateResponse response = getNewResponseObject();
         String operation = ctx.getOperationCode();
+        Plan plan = null;
         try
         {
-            // Extract input parameters
-            Long planIndex = Long.parseLong(ctx.getStringValue("planIndex"));
-
             // Load plan if not already in context
-            Plan plan = getOrLoadPlan(ctx, planIndex);
+            plan = getPlanFromContext(ctx);
             if (plan == null)
             {
                 logger_.error("Plan not found");
@@ -66,9 +64,8 @@ public class BusinessRuleEvaluationProcessor extends RequestProcessorAbstract
                 ctx.setValue("ruleEvaluationResult", false);
                 return response;
             }
-
             // Get all business rules for this plan
-            List<PlanBusinessRuleMapping> ruleMappings = PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(planIndex);
+            List<PlanBusinessRuleMapping> ruleMappings = PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(plan.getPlanIndex());
             if (ruleMappings.isEmpty())
             {
                 // No rules configured - allow by default
@@ -78,14 +75,12 @@ public class BusinessRuleEvaluationProcessor extends RequestProcessorAbstract
                 response.setStatusKey(operation, "SUCCESS");
                 return response;
             }
-
             // Determine rule combination logic
             String ruleCombinationLogic = ruleMappings.get(0).getRuleCombinationLogic();
             if (Validator.isNull(ruleCombinationLogic))
             {
                 ruleCombinationLogic = "ALL_MUST_PASS"; // Default to AND logic
             }
-
             // Evaluate all rules against form data in context
             boolean finalResult;
             List<String> failedRules = new ArrayList<>();
@@ -105,7 +100,7 @@ public class BusinessRuleEvaluationProcessor extends RequestProcessorAbstract
             ctx.setValue("decisionReason", decisionReason.toString());
             if (!finalResult)
             {
-                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_INVALID_PLAN_FOR_CITY, plan.getPlanName(),
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_RULE_EVALUATION_FAILED, plan.getPlanName(),
                         decisionReason.toString());
             }
             else
@@ -113,30 +108,35 @@ public class BusinessRuleEvaluationProcessor extends RequestProcessorAbstract
                 response.setStatusKey(operation, "SUCCESS");
             }
         }
-        catch (Exception e)
+        catch (RuntimeException | PortalException e)
         {
             logger_.error("Error in BusinessRuleEvaluationProcessor", e);
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_ADD_SUBSCRIBER);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_RULE_EVALUATION_FAILED, plan.getPlanName(), e.getMessage());
             ctx.setValue("ruleEvaluationResult", false);
         }
         return response;
     }
 
 
-    private Plan getOrLoadPlan(DelegateContext ctx, Long planIndex) throws SystemException, PortalException
+    private Plan getPlanFromContext(DelegateContext ctx) throws SystemException, PortalException
     {
         Plan plan = (Plan) ctx.getValue(Plan.class.getName());
-        if (plan == null && planIndex != null)
+        if (ctx.containsKey("planIndex"))
         {
+            Long planIndex = Long.parseLong(ctx.getStringValue("planIndex"));
             plan = PlanLocalServiceUtil.getPlan(planIndex);
+        }
+        else if (ctx.containsKey("productName"))
+        {
+            plan = PlanLocalServiceUtil.getPlan(ctx.getStringValue("productName"));
         }
         return plan;
     }
 
 
     /**
-     * Evaluates rules with AND logic - all must pass.
-     * Rules are evaluated against form data in DelegateContext.
+     * Evaluates rules with AND logic - all must pass. Rules are evaluated against form
+     * data in DelegateContext.
      */
     private boolean evaluateWithAndLogic(List<PlanBusinessRuleMapping> ruleMappings, DelegateContext ctx, List<String> failedRules,
             StringBuilder decisionReason) throws SystemException, PortalException
@@ -164,8 +164,8 @@ public class BusinessRuleEvaluationProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Evaluates rules with OR logic - at least one must pass.
-     * Rules are evaluated against form data in DelegateContext.
+     * Evaluates rules with OR logic - at least one must pass. Rules are evaluated against
+     * form data in DelegateContext.
      */
     private boolean evaluateWithOrLogic(List<PlanBusinessRuleMapping> ruleMappings, DelegateContext ctx, List<String> failedRules,
             StringBuilder decisionReason) throws SystemException, PortalException

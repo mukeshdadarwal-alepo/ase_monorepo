@@ -62,6 +62,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
+
     /**
      * Constructor for AddSubscriberProcessor. It initializes the processor with necessary
      * configurations.
@@ -101,10 +102,6 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             }
             plan.validatePlanForPurchase();
             plan.checkIfBillingPolicyIsWithdrawn();
-
-            // Validate plan eligibility using business rules
-            validatePlanEligibilityUsingBusinessRules(plan, ctx);
-            
             Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
             if (ctx.getKeyparamMap().containsKey("subscriberIndex"))
             {
@@ -377,7 +374,6 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     private void processCountryAndState(DelegateContext ctx) throws PortalException
     {
         long companyId = CompanyThreadLocal.getCompanyId();
-
         // Process country parameter
         if (ctx.containsKey("country"))
         {
@@ -395,7 +391,6 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                 {
                     // First try exact match
                     Country country = CountryServiceUtil.getCountryByName(companyId, countryValue);
-                    
                     // If not found, try case-insensitive search
                     if (country == null)
                     {
@@ -409,12 +404,10 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                             }
                         }
                     }
-                    
                     if (country != null)
                     {
                         ctx.setValue("country", country.getCountryId());
                         logger_.info("Converted country name '" + countryValue + "' to ID: " + country.getCountryId());
-
                         // Process state parameter only if country is found
                         if (ctx.containsKey("state"))
                         {
@@ -443,8 +436,8 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                                 if (!regionFound)
                                 {
                                     logger_.error("State '" + stateValue + "' not found for country '" + countryValue + "'");
-                                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_STATE_FOR_COUNTRY, 
-                                            stateValue, countryValue);
+                                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_STATE_FOR_COUNTRY, stateValue,
+                                            countryValue);
                                 }
                             }
                         }
@@ -462,135 +455,5 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                 }
             }
         }
-    }
-
-    /**
-     * Validates if the plan is available for the subscriber's city/location.
-     * Checks if the plan is mapped to the subscriber's city in locationplanmappings table
-     * or if the plan is available for all locations (locationIndex = 0).
-     *
-     * @param plan The plan to validate
-     * @param ctx The delegate context containing the city information
-     * @throws AlepoRollBackException if the plan is not available for the city
-     */
-    /**
-     * Validates plan eligibility using the business rules engine.
-     * This replaces the old location-based validation with a flexible rules system.
-     *
-     * The business rule engine evaluates rules directly against form data in the DelegateContext,
-     * making it suitable for addSubscriber flow where no Subscriber entity exists yet.
-     */
-    private void validatePlanEligibilityUsingBusinessRules(Plan plan, DelegateContext ctx) throws AlepoRollBackException
-    {
-        try
-        {
-            // Set plan information in context for rule evaluation
-            // Note: Form data (city, state, dateOfBirth, customFields, etc.) is already in context
-            ctx.setValue(Plan.class.getName(), plan);
-            ctx.setValue("planIndex", plan.getPlanIndex());
-
-            // Call business rule evaluation processor
-            // The processor will evaluate rules against form data directly from context
-            com.alepo.se.crm.subscriber.activity.processor.businessrule.BusinessRuleEvaluationProcessor ruleProcessor =
-                new com.alepo.se.crm.subscriber.activity.processor.businessrule.BusinessRuleEvaluationProcessor();
-
-            DelegateResponse ruleResponse = ruleProcessor.processRequest(ctx);
-
-            // Check if rules passed
-            Boolean ruleEvaluationResult = (Boolean) ctx.getValue("ruleEvaluationResult");
-            if (ruleEvaluationResult == null || !ruleEvaluationResult)
-            {
-                String decisionReason = (String) ctx.getValue("decisionReason");
-                logger_.error("Plan eligibility check failed for plan '" + plan.getPlanName() + "': " + decisionReason);
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_PLAN_FOR_CITY,
-                    plan.getPlanName(), decisionReason != null ? decisionReason : "Business rules not satisfied");
-            }
-
-            logger_.info("Plan eligibility validation successful for plan: " + plan.getPlanName());
-        }
-        catch (AlepoRollBackException e)
-        {
-            // Re-throw AlepoRollBackException as-is
-            throw e;
-        }
-        catch (Exception e)
-        {
-            logger_.error("Error validating plan eligibility: " + e.getMessage(), e);
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SYSTEM_ERROR, e.getMessage());
-        }
-    }
-    
-    /**
-     * Gets the location index for a given city name from systemconfigurations table.
-     * Performs case-insensitive matching for city names.
-     *
-     * @param city The city name to look up
-     * @return The location index for the city, or null if not found
-     */
-    private Long getLocationIndexForCity(String city)
-    {
-        try
-        {
-            // Get the SQL query from SqlQueriesUtil and replace parameters
-            String queryTemplate = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.ADD_SUBSCRIBER.GET_LOCATION_INDEX_FOR_CITY");
-            String query = queryTemplate
-                .replace("${CITY_NAME}", city.replace("'", "''"))
-                .replace("${COMPANY_ID}", String.valueOf(CompanyThreadLocal.getCompanyId()));
-            
-            List<?> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 1);
-            
-            if (results != null && !results.isEmpty())
-            {
-                Object result = results.get(0);
-                String configValue = null;
-                
-                // Handle different return types from the query
-                if (result instanceof Object[])
-                {
-                    Object[] row = (Object[]) result;
-                    if (row != null && row.length > 0)
-                    {
-                        configValue = String.valueOf(row[0]);
-                    }
-                }
-                else
-                {
-                    configValue = String.valueOf(result);
-                }
-                
-                // Convert the config value to location index
-                if (configValue != null && !configValue.isEmpty())
-                {
-                    return Long.parseLong(configValue);
-                }
-            }
-            
-            // If direct query doesn't work, try using ConfUtil
-            Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", "");
-            
-            if (allowedLocations != null)
-            {
-                // Case-insensitive search through configuration
-                for (Map.Entry<String, String> entry : allowedLocations.entrySet())
-                {
-                    if (city.equalsIgnoreCase(entry.getValue()))
-                    {
-                        String key = entry.getKey();
-                        if ("All".equalsIgnoreCase(key))
-                        {
-                            return 0L;
-                        }
-                        return GetterUtil.getLong(key, -1L);
-                    }
-                }
-            }
-            
-        }
-        catch (Exception e)
-        {
-            logger_.error("Error getting location index for city: " + city, e);
-        }
-        
-        return null;
     }
 }
