@@ -126,7 +126,6 @@ public final class WalletPaymentPersistenceUtil
         {
             long paramIndex = CounterLocalServiceUtil.increment(WebPaymentRequestParams.class.getName());
             WebPaymentRequestParams param = WebPaymentRequestParamsLocalServiceUtil.createWebPaymentRequestParams(paramIndex);
-            param.setCompanyId(paymentLog.getCompanyId());
             param.setPaymentLogIndex(paymentLog.getPaymentLogIndex());
             param.setParameterName(name);
             param.setParameterValue(value);
@@ -149,7 +148,6 @@ public final class WalletPaymentPersistenceUtil
         {
             long paramIndex = CounterLocalServiceUtil.increment(WebPaymentResponseParams.class.getName());
             WebPaymentResponseParams param = WebPaymentResponseParamsLocalServiceUtil.createWebPaymentResponseParams(paramIndex);
-            param.setCompanyId(paymentLog.getCompanyId());
             param.setPaymentLogIndex(paymentLog.getPaymentLogIndex());
             param.setParameterName(name);
             param.setParameterValue(value);
