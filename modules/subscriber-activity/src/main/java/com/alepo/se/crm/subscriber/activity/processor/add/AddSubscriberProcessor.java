@@ -101,9 +101,9 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             }
             plan.validatePlanForPurchase();
             plan.checkIfBillingPolicyIsWithdrawn();
-            
-            // Validate plan location for subscriber's city
-            validatePlanLocationForCity(plan, ctx);
+
+            // Validate plan eligibility using business rules
+            validatePlanEligibilityUsingBusinessRules(plan, ctx);
             
             Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
             if (ctx.getKeyparamMap().containsKey("subscriberIndex"))
@@ -473,48 +473,43 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
      * @param ctx The delegate context containing the city information
      * @throws AlepoRollBackException if the plan is not available for the city
      */
-    private void validatePlanLocationForCity(Plan plan, DelegateContext ctx) throws AlepoRollBackException
+    /**
+     * Validates plan eligibility using the business rules engine.
+     * This replaces the old location-based validation with a flexible rules system.
+     */
+    private void validatePlanEligibilityUsingBusinessRules(Plan plan, DelegateContext ctx) throws AlepoRollBackException
     {
-        String city = ctx.getStringValue("city");
-        
         try
         {
-            // Get plan location mappings
-            List<LocationPlanMapping> mappings = LocationPlanMappingLocalServiceUtil.getPlanLocationList(plan.getPlanIndex());
-        
-            // Check if plan is available for ALL locations (locationIndex = 0)
-            boolean isAvailableForAll = mappings.stream().anyMatch(m -> m.getLocationIndex() == 0);
-            
-            if (isAvailableForAll)
+            // Create temporary subscriber object with provided data
+            Subscriber tempSubscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
+
+            // Set subscriber in context for rule evaluation
+            ctx.setValue(Subscriber.class.getName(), tempSubscriber);
+            ctx.setValue(Plan.class.getName(), plan);
+            ctx.setValue("planIndex", plan.getPlanIndex());
+
+            // Call business rule evaluation processor
+            com.alepo.se.crm.subscriber.activity.processor.businessrule.BusinessRuleEvaluationProcessor ruleProcessor =
+                new com.alepo.se.crm.subscriber.activity.processor.businessrule.BusinessRuleEvaluationProcessor();
+
+            DelegateResponse ruleResponse = ruleProcessor.processRequest(ctx);
+
+            // Check if rules passed
+            Boolean ruleEvaluationResult = (Boolean) ctx.getValue("ruleEvaluationResult");
+            if (ruleEvaluationResult == null || !ruleEvaluationResult)
             {
-                // Plan is available for all locations, no need to validate city
-                logger_.debug("Plan " + plan.getPlanName() + " is available for all locations");
-                return;
+                String decisionReason = (String) ctx.getValue("decisionReason");
+                logger_.error("Plan eligibility check failed for plan '" + plan.getPlanName() + "': " + decisionReason);
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_PLAN_FOR_CITY,
+                    plan.getPlanName(), decisionReason != null ? decisionReason : "Business rules not satisfied");
             }
-            
-            // Get location index for the city from systemconfigurations
-            Long locationIndex = getLocationIndexForCity(city.trim());
-            
-            if (locationIndex == null)
-            {
-                logger_.error("City '" + city + "' not found in allowed plan locations configuration");
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_PLAN_FOR_CITY, plan.getPlanName(), city);
-            }
-            
-            // Check if plan is mapped to this location
-            boolean isValidLocation = mappings.stream().anyMatch(m -> m.getLocationIndex() == locationIndex);
-            
-            if (!isValidLocation)
-            {
-                logger_.error("Plan '" + plan.getPlanName() + "' is not available for city '" + city + "'");
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_PLAN_FOR_CITY, plan.getPlanName(), city);
-            }
-            
-            logger_.info("Plan location validation successful for plan: " + plan.getPlanName() + " and city: " + city);
+
+            logger_.info("Plan eligibility validation successful for plan: " + plan.getPlanName());
         }
-        catch (SystemException e)
+        catch (Exception e)
         {
-            logger_.error("Error validating plan location: " + e.getMessage(), e);
+            logger_.error("Error validating plan eligibility: " + e.getMessage(), e);
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SYSTEM_ERROR, e.getMessage());
         }
     }
