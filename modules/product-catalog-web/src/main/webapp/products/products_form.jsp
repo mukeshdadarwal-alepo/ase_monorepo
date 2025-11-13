@@ -26,6 +26,9 @@
 	autoregAccounts.setPlanIndex(0L);
 	StringJoiner affiliateIndexes = new StringJoiner(",");
 	StringJoiner affiliateNames = new StringJoiner(",");
+	StringJoiner businessRuleIndexes = new StringJoiner(",");
+	StringJoiner businessRuleNames = new StringJoiner(",");
+	String ruleCombinationLogic = "ALL_MUST_PASS";
 	if (mode.equals("form") || mode.equals("360"))
 	{
 		mode = "form";
@@ -65,9 +68,6 @@
 
 		// Load business rules for this plan
 		List<PlanBusinessRuleMapping> planRuleMappings = null;
-		StringJoiner businessRuleIndexes = new StringJoiner(",");
-		StringJoiner businessRuleNames = new StringJoiner(",");
-		String ruleCombinationLogic = "ALL_MUST_PASS";
 		try {
 			planRuleMappings = PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(productIndex);
 			if (planRuleMappings != null && !planRuleMappings.isEmpty()) {
