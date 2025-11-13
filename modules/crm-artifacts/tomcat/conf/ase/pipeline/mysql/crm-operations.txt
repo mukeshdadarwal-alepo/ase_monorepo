@@ -3073,10 +3073,8 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@s
 JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletTokenProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletPaymentProcessor@|@
 
-[fetchPaymentStatus]
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"transactionId:p.txn_ref:eq;subscriberIndex:p.userIndex:eq;","response":"p.paymentLogIndex:paymentLogIndex;\np.gatewayIndex:gatewayIndex;\np.userindex:userindex;\nu.userid:userId;\np.amount:amount;\np.paymentDate:paymentDate;\np.lastProcessingDate:lastProcessingDate;\np.paymentGatewayCode:paymentGatewayCode;\np.paymentGatewayMessage:paymentGatewayMessage;\np.txn_ref:txn_ref;\ng.gatewayIdentifier:gatewayIdentifier;\ng.gatewayIdentifier:gatewayIdentifier;","query":"fetchPaymentLog","maxresultset":"","orderby":"ASC"}
-
+[fetchPaymentLog][This will provide the list of users who has done recharge multiple times on same date with same type of voucher]
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"paymentLogIndex:p.paymentLogIndex:eq;","response":"p.paymentLogIndex:paymentLogIndex;\np.gatewayIndex:gatewayIndex;\np.userindex:userindex;\nu.userid:userId;\np.amount:amount;\np.paymentDate:paymentDate;\np.lastProcessingDate:lastProcessingDate;\np.paymentGatewayCode:paymentGatewayCode;\np.paymentGatewayMessage:paymentGatewayMessage;\np.txn_ref:txn_ref;\ng.gatewayIdentifier:gatewayIdentifier;\ng.gatewayIdentifier:gatewayIdentifier;\ng.skipReturedURLValidation:skipReturedURLValidation;","query":"fetchPaymentLog","maxresultset":"","orderby":"ASC"}
 
 [checkWalletPayPaymentStatus][WalletPay payment gateway callback]
 JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletStatusCheckProcessor@|@
