@@ -3403,4 +3403,26 @@
     <changeSet author='shubham.mahajan' id='29September2025_16:38:39_tag'>
         <tagDatabase tag='14.0.0_29September2025_16:38:39' />
     </changeSet>
+     <changeSet author='ratnesh.sachan' id='13Nov2025_20:27:18'>
+      <comment>SBN-990 : Adding Wortispay payment gateway configuration</comment>
+      <sql>
+          <![CDATA[
+              INSERT INTO paymentgatewayconfig (gatewayIndex, gatewayName, gatewayURL, isEnabled, showCreditCardPanel, gatewayIdentifier, gatewayType, skipReturedURLValidation, hashEnabled, retryProcessingEnabled, queryHashEnabled, queryHashInHeader, responseValidationEnabled, postParameterValidationEnabled, queryHashCalculationType, responseValidationType, numberOfRetries, hashCalculationType, responseStatusKey, responseCancelCodes, responsePendingCodes, responseSuccessCodes, hostedPostPaymentOperation, retryQueryURL, retryResponseType, retryRequestType, responseCodeStructure, responseMessageStructure, queryHashRequestKey, queryHashBeanShell) VALUES (5001, 'Wortispay', 'https://wortispay.com/api/v2/', 1, 0, 'Wortispay', 3, 0, 0, 1, 1, 1, 0, 0, 2, 2, 2, 1, 'httpResponseCode', 'CANCELLED,FAILED,REJECTED', '200', 'SUCCESS', 'postAmountWsrc', 'https://wortispay.com/api/v2/check/trans', 'json', 'post', 'code_paiement', 'httpResponseCode', 'code_paiement', 'org.json.JSONObject requestBody = new org.json.JSONObject();\nrequestBody.put("code_paiement", ResponseParam.get("code_paiement"));\nhashValue = requestBody.toString();'); 
+			  
+			  INSERT INTO paymentgatewayparameters (gatewayIndex, parameterName, parameterValue, requestParam) VALUES (5001, 'code_paiement', '[txn_ref]', 1), (5001, 'montant', '[amount]', 1), (5001, 'tel_paid', '[mobile]', 1), (5001, 'nom_client', '[firstName]', 1), (5001, 'mode', 'momo', 1), (5001, 'payment_endpoint', 'paiement/now', 0), (5001, 'token_endpoint', 'token', 0), (5001, 'user-key-api_HEADER', '2049911d-f0c3-42b0-b639-5c57e5f02c8d', 0), (5001, 'user-numc-key_HEADER', 'b6283d17-c161-4dd9-8469-b6074dfb4084', 0), (5001, 'status_check_interval', '60', 0);
+          ]]>
+      </sql>
+      <rollback>
+          <sql>
+              <![CDATA[
+                  DELETE FROM paymentgatewayparameters WHERE gatewayIndex = 5001;
+                  DELETE FROM paymentgatewayconfig WHERE gatewayIndex = 5001;
+              ]]>
+          </sql>
+      </rollback>
+  </changeSet>
+  <changeSet author='ratnesh.sachan' id='13Nov2025_20:27:18_tag'>
+      <tagDatabase tag='12.3.3_13Nov2025_20:27:18' />
+  </changeSet>
+    
 </databaseChangeLog>
