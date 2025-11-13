@@ -42,7 +42,6 @@ public class ServiceOptionContractFeesLocalServiceImpl extends ServiceOptionCont
 
     private static Log logger = LogFactoryUtil.getLog(ServiceOptionContractFeesLocalServiceImpl.class);
 
-
     /**
      * Finds all contract fee entries associated with a given service option. This method
      * is typically used to retrieve all fees for a particular service option, for

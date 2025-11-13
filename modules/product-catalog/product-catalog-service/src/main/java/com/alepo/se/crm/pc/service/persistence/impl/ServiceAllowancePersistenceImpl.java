@@ -90,7 +90,6 @@ public class ServiceAllowancePersistenceImpl extends BasePersistenceImpl<Service
     private FinderPath _finderPathWithoutPaginationFindByServiceOptionIndex;
     private FinderPath _finderPathCountByServiceOptionIndex;
 
-
     /**
      * Returns all the service allowances where serviceOptionIndex = &#63; and companyId =
      * &#63;.
@@ -607,7 +606,6 @@ public class ServiceAllowancePersistenceImpl extends BasePersistenceImpl<Service
     private FinderPath _finderPathWithPaginationFindByServiceOptionAndBankType;
     private FinderPath _finderPathWithoutPaginationFindByServiceOptionAndBankType;
     private FinderPath _finderPathCountByServiceOptionAndBankType;
-
 
     /**
      * Returns all the service allowances where serviceOptionIndex = &#63; and
@@ -1154,7 +1152,6 @@ public class ServiceAllowancePersistenceImpl extends BasePersistenceImpl<Service
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the service allowances where companyId = &#63;.
      *
@@ -1633,7 +1630,6 @@ public class ServiceAllowancePersistenceImpl extends BasePersistenceImpl<Service
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "serviceAllowance.companyId = ?";
-
 
     public ServiceAllowancePersistenceImpl()
     {
@@ -2244,7 +2240,6 @@ public class ServiceAllowancePersistenceImpl extends BasePersistenceImpl<Service
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ServiceAllowance exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No ServiceAllowance exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(ServiceAllowancePersistenceImpl.class);
-
 
     @Override
     protected FinderCache getFinderCache()

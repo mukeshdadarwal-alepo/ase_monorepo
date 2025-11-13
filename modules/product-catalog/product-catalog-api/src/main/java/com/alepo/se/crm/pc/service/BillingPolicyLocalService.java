@@ -53,10 +53,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface BillingPolicyLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -67,6 +66,7 @@ public interface BillingPolicyLocalService extends BaseLocalService, PersistedMo
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * BillingPolicyLocalServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Adds the billing policy to the database. Also notifies the appropriate model
      * listeners.

@@ -93,7 +93,6 @@ public class PlanServiceOptionsPersistenceImpl extends BasePersistenceImpl<PlanS
     private FinderPath _finderPathFetchByPlanServiceOptionsEntity;
     private FinderPath _finderPathCountByPlanServiceOptionsEntity;
 
-
     /**
      * Returns the plan service options where planIndex = &#63; and serviceIndex = &#63;
      * and serviceOptionIndex = &#63; and companyId = &#63; or throws a
@@ -335,7 +334,6 @@ public class PlanServiceOptionsPersistenceImpl extends BasePersistenceImpl<PlanS
     private FinderPath _finderPathWithPaginationFindByPlanServiceOptionsByPlan;
     private FinderPath _finderPathWithoutPaginationFindByPlanServiceOptionsByPlan;
     private FinderPath _finderPathCountByPlanServiceOptionsByPlan;
-
 
     /**
      * Returns all the plan service optionses where planIndex = &#63; and companyId =
@@ -854,7 +852,6 @@ public class PlanServiceOptionsPersistenceImpl extends BasePersistenceImpl<PlanS
     private FinderPath _finderPathWithoutPaginationFindByServiceOption;
     private FinderPath _finderPathCountByServiceOption;
 
-
     /**
      * Returns all the plan service optionses where serviceOptionIndex = &#63; and
      * companyId = &#63;.
@@ -1372,7 +1369,6 @@ public class PlanServiceOptionsPersistenceImpl extends BasePersistenceImpl<PlanS
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the plan service optionses where companyId = &#63;.
      *
@@ -1851,7 +1847,6 @@ public class PlanServiceOptionsPersistenceImpl extends BasePersistenceImpl<PlanS
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "planServiceOptions.companyId = ?";
-
 
     public PlanServiceOptionsPersistenceImpl()
     {
@@ -2497,7 +2492,6 @@ public class PlanServiceOptionsPersistenceImpl extends BasePersistenceImpl<PlanS
     private static final Log _log = LogFactoryUtil.getLog(PlanServiceOptionsPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"planServiceOptionIndex", "serviceIndex", "serviceOptionIndex", "planIndex"});
-
 
     @Override
     protected FinderCache getFinderCache()

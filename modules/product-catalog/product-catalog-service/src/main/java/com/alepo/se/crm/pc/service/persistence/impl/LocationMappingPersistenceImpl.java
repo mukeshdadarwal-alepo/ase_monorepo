@@ -92,7 +92,6 @@ public class LocationMappingPersistenceImpl extends BasePersistenceImpl<Location
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the location mappings where companyId = &#63;.
      *
@@ -571,7 +570,6 @@ public class LocationMappingPersistenceImpl extends BasePersistenceImpl<Location
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "locationMapping.companyId = ?";
-
 
     public LocationMappingPersistenceImpl()
     {
@@ -1184,7 +1182,6 @@ public class LocationMappingPersistenceImpl extends BasePersistenceImpl<Location
     private static final Log _log = LogFactoryUtil.getLog(LocationMappingPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"locationMappingIndex", "portalId", "startIP", "endIP",
             "affiliateIndex", "identificationmethod", "macAddress", "accessControllerMAC", "nasIndex"});
-
 
     @Override
     protected FinderCache getFinderCache()

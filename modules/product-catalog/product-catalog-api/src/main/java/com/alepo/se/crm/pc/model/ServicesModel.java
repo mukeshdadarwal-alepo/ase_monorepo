@@ -38,13 +38,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServicesModel extends BaseModel<Services>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a
      * services model instance should use the {@link Services} interface instead.
      */
+
     /**
      * Returns the primary key of this services.
      *

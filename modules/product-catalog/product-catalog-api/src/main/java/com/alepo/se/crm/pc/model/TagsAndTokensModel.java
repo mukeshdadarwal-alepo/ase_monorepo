@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface TagsAndTokensModel extends BaseModel<TagsAndTokens>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a tags
      * and tokens model instance should use the {@link TagsAndTokens} interface instead.
      */
+
     /**
      * Returns the primary key of this tags and tokens.
      *

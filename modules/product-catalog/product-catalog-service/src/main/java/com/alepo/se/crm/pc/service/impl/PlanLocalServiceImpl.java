@@ -48,7 +48,6 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl
 
     private static final Log _logger = LogFactoryUtil.getLog(PlanLocalServiceImpl.class);
 
-
     /**
      * Deletes the specified plan from the system.
      *

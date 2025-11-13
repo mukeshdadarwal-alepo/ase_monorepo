@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.pc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.AccountsSwitchFees;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -49,10 +48,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface AccountsSwitchFeesLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -64,6 +62,7 @@ public interface AccountsSwitchFeesLocalService extends BaseLocalService, Persis
      * AccountsSwitchFeesLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the accounts switch fees to the database. Also notifies the appropriate model
      * listeners.

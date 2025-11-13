@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FeesTypePersistence extends BasePersistence<FeesType>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface FeesTypePersistence extends BasePersistence<FeesType>
      * to access the fees type persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the fees type where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchFeesTypeException</code> if it could not be found.

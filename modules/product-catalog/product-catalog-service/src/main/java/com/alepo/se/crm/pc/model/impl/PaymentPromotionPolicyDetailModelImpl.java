@@ -110,7 +110,6 @@ public class PaymentPromotionPolicyDetailModelImpl extends BaseModelImpl<Payment
     @Deprecated
     public static final long PROMOTIONINDEX_COLUMN_BITMASK = 4L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -323,7 +322,6 @@ public class PaymentPromotionPolicyDetailModelImpl extends BaseModelImpl<Payment
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -744,7 +742,6 @@ public class PaymentPromotionPolicyDetailModelImpl extends BaseModelImpl<Payment
     private int _cashbackType;
     private int _rewardPoints;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -798,7 +795,6 @@ public class PaymentPromotionPolicyDetailModelImpl extends BaseModelImpl<Payment
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

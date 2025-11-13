@@ -133,7 +133,6 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     @Deprecated
     public static final long CONTRACTINDEX_COLUMN_BITMASK = 4L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -397,7 +396,6 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -1353,7 +1351,6 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
     private Date _customDate4;
     private Date _customDate5;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1445,7 +1442,6 @@ public class ContractModelImpl extends BaseModelImpl<Contract> implements Contra
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

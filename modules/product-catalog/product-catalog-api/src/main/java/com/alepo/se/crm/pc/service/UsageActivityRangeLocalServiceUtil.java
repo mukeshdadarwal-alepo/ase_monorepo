@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class UsageActivityRangeLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class UsageActivityRangeLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.UsageActivityRangeLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the usage activity range to the database. Also notifies the appropriate model
      * listeners.

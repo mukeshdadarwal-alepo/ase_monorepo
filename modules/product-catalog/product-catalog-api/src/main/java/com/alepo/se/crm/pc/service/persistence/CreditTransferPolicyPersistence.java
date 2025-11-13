@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditTransferPolicyPersistence extends BasePersistence<CreditTransferPolicy>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface CreditTransferPolicyPersistence extends BasePersistence<CreditT
      * CreditTransferPolicyUtil} to access the credit transfer policy persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the credit transfer policy where allowedPlanIndex = &#63; and destPlanIndex
      * = &#63; and companyId = &#63; or throws a

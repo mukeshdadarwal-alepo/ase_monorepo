@@ -104,7 +104,6 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     @Deprecated
     public static final long AFFILIATEPLANINDEX_COLUMN_BITMASK = 4L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -299,7 +298,6 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -609,7 +607,6 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     private long _affiliateIndex;
     private long _planIndex;
 
-
     public <T> T getColumnValue(String columnName)
     {
         Function<AffiliatePlan, Object> function = _attributeGetterFunctions.get(columnName);
@@ -645,7 +642,6 @@ public class AffiliatePlanModelImpl extends BaseModelImpl<AffiliatePlan> impleme
     }
 
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

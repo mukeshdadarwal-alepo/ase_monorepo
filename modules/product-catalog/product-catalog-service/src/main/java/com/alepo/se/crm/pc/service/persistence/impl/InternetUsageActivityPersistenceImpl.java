@@ -93,7 +93,6 @@ public class InternetUsageActivityPersistenceImpl extends BasePersistenceImpl<In
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the internet usage activities where companyId = &#63;.
      *
@@ -585,7 +584,6 @@ public class InternetUsageActivityPersistenceImpl extends BasePersistenceImpl<In
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "internetUsageActivity.companyId = ?";
-
 
     public InternetUsageActivityPersistenceImpl()
     {
@@ -1201,7 +1199,6 @@ public class InternetUsageActivityPersistenceImpl extends BasePersistenceImpl<In
     private static final Log _log = LogFactoryUtil.getLog(InternetUsageActivityPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"activityID", "activityGroupID", "activityName",
             "activityUnitName", "activityDescription", "usageCalcFactor", "calcFactorDataUnit", "usageCalcFactorInBytes"});
-
 
     @Override
     protected FinderCache getFinderCache()

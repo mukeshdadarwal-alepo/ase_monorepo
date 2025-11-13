@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceOptionsModel extends BaseModel<ServiceOptions>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface ServiceOptionsModel extends BaseModel<ServiceOptions>, ShardedM
      * service options model instance should use the {@link ServiceOptions} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this service options.
      *

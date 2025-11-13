@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PlanServiceOptionsModel extends BaseModel<PlanServiceOptions>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public interface PlanServiceOptionsModel extends BaseModel<PlanServiceOptions>, 
      * service options model instance should use the {@link PlanServiceOptions} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this plan service options.
      *

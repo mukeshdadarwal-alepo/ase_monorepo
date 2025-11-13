@@ -162,6 +162,22 @@ create table billingPolicies (
 	RefundRecurringFee INTEGER
 );
 
+create table businessrules (
+	companyId LONG,
+	BusinessRuleIndex LONG not null primary key,
+	RuleId VARCHAR(75) null,
+	RuleName VARCHAR(75) null,
+	RuleDescription VARCHAR(75) null,
+	RuleCategory VARCHAR(75) null,
+	AttributeName VARCHAR(75) null,
+	Operator VARCHAR(75) null,
+	Value VARCHAR(75) null,
+	ValueType VARCHAR(75) null,
+	RuleStatus VARCHAR(75) null,
+	CreateDate DATE null,
+	ModifiedDate DATE null
+);
+
 create table contract (
 	companyId LONG,
 	ContractIndex LONG not null primary key,
@@ -375,6 +391,16 @@ create table planContractMapping (
 	PlanContractMappingIndex LONG not null primary key,
 	PlanIndex LONG,
 	ContractIndex LONG
+);
+
+create table planbusinessrulemappings (
+	companyId LONG,
+	PlanRuleMappingIndex LONG not null primary key,
+	PlanIndex LONG,
+	BusinessRuleIndex LONG,
+	RuleCombinationLogic VARCHAR(75) null,
+	Priority INTEGER,
+	CreateDate DATE null
 );
 
 create table plans (

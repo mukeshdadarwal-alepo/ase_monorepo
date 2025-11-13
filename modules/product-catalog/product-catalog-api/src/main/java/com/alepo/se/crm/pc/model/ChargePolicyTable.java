@@ -57,7 +57,6 @@ public class ChargePolicyTable extends BaseTable<ChargePolicyTable>
     public final Column<ChargePolicyTable, Date> customDate4 = createColumn("customDate4", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<ChargePolicyTable, Date> customDate5 = createColumn("customDate5", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
-
     private ChargePolicyTable()
     {
         super("ChargePolicy", ChargePolicyTable::new);

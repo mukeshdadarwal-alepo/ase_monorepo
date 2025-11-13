@@ -115,7 +115,6 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     @Deprecated
     public static final long ROLLOVERPOLICYINDEX_COLUMN_BITMASK = 4L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -336,7 +335,6 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -854,7 +852,6 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
     private long _validFor;
     private boolean _carryForwardAcrossCycles;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -915,7 +912,6 @@ public class RolloverPoliciesModelImpl extends BaseModelImpl<RolloverPolicies> i
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

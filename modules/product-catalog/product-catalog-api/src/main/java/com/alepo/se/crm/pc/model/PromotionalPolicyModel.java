@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PromotionalPolicyModel extends BaseModel<PromotionalPolicy>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface PromotionalPolicyModel extends BaseModel<PromotionalPolicy>, Sh
      * promotional policy model instance should use the {@link PromotionalPolicy}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this promotional policy.
      *

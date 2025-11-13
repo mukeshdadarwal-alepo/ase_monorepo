@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class PromotionalPolicyLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class PromotionalPolicyLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.PromotionalPolicyLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the promotional policy to the database. Also notifies the appropriate model
      * listeners.

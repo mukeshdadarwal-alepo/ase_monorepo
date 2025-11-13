@@ -31,7 +31,6 @@ public class CreditTransferPolicyServiceWrapper extends CreditTransferPolicyLoca
 
     private static final Log _logger = LogFactoryUtil.getLog(CreditTransferPolicyServiceWrapper.class);
 
-
     public CreditTransferPolicyServiceWrapper()
     {
         super(null);

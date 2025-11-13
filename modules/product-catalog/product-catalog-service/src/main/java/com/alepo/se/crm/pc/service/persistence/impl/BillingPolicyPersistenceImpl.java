@@ -93,7 +93,6 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
     private FinderPath _finderPathWithoutPaginationFindBytaxTypeIndex;
     private FinderPath _finderPathCountBytaxTypeIndex;
 
-
     /**
      * Returns all the billing policies where taxPolicyIndex = &#63; and companyId =
      * &#63;.
@@ -608,7 +607,6 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
     private FinderPath _finderPathFetchByBillingPolicyName;
     private FinderPath _finderPathCountByBillingPolicyName;
 
-
     /**
      * Returns the billing policy where billingPolicyName = &#63; and companyId = &#63; or
      * throws a <code>NoSuchBillingPolicyException</code> if it could not be found.
@@ -832,7 +830,6 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the billing policies where companyId = &#63;.
@@ -1310,7 +1307,6 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "billingPolicy.companyId = ?";
-
 
     public BillingPolicyPersistenceImpl()
     {
@@ -1955,7 +1951,6 @@ public class BillingPolicyPersistenceImpl extends BasePersistenceImpl<BillingPol
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"customField1", "customField2", "customField3", "customField4",
             "customField5", "customNumField1", "customNumField2", "customNumField3", "customNumField4", "customNumField5", "customNumField6",
             "customNumField7", "customNumField8", "customNumField9", "customNumField10", "freezeAccountPolicyIndex", "refundRecurringFee"});
-
 
     @Override
     protected FinderCache getFinderCache()

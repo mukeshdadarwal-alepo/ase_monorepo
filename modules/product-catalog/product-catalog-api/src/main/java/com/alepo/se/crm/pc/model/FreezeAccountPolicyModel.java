@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FreezeAccountPolicyModel extends BaseModel<FreezeAccountPolicy>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface FreezeAccountPolicyModel extends BaseModel<FreezeAccountPolicy>
      * account policy model instance should use the {@link FreezeAccountPolicy} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this freeze account policy.
      *

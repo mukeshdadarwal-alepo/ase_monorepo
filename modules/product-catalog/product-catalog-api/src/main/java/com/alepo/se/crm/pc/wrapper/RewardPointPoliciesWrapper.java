@@ -32,7 +32,6 @@ public class RewardPointPoliciesWrapper extends RewardPointPoliciesLocalServiceW
     private static final Log _logger = LogFactoryUtil.getLog(RewardPointPoliciesWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "RewardPointPolicies entity does not belong to the current company";
 
-
     public RewardPointPoliciesWrapper()
     {
         super(null);

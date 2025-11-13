@@ -38,13 +38,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FeesTypeModel extends BaseModel<FeesType>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a fees
      * type model instance should use the {@link FeesType} interface instead.
      */
+
     /**
      * Returns the primary key of this fees type.
      *

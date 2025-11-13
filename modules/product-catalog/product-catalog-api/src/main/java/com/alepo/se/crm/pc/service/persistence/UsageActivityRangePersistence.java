@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UsageActivityRangePersistence extends BasePersistence<UsageActivityRange>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface UsageActivityRangePersistence extends BasePersistence<UsageActi
      * UsageActivityRangeUtil} to access the usage activity range persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the usage activity ranges where companyId = &#63;.
      *

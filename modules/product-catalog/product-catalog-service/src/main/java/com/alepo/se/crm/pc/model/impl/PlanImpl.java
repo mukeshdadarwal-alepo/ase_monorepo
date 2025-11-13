@@ -38,7 +38,6 @@ public class PlanImpl extends PlanBaseImpl
 
     private static final Log _logger = LogFactoryUtil.getLog(PlanImpl.class);
 
-
     /**
      * Performs validation checks to ensure the plan is eligible for purchase.
      *

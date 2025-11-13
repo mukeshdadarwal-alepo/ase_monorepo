@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface DiscountPoliciesPersistence extends BasePersistence<DiscountPolicies>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface DiscountPoliciesPersistence extends BasePersistence<DiscountPol
      * DiscountPoliciesUtil} to access the discount policies persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the discount policies where discountPolicyName = &#63; and companyId =
      * &#63; or throws a <code>NoSuchDiscountPoliciesException</code> if it could not be

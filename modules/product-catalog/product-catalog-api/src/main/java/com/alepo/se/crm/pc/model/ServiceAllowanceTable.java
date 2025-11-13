@@ -42,7 +42,6 @@ public class ServiceAllowanceTable extends BaseTable<ServiceAllowanceTable>
     public final Column<ServiceAllowanceTable, Long> rolloverpoliciesindex = createColumn("rolloverpoliciesindex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);
 
-
     private ServiceAllowanceTable()
     {
         super("ServiceAllowances", ServiceAllowanceTable::new);

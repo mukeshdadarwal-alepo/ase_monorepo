@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.pc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.LocationPlanMapping;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -48,10 +47,9 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface LocationPlanMappingLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -63,6 +61,7 @@ public interface LocationPlanMappingLocalService extends BaseLocalService, Persi
      * LocationPlanMappingLocalServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Adds the location plan mapping to the database. Also notifies the appropriate model
      * listeners.
@@ -312,6 +311,16 @@ public interface LocationPlanMappingLocalService extends BaseLocalService, Persi
 
 
     /**
+     * Gets location indices for a plan (optimized for company).
+     *
+     * @param planIndex The plan index
+     * @return List of location indices
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<Long> getLocationsByPlanIndex(long planIndex);
+
+
+    /**
      * Returns the OSGi service identifier.
      *
      * @return the OSGi service identifier
@@ -338,6 +347,16 @@ public interface LocationPlanMappingLocalService extends BaseLocalService, Persi
      */
     @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
     public List<LocationPlanMapping> getPlanLocationList(long planIndex) throws SystemException;
+
+
+    /**
+     * Gets plan location mappings for a plan (optimized for company).
+     *
+     * @param planIndex The plan index
+     * @return List of LocationPlanMapping objects
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<LocationPlanMapping> getPlanLocationMappings(long planIndex);
 
 
     /**

@@ -92,7 +92,6 @@ public class PromotionalOfferPersistenceImpl extends BasePersistenceImpl<Promoti
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the promotional offers where companyId = &#63;.
      *
@@ -571,7 +570,6 @@ public class PromotionalOfferPersistenceImpl extends BasePersistenceImpl<Promoti
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "promotionalOffer.companyId = ?";
-
 
     public PromotionalOfferPersistenceImpl()
     {
@@ -1185,7 +1183,6 @@ public class PromotionalOfferPersistenceImpl extends BasePersistenceImpl<Promoti
     private static final Log _log = LogFactoryUtil.getLog(PromotionalOfferPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"promotionalOfferIndex", "promotionalOfferName",
             "offerDescription", "offerStartDate", "offerEndDate", "sqlQuery", "imageName", "priority", "products", "promotionType"});
-
 
     @Override
     protected FinderCache getFinderCache()

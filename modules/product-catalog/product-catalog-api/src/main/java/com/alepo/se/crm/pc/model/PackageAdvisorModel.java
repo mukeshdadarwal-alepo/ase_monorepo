@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PackageAdvisorModel extends BaseModel<PackageAdvisor>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface PackageAdvisorModel extends BaseModel<PackageAdvisor>, ShardedM
      * package advisor model instance should use the {@link PackageAdvisor} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this package advisor.
      *

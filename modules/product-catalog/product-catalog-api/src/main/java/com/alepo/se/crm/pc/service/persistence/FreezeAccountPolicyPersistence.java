@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface FreezeAccountPolicyPersistence extends BasePersistence<FreezeAccountPolicy>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface FreezeAccountPolicyPersistence extends BasePersistence<FreezeAc
      * FreezeAccountPolicyUtil} to access the freeze account policy persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
      * companyId = &#63; or throws a <code>NoSuchFreezeAccountPolicyException</code> if it

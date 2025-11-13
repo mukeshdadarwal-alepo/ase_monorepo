@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PackageAdvisorActivityLogModel extends BaseModel<PackageAdvisorActivityLog>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface PackageAdvisorActivityLogModel extends BaseModel<PackageAdvisor
      * package advisor activity log model instance should use the {@link
      * PackageAdvisorActivityLog} interface instead.
      */
+
     /**
      * Returns the primary key of this package advisor activity log.
      *

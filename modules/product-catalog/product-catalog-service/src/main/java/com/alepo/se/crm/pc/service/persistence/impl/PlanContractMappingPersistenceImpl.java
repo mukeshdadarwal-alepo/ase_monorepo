@@ -93,7 +93,6 @@ public class PlanContractMappingPersistenceImpl extends BasePersistenceImpl<Plan
     private FinderPath _finderPathWithoutPaginationFindByPlanContracts;
     private FinderPath _finderPathCountByPlanContracts;
 
-
     /**
      * Returns all the plan contract mappings where planIndex = &#63; and companyId =
      * &#63;.
@@ -610,7 +609,6 @@ public class PlanContractMappingPersistenceImpl extends BasePersistenceImpl<Plan
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the plan contract mappings where companyId = &#63;.
      *
@@ -1090,7 +1088,6 @@ public class PlanContractMappingPersistenceImpl extends BasePersistenceImpl<Plan
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "planContractMapping.companyId = ?";
-
 
     public PlanContractMappingPersistenceImpl()
     {
@@ -1705,7 +1702,6 @@ public class PlanContractMappingPersistenceImpl extends BasePersistenceImpl<Plan
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No PlanContractMapping exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(PlanContractMappingPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"planContractMappingIndex", "planIndex", "contractIndex"});
-
 
     @Override
     protected FinderCache getFinderCache()

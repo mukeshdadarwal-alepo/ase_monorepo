@@ -30,6 +30,11 @@ create unique index IX_DCA535D7 on billingPolicies (billingPolicyName[$COLUMN_LE
 create index IX_E54CD197 on billingPolicies (companyId);
 create index IX_7A9FE9AE on billingPolicies (taxPolicyIndex, companyId);
 
+create index IX_7F74331D on businessrules (RuleCategory[$COLUMN_LENGTH:75$], companyId);
+create unique index IX_A29099E0 on businessrules (RuleId[$COLUMN_LENGTH:75$], companyId);
+create index IX_169E31E9 on businessrules (RuleStatus[$COLUMN_LENGTH:75$], companyId);
+create index IX_598198CB on businessrules (companyId);
+
 create index IX_79BA9991 on contract (Name[$COLUMN_LENGTH:75$], companyId);
 create index IX_21B6C4D0 on contract (companyId);
 
@@ -72,6 +77,10 @@ create index IX_75A01AA2 on paymentPromotionPolicyDetail (companyId);
 
 create index IX_6FC42548 on planContractMapping (PlanIndex, companyId);
 create index IX_D63CEE8F on planContractMapping (companyId);
+
+create index IX_1C8F1312 on planbusinessrulemappings (BusinessRuleIndex, companyId);
+create index IX_D3D82C1F on planbusinessrulemappings (PlanIndex, companyId);
+create index IX_5888C818 on planbusinessrulemappings (companyId);
 
 create index IX_FC75FC5F on plans (billingPolicyIndex, companyId);
 create index IX_787AEA78 on plans (companyId);

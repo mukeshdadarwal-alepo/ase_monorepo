@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class CreditTransferPolicyLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class CreditTransferPolicyLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.CreditTransferPolicyLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the credit transfer policy to the database. Also notifies the appropriate
      * model listeners.

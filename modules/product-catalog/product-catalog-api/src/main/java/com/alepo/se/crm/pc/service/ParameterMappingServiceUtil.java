@@ -24,7 +24,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class ParameterMappingServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class ParameterMappingServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ParameterMappingServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

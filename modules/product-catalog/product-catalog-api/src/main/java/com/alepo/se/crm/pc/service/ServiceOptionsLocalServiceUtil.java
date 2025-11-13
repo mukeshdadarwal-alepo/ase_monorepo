@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ServiceOptionsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ServiceOptionsLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ServiceOptionsLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the service options to the database. Also notifies the appropriate model
      * listeners.

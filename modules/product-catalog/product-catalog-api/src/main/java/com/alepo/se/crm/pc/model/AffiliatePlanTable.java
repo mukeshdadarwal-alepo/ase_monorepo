@@ -34,7 +34,6 @@ public class AffiliatePlanTable extends BaseTable<AffiliatePlanTable>
     public final Column<AffiliatePlanTable, Long> affiliateIndex = createColumn("affiliateIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<AffiliatePlanTable, Long> planIndex = createColumn("planIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 
-
     private AffiliatePlanTable()
     {
         super("AffiliatePlans", AffiliatePlanTable::new);

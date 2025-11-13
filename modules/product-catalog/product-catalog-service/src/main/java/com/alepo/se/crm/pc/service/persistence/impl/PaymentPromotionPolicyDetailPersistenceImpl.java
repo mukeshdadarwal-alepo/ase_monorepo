@@ -97,7 +97,6 @@ public class PaymentPromotionPolicyDetailPersistenceImpl extends BasePersistence
     private FinderPath _finderPathWithoutPaginationFindByPromotionIndex;
     private FinderPath _finderPathCountByPromotionIndex;
 
-
     /**
      * Returns all the payment promotion policy details where promotionIndex = &#63; and
      * companyId = &#63;.
@@ -624,7 +623,6 @@ public class PaymentPromotionPolicyDetailPersistenceImpl extends BasePersistence
     private FinderPath _finderPathFetchByPromotionAndDetail;
     private FinderPath _finderPathCountByPromotionAndDetail;
 
-
     /**
      * Returns the payment promotion policy detail where promotionDetailIndex = &#63; and
      * promotionIndex = &#63; and companyId = &#63; or throws a
@@ -855,7 +853,6 @@ public class PaymentPromotionPolicyDetailPersistenceImpl extends BasePersistence
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the payment promotion policy details where companyId = &#63;.
@@ -1351,7 +1348,6 @@ public class PaymentPromotionPolicyDetailPersistenceImpl extends BasePersistence
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "paymentPromotionPolicyDetail.companyId = ?";
-
 
     public PaymentPromotionPolicyDetailPersistenceImpl()
     {
@@ -2002,7 +1998,6 @@ public class PaymentPromotionPolicyDetailPersistenceImpl extends BasePersistence
     private static final Log _log = LogFactoryUtil.getLog(PaymentPromotionPolicyDetailPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"promotionDetailIndex", "promotionIndex", "minAmount", "maxAmount", "cashback", "cashbackType", "rewardPoints"});
-
 
     @Override
     protected FinderCache getFinderCache()

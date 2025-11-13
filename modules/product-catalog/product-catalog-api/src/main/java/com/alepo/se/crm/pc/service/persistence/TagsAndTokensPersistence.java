@@ -35,7 +35,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -43,6 +42,7 @@ public interface TagsAndTokensPersistence extends BasePersistence<TagsAndTokens>
      * TagsAndTokensUtil} to access the tags and tokens persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the tags and tokenses where entityIndex = &#63; and companyId = &#63;.
      *

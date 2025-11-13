@@ -46,7 +46,6 @@ public class RolloverPoliciesTable extends BaseTable<RolloverPoliciesTable>
     public final Column<RolloverPoliciesTable, Boolean> carryForwardAcrossCycles = createColumn("carryforwardacrosscycles", Boolean.class,
             Types.BOOLEAN, Column.FLAG_DEFAULT);
 
-
     private RolloverPoliciesTable()
     {
         super("rolloverpolicies", RolloverPoliciesTable::new);

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditTransferLimitsPersistence extends BasePersistence<CreditTransferLimits>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface CreditTransferLimitsPersistence extends BasePersistence<CreditT
      * CreditTransferLimitsUtil} to access the credit transfer limits persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the credit transfer limitses where creditTransferPolicyIndex = &#63;
      * and companyId = &#63;.

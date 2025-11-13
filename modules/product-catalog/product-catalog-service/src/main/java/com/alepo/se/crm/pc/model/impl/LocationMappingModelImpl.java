@@ -109,7 +109,6 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     @Deprecated
     public static final long LOCATIONMAPPINGINDEX_COLUMN_BITMASK = 2L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -280,7 +279,6 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @Override
     public long getCompanyId()
@@ -914,7 +912,6 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
     private String _accessControllerMAC;
     private Integer _nasIndex;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -977,7 +974,6 @@ public class LocationMappingModelImpl extends BaseModelImpl<LocationMapping> imp
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

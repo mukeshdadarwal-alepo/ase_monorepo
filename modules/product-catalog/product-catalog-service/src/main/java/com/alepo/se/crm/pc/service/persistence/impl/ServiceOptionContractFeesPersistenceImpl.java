@@ -95,7 +95,6 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
     private FinderPath _finderPathWithoutPaginationFindByServiceOption;
     private FinderPath _finderPathCountByServiceOption;
 
-
     /**
      * Returns all the service option contract feeses where serviceOptionIndex = &#63; and
      * companyId = &#63;.
@@ -622,7 +621,6 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
     private FinderPath _finderPathWithPaginationFindByContractSpecificFee;
     private FinderPath _finderPathWithoutPaginationFindByContractSpecificFee;
     private FinderPath _finderPathCountByContractSpecificFee;
-
 
     /**
      * Returns all the service option contract feeses where serviceOptionIndex = &#63; and
@@ -1213,7 +1211,6 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the service option contract feeses where companyId = &#63;.
      *
@@ -1707,7 +1704,6 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "serviceOptionContractFees.companyId = ?";
-
 
     public ServiceOptionContractFeesPersistenceImpl()
     {
@@ -2348,7 +2344,6 @@ public class ServiceOptionContractFeesPersistenceImpl extends BasePersistenceImp
     private static final Log _log = LogFactoryUtil.getLog(ServiceOptionContractFeesPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"serviceOptionContractFeeIndex", "serviceOptionIndex", "contractIndex", "feeTypeIndex", "feeAmount"});
-
 
     @Override
     protected FinderCache getFinderCache()

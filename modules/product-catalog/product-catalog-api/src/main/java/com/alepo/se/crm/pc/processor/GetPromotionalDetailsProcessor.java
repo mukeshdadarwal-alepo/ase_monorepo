@@ -48,7 +48,6 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
 
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
-
     /**
      * Constructor for GetPromotionalDetailsProcessor. Initializes the processor and
      * throws an AlepoCustomException if initialization fails.

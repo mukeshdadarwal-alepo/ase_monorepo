@@ -49,7 +49,6 @@ public class TaxTypesTable extends BaseTable<TaxTypesTable>
     public final Column<TaxTypesTable, Boolean> useExternalTaxService = createColumn("UseExternalTaxService", Boolean.class, Types.BOOLEAN,
             Column.FLAG_DEFAULT);
 
-
     private TaxTypesTable()
     {
         super("taxtypes", TaxTypesTable::new);

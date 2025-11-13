@@ -40,7 +40,6 @@ public class PackageAdvisorActivityLogTable extends BaseTable<PackageAdvisorActi
     public final Column<PackageAdvisorActivityLogTable, String> activityUsagePeriod = createColumn("ActivityUsagePeriod", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
 
-
     private PackageAdvisorActivityLogTable()
     {
         super("packageadvisoractivitylog", PackageAdvisorActivityLogTable::new);

@@ -33,7 +33,6 @@ public class DiscountPoliciesServiceWrapper extends DiscountPoliciesLocalService
 
     private static final Log _logger = LogFactoryUtil.getLog(DiscountPoliciesServiceWrapper.class);
 
-
     public DiscountPoliciesServiceWrapper()
     {
         super(null);

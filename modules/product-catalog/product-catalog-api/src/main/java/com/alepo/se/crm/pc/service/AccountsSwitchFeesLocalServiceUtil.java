@@ -39,7 +39,6 @@ import java.util.Map;
  */
 public class AccountsSwitchFeesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class AccountsSwitchFeesLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.AccountsSwitchFeesLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the accounts switch fees to the database. Also notifies the appropriate model
      * listeners.

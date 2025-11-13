@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ServicesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ServicesLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ServicesLocalServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the services to the database. Also notifies the appropriate model listeners.
      *

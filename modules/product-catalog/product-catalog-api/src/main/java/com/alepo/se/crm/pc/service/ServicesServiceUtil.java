@@ -24,7 +24,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class ServicesServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class ServicesServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ServicesServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

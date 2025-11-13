@@ -40,13 +40,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ContractModel extends BaseModel<Contract>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a
      * contract model instance should use the {@link Contract} interface instead.
      */
+
     /**
      * Returns the primary key of this contract.
      *

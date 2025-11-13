@@ -93,7 +93,6 @@ public class TaxTypesExtendedPersistenceImpl extends BasePersistenceImpl<TaxType
     private FinderPath _finderPathFetchByTaxTypeIndex;
     private FinderPath _finderPathCountByTaxTypeIndex;
 
-
     /**
      * Returns the tax types extended where taxTypeIndex = &#63; and companyId = &#63; or
      * throws a <code>NoSuchTaxTypesExtendedException</code> if it could not be found.
@@ -304,7 +303,6 @@ public class TaxTypesExtendedPersistenceImpl extends BasePersistenceImpl<TaxType
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the tax types extendeds where companyId = &#63;.
@@ -784,7 +782,6 @@ public class TaxTypesExtendedPersistenceImpl extends BasePersistenceImpl<TaxType
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "taxTypesExtended.companyId = ?";
-
 
     public TaxTypesExtendedPersistenceImpl()
     {
@@ -1436,7 +1433,6 @@ public class TaxTypesExtendedPersistenceImpl extends BasePersistenceImpl<TaxType
             "taxSixRate", "taxSixApplyState", "taxSixGlCode", "taxSevenDesc", "taxSevenRate", "taxSevenApplyState", "taxSevenGlCode", "taxEightDesc",
             "taxEightRate", "taxEightApplyState", "taxEightGlCode", "taxNineDesc", "taxNineRate", "taxNineApplyState", "taxNineGlCode", "taxTenDesc",
             "taxTenRate", "taxTenApplyState", "taxTenGlCode"});
-
 
     @Override
     protected FinderCache getFinderCache()

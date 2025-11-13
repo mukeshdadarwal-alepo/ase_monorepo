@@ -61,7 +61,6 @@ public class DiscountPoliciesTable extends BaseTable<DiscountPoliciesTable>
     public final Column<DiscountPoliciesTable, Date> startDate = createColumn("StartDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<DiscountPoliciesTable, Date> endDate = createColumn("EndDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
-
     private DiscountPoliciesTable()
     {
         super("discountpolicies", DiscountPoliciesTable::new);

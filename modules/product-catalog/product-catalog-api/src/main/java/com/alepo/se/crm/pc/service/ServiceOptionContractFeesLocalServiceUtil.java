@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class ServiceOptionContractFeesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class ServiceOptionContractFeesLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ServiceOptionContractFeesLocalServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the service option contract fees to the database. Also notifies the
      * appropriate model listeners.

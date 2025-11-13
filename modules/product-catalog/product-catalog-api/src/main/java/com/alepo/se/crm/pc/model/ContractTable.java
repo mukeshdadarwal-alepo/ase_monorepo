@@ -58,7 +58,6 @@ public class ContractTable extends BaseTable<ContractTable>
     public final Column<ContractTable, Date> customDate4 = createColumn("CustomDate4", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<ContractTable, Date> customDate5 = createColumn("CustomDate5", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
-
     private ContractTable()
     {
         super("contract", ContractTable::new);

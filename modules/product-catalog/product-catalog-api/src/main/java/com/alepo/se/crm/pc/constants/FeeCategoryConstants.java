@@ -27,12 +27,12 @@ public final class FeeCategoryConstants
      * Enum defining the fee categories supported by the system
      */
     public enum FeeCategory {
+
         SERVICE_PERIOD_FEE(1, "periodFees"), SERVICE_SETUP_FEE(2, "setUpFees"), DEPOSIT_FEE(3, "depositFees"), REACTIVATION_FEE(4,
                 "reactivationFees");
 
         private final int category;
         private final String name;
-
 
         FeeCategory(int category, String name)
         {
@@ -66,7 +66,6 @@ public final class FeeCategoryConstants
             return 0;
         }
     }
-
 
     /**
      * Gets the default type index for a fee category in a specific company.

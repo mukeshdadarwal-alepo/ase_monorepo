@@ -39,7 +39,6 @@ public class ProductLocationTable extends BaseTable<ProductLocationTable>
     public final Column<ProductLocationTable, Long> ppCardTemplateIndex = createColumn("PPCardTemplateIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);
 
-
     private ProductLocationTable()
     {
         super("productLocation", ProductLocationTable::new);

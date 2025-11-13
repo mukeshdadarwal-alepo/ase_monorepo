@@ -95,7 +95,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private FinderPath _finderPathWithoutPaginationFindByOverridenAllParameter;
     private FinderPath _finderPathCountByOverridenAllParameter;
 
-
     /**
      * Returns all the service parameterses where serviceIndex = &#63; and
      * serviceOptionIndex = &#63; and companyId = &#63;.
@@ -639,7 +638,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private FinderPath _finderPathFetchByOverridenParameterName;
     private FinderPath _finderPathCountByOverridenParameterName;
 
-
     /**
      * Returns the service parameters where parameterName = &#63; and serviceIndex = &#63;
      * and serviceOptionIndex = &#63; and companyId = &#63; or throws a
@@ -907,7 +905,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private static final String _FINDER_COLUMN_OVERRIDENPARAMETERNAME_COMPANYID_2 = "serviceParameters.companyId = ?";
     private FinderPath _finderPathFetchByServiceAndOptionIndex;
     private FinderPath _finderPathCountByServiceAndOptionIndex;
-
 
     /**
      * Returns the service parameters where serviceIndex = &#63; and serviceOptionIndex =
@@ -1179,7 +1176,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private FinderPath _finderPathWithPaginationFindByInventoryType;
     private FinderPath _finderPathWithoutPaginationFindByInventoryType;
     private FinderPath _finderPathCountByInventoryType;
-
 
     /**
      * Returns all the service parameterses where inventoryTypeIndex = &#63; and companyId
@@ -1696,7 +1692,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private FinderPath _finderPathWithPaginationFindBySubscriptionIdentifierParameter;
     private FinderPath _finderPathWithoutPaginationFindBySubscriptionIdentifierParameter;
     private FinderPath _finderPathCountBySubscriptionIdentifierParameter;
-
 
     /**
      * Returns all the service parameterses where serviceIdentifier = &#63; and companyId
@@ -2217,7 +2212,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private FinderPath _finderPathWithPaginationFindByServiceAndSubscriptionIdentifierParameter;
     private FinderPath _finderPathWithoutPaginationFindByServiceAndSubscriptionIdentifierParameter;
     private FinderPath _finderPathCountByServiceAndSubscriptionIdentifierParameter;
-
 
     /**
      * Returns all the service parameterses where serviceIndex = &#63; and
@@ -2769,7 +2763,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the service parameterses where companyId = &#63;.
      *
@@ -3248,7 +3241,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "serviceParameters.companyId = ?";
-
 
     public ServiceParametersPersistenceImpl()
     {
@@ -3927,7 +3919,6 @@ public class ServiceParametersPersistenceImpl extends BasePersistenceImpl<Servic
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No ServiceParameters exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(ServiceParametersPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"value", "serviceIdentifier"});
-
 
     @Override
     protected FinderCache getFinderCache()

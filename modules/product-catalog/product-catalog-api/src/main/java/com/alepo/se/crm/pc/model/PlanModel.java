@@ -39,13 +39,13 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PlanModel extends BaseModel<Plan>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify or reference this interface directly. All methods that expect a plan
      * model instance should use the {@link Plan} interface instead.
      */
+
     /**
      * Returns the primary key of this plan.
      *

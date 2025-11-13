@@ -94,7 +94,6 @@ public class ServiceOptionsPersistenceImpl extends BasePersistenceImpl<ServiceOp
     private FinderPath _finderPathFetchByServiceIndexAndServiceOptionName;
     private FinderPath _finderPathCountByServiceIndexAndServiceOptionName;
 
-
     /**
      * Returns the service options where serviceIndex = &#63; and serviceOptionName =
      * &#63; and companyId = &#63; or throws a <code>NoSuchServiceOptionsException</code>
@@ -350,7 +349,6 @@ public class ServiceOptionsPersistenceImpl extends BasePersistenceImpl<ServiceOp
     private FinderPath _finderPathFetchByServiceOptionName;
     private FinderPath _finderPathCountByServiceOptionName;
 
-
     /**
      * Returns the service options where serviceOptionName = &#63; and companyId = &#63;
      * or throws a <code>NoSuchServiceOptionsException</code> if it could not be found.
@@ -588,7 +586,6 @@ public class ServiceOptionsPersistenceImpl extends BasePersistenceImpl<ServiceOp
     private FinderPath _finderPathWithPaginationFindByServiceOptionNames;
     private FinderPath _finderPathWithoutPaginationFindByServiceOptionNames;
     private FinderPath _finderPathCountByServiceOptionNames;
-
 
     /**
      * Returns all the service optionses where serviceIndex = &#63; and companyId = &#63;.
@@ -1104,7 +1101,6 @@ public class ServiceOptionsPersistenceImpl extends BasePersistenceImpl<ServiceOp
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the service optionses where companyId = &#63;.
      *
@@ -1583,7 +1579,6 @@ public class ServiceOptionsPersistenceImpl extends BasePersistenceImpl<ServiceOp
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "serviceOptions.companyId = ?";
-
 
     public ServiceOptionsPersistenceImpl()
     {
@@ -2245,7 +2240,6 @@ public class ServiceOptionsPersistenceImpl extends BasePersistenceImpl<ServiceOp
             "purchaseOption", "purchaseCount", "recurringFeeCycle", "serviceOptionName", "serviceOptionDisplayName", "providesTokens",
             "requiredTokens", "disallowedTokens", "description", "reactivationAfterDays", "blockAllowed", "setupFeeInstalmentPeriod",
             "taxPolicyIndex", "isPlanLevelTaxApplied", "isPlanLevelDiscountApplied", "discountPolicyIndexes", "commitmentPeriod"});
-
 
     @Override
     protected FinderCache getFinderCache()

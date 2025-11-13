@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface TaxTypesPersistence extends BasePersistence<TaxTypes>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface TaxTypesPersistence extends BasePersistence<TaxTypes>
      * to access the tax types persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the tax types where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchTaxTypesException</code> if it could not be found.

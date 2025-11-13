@@ -92,7 +92,6 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
     private FinderPath _finderPathFetchByplanName;
     private FinderPath _finderPathCountByplanName;
 
-
     /**
      * Returns the plan where planName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchPlanException</code> if it could not be found.
@@ -325,7 +324,6 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
     private FinderPath _finderPathWithPaginationFindByBillingIndex;
     private FinderPath _finderPathWithoutPaginationFindByBillingIndex;
     private FinderPath _finderPathCountByBillingIndex;
-
 
     /**
      * Returns all the plans where billingPolicyIndex = &#63; and companyId = &#63;.
@@ -835,7 +833,6 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the plans where companyId = &#63;.
      *
@@ -1306,7 +1303,6 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "plan.companyId = ?";
-
 
     public PlanPersistenceImpl()
     {
@@ -1916,7 +1912,6 @@ public class PlanPersistenceImpl extends BasePersistenceImpl<Plan> implements Pl
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No Plan exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No Plan exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(PlanPersistenceImpl.class);
-
 
     @Override
     protected FinderCache getFinderCache()

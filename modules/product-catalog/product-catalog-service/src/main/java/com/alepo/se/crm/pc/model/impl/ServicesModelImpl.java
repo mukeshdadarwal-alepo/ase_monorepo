@@ -115,7 +115,6 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     @Deprecated
     public static final long SUBSCRIPTIONTYPE_COLUMN_BITMASK = 8L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -328,7 +327,6 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -876,7 +874,6 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
     private String _subscriptionType;
     private String _serviceDisplayName;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -933,7 +930,6 @@ public class ServicesModelImpl extends BaseModelImpl<Services> implements Servic
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

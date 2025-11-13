@@ -92,7 +92,6 @@ public class PackageAdvisorLogPersistenceImpl extends BasePersistenceImpl<Packag
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the package advisor logs where companyId = &#63;.
      *
@@ -571,7 +570,6 @@ public class PackageAdvisorLogPersistenceImpl extends BasePersistenceImpl<Packag
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "packageAdvisorLog.companyId = ?";
-
 
     public PackageAdvisorLogPersistenceImpl()
     {
@@ -1178,7 +1176,6 @@ public class PackageAdvisorLogPersistenceImpl extends BasePersistenceImpl<Packag
     private static final Log _log = LogFactoryUtil.getLog(PackageAdvisorLogPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(
             new String[]{"packageAdvisorLogIndex", "userID", "totalUsage", "inputPlanPeriod", "inputBillType", "timestamp", "suggestedPlanList"});
-
 
     @Override
     protected FinderCache getFinderCache()

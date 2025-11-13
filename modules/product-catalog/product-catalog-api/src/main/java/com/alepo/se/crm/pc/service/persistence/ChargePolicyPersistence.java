@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ChargePolicyPersistence extends BasePersistence<ChargePolicy>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ChargePolicyPersistence extends BasePersistence<ChargePolicy>
      * ChargePolicyUtil} to access the charge policy persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the charge policy where chargePolicyName = &#63; and companyId = &#63; or
      * throws a <code>NoSuchChargePolicyException</code> if it could not be found.

@@ -82,6 +82,21 @@
 		<field name="freezeAccountPolicyIndex" type="long" />
 		<field name="refundRecurringFee" type="int" />
 	</model>
+	<model name="com.alepo.se.crm.pc.model.BusinessRule">
+		<field name="companyId" type="long" />
+		<field name="businessRuleIndex" type="long" />
+		<field name="ruleId" type="String" />
+		<field name="ruleName" type="String" />
+		<field name="ruleDescription" type="String" />
+		<field name="ruleCategory" type="String" />
+		<field name="attributeName" type="String" />
+		<field name="operator" type="String" />
+		<field name="value" type="String" />
+		<field name="valueType" type="String" />
+		<field name="ruleStatus" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="modifiedDate" type="Date" />
+	</model>
 	<model name="com.alepo.se.crm.pc.model.ChargePolicy">
 		<field name="companyId" type="long" />
 		<field name="chargePolicyIndex" type="long" />
@@ -332,6 +347,15 @@
 		<field name="startDate" type="Date" />
 		<field name="endDate" type="Date" />
 		<field name="availableOnDays" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PlanBusinessRuleMapping">
+		<field name="companyId" type="long" />
+		<field name="planRuleMappingIndex" type="long" />
+		<field name="planIndex" type="long" />
+		<field name="businessRuleIndex" type="long" />
+		<field name="ruleCombinationLogic" type="String" />
+		<field name="priority" type="int" />
+		<field name="createDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.PlanContractMapping">
 		<field name="companyId" type="long" />

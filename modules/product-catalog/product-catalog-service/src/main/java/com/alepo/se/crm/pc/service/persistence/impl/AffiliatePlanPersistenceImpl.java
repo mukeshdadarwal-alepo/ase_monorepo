@@ -90,7 +90,6 @@ public class AffiliatePlanPersistenceImpl extends BasePersistenceImpl<AffiliateP
     private FinderPath _finderPathWithoutPaginationFindByAffiliatePlans;
     private FinderPath _finderPathCountByAffiliatePlans;
 
-
     /**
      * Returns all the affiliate plans where planIndex = &#63; and companyId = &#63;.
      *
@@ -605,7 +604,6 @@ public class AffiliatePlanPersistenceImpl extends BasePersistenceImpl<AffiliateP
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the affiliate plans where companyId = &#63;.
      *
@@ -1082,7 +1080,6 @@ public class AffiliatePlanPersistenceImpl extends BasePersistenceImpl<AffiliateP
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "affiliatePlan.companyId = ?";
-
 
     public AffiliatePlanPersistenceImpl()
     {
@@ -1683,7 +1680,6 @@ public class AffiliatePlanPersistenceImpl extends BasePersistenceImpl<AffiliateP
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No AffiliatePlan exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No AffiliatePlan exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(AffiliatePlanPersistenceImpl.class);
-
 
     @Override
     protected FinderCache getFinderCache()

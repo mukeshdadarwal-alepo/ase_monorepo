@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillingPolicyPersistence extends BasePersistence<BillingPolicy>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface BillingPolicyPersistence extends BasePersistence<BillingPolicy>
      * BillingPolicyUtil} to access the billing policy persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the billing policies where taxPolicyIndex = &#63; and companyId =
      * &#63;.

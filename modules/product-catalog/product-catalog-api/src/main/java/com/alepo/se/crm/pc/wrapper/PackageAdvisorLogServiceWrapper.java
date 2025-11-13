@@ -31,7 +31,6 @@ public class PackageAdvisorLogServiceWrapper extends PackageAdvisorLogLocalServi
 
     private static final Log _logger = LogFactoryUtil.getLog(PackageAdvisorLogServiceWrapper.class);
 
-
     public PackageAdvisorLogServiceWrapper()
     {
         super(null);

@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class FeesTypeLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class FeesTypeLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.FeesTypeLocalServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the fees type to the database. Also notifies the appropriate model listeners.
      *

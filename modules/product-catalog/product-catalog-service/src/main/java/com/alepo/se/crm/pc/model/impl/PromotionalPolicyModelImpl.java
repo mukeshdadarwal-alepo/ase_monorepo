@@ -105,7 +105,6 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     @Deprecated
     public static final long PROMOTIONALPOLICYINDEX_COLUMN_BITMASK = 2L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -312,7 +311,6 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -735,7 +733,6 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
     private String _description;
     private int _promotionalGlCode;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -789,7 +786,6 @@ public class PromotionalPolicyModelImpl extends BaseModelImpl<PromotionalPolicy>
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

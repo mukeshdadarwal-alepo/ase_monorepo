@@ -60,7 +60,6 @@ public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBase
 
     protected static final Log logger = LogFactoryUtil.getLog(BillingPolicyLocalServiceImpl.class);
 
-
     /**
      * Adds a new billing policy to the system.
      *

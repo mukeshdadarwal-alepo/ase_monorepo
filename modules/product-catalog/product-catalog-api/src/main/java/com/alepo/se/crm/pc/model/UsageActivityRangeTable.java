@@ -41,7 +41,6 @@ public class UsageActivityRangeTable extends BaseTable<UsageActivityRangeTable>
     public final Column<UsageActivityRangeTable, Integer> heavyUsageValue = createColumn("HeavyUsageValue", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private UsageActivityRangeTable()
     {
         super("usageactivityrange", UsageActivityRangeTable::new);

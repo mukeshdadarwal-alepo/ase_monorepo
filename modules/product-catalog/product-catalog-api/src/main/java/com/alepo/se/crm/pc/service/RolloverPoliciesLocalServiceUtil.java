@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class RolloverPoliciesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class RolloverPoliciesLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.RolloverPoliciesLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the rollover policies to the database. Also notifies the appropriate model
      * listeners.

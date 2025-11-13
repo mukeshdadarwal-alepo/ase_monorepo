@@ -42,7 +42,6 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
-
     /**
      * Retrieves a list of reference columns from a specified reference table. This method
      * is typically used to obtain metadata about the columns of a table for dynamic

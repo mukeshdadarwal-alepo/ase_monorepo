@@ -61,7 +61,6 @@ public class ParameterMappingLocalServiceImpl extends ParameterMappingLocalServi
      */
     private static Map<Long, List<ParameterMapping>> parameterMappingByTarget = new ConcurrentHashMap<Long, List<ParameterMapping>>();
 
-
     /**
      * Finds a single ParameterMapping entry that matches both the provisioning target and
      * service parameter indices. This method is intended for use cases where a unique

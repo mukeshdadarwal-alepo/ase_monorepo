@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ContractPersistence extends BasePersistence<Contract>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ContractPersistence extends BasePersistence<Contract>
      * to access the contract persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the contract where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchContractException</code> if it could not be found.

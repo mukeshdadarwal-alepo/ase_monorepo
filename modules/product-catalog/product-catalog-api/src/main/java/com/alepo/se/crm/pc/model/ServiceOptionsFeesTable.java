@@ -43,7 +43,6 @@ public class ServiceOptionsFeesTable extends BaseTable<ServiceOptionsFeesTable>
     public final Column<ServiceOptionsFeesTable, Integer> feeCategory = createColumn("FeeCategory", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private ServiceOptionsFeesTable()
     {
         super("serviceOptionsFees", ServiceOptionsFeesTable::new);

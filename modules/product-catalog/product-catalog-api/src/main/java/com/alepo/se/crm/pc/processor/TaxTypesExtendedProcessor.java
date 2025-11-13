@@ -35,7 +35,6 @@ public class TaxTypesExtendedProcessor extends RequestProcessorAbstract
 
     private static Log logger = LogFactoryUtil.getLog(TaxTypesExtendedProcessor.class);
 
-
     /**
      * Initializes a new instance of the TaxTypesExtendedProcessor class. This constructor
      * may throw an AlepoCustomException if initialization fails.

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceOptionsPersistence extends BasePersistence<ServiceOptions>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ServiceOptionsPersistence extends BasePersistence<ServiceOption
      * ServiceOptionsUtil} to access the service options persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the service options where serviceIndex = &#63; and serviceOptionName =
      * &#63; and companyId = &#63; or throws a <code>NoSuchServiceOptionsException</code>

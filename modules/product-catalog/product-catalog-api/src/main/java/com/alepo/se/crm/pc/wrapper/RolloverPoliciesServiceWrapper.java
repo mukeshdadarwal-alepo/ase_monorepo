@@ -28,7 +28,6 @@ public class RolloverPoliciesServiceWrapper extends RolloverPoliciesLocalService
 
     private static final Log _logger = LogFactoryUtil.getLog(RolloverPoliciesServiceWrapper.class);
 
-
     public RolloverPoliciesServiceWrapper()
     {
         super(null);

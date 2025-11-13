@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RolloverPoliciesPersistence extends BasePersistence<RolloverPolicies>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface RolloverPoliciesPersistence extends BasePersistence<RolloverPol
      * RolloverPoliciesUtil} to access the rollover policies persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the rollover policies where rolloverPolicyName = &#63; and companyId =
      * &#63; or throws a <code>NoSuchRolloverPoliciesException</code> if it could not be

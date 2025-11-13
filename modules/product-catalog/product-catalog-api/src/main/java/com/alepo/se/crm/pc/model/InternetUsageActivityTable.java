@@ -46,7 +46,6 @@ public class InternetUsageActivityTable extends BaseTable<InternetUsageActivityT
             Column.FLAG_DEFAULT);
     public final Column<InternetUsageActivityTable, Boolean> isActive = createColumn("isActive", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 
-
     private InternetUsageActivityTable()
     {
         super("internetusageactivity", InternetUsageActivityTable::new);

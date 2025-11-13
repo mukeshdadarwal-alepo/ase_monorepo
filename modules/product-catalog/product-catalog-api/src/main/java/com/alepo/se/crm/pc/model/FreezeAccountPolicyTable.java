@@ -50,7 +50,6 @@ public class FreezeAccountPolicyTable extends BaseTable<FreezeAccountPolicyTable
     public final Column<FreezeAccountPolicyTable, Integer> glCodePerBillingCycle = createColumn("GlCodePerBillingCycle", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private FreezeAccountPolicyTable()
     {
         super("freezeAccountPolicy", FreezeAccountPolicyTable::new);

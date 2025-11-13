@@ -32,7 +32,6 @@ public class ParameterMappingServiceWrapper extends ParameterMappingLocalService
     private static final Map<String, List<ParameterMapping>> allParameterMappingList = new ConcurrentHashMap<>();
     private static final Map<String, List<ParameterMapping>> parameterMappingByTarget = new ConcurrentHashMap<>();
 
-
     public ParameterMappingServiceWrapper()
     {
         super(null);

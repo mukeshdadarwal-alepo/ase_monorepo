@@ -96,7 +96,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     private FinderPath _finderPathWithoutPaginationFindByTagsAndTokensByPlan;
     private FinderPath _finderPathCountByTagsAndTokensByPlan;
 
-
     /**
      * Returns all the tags and tokenses where entityIndex = &#63; and companyId = &#63;.
      *
@@ -611,7 +610,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the tags and tokenses where companyId = &#63;.
      *
@@ -1091,7 +1089,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     private FinderPath _finderPathFetchByEntityAndEntityIndexAndTagName;
     private FinderPath _finderPathCountByEntityAndEntityIndexAndTagName;
 
-
     /**
      * Returns the tags and tokens where entity = &#63; and entityIndex = &#63; and
      * tagToken = &#63; and companyId = &#63; or throws a
@@ -1384,7 +1381,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_2 = "tagsAndTokens.id.tagToken = ? AND ";
     private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_TAGTOKEN_3 = "(tagsAndTokens.id.tagToken IS NULL OR tagsAndTokens.id.tagToken = '') AND ";
     private static final String _FINDER_COLUMN_ENTITYANDENTITYINDEXANDTAGNAME_COMPANYID_2 = "tagsAndTokens.companyId = ?";
-
 
     public TagsAndTokensPersistenceImpl()
     {
@@ -2025,7 +2021,6 @@ public class TagsAndTokensPersistenceImpl extends BasePersistenceImpl<TagsAndTok
     private static final Log _log = LogFactoryUtil.getLog(TagsAndTokensPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"entityIndex", "tagToken"});
     private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(new String[]{"entity", "entityIndex", "tagToken"});
-
 
     @Override
     protected FinderCache getFinderCache()

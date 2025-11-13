@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RolloverPoliciesModel extends BaseModel<RolloverPolicies>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface RolloverPoliciesModel extends BaseModel<RolloverPolicies>, Shar
      * rollover policies model instance should use the {@link RolloverPolicies} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this rollover policies.
      *

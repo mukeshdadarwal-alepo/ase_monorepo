@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface LocationMappingModel extends BaseModel<LocationMapping>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface LocationMappingModel extends BaseModel<LocationMapping>, Sharde
      * location mapping model instance should use the {@link LocationMapping} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this location mapping.
      *

@@ -38,7 +38,6 @@ public class BillingPolicyServiceWrapper extends BillingPolicyLocalServiceWrappe
 
     private static final Log _logger = LogFactoryUtil.getLog(BillingPolicyServiceWrapper.class);
 
-
     public BillingPolicyServiceWrapper()
     {
         super(null);

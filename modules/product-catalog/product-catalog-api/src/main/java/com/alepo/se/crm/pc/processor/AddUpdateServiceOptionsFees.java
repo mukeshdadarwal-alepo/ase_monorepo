@@ -54,7 +54,6 @@ public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
     // Class Logger
     protected final Log logger = LogFactoryUtil.getLog(AddUpdateServiceOptionsFees.class);
 
-
     /**
      * Constructor for AddUpdateServiceOptionsFees. Initializes a new instance of the
      * service options fees addition or update process. It can throw a custom exception if

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServiceOptions>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PlanServiceOptionsPersistence extends BasePersistence<PlanServi
      * PlanServiceOptionsUtil} to access the plan service options persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the plan service options where planIndex = &#63; and serviceIndex = &#63;
      * and serviceOptionIndex = &#63; and companyId = &#63; or throws a

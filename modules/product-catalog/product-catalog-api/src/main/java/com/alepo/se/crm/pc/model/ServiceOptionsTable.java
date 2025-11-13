@@ -91,7 +91,6 @@ public class ServiceOptionsTable extends BaseTable<ServiceOptionsTable>
     public final Column<ServiceOptionsTable, Integer> commitmentPeriod = createColumn("CommitmentPeriod", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private ServiceOptionsTable()
     {
         super("serviceoptions", ServiceOptionsTable::new);

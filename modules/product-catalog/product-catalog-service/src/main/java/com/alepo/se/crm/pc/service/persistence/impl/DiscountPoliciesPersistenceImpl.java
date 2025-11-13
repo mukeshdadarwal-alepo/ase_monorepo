@@ -92,7 +92,6 @@ public class DiscountPoliciesPersistenceImpl extends BasePersistenceImpl<Discoun
     private FinderPath _finderPathFetchBydiscountPolicyName;
     private FinderPath _finderPathCountBydiscountPolicyName;
 
-
     /**
      * Returns the discount policies where discountPolicyName = &#63; and companyId =
      * &#63; or throws a <code>NoSuchDiscountPoliciesException</code> if it could not be
@@ -317,7 +316,6 @@ public class DiscountPoliciesPersistenceImpl extends BasePersistenceImpl<Discoun
     private FinderPath _finderPathFetchBydiscountPoliciesByNoOfRentals;
     private FinderPath _finderPathCountBydiscountPoliciesByNoOfRentals;
 
-
     /**
      * Returns the discount policies where noOfRentals = &#63; and companyId = &#63; or
      * throws a <code>NoSuchDiscountPoliciesException</code> if it could not be found.
@@ -514,7 +512,6 @@ public class DiscountPoliciesPersistenceImpl extends BasePersistenceImpl<Discoun
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the discount policieses where companyId = &#63;.
@@ -994,7 +991,6 @@ public class DiscountPoliciesPersistenceImpl extends BasePersistenceImpl<Discoun
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "discountPolicies.companyId = ?";
-
 
     public DiscountPoliciesPersistenceImpl()
     {
@@ -1637,7 +1633,6 @@ public class DiscountPoliciesPersistenceImpl extends BasePersistenceImpl<Discoun
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"discountPolicyIndex", "discountPolicyName", "active", "description", "referralCount", "percentDiscount",
                     "fixedDiscount", "promotionOfferId", "noOfRentals", "offerDetails", "prorateFlatDiscount", "startDate", "endDate"});
-
 
     @Override
     protected FinderCache getFinderCache()

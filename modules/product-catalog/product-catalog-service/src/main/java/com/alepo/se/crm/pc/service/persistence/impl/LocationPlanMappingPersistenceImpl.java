@@ -91,7 +91,6 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
     private FinderPath _finderPathWithoutPaginationFindByPlanLocations;
     private FinderPath _finderPathCountByPlanLocations;
 
-
     /**
      * Returns all the location plan mappings where planIndex = &#63; and companyId =
      * &#63;.
@@ -608,7 +607,6 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the location plan mappings where companyId = &#63;.
      *
@@ -1088,7 +1086,6 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "locationPlanMapping.companyId = ?";
-
 
     public LocationPlanMappingPersistenceImpl()
     {
@@ -1690,7 +1687,6 @@ public class LocationPlanMappingPersistenceImpl extends BasePersistenceImpl<Loca
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No LocationPlanMapping exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No LocationPlanMapping exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(LocationPlanMappingPersistenceImpl.class);
-
 
     @Override
     protected FinderCache getFinderCache()

@@ -56,7 +56,6 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
      */
     private CRUDUtil crudUtil = new CRUDUtil();
 
-
     /**
      * Constructor for ClonePlanProcessor. Initializes the processor and may throw a
      * custom exception if initialization fails.

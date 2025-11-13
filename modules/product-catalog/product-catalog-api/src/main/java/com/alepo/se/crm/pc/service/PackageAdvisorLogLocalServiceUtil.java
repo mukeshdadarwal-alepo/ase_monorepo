@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class PackageAdvisorLogLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class PackageAdvisorLogLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.PackageAdvisorLogLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the package advisor log to the database. Also notifies the appropriate model
      * listeners.

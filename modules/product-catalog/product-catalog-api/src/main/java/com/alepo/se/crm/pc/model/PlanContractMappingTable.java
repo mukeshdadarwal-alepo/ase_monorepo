@@ -34,7 +34,6 @@ public class PlanContractMappingTable extends BaseTable<PlanContractMappingTable
     public final Column<PlanContractMappingTable, Long> planIndex = createColumn("PlanIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<PlanContractMappingTable, Long> contractIndex = createColumn("ContractIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 
-
     private PlanContractMappingTable()
     {
         super("planContractMapping", PlanContractMappingTable::new);

@@ -62,7 +62,6 @@ public interface Plan extends PersistedModel, PlanModel
         }
     };
 
-
     /**
      * Performs validation checks to ensure the plan is eligible for purchase.
      *

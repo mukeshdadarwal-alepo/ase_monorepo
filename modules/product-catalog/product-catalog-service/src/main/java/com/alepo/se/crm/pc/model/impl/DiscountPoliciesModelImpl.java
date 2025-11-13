@@ -132,7 +132,6 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     @Deprecated
     public static final long DISCOUNTPOLICYINDEX_COLUMN_BITMASK = 8L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -378,7 +377,6 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -1173,7 +1171,6 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
     private Date _startDate;
     private Date _endDate;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1246,7 +1243,6 @@ public class DiscountPoliciesModelImpl extends BaseModelImpl<DiscountPolicies> i
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

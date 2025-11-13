@@ -34,7 +34,6 @@ public class LocationPlanMappingTable extends BaseTable<LocationPlanMappingTable
     public final Column<LocationPlanMappingTable, Long> locationIndex = createColumn("locationIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
     public final Column<LocationPlanMappingTable, Long> planIndex = createColumn("planIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 
-
     private LocationPlanMappingTable()
     {
         super("LocationPlanMappings", LocationPlanMappingTable::new);

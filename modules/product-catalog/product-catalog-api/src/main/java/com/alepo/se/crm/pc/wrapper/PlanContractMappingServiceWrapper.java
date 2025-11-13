@@ -33,7 +33,6 @@ public class PlanContractMappingServiceWrapper extends PlanContractMappingLocalS
     private static final Log _logger = LogFactoryUtil.getLog(PlanContractMappingServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "PlanContractMapping entity does not belong to the current company";
 
-
     public PlanContractMappingServiceWrapper()
     {
         super(null);

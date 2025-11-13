@@ -350,6 +350,19 @@ public class LocationPlanMappingLocalServiceWrapper implements LocationPlanMappi
 
 
     /**
+     * Gets location indices for a plan (optimized for company).
+     *
+     * @param planIndex The plan index
+     * @return List of location indices
+     */
+    @Override
+    public java.util.List<Long> getLocationsByPlanIndex(long planIndex)
+    {
+        return _locationPlanMappingLocalService.getLocationsByPlanIndex(planIndex);
+    }
+
+
+    /**
      * Returns the OSGi service identifier.
      *
      * @return the OSGi service identifier
@@ -386,6 +399,19 @@ public class LocationPlanMappingLocalServiceWrapper implements LocationPlanMappi
             throws com.liferay.portal.kernel.exception.SystemException
     {
         return _locationPlanMappingLocalService.getPlanLocationList(planIndex);
+    }
+
+
+    /**
+     * Gets plan location mappings for a plan (optimized for company).
+     *
+     * @param planIndex The plan index
+     * @return List of LocationPlanMapping objects
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.pc.model.LocationPlanMapping> getPlanLocationMappings(long planIndex)
+    {
+        return _locationPlanMappingLocalService.getPlanLocationMappings(planIndex);
     }
 
 

@@ -33,7 +33,6 @@ public class ServiceAllowanceWrapper extends ServiceAllowanceLocalServiceWrapper
     private static final Log _logger = LogFactoryUtil.getLog(ServiceAllowanceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ServiceAllowance entity does not belong to the current company";
 
-
     public ServiceAllowanceWrapper()
     {
         super(null);

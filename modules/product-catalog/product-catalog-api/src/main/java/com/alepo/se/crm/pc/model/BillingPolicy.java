@@ -63,7 +63,6 @@ public interface BillingPolicy extends BillingPolicyModel, PersistedModel
         }
     };
 
-
     /**
      * Retrieves the duration of the billing policy.
      *

@@ -64,7 +64,6 @@ public class ServiceOptionsLocalServiceImpl extends ServiceOptionsLocalServiceBa
 
     private static final Log logger = LogFactoryUtil.getLog(ServiceOptionsLocalServiceImpl.class);
 
-
     /**
      * Retrieves the ServiceOptions object for a specific service name and service option
      * name. Throws a PortalException if the service cannot be found, or a SystemException

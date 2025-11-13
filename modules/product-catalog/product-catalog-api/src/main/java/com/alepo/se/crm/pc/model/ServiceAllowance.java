@@ -63,7 +63,6 @@ public interface ServiceAllowance extends PersistedModel, ServiceAllowanceModel
         }
     };
 
-
     /**
      * Retrieves the unlimited service allowance status.
      *

@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class AffiliatePlanLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class AffiliatePlanLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.AffiliatePlanLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the affiliate plan to the database. Also notifies the appropriate model
      * listeners.

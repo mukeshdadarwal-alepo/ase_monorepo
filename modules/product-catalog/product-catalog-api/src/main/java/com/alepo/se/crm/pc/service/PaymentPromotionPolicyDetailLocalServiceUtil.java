@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class PaymentPromotionPolicyDetailLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class PaymentPromotionPolicyDetailLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.PaymentPromotionPolicyDetailLocalServiceImpl
      * </code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the payment promotion policy detail to the database. Also notifies the
      * appropriate model listeners.

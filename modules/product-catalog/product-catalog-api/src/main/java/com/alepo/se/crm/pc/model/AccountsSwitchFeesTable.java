@@ -77,7 +77,6 @@ public class AccountsSwitchFeesTable extends BaseTable<AccountsSwitchFeesTable>
     public final Column<AccountsSwitchFeesTable, Integer> customNumField5 = createColumn("CustomNumField5", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private AccountsSwitchFeesTable()
     {
         super("accountsswitchfees", AccountsSwitchFeesTable::new);

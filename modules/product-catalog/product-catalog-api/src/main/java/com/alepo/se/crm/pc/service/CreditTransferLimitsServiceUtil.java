@@ -24,7 +24,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class CreditTransferLimitsServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class CreditTransferLimitsServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.CreditTransferLimitsServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

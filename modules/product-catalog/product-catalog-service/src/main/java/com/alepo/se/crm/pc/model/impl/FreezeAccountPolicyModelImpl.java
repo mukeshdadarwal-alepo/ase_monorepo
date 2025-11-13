@@ -121,7 +121,6 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     @Deprecated
     public static final long FREEZEACCOUNTPOLICYINDEX_COLUMN_BITMASK = 8L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -345,7 +344,6 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -874,7 +872,6 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
     private double _freezeFeePerBillingCycle;
     private int _glCodePerBillingCycle;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -936,7 +933,6 @@ public class FreezeAccountPolicyModelImpl extends BaseModelImpl<FreezeAccountPol
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

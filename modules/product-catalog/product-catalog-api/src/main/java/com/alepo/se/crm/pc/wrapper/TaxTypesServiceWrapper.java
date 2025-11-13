@@ -34,7 +34,6 @@ public class TaxTypesServiceWrapper extends TaxTypesLocalServiceWrapper
     private static final Log _logger = LogFactoryUtil.getLog(TaxTypesServiceWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "TaxTypes entity does not belong to the current company";
 
-
     public TaxTypesServiceWrapper()
     {
         super(null);

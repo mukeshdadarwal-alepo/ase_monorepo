@@ -92,7 +92,6 @@ public class TaxTypesPersistenceImpl extends BasePersistenceImpl<TaxTypes> imple
     private FinderPath _finderPathFetchByName;
     private FinderPath _finderPathCountByName;
 
-
     /**
      * Returns the tax types where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchTaxTypesException</code> if it could not be found.
@@ -312,7 +311,6 @@ public class TaxTypesPersistenceImpl extends BasePersistenceImpl<TaxTypes> imple
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the tax typeses where companyId = &#63;.
@@ -787,7 +785,6 @@ public class TaxTypesPersistenceImpl extends BasePersistenceImpl<TaxTypes> imple
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "taxTypes.companyId = ?";
-
 
     public TaxTypesPersistenceImpl()
     {
@@ -1422,7 +1419,6 @@ public class TaxTypesPersistenceImpl extends BasePersistenceImpl<TaxTypes> imple
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"taxTypeIndex", "name", "state", "taxOneDesc", "taxOneRate",
             "taxOneApplyState", "taxTwoDesc", "taxTwoRate", "taxTwoApplyState", "taxThreeDesc", "taxThreeRate", "taxThreeApplyState", "taxOneGlCode",
             "taxTwoGlCode", "taxThreeGlCode", "useExternalTaxService"});
-
 
     @Override
     protected FinderCache getFinderCache()

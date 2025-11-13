@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class RewardPointPoliciesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class RewardPointPoliciesLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.RewardPointPoliciesLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the reward point policies to the database. Also notifies the appropriate model
      * listeners.

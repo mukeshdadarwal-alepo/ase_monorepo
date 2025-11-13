@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PromotionalOfferPersistence extends BasePersistence<PromotionalOffer>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PromotionalOfferPersistence extends BasePersistence<Promotional
      * PromotionalOfferUtil} to access the promotional offer persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the promotional offers where companyId = &#63;.
      *

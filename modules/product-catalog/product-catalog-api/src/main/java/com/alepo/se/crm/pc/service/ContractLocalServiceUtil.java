@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ContractLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ContractLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ContractLocalServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the contract to the database. Also notifies the appropriate model listeners.
      *

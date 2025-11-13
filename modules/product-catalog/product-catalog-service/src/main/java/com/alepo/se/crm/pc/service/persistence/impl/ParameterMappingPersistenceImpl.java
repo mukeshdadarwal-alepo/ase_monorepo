@@ -90,7 +90,6 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     private FinderPath _finderPathWithoutPaginationFindByProvisioningTargetAndServiceParameter;
     private FinderPath _finderPathCountByProvisioningTargetAndServiceParameter;
 
-
     /**
      * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
      * serviceParameterIndex = &#63; and companyId = &#63;.
@@ -649,7 +648,6 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     private FinderPath _finderPathWithoutPaginationFindByServiceParameter;
     private FinderPath _finderPathCountByServiceParameter;
 
-
     /**
      * Returns all the parameter mappings where serviceParameterIndex = &#63; and
      * companyId = &#63;.
@@ -1166,7 +1164,6 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     private FinderPath _finderPathWithPaginationFindByProvisioningTargetIndex;
     private FinderPath _finderPathWithoutPaginationFindByProvisioningTargetIndex;
     private FinderPath _finderPathCountByProvisioningTargetIndex;
-
 
     /**
      * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
@@ -1688,7 +1685,6 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the parameter mappings where companyId = &#63;.
      *
@@ -2167,7 +2163,6 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "parameterMapping.companyId = ?";
-
 
     public ParameterMappingPersistenceImpl()
     {
@@ -2787,7 +2782,6 @@ public class ParameterMappingPersistenceImpl extends BasePersistenceImpl<Paramet
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ParameterMapping exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No ParameterMapping exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(ParameterMappingPersistenceImpl.class);
-
 
     @Override
     protected FinderCache getFinderCache()

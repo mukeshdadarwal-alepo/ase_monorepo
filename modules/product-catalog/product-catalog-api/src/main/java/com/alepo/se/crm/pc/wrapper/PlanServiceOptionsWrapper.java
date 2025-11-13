@@ -35,7 +35,6 @@ public class PlanServiceOptionsWrapper extends PlanServiceOptionsLocalServiceWra
     private static final Log _logger = LogFactoryUtil.getLog(PlanServiceOptionsWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "PlanServiceOptions entity does not belong to the current company";
 
-
     public PlanServiceOptionsWrapper()
     {
         super(null);

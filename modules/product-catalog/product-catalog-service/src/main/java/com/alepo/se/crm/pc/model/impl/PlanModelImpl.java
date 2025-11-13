@@ -121,7 +121,6 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     @Deprecated
     public static final long PLANINDEX_COLUMN_BITMASK = 8L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -349,7 +348,6 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -1028,7 +1026,6 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     private Date _endDate;
     private int _availableOnDays;
 
-
     public <T> T getColumnValue(String columnName)
     {
         Function<Plan, Object> function = _attributeGetterFunctions.get(columnName);
@@ -1075,7 +1072,6 @@ public class PlanModelImpl extends BaseModelImpl<Plan> implements PlanModel
     }
 
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

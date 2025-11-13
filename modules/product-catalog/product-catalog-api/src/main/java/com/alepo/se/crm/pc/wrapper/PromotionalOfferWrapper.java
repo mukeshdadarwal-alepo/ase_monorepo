@@ -32,7 +32,6 @@ public class PromotionalOfferWrapper extends PromotionalOfferLocalServiceWrapper
     private static final Log _logger = LogFactoryUtil.getLog(PromotionalOfferWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "PromotionalOffer entity does not belong to the current company";
 
-
     public PromotionalOfferWrapper()
     {
         super(null);

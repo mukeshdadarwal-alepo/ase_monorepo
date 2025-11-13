@@ -48,7 +48,6 @@ public class ServiceOptionsImpl extends ServiceOptionsBaseImpl
 
     private static final Log _logger = LogFactoryUtil.getLog(ServiceOptionsImpl.class);
 
-
     /**
      * Checks whether a bank is associated with the service options. This method could
      * throw a SystemException if there is an error accessing the system resources.

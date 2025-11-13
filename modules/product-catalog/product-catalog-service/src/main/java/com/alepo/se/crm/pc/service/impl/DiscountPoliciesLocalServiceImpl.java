@@ -46,7 +46,6 @@ public class DiscountPoliciesLocalServiceImpl extends DiscountPoliciesLocalServi
     public static final int REFERRAL = 1;
     public static final int FLAT = 0;
 
-
     /**
      * Checks for the existence of a discount policy with the given index. This method is
      * used to verify if a discount policy with the specified index already exists to

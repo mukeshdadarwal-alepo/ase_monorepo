@@ -24,7 +24,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class AccountsSwitchFeesServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class AccountsSwitchFeesServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.AccountsSwitchFeesServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

@@ -32,7 +32,6 @@ public class ProductLocationWrapper extends ProductLocationLocalServiceWrapper
     private static final Log _logger = LogFactoryUtil.getLog(ProductLocationWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ProductLocation entity does not belong to the current company";
 
-
     public ProductLocationWrapper()
     {
         super(null);

@@ -30,7 +30,6 @@ public class ChargePolicyServiceWrapper extends ChargePolicyLocalServiceWrapper
 
     private static final Log _logger = LogFactoryUtil.getLog(ChargePolicyServiceWrapper.class);
 
-
     public ChargePolicyServiceWrapper()
     {
         super(null);

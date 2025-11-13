@@ -40,7 +40,6 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
     private static final long serialVersionUID = 1L;
     private static final Log logger = LogFactoryUtil.getLog(ServiceParametersImpl.class);
 
-
     /**
      * Constructor for ServiceParametersImpl. Initializes a new instance of the
      * ServiceParametersImpl class.

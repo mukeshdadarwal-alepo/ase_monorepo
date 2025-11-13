@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class TagsAndTokensLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class TagsAndTokensLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.TagsAndTokensLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds tags and tokens to the entity specified by the entityIndex. This method may
      * throw a SystemException if there is a problem adding the tags and tokens.

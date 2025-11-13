@@ -93,7 +93,6 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
     private FinderPath _finderPathWithoutPaginationFindByPlanIndex;
     private FinderPath _finderPathCountByPlanIndex;
 
-
     /**
      * Returns all the reward point policieses where planIndex = &#63; and companyId =
      * &#63;.
@@ -609,7 +608,6 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the reward point policieses where companyId = &#63;.
      *
@@ -1090,7 +1088,6 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "rewardPointPolicies.companyId = ?";
-
 
     public RewardPointPoliciesPersistenceImpl()
     {
@@ -1707,7 +1704,6 @@ public class RewardPointPoliciesPersistenceImpl extends BasePersistenceImpl<Rewa
     private static final Log _log = LogFactoryUtil.getLog(RewardPointPoliciesPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"rewardPointPolicyIndex", "planIndex", "rewardPoints", "amount"});
-
 
     @Override
     protected FinderCache getFinderCache()

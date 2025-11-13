@@ -94,7 +94,6 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     private FinderPath _finderPathFetchByServiceName;
     private FinderPath _finderPathCountByServiceName;
 
-
     /**
      * Returns the services where serviceName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServicesException</code> if it could not be found.
@@ -314,7 +313,6 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     private static final String _FINDER_COLUMN_SERVICENAME_COMPANYID_2 = "services.companyId = ?";
     private FinderPath _finderPathFetchBySubscriptionTypeAndServiceIndex;
     private FinderPath _finderPathCountBySubscriptionTypeAndServiceIndex;
-
 
     /**
      * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; and
@@ -567,7 +565,6 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     private FinderPath _finderPathWithPaginationFindBySubscriptionType;
     private FinderPath _finderPathWithoutPaginationFindBySubscriptionType;
     private FinderPath _finderPathCountBySubscriptionType;
-
 
     /**
      * Returns all the serviceses where subscriptionType = &#63; and companyId = &#63;.
@@ -1121,7 +1118,6 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the serviceses where companyId = &#63;.
      *
@@ -1595,7 +1591,6 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "services.companyId = ?";
-
 
     public ServicesPersistenceImpl()
     {
@@ -2240,7 +2235,6 @@ public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> imple
     private static final Log _log = LogFactoryUtil.getLog(ServicesPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"serviceIndex", "serviceName", "description", "serviceType",
             "onAddCommand", "onUpdateCommand", "onRemoveCommand", "serviceDisplayName"});
-
 
     @Override
     protected FinderCache getFinderCache()

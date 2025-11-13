@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceParametersModel extends BaseModel<ServiceParameters>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface ServiceParametersModel extends BaseModel<ServiceParameters>, Sh
      * service parameters model instance should use the {@link ServiceParameters}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this service parameters.
      *

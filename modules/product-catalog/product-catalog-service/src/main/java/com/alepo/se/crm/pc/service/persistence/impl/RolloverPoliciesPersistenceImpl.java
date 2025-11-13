@@ -94,7 +94,6 @@ public class RolloverPoliciesPersistenceImpl extends BasePersistenceImpl<Rollove
     private FinderPath _finderPathFetchByRolloverPoliciesName;
     private FinderPath _finderPathCountByRolloverPoliciesName;
 
-
     /**
      * Returns the rollover policies where rolloverPolicyName = &#63; and companyId =
      * &#63; or throws a <code>NoSuchRolloverPoliciesException</code> if it could not be
@@ -333,7 +332,6 @@ public class RolloverPoliciesPersistenceImpl extends BasePersistenceImpl<Rollove
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the rollover policieses where companyId = &#63;.
@@ -813,7 +811,6 @@ public class RolloverPoliciesPersistenceImpl extends BasePersistenceImpl<Rollove
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "rolloverPolicies.companyId = ?";
-
 
     public RolloverPoliciesPersistenceImpl()
     {
@@ -1443,7 +1440,6 @@ public class RolloverPoliciesPersistenceImpl extends BasePersistenceImpl<Rollove
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"rolloverPolicyIndex", "rolloverPolicyName", "bankCategory", "rolloverAmountType", "rolloverAmount",
                     "carryForwardRolloverAmountInto", "rolloverBank", "maxBankLimit", "validFor", "carryForwardAcrossCycles"});
-
 
     @Override
     protected FinderCache getFinderCache()
