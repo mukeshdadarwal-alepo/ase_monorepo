@@ -214,7 +214,6 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
             {
                 logger_.info("Payment is pending; scheduling asynchronous status check for transaction: " + transactionId);
                 WalletPaymentStatusHandler.scheduleStatusCheck(gatewayConfig, transactionId, paymentLog, subscriber, subscriberDetail);
-                response.setValue("statusCheckScheduled", Boolean.TRUE.toString());
             }
             else if (!"FAILED".equalsIgnoreCase(initialStatus))
             {
