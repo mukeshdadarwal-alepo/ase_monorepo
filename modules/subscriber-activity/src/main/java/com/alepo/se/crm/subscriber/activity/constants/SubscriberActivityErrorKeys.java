@@ -313,5 +313,4 @@ public interface SubscriberActivityErrorKeys extends BasicErrorCodes
     public static final String KEY_INVALID_STATE_FOR_COUNTRY = "INVALID_STATE_FOR_COUNTRY";
     public static final String KEY_INVALID_COUNTRY = "INVALID_COUNTRY";
     public static final String KEY_PAYMENT_GATEWAY_NOT_FOUND = "PAYMENT_GATEWAY_NOT_FOUND";
-    public static final String KEY_PLAN_RULE_EVALUATION_FAILED = "PLAN_RULE_EVALUATION_FAILED";
 }
