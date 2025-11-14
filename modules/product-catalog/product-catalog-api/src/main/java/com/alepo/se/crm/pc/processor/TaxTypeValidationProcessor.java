@@ -41,6 +41,7 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
     private static List<String> OPERATION_NAME_LIST = Arrays.asList(PipelineOperationsConstants.ADDTAXTYPES,
             PipelineOperationsConstants.UPDATETAXTYPES);
 
+
     /**
      * Constructs a new TaxTypeValidationProcessor instance. Initialization involves
      * setting up necessary states or configurations.

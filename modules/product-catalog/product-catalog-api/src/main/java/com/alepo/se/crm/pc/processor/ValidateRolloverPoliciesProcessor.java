@@ -42,6 +42,7 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
     private final String SERVICEALLOWANCES_LIST_QUERY_ID = "serviceallowances.list";
     private static Log logger = LogFactoryUtil.getLog(ValidateRolloverPoliciesProcessor.class);
 
+
     /**
      * Constructor for ValidateRolloverPoliciesProcessor which may throw an exception if
      * initialization fails.

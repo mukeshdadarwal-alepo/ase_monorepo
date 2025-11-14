@@ -40,6 +40,7 @@ public class AddUpdateServiceContractFees extends RequestProcessorAbstract
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
+
     /**
      * Constructor for AddUpdateServiceContractFees.
      *

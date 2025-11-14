@@ -36,6 +36,7 @@ public class ValidateContractProcessor extends RequestProcessorAbstract
 
     private static Log logger_ = LogFactoryUtil.getLog(ValidateContractProcessor.class);
 
+
     /**
      * Default constructor for ValidateContractProcessor. Initializes the processor with
      * default settings. This may involve setting up default validation rules or

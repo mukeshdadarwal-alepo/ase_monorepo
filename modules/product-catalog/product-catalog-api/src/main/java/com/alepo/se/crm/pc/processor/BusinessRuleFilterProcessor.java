@@ -24,39 +24,34 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * Filters plan list based on business rules evaluation.
- * Replaces LocationPreProcessor - uses business rules instead of locationplanmappings.
+ * Filters plan list based on business rules evaluation. Replaces LocationPreProcessor -
+ * uses business rules instead of locationplanmappings.
  *
- * This processor:
- * 1. Receives plan list from FilterPlansBasedOnUserRoles (via "rowMap" context key)
- * 2. Extracts location/demographic parameters from context (city, state, zipCode, dateOfBirth, customFields)
- * 3. For each plan: Evaluates business rules if configured
- * 4. Returns only plans that pass business rule evaluation
+ * This processor: 1. Receives plan list from FilterPlansBasedOnUserRoles (via "rowMap"
+ * context key) 2. Extracts location/demographic parameters from context (city, state,
+ * zipCode, dateOfBirth, customFields) 3. For each plan: Evaluates business rules if
+ * configured 4. Returns only plans that pass business rule evaluation
  *
- * Pipeline Flow:
- * SqlTableConfigProcessor → FilterPlansBasedOnUserRoles → BusinessRuleFilterProcessor
- * All use "rowMap" as the context key (Map<String, String>[] format)
+ * Pipeline Flow: SqlTableConfigProcessor → FilterPlansBasedOnUserRoles →
+ * BusinessRuleFilterProcessor All use "rowMap" as the context key (Map<String, String>[]
+ * format)
  *
- * Key Features:
- * - Works WITHOUT subscriber entity (API called before subscriber creation)
- * - Accepts parameters from context (city, state, etc. passed as request parameters)
- * - Backward compatible: Plans without rules are included by default
- * - Performance: Loads rules once per request, evaluates per plan
- * - Debug info: Returns information about filtered plans
+ * Key Features: - Works WITHOUT subscriber entity (API called before subscriber creation)
+ * - Accepts parameters from context (city, state, etc. passed as request parameters) -
+ * Backward compatible: Plans without rules are included by default - Performance: Loads
+ * rules once per request, evaluates per plan - Debug info: Returns information about
+ * filtered plans
  *
- * Input Context:
- * - rowMap (Map<String, String>[]) - Plan list from previous processor
- * - city (String) - Optional, for location-based rules
- * - state (String) - Optional, for location-based rules
- * - zipCode (String) - Optional, for location-based rules
- * - dateOfBirth (Date/String) - Optional, for age-based rules
- * - customField1-10 (String) - Optional, for custom rules
+ * Input Context: - rowMap (Map<String, String>[]) - Plan list from previous processor -
+ * city (String) - Optional, for location-based rules - state (String) - Optional, for
+ * location-based rules - zipCode (String) - Optional, for location-based rules -
+ * dateOfBirth (Date/String) - Optional, for age-based rules - customField1-10 (String) -
+ * Optional, for custom rules
  *
- * Output Context:
- * - rowMap (Map<String, String>[]) - Filtered list of eligible plans
- * - originalPlanCount (int) - Number of plans before filtering
- * - filteredPlanCount (int) - Number of plans after filtering
- * - failedPlansDebugInfo (Map) - Debug information for filtered plans
+ * Output Context: - rowMap (Map<String, String>[]) - Filtered list of eligible plans -
+ * originalPlanCount (int) - Number of plans before filtering - filteredPlanCount (int) -
+ * Number of plans after filtering - failedPlansDebugInfo (Map) - Debug information for
+ * filtered plans
  *
  * @author claude - SBN-1427
  */
@@ -78,48 +73,40 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
     {
         DelegateResponse response = getNewResponseObject();
         String operation = ctx.getStringValue("operation");
-
         try
         {
             if (ctx.containsKey("rowMap"))
             {
-                // Get plan list from context (set by FilterPlansBasedOnUserRoles as "rowMap")
+                // Get plan list from context (set by FilterPlansBasedOnUserRoles as
+                // "rowMap")
                 @SuppressWarnings("unchecked")
                 Map<String, String>[] maps = (Map<String, String>[]) ctx.getValue("rowMap");
-
                 int originalPlanCount = maps.length;
                 _log.debug("BusinessRuleFilterProcessor: Filtering " + originalPlanCount + " plans based on business rules");
-
                 // Create evaluation context with location/demographic data from request
                 DelegateContext evalContext = createEvaluationContext(ctx);
-
                 // Check if any filtering parameters provided
                 boolean hasFilteringParams = hasFilteringParameters(evalContext);
                 if (!hasFilteringParams)
                 {
                     _log.debug("No filtering parameters provided (city, state, zipCode, etc.), skipping business rule filtering");
                     response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+                    response.setValue("rowMap", maps);
                     return response;
                 }
-
                 // Filter plans based on business rules
                 List<Map<String, String>> eligiblePlans = new ArrayList<>();
                 Map<Long, String> failedPlansDebug = new HashMap<>();
-
                 for (int i = 0; i < maps.length; i++)
                 {
                     Map<String, String> tempMap = maps[i];
                     Long planIndex = GetterUtil.getLong(tempMap.get("planIndex"));
-
                     try
                     {
                         // Load plan
                         Plan plan = PlanLocalServiceUtil.getPlan(planIndex);
-
                         // Check if plan has business rules
-                        List<PlanBusinessRuleMapping> ruleMappings =
-                            PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(planIndex);
-
+                        List<PlanBusinessRuleMapping> ruleMappings = PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(planIndex);
                         if (ruleMappings == null || ruleMappings.isEmpty())
                         {
                             // No rules configured - include plan (backward compatibility)
@@ -127,12 +114,10 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
                             eligiblePlans.add(tempMap);
                             continue;
                         }
-
-                        _log.debug("Evaluating " + ruleMappings.size() + " business rule(s) for plan " + plan.getPlanName() + " (planIndex: " + planIndex + ")");
-
+                        _log.debug("Evaluating " + ruleMappings.size() + " business rule(s) for plan " + plan.getPlanName() + " (planIndex: "
+                                + planIndex + ")");
                         // Evaluate business rules
                         boolean eligible = evaluatePlanRules(plan, evalContext, ruleMappings, failedPlansDebug);
-
                         if (eligible)
                         {
                             _log.debug("Plan " + plan.getPlanName() + " (planIndex: " + planIndex + ") passed business rules - including in list");
@@ -149,12 +134,11 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
                         failedPlansDebug.put(planIndex, "Error: " + e.getMessage());
                     }
                 }
-
                 int filteredOutCount = originalPlanCount - eligiblePlans.size();
-                _log.info("BusinessRuleFilterProcessor: Filtered " + filteredOutCount + " plan(s) out of " +
-                         originalPlanCount + " based on business rules. Eligible plans: " + eligiblePlans.size());
-
-                // Set filtered plans back to rowMap (following FilterPlansBasedOnUserRoles pattern)
+                _log.info("BusinessRuleFilterProcessor: Filtered " + filteredOutCount + " plan(s) out of " + originalPlanCount
+                        + " based on business rules. Eligible plans: " + eligiblePlans.size());
+                // Set filtered plans back to rowMap (following
+                // FilterPlansBasedOnUserRoles pattern)
                 response.setValue("rowMap", eligiblePlans.toArray(new Map[eligiblePlans.size()]));
                 response.setValue("originalPlanCount", originalPlanCount);
                 response.setValue("filteredPlanCount", eligiblePlans.size());
@@ -167,19 +151,17 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
             _log.error("Error in BusinessRuleFilterProcessor: " + e.getMessage(), e);
             response.setStatusKey(operation, BasicErrorCodes.KEY_FAILED, e.getMessage());
         }
-
         return response;
     }
 
 
     /**
-     * Creates evaluation context with location/demographic parameters from request.
-     * Since this is called BEFORE subscriber creation, we get parameters from request context.
+     * Creates evaluation context with location/demographic parameters from request. Since
+     * this is called BEFORE subscriber creation, we get parameters from request context.
      */
     private DelegateContext createEvaluationContext(DelegateContext sourceCtx)
     {
         DelegateContext evalContext = new DelegateContext();
-
         // Copy location parameters
         if (sourceCtx.containsKey("city") && !Validator.isNull(sourceCtx.getValue("city")))
         {
@@ -196,14 +178,12 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
             evalContext.setValue("zipCode", sourceCtx.getValue("zipCode"));
             _log.debug("Using zipCode from context: " + sourceCtx.getValue("zipCode"));
         }
-
         // Copy demographic parameters
         if (sourceCtx.containsKey("dateOfBirth") && !Validator.isNull(sourceCtx.getValue("dateOfBirth")))
         {
             evalContext.setValue("dateOfBirth", sourceCtx.getValue("dateOfBirth"));
             _log.debug("Using dateOfBirth from context");
         }
-
         // Copy custom fields
         for (int i = 1; i <= 10; i++)
         {
@@ -214,7 +194,6 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
                 _log.debug("Using " + key + " from context");
             }
         }
-
         // Copy custom numeric fields
         for (int i = 1; i <= 5; i++)
         {
@@ -225,7 +204,6 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
                 _log.debug("Using " + key + " from context");
             }
         }
-
         return evalContext;
     }
 
@@ -236,11 +214,8 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
     private boolean hasFilteringParameters(DelegateContext evalContext)
     {
         // Check for common filtering parameters
-        return evalContext.containsKey("city") ||
-               evalContext.containsKey("state") ||
-               evalContext.containsKey("zipCode") ||
-               evalContext.containsKey("dateOfBirth") ||
-               hasCustomFields(evalContext);
+        return evalContext.containsKey("city") || evalContext.containsKey("state") || evalContext.containsKey("zipCode")
+                || evalContext.containsKey("dateOfBirth") || hasCustomFields(evalContext);
     }
 
 
@@ -276,45 +251,37 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
      * @param failedPlansDebug Map to store debug information for failed plans
      * @return true if plan passes all rules, false otherwise
      */
-    private boolean evaluatePlanRules(Plan plan, DelegateContext evalContext,
-                                     List<PlanBusinessRuleMapping> ruleMappings,
-                                     Map<Long, String> failedPlansDebug)
+    private boolean evaluatePlanRules(Plan plan, DelegateContext evalContext, List<PlanBusinessRuleMapping> ruleMappings,
+            Map<Long, String> failedPlansDebug)
     {
         try
         {
             // Create a copy of evalContext for this plan evaluation
             DelegateContext planEvalContext = copyContext(evalContext);
-
             // Set plan in context
             planEvalContext.setValue(Plan.class.getName(), plan);
             planEvalContext.setValue("planIndex", plan.getPlanIndex());
-
             // Call business rule evaluation processor
             BusinessRuleEvaluationProcessor ruleProcessor = new BusinessRuleEvaluationProcessor();
             DelegateResponse ruleResponse = ruleProcessor.processRequest(planEvalContext);
-
             // Get evaluation result
             Boolean result = (Boolean) planEvalContext.getValue("ruleEvaluationResult");
-
             if (result == null || !result)
             {
                 // Rules failed - capture reason for debugging
                 String decisionReason = (String) planEvalContext.getValue("decisionReason");
                 @SuppressWarnings("unchecked")
                 List<String> failedRules = (List<String>) planEvalContext.getValue("failedRules");
-
-                String debugInfo = plan.getPlanName() + " (planIndex: " + plan.getPlanIndex() + ") - " +
-                                 (decisionReason != null ? decisionReason : "Unknown reason");
+                String debugInfo = plan.getPlanName() + " (planIndex: " + plan.getPlanIndex() + ") - "
+                        + (decisionReason != null ? decisionReason : "Unknown reason");
                 if (failedRules != null && !failedRules.isEmpty())
                 {
                     debugInfo += " [Failed rules: " + String.join(", ", failedRules) + "]";
                 }
-
                 failedPlansDebug.put(plan.getPlanIndex(), debugInfo);
                 _log.debug("Plan filtered out: " + debugInfo);
                 return false;
             }
-
             return true;
         }
         catch (Exception e)
@@ -332,7 +299,6 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
     private DelegateContext copyContext(DelegateContext source)
     {
         DelegateContext copy = new DelegateContext();
-
         // Copy all relevant values
         if (source.containsKey("city"))
             copy.setValue("city", source.getValue("city"));
@@ -342,7 +308,6 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
             copy.setValue("zipCode", source.getValue("zipCode"));
         if (source.containsKey("dateOfBirth"))
             copy.setValue("dateOfBirth", source.getValue("dateOfBirth"));
-
         // Copy custom fields
         for (int i = 1; i <= 10; i++)
         {
@@ -350,7 +315,6 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
             if (source.containsKey(key))
                 copy.setValue(key, source.getValue(key));
         }
-
         // Copy custom numeric fields
         for (int i = 1; i <= 5; i++)
         {
@@ -358,7 +322,6 @@ public class BusinessRuleFilterProcessor extends RequestProcessorAbstract
             if (source.containsKey(key))
                 copy.setValue(key, source.getValue(key));
         }
-
         return copy;
     }
 }
