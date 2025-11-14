@@ -27,13 +27,12 @@ import org.osgi.service.component.annotations.Component;
 
 /**
  * Generic processor to validate plan eligibility for a subscriber using business rules.
- * Replaces ValidatePlanLocationProcessor - uses business rules instead of locationplanmappings.
+ * Replaces ValidatePlanLocationProcessor - uses business rules instead of
+ * locationplanmappings.
  *
- * This processor:
- * 1. Loads target plan from context (planIndex or productIndex)
- * 2. Checks if plan has business rules configured
- * 3. If no rules: Allows operation (backward compatibility)
- * 4. If rules exist: Evaluates them against subscriber's current data
+ * This processor: 1. Loads target plan from context (planIndex or productIndex) 2. Checks
+ * if plan has business rules configured 3. If no rules: Allows operation (backward
+ * compatibility) 4. If rules exist: Evaluates them against subscriber's current data
  *
  * Backward Compatible: Plans without business rules work as before.
  */
@@ -55,7 +54,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
     {
         DelegateResponse response = getNewResponseObject();
         String operation = ctx.getStringValue("operation");
-
         try
         {
             // Get subscriber from context
@@ -66,7 +64,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_NOT_FOUND);
                 return response;
             }
-
             // Get target plan index from context
             Long planIndex = getPlanIndexFromContext(ctx);
             if (planIndex == null || planIndex <= 0)
@@ -75,64 +72,50 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_NOT_FOUND);
                 return response;
             }
-
             // Load target plan
             Plan plan = PlanLocalServiceUtil.getPlan(planIndex);
-            _log.debug("Validating eligibility for plan: " + plan.getPlanName() +
-                      " (planIndex: " + planIndex + "), subscriber: " + subscriber.getSubscriberId());
-
+            _log.debug("Validating eligibility for plan: " + plan.getPlanName() + " (planIndex: " + planIndex + "), subscriber: "
+                    + subscriber.getSubscriberId());
             // Check if plan has business rules
-            List<PlanBusinessRuleMapping> ruleMappings =
-                PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(planIndex);
-
+            List<PlanBusinessRuleMapping> ruleMappings = PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(planIndex);
             if (ruleMappings == null || ruleMappings.isEmpty())
             {
                 // No rules configured - allow plan eligibility (backward compatibility)
-                _log.info("No business rules configured for plan " + plan.getPlanName() +
-                         " (planIndex: " + planIndex + "), allowing plan eligibility");
+                _log.info(
+                        "No business rules configured for plan " + plan.getPlanName() + " (planIndex: " + planIndex + "), allowing plan eligibility");
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
                 return response;
             }
-
             _log.debug("Found " + ruleMappings.size() + " business rule mapping(s) for plan " + plan.getPlanName());
-
             // Create evaluation context with subscriber data
             DelegateContext evalContext = createEvaluationContext(subscriber, ctx);
             evalContext.setValue(Plan.class.getName(), plan);
             evalContext.setValue("planIndex", planIndex);
             evalContext.setValue("operation", operation);
-
             // Evaluate business rules
             BusinessRuleEvaluationProcessor ruleProcessor = new BusinessRuleEvaluationProcessor();
             DelegateResponse ruleResponse = ruleProcessor.processRequest(evalContext);
-
             // Check result
             Boolean ruleEvaluationResult = (Boolean) evalContext.getValue("ruleEvaluationResult");
-
             if (ruleEvaluationResult == null || !ruleEvaluationResult)
             {
                 // Rules failed - cannot switch to plan
                 String decisionReason = (String) evalContext.getValue("decisionReason");
                 @SuppressWarnings("unchecked")
                 List<String> failedRules = (List<String>) evalContext.getValue("failedRules");
-
-                _log.error("Plan eligibility check failed. Plan: " + plan.getPlanName() +
-                          " (planIndex: " + planIndex + "), Subscriber: " + subscriber.getSubscriberId() +
-                          ", Reason: " + decisionReason);
-
+                _log.error("Plan eligibility check failed. Plan: " + plan.getPlanName() + " (planIndex: " + planIndex + "), Subscriber: "
+                        + subscriber.getSubscriberId() + ", Reason: " + decisionReason);
                 // Set error context for error processors
                 ctx.setValue("errorCode", SubscriberActivityErrorKeys.KEY_PLAN_NOT_AVAILABLE_FOR_LOCATION);
                 ctx.setValue("failedRules", failedRules);
                 ctx.setValue("decisionReason", decisionReason);
                 ctx.setValue("targetPlanName", plan.getPlanName());
-
-                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_NOT_AVAILABLE_FOR_LOCATION,
-                    plan.getPlanName(), decisionReason != null ? decisionReason : "Business rules not satisfied");
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_NOT_AVAILABLE_FOR_LOCATION, plan.getPlanName(),
+                        decisionReason != null ? decisionReason : "Business rules not satisfied");
                 return response;
             }
-
-            _log.info("Plan eligibility validation successful. Plan: " + plan.getPlanName() +
-                     " (planIndex: " + planIndex + "), Subscriber: " + subscriber.getSubscriberId());
+            _log.info("Plan eligibility validation successful. Plan: " + plan.getPlanName() + " (planIndex: " + planIndex + "), Subscriber: "
+                    + subscriber.getSubscriberId());
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (SystemException | PortalException e)
@@ -145,7 +128,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
             _log.error("Unexpected error validating plan eligibility: " + e.getMessage(), e);
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SYSTEM_ERROR, e.getMessage());
         }
-
         return response;
     }
 
@@ -170,7 +152,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
     private Long getPlanIndexFromContext(DelegateContext ctx)
     {
         Long planIndex = null;
-
         // Try productIndex first (used in SwitchProduct)
         if (ctx.containsKey("productIndex"))
         {
@@ -181,7 +162,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
                 return planIndex;
             }
         }
-
         // Try planIndex
         if (ctx.containsKey("planIndex"))
         {
@@ -192,7 +172,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
                 return planIndex;
             }
         }
-
         // Try to get from Plan object in context
         Plan plan = (Plan) ctx.getValue(Plan.class.getName());
         if (plan != null)
@@ -201,24 +180,19 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
             _log.debug("Using planIndex from Plan object: " + planIndex);
             return planIndex;
         }
-
         return planIndex;
     }
 
 
     /**
-     * Creates evaluation context with subscriber data.
-     * Includes location, demographic, and account status information.
+     * Creates evaluation context with subscriber data. Includes location, demographic,
+     * and account status information.
      */
-    private DelegateContext createEvaluationContext(Subscriber subscriber, DelegateContext sourceCtx)
-        throws SystemException, PortalException
+    private DelegateContext createEvaluationContext(Subscriber subscriber, DelegateContext sourceCtx) throws SystemException, PortalException
     {
         DelegateContext evalContext = new DelegateContext();
-
         // Get subscriber detail
-        SubscriberDetail subscriberDetail =
-            SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-
+        SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
         // Set location data
         if (!Validator.isNull(subscriberDetail.getCity()))
         {
@@ -232,13 +206,11 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
         {
             evalContext.setValue("zipCode", subscriberDetail.getZip());
         }
-
         // Set demographic data
         if (subscriberDetail.getDateOfBirth() != null)
         {
             evalContext.setValue("dateOfBirth", subscriberDetail.getDateOfBirth());
         }
-
         // Set first and last name
         if (!Validator.isNull(subscriberDetail.getFirstName()))
         {
@@ -248,13 +220,11 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
         {
             evalContext.setValue("lastName", subscriberDetail.getLastName());
         }
-
         // Set email
         if (!Validator.isNull(subscriberDetail.getEmail()))
         {
             evalContext.setValue("email", subscriberDetail.getEmail());
         }
-
         // Copy custom fields from subscriber
         for (int i = 1; i <= 10; i++)
         {
@@ -274,7 +244,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
                 _log.debug("Could not get customField" + i + ": " + e.getMessage());
             }
         }
-
         // Copy custom numeric fields
         for (int i = 1; i <= 5; i++)
         {
@@ -293,11 +262,9 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
                 _log.debug("Could not get customNumField" + i + ": " + e.getMessage());
             }
         }
-
         // Copy account status
         evalContext.setValue("lockout", subscriber.getLockout());
         evalContext.setValue("userActive", subscriber.getUserActive());
-
         // Copy barring status if available
         try
         {
@@ -311,7 +278,6 @@ public class ValidatePlanEligibilityProcessor extends RequestProcessorAbstract
         {
             _log.debug("Could not get barringStatus: " + e.getMessage());
         }
-
         return evalContext;
     }
 }

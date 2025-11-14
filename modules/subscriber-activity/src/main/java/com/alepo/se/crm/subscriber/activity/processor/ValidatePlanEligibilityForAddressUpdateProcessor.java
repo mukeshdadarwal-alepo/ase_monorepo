@@ -3,10 +3,10 @@ package com.alepo.se.crm.subscriber.activity.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.model.PlanBusinessRuleMapping;
+import com.alepo.se.crm.pc.processor.BusinessRuleEvaluationProcessor;
 import com.alepo.se.crm.pc.service.PlanBusinessRuleMappingLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.pc.processor.BusinessRuleEvaluationProcessor;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -20,20 +20,20 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.Validator;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.osgi.service.component.annotations.Component;
 
 
 /**
- * Validates that subscriber's current plan is eligible for the new address using business rules.
- * Replaces ValidatePlanLocationForAddressUpdateProcessor - uses business rules instead of locationplanmappings.
+ * Validates that subscriber's current plan is eligible for the new address using business
+ * rules. Replaces ValidatePlanLocationForAddressUpdateProcessor - uses business rules
+ * instead of locationplanmappings.
  *
- * This processor:
- * 1. Gets subscriber's current plan
- * 2. Checks if address actually changed (compares old vs new)
- * 3. If changed: Evaluates business rules against NEW address
- * 4. If no rules: Allows update (backward compatibility)
- * 5. If rules fail: Sets error and prevents address update
+ * This processor: 1. Gets subscriber's current plan 2. Checks if address actually changed
+ * (compares old vs new) 3. If changed: Evaluates business rules against NEW address 4. If
+ * no rules: Allows update (backward compatibility) 5. If rules fail: Sets error and
+ * prevents address update
  *
  * Error Code: PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION (kept same as before for compatibility)
  *
@@ -57,7 +57,6 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
     {
         DelegateResponse response = getNewResponseObject();
         String operation = ctx.getStringValue("operation");
-
         try
         {
             // Get subscriber from context
@@ -68,12 +67,10 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_NOT_FOUND);
                 return response;
             }
-
             // Get new address from context
             String newCity = ctx.getStringValue("city");
             String newState = ctx.getStringValue("state");
             String newZipCode = ctx.getStringValue("zipCode");
-
             // If no address values provided, skip validation
             if (Validator.isNull(newCity) && Validator.isNull(newState) && Validator.isNull(newZipCode))
             {
@@ -81,27 +78,20 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
                 return response;
             }
-
             // Get subscriber detail to compare old vs new address
-            SubscriberDetail subscriberDetail =
-                SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-
+            SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
             // Check if address actually changed
             boolean cityChanged = isFieldChanged(subscriberDetail.getCity(), newCity);
             boolean stateChanged = isFieldChanged(subscriberDetail.getState(), newState);
             boolean zipChanged = isFieldChanged(subscriberDetail.getZip(), newZipCode);
-
             if (!cityChanged && !stateChanged && !zipChanged)
             {
-                _log.debug("No address change detected for subscriber " + subscriber.getSubscriberId() +
-                          ", skipping plan eligibility validation");
+                _log.debug("No address change detected for subscriber " + subscriber.getSubscriberId() + ", skipping plan eligibility validation");
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
                 return response;
             }
-
-            _log.debug("Address change detected for subscriber " + subscriber.getSubscriberId() +
-                      ": city=" + cityChanged + ", state=" + stateChanged + ", zip=" + zipChanged);
-
+            _log.debug("Address change detected for subscriber " + subscriber.getSubscriberId() + ": city=" + cityChanged + ", state=" + stateChanged
+                    + ", zip=" + zipChanged);
             // Get subscriber's current plan
             long currentPlanIndex = subscriber.getPIndex();
             if (currentPlanIndex <= 0)
@@ -110,78 +100,64 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
                 return response;
             }
-
             Plan currentPlan = PlanLocalServiceUtil.getPlan(currentPlanIndex);
-            _log.debug("Validating plan eligibility for address update. Plan: " + currentPlan.getPlanName() +
-                      " (planIndex: " + currentPlanIndex + "), New location: city=" + newCity +
-                      ", state=" + newState + ", zip=" + newZipCode);
-
+            _log.debug("Validating plan eligibility for address update. Plan: " + currentPlan.getPlanName() + " (planIndex: " + currentPlanIndex
+                    + "), New location: city=" + newCity + ", state=" + newState + ", zip=" + newZipCode);
             // Check if plan has business rules
-            List<PlanBusinessRuleMapping> ruleMappings =
-                PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(currentPlanIndex);
-
+            List<PlanBusinessRuleMapping> ruleMappings = PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(currentPlanIndex);
             if (ruleMappings == null || ruleMappings.isEmpty())
             {
                 // No rules configured - allow address update (backward compatibility)
-                _log.info("No business rules configured for plan " + currentPlan.getPlanName() +
-                         " (planIndex: " + currentPlanIndex + "), allowing address update");
+                _log.info("No business rules configured for plan " + currentPlan.getPlanName() + " (planIndex: " + currentPlanIndex
+                        + "), allowing address update");
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
                 return response;
             }
-
-            _log.debug("Found " + ruleMappings.size() + " business rule mapping(s) for plan " +
-                      currentPlan.getPlanName());
-
+            _log.debug("Found " + ruleMappings.size() + " business rule mapping(s) for plan " + currentPlan.getPlanName());
             // Create temporary context with NEW address + existing subscriber data
-            DelegateContext evalContext = createEvaluationContext(subscriber, subscriberDetail,
-                                                                  newCity, newState, newZipCode, ctx);
+            DelegateContext evalContext = createEvaluationContext(subscriber, subscriberDetail, newCity, newState, newZipCode, ctx);
             evalContext.setValue(Plan.class.getName(), currentPlan);
             evalContext.setValue("planIndex", currentPlanIndex);
             evalContext.setValue("operation", operation);
-
             // Evaluate business rules against new address
             BusinessRuleEvaluationProcessor ruleProcessor = new BusinessRuleEvaluationProcessor();
             DelegateResponse ruleResponse = ruleProcessor.processRequest(evalContext);
-
             // Check result
             Boolean ruleEvaluationResult = (Boolean) evalContext.getValue("ruleEvaluationResult");
-
             if (ruleEvaluationResult == null || !ruleEvaluationResult)
             {
                 // Rules failed - cannot update address
                 String decisionReason = (String) evalContext.getValue("decisionReason");
                 @SuppressWarnings("unchecked")
                 List<String> failedRules = (List<String>) evalContext.getValue("failedRules");
-
-                _log.error("Plan eligibility check failed for address update. Plan: " + currentPlan.getPlanName() +
-                          " (planIndex: " + currentPlanIndex + "), Subscriber: " + subscriber.getSubscriberId() +
-                          ", New location: " + newCity + ", " + newState + ", " + newZipCode +
-                          ", Reason: " + decisionReason);
-
-                // Set error context for error processors (keep same keys as before for compatibility)
+                _log.error("Plan eligibility check failed for address update. Plan: " + currentPlan.getPlanName() + " (planIndex: " + currentPlanIndex
+                        + "), Subscriber: " + subscriber.getSubscriberId() + ", New location: " + newCity + ", " + newState + ", " + newZipCode
+                        + ", Reason: " + decisionReason);
+                // Set error context for error processors (keep same keys as before for
+                // compatibility)
                 ctx.setValue("errorCode", "PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION");
                 ctx.setValue("failedRules", failedRules);
                 ctx.setValue("decisionReason", decisionReason);
                 ctx.setValue("currentPlanName", currentPlan.getPlanName());
-                ctx.setValue("invalidPlanName", currentPlan.getPlanName()); // Alias for backward compatibility
+                ctx.setValue("invalidPlanName", currentPlan.getPlanName()); // Alias for
+                                                                            // backward
+                                                                            // compatibility
                 ctx.setValue("newCity", newCity);
                 ctx.setValue("newState", newState);
-                ctx.setValue("planLocationValidationFailed", true); // For backward compatibility
-
+                ctx.setValue("planLocationValidationFailed", true); // For backward
+                                                                    // compatibility
                 // Set response values
                 response.setValue("planLocationValidationFailed", true);
                 response.setValue("invalidPlanName", currentPlan.getPlanName());
                 response.setValue("newCity", newCity);
                 response.setValue("failedRules", failedRules);
                 response.setValue("decisionReason", decisionReason);
-
-                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION,
-                    currentPlan.getPlanName(), newCity != null ? newCity : (newState != null ? newState : "new location"));
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PLAN_NOT_AVAILABLE_FOR_NEW_LOCATION, currentPlan.getPlanName(),
+                        newCity != null ? newCity : (newState != null ? newState : "new location"));
                 return response;
             }
-
-            _log.info("Plan eligibility validation successful for address update. Plan: " + currentPlan.getPlanName() +
-                     " (planIndex: " + currentPlanIndex + "), Subscriber: " + subscriber.getSubscriberId());
+            _log.info("Plan eligibility validation successful for address update. Plan: " + currentPlan.getPlanName() + " (planIndex: "
+                    + currentPlanIndex + "), Subscriber: " + subscriber.getSubscriberId());
             ctx.setValue("planLocationValidationFailed", false);
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
@@ -195,7 +171,6 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
             _log.error("Unexpected error validating plan eligibility for address update: " + e.getMessage(), e);
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SYSTEM_ERROR, e.getMessage());
         }
-
         return response;
     }
 
@@ -224,27 +199,20 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
         {
             return false;
         }
-
         // Compare old and new values
-        return !Validator.equals(oldValue, newValue);
+        return !Objects.equals(oldValue, newValue);
     }
 
 
     /**
-     * Creates evaluation context with NEW address + existing subscriber data.
-     * This allows business rules to evaluate against the new location while maintaining
-     * other subscriber attributes (age, custom fields, etc.)
+     * Creates evaluation context with NEW address + existing subscriber data. This allows
+     * business rules to evaluate against the new location while maintaining other
+     * subscriber attributes (age, custom fields, etc.)
      */
-    private DelegateContext createEvaluationContext(Subscriber subscriber,
-                                                    SubscriberDetail subscriberDetail,
-                                                    String newCity,
-                                                    String newState,
-                                                    String newZipCode,
-                                                    DelegateContext sourceCtx)
-        throws SystemException, PortalException
+    private DelegateContext createEvaluationContext(Subscriber subscriber, SubscriberDetail subscriberDetail, String newCity, String newState,
+            String newZipCode, DelegateContext sourceCtx) throws SystemException, PortalException
     {
         DelegateContext evalContext = new DelegateContext();
-
         // Set NEW address values (these override existing values)
         if (!Validator.isNull(newCity))
         {
@@ -255,7 +223,6 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
             // Keep existing if not changing
             evalContext.setValue("city", subscriberDetail.getCity());
         }
-
         if (!Validator.isNull(newState))
         {
             evalContext.setValue("state", newState);
@@ -264,7 +231,6 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
         {
             evalContext.setValue("state", subscriberDetail.getState());
         }
-
         if (!Validator.isNull(newZipCode))
         {
             evalContext.setValue("zipCode", newZipCode);
@@ -273,13 +239,11 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
         {
             evalContext.setValue("zipCode", subscriberDetail.getZip());
         }
-
         // Set existing subscriber data (for other rules like age, customFields, etc.)
         if (subscriberDetail.getDateOfBirth() != null)
         {
             evalContext.setValue("dateOfBirth", subscriberDetail.getDateOfBirth());
         }
-
         if (!Validator.isNull(subscriberDetail.getFirstName()))
         {
             evalContext.setValue("firstName", subscriberDetail.getFirstName());
@@ -292,7 +256,6 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
         {
             evalContext.setValue("email", subscriberDetail.getEmail());
         }
-
         // Copy custom fields from subscriber
         for (int i = 1; i <= 10; i++)
         {
@@ -311,7 +274,6 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
                 _log.debug("Could not get customField" + i + ": " + e.getMessage());
             }
         }
-
         // Copy custom numeric fields
         for (int i = 1; i <= 5; i++)
         {
@@ -330,11 +292,9 @@ public class ValidatePlanEligibilityForAddressUpdateProcessor extends RequestPro
                 _log.debug("Could not get customNumField" + i + ": " + e.getMessage());
             }
         }
-
         // Copy account status
         evalContext.setValue("lockout", subscriber.getLockout());
         evalContext.setValue("userActive", subscriber.getUserActive());
-
         return evalContext;
     }
 }
