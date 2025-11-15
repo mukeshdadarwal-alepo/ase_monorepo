@@ -72,6 +72,12 @@
     request.setAttribute("lastBillTotal", lastBillTotal);
     request.setAttribute("subscriberMainWalletBalance", subscriberMainWalletBalance);
 
+    boolean autoPayEnabled = false;
+    if (subscriberDetail != null) {
+        autoPayEnabled = subscriberDetail.getIsAutoDebitEnabled();
+    }
+    request.setAttribute("autoPayEnabled", autoPayEnabled);
+
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
     String subscriberAccountStatus = "";
     String accountIndex = "0";
@@ -88,14 +94,6 @@
         }
     }
     String autoTopUpValue = (subscriberObj.getAutoTopup() != 0 && StringUtils.isNotBlank(subscriberObj.getAutoTopAssociatedServiceOption())) ? "Yes" : "No";
-
-    PortletURL editSubscriberAccount = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    editSubscriberAccount.setParameter("CMD", subscriberAccount == null ? "addSubscriberAccount" : "updateSubscriberAccount");
-    editSubscriberAccount.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
-    editSubscriberAccount.setParameter("ENTITY", SubscriberAccount.class.getName());
-    if (subscriberAccount != null) {
-        editSubscriberAccount.setParameter("accountIndex", accountIndex);
-    }
 
     PortletURL editItemizedBill = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     editItemizedBill.setParameter("CMD", "UpdateAccountInformation");
@@ -142,13 +140,13 @@
 		exchangeRate1 = CurrencyExchangeRatesLocalServiceUtil.getCurrencyExchangeRate(payment.getPaymentCurrency(),subscriberDetail.getPreferredCurrency()).getExchangeRate();
 	}
 	request.setAttribute("lastPaidAmount", payment.getAmount());
-	
+
 
 %>
 
 <script type="text/javascript">
 	jQuery(document).ready(function()
-	{		
+	{
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('postPaymentURL')>-1){
@@ -506,8 +504,8 @@
 				        </label>
 					</div>
 				</alepo-core:div>
-				
-			
+
+
 				<alepo-core:div class="row nowrap customer-info-row" id="block2_paymentType" dependson="paymentType">
                     <div class="col-4">
                         <label class="pull-text-right">
@@ -516,27 +514,23 @@
                     </div>
                     <div class="d-flex align-items-center col-4 pl-1">
                         <label class="switch" style="top: 0 !important;">
-                            <input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();"
-                                   <%=subscriberObj.getPaymentType() == 0 ? "disabled" : ""%>>
+                            <input type="checkbox" name="autoPayStatus" id="autoPayStatus" disabled="disabled"
+                                   <c:if test="${autoPayEnabled}">checked="checked"</c:if>>
                             <div class="slider round"></div>
                         </label>
                         <div class="ml-2 direct-debit-status mb-1">
-                            <span id="status-enrolled" style="display:none; color:#31B404;">
-                                <liferay-ui:message key="ENROLLED"/>
-                            </span>
-                            <span id="status-not-enrolled" style="display:none; color:#980000;">
-                                <liferay-ui:message key="NOT_ENROLLED"/>
-                                <i class="fa-solid fa-circle-info gray-icon ml-1"
-                                   id="autoPayInfoIcon"
-                                   data-toggle="popover"
-                                   data-placement="right"
-                                   data-content="Autopay can be enabled only by subscriber from self care"
-                                   data-trigger="hover"
-                                   tabindex="0"
-                                   role="button"
-                                   style="display: none;">
-                                </i>
-                            </span>
+                            <c:choose>
+                                <c:when test="${autoPayEnabled}">
+                                    <span style="color:#31B404;">
+                                        <liferay-ui:message key="ENROLLED"/>
+                                    </span>
+                                </c:when>
+                                <c:otherwise>
+                                    <span style="color:#980000;">
+                                        <liferay-ui:message key="NOT_ENROLLED"/>
+                                    </span>
+                                </c:otherwise>
+                            </c:choose>
                         </div>
                     </div>
                 </alepo-core:div>
@@ -615,7 +609,7 @@
 							</label>
 					</div>
 				</alepo-core:div>
-				
+
 				<alepo-core:div dependson="INVOICE_PREFERENCE" id="invoicePreference" >
 		    		<div class="row nowrap customer-info-row" id="block2_invoicePreference" >
 						<div class="col-4">
@@ -636,72 +630,7 @@
 	</alepo-core:div>
 
 	<script type="text/javascript">
-        function updateAutoPayTooltip() {
-            var currentPaymentType = '<%=subscriberObj.getPaymentType()%>';
-            var $infoIcon = $('#autoPayInfoIcon');
-
-            // Convert to string for comparison safety
-            var paymentTypeStr = String(currentPaymentType);
-
-            if(paymentTypeStr === '0' || paymentTypeStr === '' || paymentTypeStr === 'null' || paymentTypeStr === null) {
-                // Show tooltip when not enrolled
-                $infoIcon.show();
-            } else if(paymentTypeStr === '1') {
-                // Hide tooltip when enrolled
-                $infoIcon.hide();
-            }
-        }
-
-
         jQuery(document).ready(function() {
-            // Set default payment type to disabled (0) if not already set
-            var currentPaymentType = '<%=subscriberObj.getPaymentType()%>';
-            var paymentTypeStr = String(currentPaymentType);
-
-            if(paymentTypeStr === '0' || paymentTypeStr === '' || paymentTypeStr === 'null' || paymentTypeStr === null) {
-                $("#paymentType").val(0);
-                $("#paymentType").removeAttr('checked');
-                $("#paymentType").prop('disabled', true); // Disable toggle when not enrolled
-                $("#status-enrolled").hide();
-                $("#status-not-enrolled").show();
-            } else if(paymentTypeStr === '1') {
-                $("#paymentType").val(1);
-                $("#paymentType").attr('checked', 'checked');
-                $("#paymentType").prop('disabled', false); // Enable toggle when enrolled (can be disabled)
-                $("#status-enrolled").show();
-                $("#status-not-enrolled").hide();
-            }
-
-            // Initialize tooltip visibility
-            setTimeout(function() {
-                updateAutoPayTooltip();
-            }, 100);
-
-            // Initialize Bootstrap popover
-            $('[data-toggle="popover"]').popover({
-                container: 'body',
-                html: true
-            });
-
-            $('#paymentType').change(function() {
-                if ($('#paymentType').is(':checked')) {
-                    $("#paymentType").val(1);
-                    $("#status-enrolled").show();
-                    $("#status-not-enrolled").hide();
-                } else {
-                    $("#paymentType").val(0);
-                    $("#status-enrolled").hide();
-                    $("#status-not-enrolled").show();
-                    // Once disabled, prevent re-enabling from CRM
-                    $("#paymentType").prop('disabled', true);
-                }
-
-                // Update tooltip visibility after state change
-                setTimeout(function() {
-                    updateAutoPayTooltip();
-                }, 50);
-            });
-
             if('<%=subscriberObj.getItemizedBill()%>' == 'false' || '<%=subscriberObj.getItemizedBill()%>' == 0) {
                 $("#itemizedBill").val(0);
                 $("#itemizedBill").removeAttr('checked');
@@ -718,105 +647,6 @@
                 }
             });
         });
-
-       function changePaymentType() {
-           // Only allow disabling, not enabling
-           var currentPaymentType = '<%=subscriberObj.getPaymentType()%>';
-           var paymentTypeStr = String(currentPaymentType);
-
-           if ($('#paymentType').is(':checked')) {
-               // This should not happen due to UI restrictions, but safety check
-               if(paymentTypeStr === '0' || paymentTypeStr === '' || paymentTypeStr === 'null') {
-                   // Prevent enabling from CRM
-                   $("#paymentType").prop('checked', false);
-                   $("#paymentType").val(0);
-                   return false;
-               }
-               $("#paymentType").val(1);
-           } else {
-               // Show confirmation dialog when trying to disable auto-pay
-               var confirmMessage = "Disable Auto-Pay?\n\n" +
-                                  "Disabling auto-pay means subscriber will need to pay manually each billing cycle. " +
-                                  "If a payment is missed, service may be interrupted or incur late fees.\n\n" +
-                                  "Are you sure you want to proceed?";
-
-               if (confirm(confirmMessage)) {
-                   // User confirmed - proceed with disabling
-                   $("#paymentType").val(0);
-                   $("#paymentType").prop('disabled', true);
-                   $("#status-enrolled").hide();
-                   $("#status-not-enrolled").show();
-
-                   // Update tooltip visibility after disabling
-                   setTimeout(function() {
-                       updateAutoPayTooltip();
-                   }, 100);
-
-                   // Process the change
-                   processPaymentTypeChange();
-               } else {
-                   // User cancelled - revert the checkbox
-                   $("#paymentType").prop('checked', true);
-                   $("#paymentType").val(1);
-               }
-               return false; // Prevent default processing
-           }
-
-           // This will only execute for enabling (which shouldn't happen)
-           processPaymentTypeChange();
-       }
-
-       // Add this new function to handle the actual payment type change processing:
-       function processPaymentTypeChange() {
-           var paymentType = $("input[name='paymentType']").val();
-           var postData = {};
-           var url = '<%=editSubscriberAccount%>' + '&paymentType='+ paymentType;
-
-           $.ajax({
-               url: url,
-               type: 'POST',
-               dataType: 'json',
-               data: postData,
-               beforeSend: function(){
-                   $('.response').remove();
-                   return true;
-               },
-               success: function(data) {
-                   // Handle success
-                   if(paymentType == '0') {
-                       $("#status-enrolled").hide();
-                       $("#status-not-enrolled").show();
-                       // Update tooltip visibility after successful change
-                       setTimeout(function() {
-                           updateAutoPayTooltip();
-                       }, 100);
-                   } else if(paymentType == '1') {
-                       $("#status-enrolled").show();
-                       $("#status-not-enrolled").hide();
-                       // Update tooltip visibility after successful change
-                       setTimeout(function() {
-                           updateAutoPayTooltip();
-                       }, 100);
-                   }
-               },
-               error: function(data) {
-                   // Handle error - revert UI state
-                   if(paymentType == '0') {
-                       $("#paymentType").prop('checked', true);
-                       $("#paymentType").val(1);
-                       $("#paymentType").prop('disabled', false);
-                       $("#status-enrolled").show();
-                       $("#status-not-enrolled").hide();
-                   }
-                   // Revert tooltip visibility
-                   setTimeout(function() {
-                       updateAutoPayTooltip();
-                   }, 100);
-               }
-           });
-       }
-
-
         function changeItemizedBillType() {
             if ($('#itemizedBill').is(':checked')) {
                 $("#itemizedBill").val(1);
@@ -850,7 +680,7 @@
             var toggler = $('#billingToggler');
             var togglerText = toggler.find('.toggler-text');
             var togglerIcon = toggler.find('i');
-            
+
             if (hiddenContent.is(':visible')) {
                 hiddenContent.slideUp(400);
                 togglerText.html('<liferay-ui:message key="MORE_DETAILS" />');
