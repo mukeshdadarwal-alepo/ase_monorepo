@@ -23,13 +23,14 @@ import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.Country;
 import com.liferay.portal.kernel.model.Region;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.CountryServiceUtil;
 import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.Date;
 import java.util.List;
@@ -203,7 +204,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             String AffiliateStatusForActivationWorkFlow = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
                     "IsAffiliateAutoApprove");
             boolean IsAffiliateAutoApprove = GetterUtil.getBoolean(AffiliateStatusForActivationWorkFlow, true);
-            if (PropsUtil.get("ServiceProviderName").equalsIgnoreCase(ctx.getStringValue("affiliateName")))
+            if (getServiceProviderName().equalsIgnoreCase(ctx.getStringValue("affiliateName")))
             {
                 affiliates.setAccountStatus(AffiliateState.Active.getIntValue());
             }
@@ -239,8 +240,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         }
         catch (RuntimeException e)
         {
-            if (e.getCause() != null && e.getCause().getMessage() != null &&
-                e.getCause().getMessage().contains("UQ_AFFILIATES_PHONE_COMPANY"))
+            if (e.getCause() != null && e.getCause().getMessage() != null && e.getCause().getMessage().contains("UQ_AFFILIATES_PHONE_COMPANY"))
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
             }
@@ -254,6 +254,21 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
         }
         return response;
+    }
+
+
+    private String getServiceProviderName()
+    {
+        try
+        {
+            Company company = CompanyLocalServiceUtil.getCompany(CompanyThreadLocal.getCompanyId());
+            return (company.getWebId() != null ? company.getWebId() : "root") + "ISP";
+        }
+        catch (Exception e)
+        {
+            logger.error("Error getting service provider name: " + e.getMessage(), e);
+            return "rootISP";
+        }
     }
 
 
@@ -378,8 +393,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         }
         catch (RuntimeException e)
         {
-            if (e.getCause() != null && e.getCause().getMessage() != null &&
-                e.getCause().getMessage().contains("UQ_AFFILIATES_PHONE_COMPANY"))
+            if (e.getCause() != null && e.getCause().getMessage() != null && e.getCause().getMessage().contains("UQ_AFFILIATES_PHONE_COMPANY"))
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
             }
@@ -443,6 +457,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
         }
     }
+
 
     /**
      * Validates an email address using regex pattern matching.
