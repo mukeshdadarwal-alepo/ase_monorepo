@@ -83,7 +83,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
             PaymentGatewayConfig gatewayConfig = null;
             try
             {
-                gatewayConfig = PaymentGatewayConfigLocalServiceUtil.findByName(gatewayIdentifier, companyId);
+                gatewayConfig = PaymentGatewayConfigLocalServiceUtil.findByName(gatewayIdentifier);
             }
             catch (Exception e)
             {
