@@ -1,5 +1,6 @@
 package com.alepo.se.crm.provisioning.webhook.listener;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.utils.Result;
 import com.alepo.se.crm.provisioning.webhook.WebhookUtil;
 import com.alepo.se.crm.provisioning.webhook.model.EventMessage;
@@ -7,6 +8,7 @@ import com.alepo.se.crm.provisioning.webhook.producer.EventMessageProducer;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -16,7 +18,6 @@ import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -47,7 +48,8 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
         // Check webhook flags
-        boolean webhookEnabled = GetterUtil.getBoolean(PropsUtil.get("webhook.application"), true);
+        boolean webhookEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("WebHook", "webhook.application", StringPoolExt.BLANK),
+                true);
         if (!webhookEnabled)
         {
             logger.info("Webhook is disabled (webhook.application=false), skipping webhook workflow.");
@@ -123,7 +125,7 @@ public class WebhookExecutorListener implements DelegatePostOperationListener
             if (subscriber != null)
             {
                 modelData.put("subscriberIndex", subscriber.getSubscriberIndex());
-		modelData.put("subscriberId", subscriber.getSubscriberId());
+                modelData.put("subscriberId", subscriber.getSubscriberId());
             }
             addOperationDetails(ctx, modelData);
             publishEvent(eventName, modelName, modelData, subscriber.getCompanyId());
