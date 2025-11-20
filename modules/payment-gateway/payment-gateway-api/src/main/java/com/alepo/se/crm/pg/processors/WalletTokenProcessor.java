@@ -68,8 +68,8 @@ public class WalletTokenProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_DISABLED);
                 return response;
             }
-            // Validate gateway type is wallet (3)
-            if (gatewayConfig.getGatewayType() != 3)
+            // Validate gateway type is wallet
+            if (gatewayConfig.getGatewayType() != PaymentGatewayCodes.GATEWAY_TYPE_WALLET)
             {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE);
                 return response;
@@ -143,11 +143,11 @@ public class WalletTokenProcessor extends RequestProcessorAbstract
         }
         // Empty body for Wortispay token request
         String requestBody = "";
-        logger_.info("Requesting token from: " + url);
+        logger_.debug("Requesting token from: " + url);
         JSONObject response = RestHttpClient.invokeRestAPI(url, requestBody, "POST", headers);
         int statusCode = response.getInt("statusCode");
         String responseBody = response.getString("responseBody");
-        logger_.info("Token response status: " + statusCode);
+        logger_.debug("Token response status: " + statusCode);
         if (statusCode == 200 || statusCode == 201)
         {
             JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(responseBody);
@@ -173,7 +173,7 @@ public class WalletTokenProcessor extends RequestProcessorAbstract
             }
             if (StringUtils.isNotEmpty(accessToken))
             {
-                logger_.info("Token generated successfully");
+                logger_.debug("Token generated successfully");
                 return accessToken;
             }
             else

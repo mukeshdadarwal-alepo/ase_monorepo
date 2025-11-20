@@ -5,6 +5,12 @@ package com.alepo.se.crm.pg.errorcodes;
 
 public class PaymentGatewayCodes
 {
+    // Gateway type constants
+    public static final int GATEWAY_TYPE_WALLET = 3;
+    
+    // Payment status constants (only those not in S2STransactionResponse.PAYMENT_STATUS)
+    public static final String PAYMENT_STATUS_SUCCESS = "SUCCESS";
+    public static final String PAYMENT_STATUS_UNKNOWN = "UNKNOWN";
 
     // payment gateway error codes..
     public static final String CODE_PAYMENTLOG_NOT_CREATED = "CODE_PAYMENTLOG_NOT_CREATED";

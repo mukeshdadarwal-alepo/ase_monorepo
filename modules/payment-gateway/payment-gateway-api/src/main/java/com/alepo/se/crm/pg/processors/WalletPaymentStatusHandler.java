@@ -4,6 +4,7 @@
 package com.alepo.se.crm.pg.processors;
 
 import com.alepo.se.administrator.utils.RestHttpClient;
+import com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes;
 import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
 import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
 import com.alepo.se.crm.pg.model.WebPaymentLogs;
@@ -73,7 +74,12 @@ public final class WalletPaymentStatusHandler
             return thread;
         }
     });
-    private static final String SUCCESS_STATUS = "SUCCESS";
+    private static final int DEFAULT_POLLING_INTERVAL_SECONDS = 30;
+    private static final int DEFAULT_TOKEN_EXPIRY_SECONDS = 290;
+    private static final int HTTP_STATUS_OK = 200;
+    private static final int HTTP_STATUS_CREATED = 201;
+    private static final int MAX_RESPONSE_BODY_LENGTH = 4000;
+    private static final long MILLIS_TO_SECONDS = 1000;
 
 
     private WalletPaymentStatusHandler()
@@ -137,7 +143,7 @@ public final class WalletPaymentStatusHandler
             }
             int maxRetries = GetterUtil.getInteger(gatewayConfig.getNumberOfRetries(), 0);
             List<PaymentGatewayParameters> gatewayParameters = WalletGatewayParameterUtil.getParameters(gatewayConfig.getGatewayIndex());
-            int pollingInterval = 30;
+            int pollingInterval = DEFAULT_POLLING_INTERVAL_SECONDS;
             String intervalStr = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "status_check_interval");
             if (StringUtils.isNotEmpty(intervalStr))
             {
@@ -147,7 +153,7 @@ public final class WalletPaymentStatusHandler
                 }
                 catch (NumberFormatException e)
                 {
-                    logger.warn("Invalid status_check_interval value: " + intervalStr + ", using default 30 seconds");
+                    logger.warn("Invalid status_check_interval value: " + intervalStr + ", using default " + DEFAULT_POLLING_INTERVAL_SECONDS + " seconds");
                 }
             }
             logger.info("Starting status check for transaction: " + transactionId + " with max retries: " + maxRetries + ", interval: "
@@ -201,7 +207,7 @@ public final class WalletPaymentStatusHandler
         catch (Exception e)
         {
             logger.error("Error in status check retry logic", e);
-            paymentLog.setPaymentStatus(2);
+            paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.FAILED.getValue());
             paymentLog.setFailureReason("Status check failed: " + e.getMessage());
             try
             {
@@ -258,7 +264,7 @@ public final class WalletPaymentStatusHandler
         {
             response = RestHttpClient.invokeRestAPI(statusUrl, null, "GET", headers);
         }
-        logger.info("Status check response: " + response.toString());
+        logger.debug("Status check response: " + response.toString());
         saveStatusCheckResponse(paymentLog, response);
         return response;
     }
@@ -271,12 +277,12 @@ public final class WalletPaymentStatusHandler
         {
             int statusCode = response.getInt("statusCode");
             String responseBody = response.getString("responseBody");
-            if (statusCode != 200)
+            if (statusCode != HTTP_STATUS_OK)
             {
                 logger.warn("Status check returned non-200 code: " + statusCode);
-                return "PENDING";
+                return S2STransactionResponse.PAYMENT_STATUS.PENDING.name();
             }
-            logger.info("status check response body: " + responseBody);
+            logger.debug("status check response body: " + responseBody);
             JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(responseBody);
             String statusField = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "STATUS_FIELD", "status");
             String statusValue = extractStatusValue(jsonResponse, statusField);
@@ -289,9 +295,9 @@ public final class WalletPaymentStatusHandler
                     JSONObject dataJson = (JSONObject) dataObject;
                     statusValue = extractStatusValue(dataJson, statusField);
                     paymentLog.setPaymentGatewayCode(statusValue);
-                    if (statusValue.equalsIgnoreCase("200"))
+                    if (statusValue.equalsIgnoreCase(String.valueOf(HTTP_STATUS_OK)))
                     {
-                        return SUCCESS_STATUS;
+                        return PaymentGatewayCodes.PAYMENT_STATUS_SUCCESS;
                     }
                     else
                     {
@@ -319,9 +325,9 @@ public final class WalletPaymentStatusHandler
         {
             int statusCode = response.getInt("statusCode");
             String responseBody = response.getString("responseBody");
-            if (responseBody != null && responseBody.length() > 4000)
+            if (responseBody != null && responseBody.length() > MAX_RESPONSE_BODY_LENGTH)
             {
-                responseBody = responseBody.substring(0, 3997) + "...";
+                responseBody = responseBody.substring(0, MAX_RESPONSE_BODY_LENGTH - 3) + "...";
             }
             WalletPaymentPersistenceUtil.saveResponseParam(paymentLog, "retry_attempt_" + paymentLog.getRetryCount() + "_response", responseBody);
             WalletPaymentPersistenceUtil.saveResponseParam(paymentLog, "retry_attempt_" + paymentLog.getRetryCount() + "_timestamp",
@@ -340,7 +346,7 @@ public final class WalletPaymentStatusHandler
         try
         {
             logger.info("Processing final payment status: " + finalStatus + " for transaction: " + paymentLog.getTxn_ref());
-            if (SUCCESS_STATUS.equals(finalStatus))
+            if (PaymentGatewayCodes.PAYMENT_STATUS_SUCCESS.equals(finalStatus))
             {
                 paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.APPROVED.getValue());
                 paymentLog.setPaymentGatewayMessage(PaymentGatewayUtil.getMessage("wallet-payment-status-success"));
@@ -422,9 +428,9 @@ public final class WalletPaymentStatusHandler
                     {
                         long tokenTimestamp = Long.parseLong(timestampParams.get(0).getParameterValue());
                         long currentTime = System.currentTimeMillis();
-                        long timeDiff = (currentTime - tokenTimestamp) / 1000;
+                        long timeDiff = (currentTime - tokenTimestamp) / MILLIS_TO_SECONDS;
                         String tokenExpiryStr = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "TOKEN_EXPIRY_SECONDS");
-                        int tokenExpirySeconds = 290;
+                        int tokenExpirySeconds = DEFAULT_TOKEN_EXPIRY_SECONDS;
                         if (StringUtils.isNotEmpty(tokenExpiryStr))
                         {
                             try
@@ -438,10 +444,10 @@ public final class WalletPaymentStatusHandler
                         }
                         if (timeDiff < tokenExpirySeconds)
                         {
-                            logger.info("Using saved authentication token for status check");
+                            logger.debug("Using saved authentication token for status check");
                             return savedToken;
                         }
-                        logger.info("Saved token expired, regenerating new token");
+                        logger.debug("Saved token expired, regenerating new token");
                     }
                     catch (NumberFormatException e)
                     {
@@ -453,9 +459,9 @@ public final class WalletPaymentStatusHandler
                     Date paymentDate = paymentLog.getLastProcessingDate();
                     if (paymentDate != null)
                     {
-                        long timeDiff = (System.currentTimeMillis() - paymentDate.getTime()) / 1000;
+                        long timeDiff = (System.currentTimeMillis() - paymentDate.getTime()) / MILLIS_TO_SECONDS;
                         String tokenExpiryStr2 = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "TOKEN_EXPIRY_SECONDS");
-                        int tokenExpirySeconds2 = 290;
+                        int tokenExpirySeconds2 = DEFAULT_TOKEN_EXPIRY_SECONDS;
                         if (StringUtils.isNotEmpty(tokenExpiryStr2))
                         {
                             try
@@ -469,7 +475,7 @@ public final class WalletPaymentStatusHandler
                         }
                         if (timeDiff < tokenExpirySeconds2)
                         {
-                            logger.info("Using saved authentication token based on payment time");
+                            logger.debug("Using saved authentication token based on payment time");
                             return savedToken;
                         }
                     }
@@ -519,11 +525,11 @@ public final class WalletPaymentStatusHandler
                     }
                 }
             }
-            logger.info("Regenerating token from: " + url);
+            logger.debug("Regenerating token from: " + url);
             JSONObject response = RestHttpClient.invokeRestAPI(url, StringPoolExt.BLANK, "POST", headers);
             int statusCode = response.getInt("statusCode");
             String responseBody = response.getString("responseBody");
-            if (statusCode == 200 || statusCode == 201)
+            if (statusCode == HTTP_STATUS_OK || statusCode == HTTP_STATUS_CREATED)
             {
                 JSONObject jsonResponse = JSONFactoryUtil.createJSONObject(responseBody);
                 String tokenFieldName = WalletGatewayParameterUtil.getParameterValue(gatewayParameters, "TOKEN_RESPONSE_FIELD");
@@ -548,7 +554,7 @@ public final class WalletPaymentStatusHandler
                 {
                     WalletPaymentPersistenceUtil.saveResponseParam(paymentLog, "access_token", accessToken);
                     WalletPaymentPersistenceUtil.saveResponseParam(paymentLog, "access_token_timestamp", String.valueOf(System.currentTimeMillis()));
-                    logger.info("Token regenerated successfully");
+                    logger.debug("Token regenerated successfully");
                     return accessToken;
                 }
             }
@@ -575,7 +581,7 @@ public final class WalletPaymentStatusHandler
         String failedCodes = gatewayConfig.getResponseCancelCodes();
         if (StringUtils.isNotEmpty(successCodes) && isStatusInList(upperStatus, successCodes))
         {
-            return SUCCESS_STATUS;
+            return PaymentGatewayCodes.PAYMENT_STATUS_SUCCESS;
         }
         if (StringUtils.isNotEmpty(pendingCodes) && isStatusInList(upperStatus, pendingCodes))
         {

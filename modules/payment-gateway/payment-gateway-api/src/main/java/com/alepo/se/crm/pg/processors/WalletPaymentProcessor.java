@@ -79,10 +79,6 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
             }
             // Get gateway configuration
             String gatewayIdentifier = ctx.getStringValue("gatewayIdentifier");
-            if (StringUtils.isEmpty(gatewayIdentifier))
-            {
-                gatewayIdentifier = "WALLETPAY";
-            }
             long companyId = GetterUtil.getLong(ctx.getKeyparamMap().get("companyId"));
             PaymentGatewayConfig gatewayConfig = null;
             try
@@ -99,8 +95,8 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_DISABLED);
                 return response;
             }
-            // Validate gateway type is wallet (3)
-            if (gatewayConfig.getGatewayType() != 3)
+            // Validate gateway type is wallet
+            if (gatewayConfig.getGatewayType() != PaymentGatewayCodes.GATEWAY_TYPE_WALLET)
             {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE);
                 return response;
@@ -126,7 +122,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
             WebPaymentLogs paymentLog = null;
             try
             {
-                logger_.info("Creating payment log with params: " + paymentLogParams);
+                logger_.debug("Creating payment log with params: " + paymentLogParams);
                 paymentLog = PaymentGatewayUtil.getInstance().createPaymentLog(paymentLogParams);
                 // Update with our transaction reference
                 paymentLog.setTxn_ref(txnRef);
@@ -162,16 +158,16 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                 Object value = responseBodyJson.get(key);
                 response.setValue(key, value.toString());
             }
-            logger_.info("response.getKeyparamMap() Map : " + response.getKeyparamMap());
+            logger_.debug("response.getKeyparamMap() Map : " + response.getKeyparamMap());
             // gatewayConfig.setResponseStatusKey(httpCode);
             Map<String, String> requestMap = WalletPaymentPersistenceUtil.loadRequestParameters(paymentLog.getPaymentLogIndex());
-            logger_.info("response.getKeyparamMap() Map : " + response.getKeyparamMap());
+            logger_.debug("response.getKeyparamMap() Map : " + response.getKeyparamMap());
             final Map<String, String> responseParams = PaymentGatewayUtil.getInstance().fetchContextParams(response.getKeyparamMap());
-            logger_.info("responseParams Map : " + responseParams);
+            logger_.debug("responseParams Map : " + responseParams);
             // Check if retry processing is enabled and we have a transaction ID for
             // status checking
             boolean shouldCheckStatus = false;
-            String initialStatus = "UNKNOWN";
+            String initialStatus = PaymentGatewayCodes.PAYMENT_STATUS_UNKNOWN;
             if (gatewayConfig.isRetryProcessingEnabled() && StringUtils.isNotEmpty(transactionId))
             {
                 // Check initial payment status to determine if we need to poll
@@ -180,7 +176,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                 // For wallet payments, always treat initial response as PENDING if status
                 // check is enabled
                 // The actual success/failure will be determined by the status check API
-                if ("PENDING".equalsIgnoreCase(initialStatus) || "SUCCESS".equalsIgnoreCase(initialStatus))
+                if (S2STransactionResponse.PAYMENT_STATUS.PENDING.name().equalsIgnoreCase(initialStatus) || PaymentGatewayCodes.PAYMENT_STATUS_SUCCESS.equalsIgnoreCase(initialStatus))
                 {
                     shouldCheckStatus = true;
                     // Always set as PENDING initially for wallet payments with status
@@ -201,7 +197,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                         logger_.error("Error updating payment log with initial status", e);
                     }
                 }
-                else if ("FAILED".equalsIgnoreCase(initialStatus))
+                else if (S2STransactionResponse.PAYMENT_STATUS.FAILED.name().equalsIgnoreCase(initialStatus))
                 {
                     // Only if explicitly failed, don't check status
                     shouldCheckStatus = false;
@@ -216,7 +212,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                 logger_.info("Payment is pending; scheduling asynchronous status check for transaction: " + transactionId);
                 WalletPaymentStatusHandler.scheduleStatusCheck(gatewayConfig, transactionId, paymentLog, subscriber, subscriberDetail);
             }
-            else if (!"FAILED".equalsIgnoreCase(initialStatus))
+            else if (!S2STransactionResponse.PAYMENT_STATUS.FAILED.name().equalsIgnoreCase(initialStatus))
             {
                 // Only for non-wallet payments or when status check is disabled
                 // This block should rarely execute for wallet payments

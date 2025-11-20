@@ -67,10 +67,6 @@ public class WalletStatusCheckProcessor extends RequestProcessorAbstract
                 return response;
             }
             String gatewayIdentifier = ctx.getStringValue("gatewayIdentifier");
-            if (StringUtils.isEmpty(gatewayIdentifier))
-            {
-                gatewayIdentifier = "WALLETPAY";
-            }
             PaymentGatewayConfig gatewayConfig;
             try
             {
@@ -81,7 +77,7 @@ public class WalletStatusCheckProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_NOT_CONFIGURED);
                 return response;
             }
-            if (!gatewayConfig.isIsEnabled() || gatewayConfig.getGatewayType() != 3)
+            if (!gatewayConfig.isIsEnabled() || gatewayConfig.getGatewayType() != PaymentGatewayCodes.GATEWAY_TYPE_WALLET)
             {
                 response.setStatusKey(ctx.getOperationCode(), PaymentGatewayCodes.CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE);
                 return response;
