@@ -38,7 +38,7 @@
 	<searchColumnCriterias columnName="table.PaymentGatewayConfig.gatewayType">
     </searchColumnCriterias>
 	<searchColumnValues columnName="table.PaymentGatewayConfig.gatewayType">
-		=All,1=Hosted,2=Server-To-Server
+		=All,1=Hosted,2=Server-To-Server,3=Wallet
 	</searchColumnValues>
 	<fnrender columnIndex="3">
 		if((row['isEnabled'] == 0)) {
@@ -53,6 +53,8 @@
 			return "<liferay-ui:message key="PaymentGatewayConfig_Hosted"/> ";	
 		}else if((row['gatewayType'] == 2)) {
 			return "<liferay-ui:message key="PaymentGatewayConfig_ServerToServer"/> ";	
+		}else if((row['gatewayType'] == 3)) {
+			return "<liferay-ui:message key="PaymentGatewayConfig_Wallet"/> ";	
 		}
 		return "";
 	</fnrender>
