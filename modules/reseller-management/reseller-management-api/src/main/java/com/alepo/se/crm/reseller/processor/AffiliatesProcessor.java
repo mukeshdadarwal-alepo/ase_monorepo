@@ -264,7 +264,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             Company company = CompanyLocalServiceUtil.getCompany(CompanyThreadLocal.getCompanyId());
             return (company.getWebId() != null ? company.getWebId() : "root") + "ISP";
         }
-        catch (Exception e)
+        catch (PortalException e)
         {
             logger.error("Error getting service provider name: " + e.getMessage(), e);
             return "rootISP";
