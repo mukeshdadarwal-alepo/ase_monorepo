@@ -5,6 +5,12 @@ package com.alepo.se.crm.pg.errorcodes;
 
 public class PaymentGatewayCodes
 {
+    // Gateway type constants
+    public static final int GATEWAY_TYPE_WALLET = 3;
+    
+    // Payment status constants (only those not in S2STransactionResponse.PAYMENT_STATUS)
+    public static final String PAYMENT_STATUS_SUCCESS = "SUCCESS";
+    public static final String PAYMENT_STATUS_UNKNOWN = "UNKNOWN";
 
     // payment gateway error codes..
     public static final String CODE_PAYMENTLOG_NOT_CREATED = "CODE_PAYMENTLOG_NOT_CREATED";
@@ -14,4 +20,28 @@ public class PaymentGatewayCodes
     public static final String CODE_RESPONSE_VALIDATION_FAILED = "CODE_RESPONSE_VALIDATION_FAILED";
     public static final String CODE_RESPONSE_PROCESSING = "CODE_RESPONSE_PROCESSING";
     public static final String CODE_PAYMENT_PENDING = "CODE_PAYMENT_PENDING";
+        
+    // Generic WalletPay error codes (supports any wallet provider)
+    public static final String CODE_WALLETPAY_GATEWAY_NOT_CONFIGURED = "CODE_WALLETPAY_GATEWAY_NOT_CONFIGURED";
+    public static final String CODE_WALLETPAY_GATEWAY_DISABLED = "CODE_WALLETPAY_GATEWAY_DISABLED";
+    public static final String CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE = "CODE_WALLETPAY_GATEWAY_CONFIG_INCOMPLETE";
+    public static final String CODE_WALLETPAY_TOKEN_GENERATION_FAILED = "CODE_WALLETPAY_TOKEN_GENERATION_FAILED";
+    public static final String CODE_WALLETPAY_TOKEN_RETRIEVAL_FAILED = "CODE_WALLETPAY_TOKEN_RETRIEVAL_FAILED";
+    public static final String CODE_WALLETPAY_SUBSCRIBER_ID_REQUIRED = "CODE_WALLETPAY_SUBSCRIBER_ID_REQUIRED";
+    public static final String CODE_WALLETPAY_MOBILE_NUMBER_REQUIRED = "CODE_WALLETPAY_MOBILE_NUMBER_REQUIRED";
+    public static final String CODE_WALLETPAY_AMOUNT_INVALID = "CODE_WALLETPAY_AMOUNT_INVALID";
+    public static final String CODE_WALLETPAY_SUBSCRIBER_NOT_FOUND = "CODE_WALLETPAY_SUBSCRIBER_NOT_FOUND";
+    public static final String CODE_WALLETPAY_PAYMENT_INITIATION_FAILED = "CODE_WALLETPAY_PAYMENT_INITIATION_FAILED";
+    public static final String CODE_WALLETPAY_TRANSACTION_ID_REQUIRED = "CODE_WALLETPAY_TRANSACTION_ID_REQUIRED";
+    public static final String CODE_WALLETPAY_TRANSACTION_NOT_FOUND = "CODE_WALLETPAY_TRANSACTION_NOT_FOUND";
+    public static final String CODE_WALLETPAY_STATUS_CHECK_FAILED = "CODE_WALLETPAY_STATUS_CHECK_FAILED";
+    public static final String CODE_WALLETPAY_CALLBACK_TRANSACTION_ID_MISSING = "CODE_WALLETPAY_CALLBACK_TRANSACTION_ID_MISSING";
+    public static final String CODE_WALLETPAY_CALLBACK_SIGNATURE_INVALID = "CODE_WALLETPAY_CALLBACK_SIGNATURE_INVALID";
+    public static final String CODE_WALLETPAY_CALLBACK_PROCESSING_FAILED = "CODE_WALLETPAY_CALLBACK_PROCESSING_FAILED";
+    
+    // Generic error codes for all wallet processors
+    public static final String ERROR_TOKEN_GENERATION_FAILED = "ERROR_TOKEN_GENERATION_FAILED";
+    public static final String ERROR_PAYMENT_INITIATION_FAILED = "ERROR_PAYMENT_INITIATION_FAILED";
+    public static final String ERROR_STATUS_CHECK_FAILED = "ERROR_STATUS_CHECK_FAILED";
+    public static final String ERROR_CALLBACK_PROCESSING_FAILED = "ERROR_CALLBACK_PROCESSING_FAILED";
 }
