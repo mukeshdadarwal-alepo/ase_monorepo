@@ -342,7 +342,7 @@ public final class WalletPaymentStatusHandler
             logger.info("Processing final payment status: " + finalStatus + " for transaction: " + paymentLog.getTxn_ref());
             if (SUCCESS_STATUS.equals(finalStatus))
             {
-                paymentLog.setPaymentStatus(0);
+                paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.APPROVED.getValue());
                 paymentLog.setPaymentGatewayMessage(PaymentGatewayUtil.getMessage("wallet-payment-status-success"));
                 try
                 {

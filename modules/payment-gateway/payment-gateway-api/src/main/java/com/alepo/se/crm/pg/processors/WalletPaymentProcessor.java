@@ -9,6 +9,7 @@ import com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes;
 import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
 import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
 import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.response.S2STransactionResponse;
 import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
 import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
@@ -86,7 +87,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
             PaymentGatewayConfig gatewayConfig = null;
             try
             {
-                gatewayConfig = PaymentGatewayConfigLocalServiceUtil.findByName(gatewayIdentifier);
+                gatewayConfig = PaymentGatewayConfigLocalServiceUtil.findByName(gatewayIdentifier, companyId);
             }
             catch (Exception e)
             {
@@ -129,7 +130,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                 paymentLog = PaymentGatewayUtil.getInstance().createPaymentLog(paymentLogParams);
                 // Update with our transaction reference
                 paymentLog.setTxn_ref(txnRef);
-                paymentLog.setPaymentStatus(-1); // NOTPROCESSED - same as hosted
+                paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.NOTPROCESSED.getValue()); // NOTPROCESSED - same as hosted
                 PaymentGatewayUtil.getInstance().savePaymentLog(paymentLog);
                 logger_.info("Payment log created successfully with index: " + paymentLog.getPaymentLogIndex());
             }
@@ -184,7 +185,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                     shouldCheckStatus = true;
                     // Always set as PENDING initially for wallet payments with status
                     // check
-                    paymentLog.setPaymentStatus(5); // PENDING (correct value)
+                    paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.PENDING.getValue()); // PENDING
                     paymentLog.setPaymentGatewayMessage("Payment initiated, awaiting confirmation");
                     // Update the payment log immediately with initial response
                     try
@@ -204,7 +205,7 @@ public class WalletPaymentProcessor extends RequestProcessorAbstract
                 {
                     // Only if explicitly failed, don't check status
                     shouldCheckStatus = false;
-                    paymentLog.setPaymentStatus(2); // FAILED (correct value)
+                    paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.FAILED.getValue()); // FAILED
                     paymentLog.setPaymentGatewayMessage("Payment initiation failed");
                     WebPaymentLogsLocalServiceUtil.updateWebPaymentLogs(paymentLog);
                 }

@@ -612,13 +612,13 @@ public class PaymentGatewayUtil
                     }
                     else
                     {
-                        throw new AlepoCustomException(StringPoolExt.BLANK,, PaymentGatewayCodes.CODE_PAYMENT_FAILED,
+                        throw new AlepoCustomException(StringPoolExt.BLANK, PaymentGatewayCodes.CODE_PAYMENT_FAILED,
                                 responseCodeStructure + " not present in response");
                     }
                 }
                 else
                 {
-                    throw new AlepoCustomException(StringPoolExt.BLANK,, PaymentGatewayCodes.CODE_PAYMENT_FAILED, "Response Map is empty.");
+                    throw new AlepoCustomException(StringPoolExt.BLANK, PaymentGatewayCodes.CODE_PAYMENT_FAILED, "Response Map is empty.");
                 }
             }
             catch (URISyntaxException ex)
