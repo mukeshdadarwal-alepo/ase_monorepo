@@ -22,6 +22,7 @@ import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -230,7 +231,8 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                 {
                     Map<String, String> tempMap = maps[i];
                     StringBuilder template = new StringBuilder();
-                    if (!serviceOptionSet.contains(tempMap.get("serviceOptionName")))
+                    if (!serviceOptionSet.contains(tempMap.get("serviceOptionName"))
+                            || PipelineOperationsConstants.LISTPRESENTSERVICESOFUSER.equalsIgnoreCase(ctx.getOperationCode()))
                     {
                         boolean isFirst = true;
                         StringBuilder bundledInventory = new StringBuilder();
