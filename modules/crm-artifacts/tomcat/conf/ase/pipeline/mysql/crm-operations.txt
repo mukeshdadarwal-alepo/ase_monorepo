@@ -3081,3 +3081,14 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 [checkWalletPayPaymentStatus][WalletPay payment gateway callback]
 JavaProcessor@|@com.alepo.se.crm.pg.processors.WalletStatusCheckProcessor@|@
 
+[clearQueries][This Operation is used to clear the cache for queries.]
+BeanShell@|@BeanShellProcessor
+<beanshell>
+com.alepo.se.workflow.utils.SqlQueriesUtil.getInstance().clearAllQueries(); 
+
+</beanshell>
+
+[clearCache][This operation is used to Delete Role limit]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.ClearCacheProcessor@|@
+Operation@|@clearQueries
+
