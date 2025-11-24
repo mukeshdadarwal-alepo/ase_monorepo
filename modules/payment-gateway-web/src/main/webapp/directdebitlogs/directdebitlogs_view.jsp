@@ -61,6 +61,7 @@
 		table.WebPaymentLogs.postAmountStatusCode,
 		[d]table.WebPaymentLogs.paymentDate
 		"
+	defaultDate="0"
 	dataColumnToAddDefaultDateSearch="table.WebPaymentLogs.paymentDate"	
 	languageKeyPrefix="PAYMENT_GATEWAY"
 	addUpdateWithPopup="false"
