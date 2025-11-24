@@ -71,6 +71,7 @@
 	entityClass="<%=WebPaymentLogs.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	defaultDate="0"
 	queryId="webpaymentlogs.list"
 	showUpdateLink = "false"
 	usePostMethod="true"				
