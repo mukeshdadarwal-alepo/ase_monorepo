@@ -124,7 +124,7 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
                                     <label for="table.a.subscriberId"><liferay-ui:message key="SERIAL_NUMBER" /></label>
                                     <br>
                                     <div class="form-group search-field-group input-group ">
-                                        <input type="text" value="" id="serialNumber" data-toggle="tooltip" data-placement="top" title="Search by serial number for a specific inventory item. This filter works independently of the other two filters."/>
+                                        <input type="text" value="" id="serialNumber" data-toggle="tooltip" data-placement="top" title="<liferay-ui:message key="SERIAL_NUMBER_TOOLTIP_HELP_TEXT"/>"/>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
