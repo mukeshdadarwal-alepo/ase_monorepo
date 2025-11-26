@@ -7,6 +7,7 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
 <script type="text/javascript">
     var affiliateName='<%=affiliateName%>';
     $(document).ready(function() {
+        $('[data-toggle="tooltip"]').tooltip();
     	var res=$('#searchresult');
         $('#search-button').click(function() {
             var serialNumber=$('#serialNumber').val();
@@ -23,6 +24,7 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
 
             }else{
                 $('#searchresult').css("display", "block");
+                $('.alepotag').addClass('pl-3');
                 var $button = $(this);
                 var $icon = $button.find('i');
                 var originalIconClass = $icon.attr('class');
@@ -59,20 +61,28 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
             {
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","none");
-                $('.alepotag[name*="'+tagName+'"]').css("display","block");
-                $('div[name*="'+inventoryType+'"]').css("display","block");
+                var selector = 'div[name="'+inventoryType+'"]';
+                var matching_divs = $(selector);
+                matching_divs.each(function() {
+                    var $item = $(this);
+                    var $parentTag = $item.closest('.alepotag');
+                    if ($parentTag.length > 0 && $parentTag.attr('name') && $parentTag.attr('name').toUpperCase() === tagName) {
+                        $item.css("display", "block");
+                        $parentTag.css("display", "block");
+                    }
+                });
             }
             else if(tagName!='' && inventoryType==='')
             {
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","block");
-                $('.alepotag[name*="'+tagName+'"]').css("display","block");
+                $('.alepotag[name="'+tagName+'"]').css("display","block");
             }
             else if(tagName==='' && inventoryType!='')
             {
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","none");
-                var selector = 'div[name*="'+inventoryType+'"]';
+                var selector = 'div[name="'+inventoryType+'"]';
                 $(selector).css("display","block");
                 $(selector).closest('.alepotag').css("display","block");
             }
@@ -84,7 +94,7 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
     $(document).ready(function () {
         //$('#searchresult').css('display','none');	
         $('.reset-button').click(function(){
-            $('#searchresult').css("display","none");
+            $('#searchresult').empty().css("display","none");
             $('#serialNumber').val("");
             $('#searchTags').val("");
             $('#inventoryTypeID').val("");
@@ -114,7 +124,7 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
                                     <label for="table.a.subscriberId"><liferay-ui:message key="SERIAL_NUMBER" /></label>
                                     <br>
                                     <div class="form-group search-field-group input-group ">
-                                        <input type="text" value="" id="serialNumber" />
+                                        <input type="text" value="" id="serialNumber" data-toggle="tooltip" data-placement="top" title="<liferay-ui:message key="SERIAL_NUMBER_TOOLTIP_HELP_TEXT"/>"/>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
