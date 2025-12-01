@@ -1,4 +1,4 @@
-name: ASE Build
+name: ASE Liferay Build Pipeline
 
 on:
   workflow_dispatch:
@@ -14,55 +14,56 @@ on:
         required: true
         type: string
         default: |
-          extdb:develop
-          utils_lbss:develop
-          administrator_lbss:develop
-          administrator-web_lbss:develop
-          alepo-theme_lbss:develop
-          liferay-extension_lbss:develop
-          liferay-extension-web_lbss:develop
-          notification_lbss:develop
-          notification-web_lbss:develop
-          rest-util_lbss:develop
-          generic-webservice_lbss:develop
-          wintersky-theme_lbss:develop
-          jmxagent_lbss:develop
-          config-management_lbss:develop
-          config-management-web_lbss:develop
-          portal-extension-web_lbss:develop
-          import-export_lbss:develop
-          import-export-web_lbss:develop
-          rest-services_lbss:develop
-          login-extension-web_lbss:develop
-          admin-config-web-fragement_lbss:develop
-          automation_lbss:develop
-          alepo-client_lbss:develop
-          alepo-fsm-library_lbss:develop
-          rating-charging_lbss:develop
-          rating-charging-web_lbss:develop
-          product-catalog_lbss:develop
-          product-catalog-web_lbss:develop
-          billing_lbss:develop
-          billing-web_lbss:develop
-          reseller-management_lbss:develop
-          reseller-management-web_lbss:develop
-          inventory-management_lbss:develop
-          inventory-management-web_lbss:develop
-          subscriber-management_lbss:develop
-          subscriber-management-web_lbss:develop
-          provisioning_lbss:develop
-          provisioning-web_lbss:develop
-          subscriber-activity_lbss:develop
-          crm-database_lbss:develop
-          crm-artifacts:develop
-          reports_lbss:develop
-          trouble-ticket_lbss:develop
-          trouble-ticket-web_lbss:develop
-          payment-gateway-web_lbss:develop
-          payment-gateway_lbss:develop
-          deleted-history_lbss:develop
-          control-panel:develop
-      
+          [
+            {"repo":"extdb","branch":"develop"},
+            {"repo":"utils_lbss","branch":"develop"},
+            {"repo":"administrator_lbss","branch":"develop"},
+            {"repo":"administrator-web_lbss","branch":"develop"},
+            {"repo":"alepo-theme_lbss","branch":"develop"},
+            {"repo":"liferay-extension_lbss","branch":"develop"},
+            {"repo":"liferay-extension-web_lbss","branch":"develop"},
+            {"repo":"notification_lbss","branch":"develop"},
+            {"repo":"notification-web_lbss","branch":"develop"},
+            {"repo":"rest-util_lbss","branch":"develop"},
+            {"repo":"generic-webservice_lbss","branch":"develop"},
+            {"repo":"wintersky-theme_lbss","branch":"develop"},
+            {"repo":"jmxagent_lbss","branch":"develop"},
+            {"repo":"config-management_lbss","branch":"develop"},
+            {"repo":"config-management-web_lbss","branch":"develop"},
+            {"repo":"portal-extension-web_lbss","branch":"develop"},
+            {"repo":"import-export_lbss","branch":"develop"},
+            {"repo":"import-export-web_lbss","branch":"develop"},
+            {"repo":"rest-services_lbss","branch":"develop"},
+            {"repo":"login-extension-web_lbss","branch":"develop"},
+            {"repo":"admin-config-web-fragement_lbss","branch":"develop"},
+            {"repo":"automation_lbss","branch":"develop"},
+            {"repo":"alepo-client_lbss","branch":"develop"},
+            {"repo":"alepo-fsm-library_lbss","branch":"develop"},
+            {"repo":"rating-charging_lbss","branch":"develop"},
+            {"repo":"rating-charging-web_lbss","branch":"develop"},
+            {"repo":"product-catalog_lbss","branch":"develop"},
+            {"repo":"product-catalog-web_lbss","branch":"develop"},
+            {"repo":"billing_lbss","branch":"develop"},
+            {"repo":"billing-web_lbss","branch":"develop"},
+            {"repo":"reseller-management_lbss","branch":"develop"},
+            {"repo":"reseller-management-web_lbss","branch":"develop"},
+            {"repo":"inventory-management_lbss","branch":"develop"},
+            {"repo":"inventory-management-web_lbss","branch":"develop"},
+            {"repo":"subscriber-management_lbss","branch":"develop"},
+            {"repo":"subscriber-management-web_lbss","branch":"develop"},
+            {"repo":"provisioning_lbss","branch":"develop"},
+            {"repo":"provisioning-web_lbss","branch":"develop"},
+            {"repo":"subscriber-activity_lbss","branch":"develop"},
+            {"repo":"crm-database_lbss","branch":"develop"},
+            {"repo":"crm-artifacts","branch":"develop"},
+            {"repo":"reports_lbss","branch":"develop"},
+            {"repo":"trouble-ticket_lbss","branch":"develop"},
+            {"repo":"trouble-ticket-web_lbss","branch":"develop"},
+            {"repo":"payment-gateway-web_lbss","branch":"develop"},
+            {"repo":"payment-gateway_lbss","branch":"develop"},
+            {"repo":"deleted-history_lbss","branch":"develop"},
+            {"repo":"control-panel","branch":"develop"}
+          ]      
       liferay_environment:
         description: 'Liferay workspace environment'
         required: true
@@ -83,12 +84,6 @@ on:
           - PostgreSQL
           - Oracle
 
-      notification_email:
-        description: 'Email for build notifications'
-        required: true
-        default: 'ashwani.singh@alepo.com'
-        type: string
-
 env:
   GITHUB_ORG: 'alepolab'
   GRADLE_OPTS: '-Dorg.gradle.daemon=false'
@@ -101,32 +96,53 @@ jobs:
   build:
     name: Build ASE Liferay Application
     runs-on: ubuntu-latest
-    
+
     steps:
+      - name: Create ase Directory
+        run: mkdir -p ase
+
+      - name: Debugger
+        run: |
+          echo "=== Inputs ==="
+          echo "Source Tag: ${{ inputs.source_tag }}"
+          echo "Liferay Environment: ${{ inputs.liferay_environment }}"
+          echo "Database Vendor: ${{ inputs.db_vendor }}"
+          echo "Modules Input: ${{ inputs.modules }}"
+          echo ""
+          echo "=== Environment Variables ==="
+          env
+          echo ""
+          echo "=== Current Directory ==="
+          pwd
+          echo ""
+          echo "=== Directory Contents ==="
+          ls -la
+          echo ""
+
       - name: Checkout ASE Repository
         uses: actions/checkout@v4
-        with:
-          repository: alepolab/ase_lbss
-          ref: ${{ inputs.source_tag }}
-          path: ase
 
       - name: Create Modules Directory
-        run: |
-          mkdir -p ase/modules
+        run: mkdir -p ase/modules
 
-      - name: Checkout All Generic Modules
-        working-directory: ase
+      - name: Checkout All Modules with Authentication
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: |
-          echo "${{ inputs.modules }}" | while IFS= read -r line; do
-            if [ -z "$line" ]; then
-              continue
-            fi
-            
-            # Parse module:branch format
-            module=$(echo "$line" | cut -d':' -f1)
-            branch=$(echo "$line" | cut -d':' -f2)
+          # Debug: Check if PAT is available
+          if [ -z "$GH_PAT" ]; then
+            echo "❌ ERROR: GH_PAT secret is not set or is empty!"
+            exit 1
+          fi
+          echo "✅ GH_PAT is available (length: ${#GH_PAT} characters)"
+          
+          # Configure git to use the PAT
+          git config --global url."https://${GH_PAT}@github.com/".insteadOf "https://github.com/"
+          
+          # Parse JSON array
+          echo '${{ inputs.modules }}' | jq -c '.[]' | while read -r item; do
+            module=$(echo "$item" | jq -r '.repo')
+            branch=$(echo "$item" | jq -r '.branch')
             
             # Determine final module name
             if [[ "$module" == *"database"* ]]; then
@@ -135,62 +151,111 @@ jobs:
               final_module_name=$(echo "$module" | cut -d'_' -f1)
             fi
             
-            echo "Cloning ${final_module_name} from ${module} on branch ${branch}"
+            echo "📦 Cloning ${module} (${branch}) to modules/${final_module_name}"
             
-            # Clone using GitHub CLI (automatically uses GITHUB_TOKEN)
-            gh repo clone ${{ env.GITHUB_ORG }}/${module} modules/${final_module_name} -- --branch "$branch" --depth 1 || {
-              echo "⚠️  Failed to clone ${module}, trying with git..."
-              # Fallback to git with token
-              git clone \
-                --branch "$branch" \
-                --depth 1 \
-                https://x-access-token:${{ github.token }}@github.com/${{ env.GITHUB_ORG }}/${module}.git \
-                modules/${final_module_name}
-            }
+            if git clone \
+              --branch "$branch" \
+              --depth 1 \
+              --single-branch \
+              https://github.com/${{ env.GITHUB_ORG }}/${module}.git \
+              modules/${final_module_name}; then
+              echo "✅ Successfully cloned ${module}"
+            else
+              echo "❌ Failed to clone ${module}"
+              exit 1
+            fi
           done
+          
+          # Clean up git config
+          git config --global --unset url."https://${GH_PAT}@github.com/".insteadOf || true
 
-        
+      - name: Verify Module Checkout
+        run: |
+          echo "📦 Modules checked out:"
+          echo ""
+          echo "=== Current Working Directory ==="
+          pwd
+          echo ""
+          echo "=== Current Directory ==="
+          ls -la
+          echo ""
+          echo "=== Modules Directory Contents ==="
+          ls -la modules/
+          echo ""
+          echo "Total modules: $(ls -1 modules/ | wc -l)"
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '11'  # Adjust based on your Liferay version
-          cache: 'gradle'
+          distribution: 'adopt'
+          java-version: '11.0.11'
+
+      - name: Verify Java Version
+        run: |
+          echo "=== Java Version ==="
+          java -version
+          echo ""
+          echo "=== JAVA_HOME ==="
+          echo $JAVA_HOME
+      
+      - name: Verify Gradle Setup
+        run: |
+          echo "=== Current Directory ==="
+          pwd
+          echo ""
+          echo "=== Directory Contents ==="
+          ls -la
+          echo ""
+          echo "=== Gradle Files ==="
+          ls -la *.gradle 2>/dev/null || echo "No gradle files in root"
+          echo ""
+          echo "=== Gradle Wrapper ==="
+          ls -la gradlew 2>/dev/null || echo "No gradlew in root"
+
+          cd modules
+
+          for dir in *_lbss; do
+              # Skip if no matches (avoids error when none exist)
+              [[ -d "$dir" ]] || continue
+
+              newname="${dir%_lbss}"  # removes _lbss from the end
+              echo "Renaming: $dir  →  $newname"
+
+              # Remove the next line when you're sure it's correct
+              mv -i "$dir" "$newname"
+          done
+
+      - name: Verify Module Checkout after rename
+        run: |
+          echo "📦 Modules checked out:"
+          echo ""
+          echo "=== Modules Directory Contents ==="
+          ls -la modules/
+          echo ""
+          echo "Total modules: $(ls -1 modules/ | wc -l)"
 
       - name: Make Gradle Wrapper Executable
-        working-directory: ase
         run: chmod +x gradlew
 
-      - name: Copy Artifacts
-        working-directory: ase
+      - name: CRM Artifacts - Set Executable
         run: |
-          ./gradlew :modules:crm-artifacts:copyArtifacts \
-            -Pliferay.workspace.environment=${{ inputs.liferay_environment }}
+          chmod 755 *
 
+      - name: CRM Artifacts - Copy
+        run: |
+          ./gradlew :modules:crm-artifacts:copyArtifacts -Pliferay.workspace.environment=${{ inputs.liferay_environment }}
+      
       - name: Build Distribution Bundle
-        working-directory: ase
-        run: |
-          ./gradlew distBundleTar \
-            -PskipCheck=true \
-            -Pliferay.workspace.environment=${{ inputs.liferay_environment }} \
-            -Pdbvendor=${{ inputs.db_vendor }}
-
-      - name: List Build Artifacts
-        if: success()
-        working-directory: ase/build
-        run: |
-          echo "🎯 Build artifacts created:"
-          find . -name "*.tar.gz" -o -name "ase_install.sh" | while read file; do
-            echo "  📄 $file ($(du -h "$file" | cut -f1))"
-          done
+        run: |          
+          ./gradlew distBundleTar -PskipCheck=true -Pliferay.workspace.environment=${{ inputs.liferay_environment }} -Pdbvendor=${{ inputs.db_vendor }}
 
       - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ase-build-artifacts-${{ github.run_number }}
+          name: ase-build-${{ inputs.source_tag }}-${{ inputs.liferay_environment }}-${{ github.run_number }}
           path: |
-            ase/build/*.tar.gz
-            ase/build/dist/scripts/ase_install.sh
+            build/*.tar.gz
+            build/dist/scripts/ase_install.sh
           retention-days: 30
           if-no-files-found: error
 
@@ -209,4 +274,3 @@ jobs:
           echo "- Database: \`${{ inputs.db_vendor }}\`" >> $GITHUB_STEP_SUMMARY
           echo "- Build Number: \`${{ github.run_number }}\`" >> $GITHUB_STEP_SUMMARY
           echo "- Triggered by: @${{ github.actor }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
