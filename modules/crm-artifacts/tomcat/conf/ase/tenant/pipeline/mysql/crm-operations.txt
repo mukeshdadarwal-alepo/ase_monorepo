@@ -3159,3 +3159,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"true","request":"subscriberId:USERS.USERID:eq;errorCode:provisioninglogs.ERRORCODE:eq;","response":"provisioninglogs.DATEOFPROVISIONING:DATEOFPROVISIONING;provisioningtargets.PROVISIONINGTARGETNAME:PROVISIONINGTARGETNAME;provisioninglogs.ERRORMESSAGE:ERRORMESSAGE;provisioninglogs.COMMAND:COMMAND;provisioninglogs.COMMANDNAME:COMMANDNAME;provisioninglogs.ERRORCODE:ERRORCODE;","query":"getProvisioningLogs","maxresultset":"100","orderby":"ASC"}
 
+[retrieveSubscriberDetails][This API subscriber-related information in a single response]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GetSubscriberDetailedInfoProcessor@|@
+
