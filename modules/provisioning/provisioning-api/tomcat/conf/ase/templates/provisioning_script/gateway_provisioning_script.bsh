@@ -1,0 +1,456 @@
+import java.util.*;  
+import org.json.JSONException; 
+import org.json.JSONObject; 
+import org.json.JSONArray;
+import java.math.BigInteger; 
+import java.text.DateFormat;  
+import java.text.SimpleDateFormat; 
+
+import com.alepo.se.workflow.handler.*; 
+import com.alepo.se.administrator.conf.ConfUtil; 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil; 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException; 
+import com.alepo.crm.provisioning.rest.client.*; 
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys; 
+import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException; 
+import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException; 
+import com.alepo.se.crm.provisioning.model.ProvisioningTargets; 
+import com.alepo.se.crm.pc.model.TagsAndTokens;
+import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil; 
+import com.alepo.se.crm.pc.service.RewardPointPoliciesLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil; 
+import com.alepo.se.crm.subscriber.constants.SubscriberState;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log; 
+import com.liferay.portal.kernel.log.LogFactoryUtil; 
+import com.liferay.portal.kernel.util.GetterUtil;
+
+logger.info("AAG TargetURL: " + targetServerURL + "   User: " + targetServerUser + "    Password: " + targetServerPassword ); 
+def OFFER_NAME="";
+def OLD_OFFER_NAME="";
+def MSISDN="";
+def OLD_MSISDN="";
+def SKIP_PAYMENT="true";
+def OLD_SKIP_PAYMENT="";
+def USERINDEX="";
+def USERID="";
+def STATE="";
+def SERVICE_TRANSACTION_INDEX="";
+def HOOK_OPERATION="";
+boolean onAdd=false, onRemove=false, onUpdate=false;
+logger.info("========AAG Provisioning: IN ========");
+org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
+logger.info("=============================================================="+provisioningParam.get("transactionId"));
+logger.info("Provisioning Script");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
+//AMLE-367:Amara | During Bulk Import operation, offer name fetched for one subscriber was provisioned for another subscriber
+//synchronized block added to resolve this issue.
+synchronized (this) 
+{
+	
+	if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand"))
+	{
+		logger.info("AAGPROV: Add Command");
+		HOOK_OPERATION = "add";
+		onAdd = true;
+	}
+	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand"))
+	{
+		logger.info("AAGPROV: Update Command");
+		HOOK_OPERATION = "update";
+		onUpdate = true; 
+	}
+	else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand"))
+	{
+		logger.info("AAGPROV: Remove Command");
+		HOOK_OPERATION = "delete";
+		onRemove = true;
+	}
+	
+	if(provisioningParam.containsKey("OPERATIONNAME"))
+	{
+		operationName = provisioningParam.get("OPERATIONNAME");
+		logger.info("AAGPROV: operation Name: " + operationName);
+	}
+	if(provisioningParam.containsKey("CRM_CORRELATION_INDEX"))
+	{
+		USERINDEX=provisioningParam.get("CRM_CORRELATION_INDEX");
+		logger.info("AAGPROV: CRM_CORRELATION_INDEX: " + USERINDEX);
+	}
+	if(provisioningParam.containsKey("OFFER_NAME"))
+	{
+		OFFER_NAME=provisioningParam.get("OFFER_NAME");
+		logger.info("AAGPROV: OFFER_NAME: " + OFFER_NAME);
+	}
+	if(provisioningParam.containsKey("OLD_OFFER_NAME"))
+	{
+		OLD_OFFER_NAME=provisioningParam.get("OLD_OFFER_NAME");
+		logger.info("AAGPROV: OLD_OFFER_NAME: " + OLD_OFFER_NAME);
+	}
+	if(provisioningParam.containsKey("MSISDN"))
+	{
+		MSISDN=provisioningParam.get("MSISDN");
+		logger.info("AAGPROV: MSISDN: " + MSISDN);
+	}
+	if(provisioningParam.containsKey("OLD_MSISDN"))
+	{
+		OLD_MSISDN=provisioningParam.get("OLD_MSISDN");
+		logger.info("AAGPROV: OLD_MSISDN: " + OLD_MSISDN);
+	}
+	if(provisioningParam.containsKey("SKIP_PAYMENT"))
+	{
+		SKIP_PAYMENT=provisioningParam.get("SKIP_PAYMENT");
+		logger.info("AAGPROV: SKIP_PAYMENT: " + SKIP_PAYMENT);
+	}
+	if(provisioningParam.containsKey("OLD_SKIP_PAYMENT"))
+	{
+		OLD_SKIP_PAYMENT=provisioningParam.get("OLD_SKIP_PAYMENT");
+		logger.info("AAGPROV: OLD_SKIP_PAYMENT: " + OLD_SKIP_PAYMENT);
+	}
+	if(provisioningParam.containsKey("STATE"))
+	{
+		STATE=provisioningParam.get("STATE");
+		logger.info("AAGPROV: STATE: " + STATE);
+	}
+	
+	//END OF PROCESSING INPUT PARAMETER
+	if(OFFER_NAME.equalsIgnoreCase("")){
+					logger.info("AAGPROV: No OFFER_NAME found.");
+					response.setStatusCode(0);
+					response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+	} else {
+	if(onAdd){
+		logger.info("AAGPROV: ADD hook: ");
+		try{
+			users =SubscriberLocalServiceUtil.getSubscriber(new Long(USERINDEX));
+			USERID=users.getSubscriberId();
+			SubscriberState subscriberState = users.getState();
+			
+			if(subscriberState == SubscriberState.UNAPPROVED) {
+				logger.info("AAGPROV: User is in UNAPPROVED state. No action taken.");
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+			}else{
+				if(operationName.equalsIgnoreCase("purchaseService") || operationName.equalsIgnoreCase("SwitchProduct") || operationName.equalsIgnoreCase("addSubscriber")  || operationName.equalsIgnoreCase("addSubscriberMigration") || operationName.equalsIgnoreCase("approveSubscriber") || operationName.equalsIgnoreCase("cancelService") || operationName.equalsIgnoreCase("activateAccount")){
+				
+					logger.info("AAGPROV: Sending provisioning request.");
+					 
+					//Get OFFER ID from PC Gateway
+					OFFER_NAME=OFFER_NAME.replaceAll(" ","%20");
+					logger.info("AAGPROV: Offer Name In Curl format : " + OFFER_NAME );
+					
+					provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
+					restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
+					if(provisioningTargets.getBasicAuth())
+					{
+						restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPoin3tUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(), "Basic");
+					}
+					logger.info("AAGPROV: Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
+					 
+					url = provisioningTargets.getWebServiceEndPoint() +"/offer?name="+OFFER_NAME;
+					logger.info( "AAGPROV: Rest URL for PC call : " + url);
+					
+					restResponse = restClient.get(url);
+					
+									
+						responseObject = restResponse.getResponseObject();  
+						JSONObject obj;
+					
+						if (restResponse.getStatusCode() == 200 || restResponse.getStatusCode() == 0)
+						{ 	
+							DataArr=responseObject.getJSONArray("data");
+							obj = DataArr.getJSONObject(0);
+							OFFER_ID=obj.id;
+							logger.info( "AAGPROV: OFFER_ID: " + OFFER_ID);
+						}
+						else if (restResponse.getStatusCode() == 400)
+						{ 
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING);
+						}
+						else if (restResponse.getStatusCode() == 401) 
+						{ 	
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE); 
+						} 
+						else if (restResponse.getStatusCode() == 404) 
+						{ 
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_NOT_AVAILABLE); 
+						} 
+						else if (restResponse.getStatusCode() == 500) 
+						{ 
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR);
+						}
+						else
+						{ 	
+							logger.error( "Failed to list offer,  StatusCode :  " + restResponse.getStatusCode()); 	
+							throw new AlepoCustomException( "AAGPROV: FetchOfferDetails ",  "Failed to get offer Details ", restResponse.getStatusMessage());
+						}
+						
+						//Refill call to Application Gateway
+						
+						provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("ApplicationGateWay");
+						restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
+						if(provisioningTargets.getBasicAuth())
+						{
+							restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(), "Basic");
+						}								
+						restClient.addParameter("msisdn",MSISDN);
+						restClient.addParameter("skipPayment",SKIP_PAYMENT);
+						
+						rechargeWithOfferURL = provisioningTargets.getWebServiceEndPoint() + "/recharge/offer/"+ OFFER_ID +"/"+ USERID;
+						
+						logger.info("AAGPROV: Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
+					 
+						logger.info("AAGPROV: URL for recharge: " + rechargeWithOfferURL );
+
+						restResponse = restClient.post(rechargeWithOfferURL);
+						int statusCode = restResponse.getStatusCode();
+						logger.info("AAGPROV: statusCode in  executeRefillByOfferID: " + statusCode);
+						String statusMessage;
+
+						if (statusCode != 200 && statusCode != 0)
+						{
+							statusMessage = GetterUtil.getString(restResponse.getResponseObject().getJSONObject("details").getString("errorMessage"),
+									"");
+						}				
+						if (statusCode == 200 || statusCode == 0)
+						{
+							statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+							logger.info("AAGPROV: Refill successful : " + statusMessage);
+							response.setStatusCode(0);
+							response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+							
+						}
+						else if (statusCode == 400)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING, statusMessage);
+						}
+						else if (statusCode == 401)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE, statusMessage);
+						}
+						else if (statusCode == 404)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_NOT_AVAILABLE, statusMessage);
+						}
+						else if (statusCode == 500)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+						}
+						else
+						{
+							logger.error("AAGPROV: Failed to Refill StatusCode : " + statusCode);
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_FAILED_TO_RECHARGE_WITH_OFFER, statusMessage);
+						}
+					
+				}
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+			}
+		}
+		catch (JSONException e)
+		{
+			logger.error("AAGPROV: " + e);
+			statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		catch (SystemException e)
+		{
+			logger.error("Error occurred while instantiating restclient " + e);
+			throw new AlepoCustomException("AAGPROV: FetchOfferDetails", SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		catch (NoSuchProvisioningTargetsException e)
+		{
+			logger.error("End point URL is not configured in the provisioning target for restclient is " + e);
+			throw new AlepoCustomException("AAGPROV: FetchOfferDetails", SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		catch (Exception e){
+			logger.info("AAGPROV: ADD: Catch Block: Exception Occurred. Exiting provisioning.");
+			logger.error(e.getMessage(), e);
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		finally{
+					
+		}
+
+	}else if(onRemove){
+		logger.info("AAGPROV: REMOVE hook: No action taken.");
+		response.setStatusCode(0);
+		response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+		
+	}else if(onUpdate){
+		logger.info("AAGPROV: UPDATE hook: ");
+		try{
+			users =SubscriberLocalServiceUtil.getSubscriber(new Long(USERINDEX));
+			SubscriberState subscriberState = users.getState();
+			USERID=users.getSubscriberId();
+			if(subscriberState == SubscriberState.UNAPPROVED) {
+				logger.info("AAGPROV: User is in UNAPPROVED state. No action taken.");
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+			}else if(!STATE.equalsIgnoreCase("0")){
+				logger.info("AAGPROV: Service NOT Active. No action taken.");
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+			}else{
+				if(operationName.equalsIgnoreCase("approveSubscriber") || operationName.equalsIgnoreCase("cancelService") || operationName.equalsIgnoreCase("SwitchProduct") || operationName.equalsIgnoreCase("activateAccount") || operationName.equalsIgnoreCase("updatePostpaidService")){
+				
+					logger.info("AAGPROV: Sending provisioning request.");
+					 
+					//Get OFFER ID from PC Gateway
+					OFFER_NAME=OFFER_NAME.replaceAll(" ","%20");
+					logger.info("AAGPROV: Offer Name In Curl format : " + OFFER_NAME );
+					
+					provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
+					restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
+					if(provisioningTargets.getBasicAuth())
+					{
+						restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(), "Basic");
+					}
+					logger.info("AAGPROV: Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
+					 
+					url = provisioningTargets.getWebServiceEndPoint() +"/offer?name="+OFFER_NAME;
+					logger.info( "AAGPROV: Rest URL for PC call : " + url);
+					
+					restResponse = restClient.get(url);
+					
+						
+						responseObject = restResponse.getResponseObject();  
+						JSONObject obj;
+						 
+						if (restResponse.getStatusCode() == 200 || restResponse.getStatusCode() == 0)
+						{ 	
+							DataArr=responseObject.getJSONArray("data");
+							obj = DataArr.getJSONObject(0);
+							OFFER_ID=obj.id;
+							logger.info( "AAGPROV: OFFER_ID: " + OFFER_ID);
+						}
+						else if (restResponse.getStatusCode() == 400)
+						{ 
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING);
+						}
+						else if (restResponse.getStatusCode() == 401) 
+						{ 	
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE); 
+						} 
+						else if (restResponse.getStatusCode() == 404) 
+						{ 
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_NOT_AVAILABLE); 
+						} 
+						else if (restResponse.getStatusCode() == 500) 
+						{ 
+							throw new AlepoCustomException( "FetchOfferDetails ", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR);
+						}
+						else
+						{ 	
+							logger.error( "Failed to list offer,  StatusCode :  " + restResponse.getStatusCode()); 	
+							throw new AlepoCustomException( "AAGPROV: FetchOfferDetails ",  "Failed to get offer Details ", restResponse.getStatusMessage());
+						}
+						
+						//Refill call to Application Gateway
+						
+						provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("ApplicationGateWay");
+						restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
+						if(provisioningTargets.getBasicAuth())
+						{
+							restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(), provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(), "Basic");
+						}
+						restClient.addParameter("msisdn",MSISDN);
+						restClient.addParameter("skipPayment",SKIP_PAYMENT);
+						
+						rechargeWithOfferURL = provisioningTargets.getWebServiceEndPoint() + "/recharge/offer/"+ OFFER_ID +"/"+ USERID;
+						
+						logger.info("AAGPROV: Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
+					 
+						logger.info("AAGPROV: URL for recharge: " + rechargeWithOfferURL );
+
+						restResponse = restClient.post(rechargeWithOfferURL);
+						int statusCode = restResponse.getStatusCode();
+						logger.info("AAGPROV: statusCode in  executeRefillByOfferID: " + statusCode);
+						String statusMessage;
+
+						if (statusCode != 200 && statusCode != 0)
+						{
+							statusMessage = GetterUtil.getString(restResponse.getResponseObject().getJSONObject("details").getString("errorMessage"),
+									"");
+						}				
+						if (statusCode == 200 || statusCode == 0)
+						{
+							statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+							logger.info("AAGPROV: Refill successful : " + statusMessage);
+							response.setStatusCode(0);
+							response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+							
+						}
+						else if (statusCode == 400)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING, statusMessage);
+						}
+						else if (statusCode == 401)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE, statusMessage);
+						}
+						else if (statusCode == 404)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_NOT_AVAILABLE, statusMessage);
+						}
+						else if (statusCode == 500)
+						{
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+						}
+						else
+						{
+							logger.error("AAGPROV: Failed to Refill StatusCode : " + statusCode);
+							throw new AlepoCustomException("RefillByOffer", SubscriberActivityErrorKeys.KEY_FAILED_TO_RECHARGE_WITH_OFFER, statusMessage);
+						}
+					
+				}
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");
+			}
+		}
+		catch (JSONException e)
+		{
+			logger.error("AAGPROV: " + e);
+			statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		catch (SystemException e)
+		{
+			logger.error("Error occurred while instantiating restclient " + e);
+			throw new AlepoCustomException("AAGPROV: FetchOfferDetails", SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		catch (NoSuchProvisioningTargetsException e)
+		{
+			logger.error("End point URL is not configured in the provisioning target for restclient is " + e);
+			throw new AlepoCustomException("AAGPROV: FetchOfferDetails", SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		catch (Exception e){
+			logger.info("AAGPROV: ADD: Catch Block: Exception Occurred. Exiting provisioning.");
+			logger.error(e.getMessage(), e);
+			response.setStatusCode(9000);
+			response.setStatusMessage("ADD: Provisioning failed. Exception Occurred.");
+		}
+		finally{
+					
+		}
+
+	}
+}
+}
+logger.info("=========AAG Provisioning: OUT=========");
