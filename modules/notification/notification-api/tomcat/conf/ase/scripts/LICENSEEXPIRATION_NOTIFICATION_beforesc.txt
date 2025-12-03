@@ -1,0 +1,10 @@
+import com.alepo.license.LicenseExpiryNotificationSender;
+try
+{
+	LicenseExpiryNotificationSender.getInstance().sendNotification("EMAIL_LICENSEEXPIRATION_NOTIFICATION","EMAIL");
+	resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+	resultMap.put("returnCode","100");
+}
