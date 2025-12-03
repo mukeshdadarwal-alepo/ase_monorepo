@@ -1,0 +1,275 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds"
+	package-path="com.alepo.se.administrator">
+	<namespace>administrator</namespace>
+	<!-- CustomQuery -->
+	<entity name="CustomQuery" table="QustomQuery"
+		local-service="true" remote-service="false">
+		<column name="queryId" type="long" primary="true" />
+	</entity>
+
+	<!-- TransactionHandler -->
+	<entity name="TransactionHandler" table="TransactionHandler"
+		local-service="true" remote-service="false">
+		<column name="queryId" type="long" primary="true" />
+	</entity>
+
+	<!-- Audit Trail -->
+	<!-- LoginHistory -->
+	<entity name="ActionLog" table="actionlog" local-service="true"
+		cache-enabled="false" remote-service="false">
+		<column name="actionLogIndex" type="long" primary="true"
+			db-name="ActionLogIndex" />
+		<column name="actionTime" type="Date" db-name="ActionTime" />
+		<column name="userId" type="String" db-name="userId" />
+		<column name="operation" type="int" db-name="operation" />
+		<column name="tableName" type="String" db-name="tableName" />
+		<column name="recordId" type="String" db-name="recordId" />
+		<column name="IPAddress" type="long" db-name="IPAddress" />
+		<!-- This column is added as it is required in the AAA-EMS code base -->
+		<column name="comments" type="String" db-name="comments" />
+		<column name="actionLogData" type="String"
+			db-name="actionLogData" />
+		<column name="reason" type="String" db-name="Reason" />
+		<column name="sourceIp" type="String" db-name="SourceIp" />
+	</entity>
+	<!-- OperationsEvent -->
+	<entity name="OperationsEvent" table="operationsevent"
+		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="operationsEventIndex" type="long" primary="true"
+			db-name="OperationsEventIndex" />
+		<column name="commandName" type="String" db-name="CommandName" />
+		<column name="displayEventName" type="String"
+			db-name="DisplayEventName" />
+		<column name="fieldsUpdated" type="String"
+			db-name="FieldsUpdated" />
+		<column name="entityClass" type="String" db-name="EntityClass" />
+		<column name="isCommentable" type="boolean"
+			db-name="AllowInsert" />
+		<column name="relative" type="boolean" db-name="relative" />
+		<column name="rolesLimit" type="String" db-name="rolesLimit" />
+		<column name="rollBackSupported" type="boolean" />
+		<column name="fieldPermissionKey" type="String" />
+		<column name="operationHistorySupported" type="boolean" />
+		<finder return-type="OperationsEvent" name="CommandName">
+			<finder-column name="commandName" />
+		</finder>
+	</entity>
+	<!-- OperationLimits -->
+	<entity name="OperationLimits" table="operationlimits"
+		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="operationLimitIndex" type="long" primary="true"
+			db-name="OperationLimitIndex" />
+		<column name="operationsEventIndex" type="long"
+			db-name="OperationsEventIndex" />
+		<column name="applyLimitFor" type="int" db-name="ApplyLimitFor" />
+		<column name="roleId" type="long" db-name="RoleId" />
+		<column name="limitType" type="int" db-name="LimitType" />
+		<column name="limitConfiguration" type="String"
+			db-name="LimitConfiguration" />
+		<column name="description" type="String" db-name="Description" />
+		<finder return-type="Collection" name="OperationsEvent">
+			<finder-column name="operationsEventIndex" />
+		</finder>
+	</entity>
+
+	<!-- OperationsHistory -->
+	<entity name="OperationsHistory" table="operationshistory"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="eventLogIndex" type="long" primary="true"
+			db-name="EventLogIndex" />
+		<column name="userIndex" type="long" db-name="UserIndex" />
+		<column name="operationsEventIndex" type="long"
+			db-name="OperationsEventIndex" />
+		<column name="sourceIp" type="long" db-name="SourceIp" />
+		<column name="eventDate" type="Date" db-name="EventDate" />
+		<column name="updateSummary" type="String"
+			db-name="UpdateSummary" />
+		<column name="operationComment" type="String"
+			db-name="Comments" />
+		<column name="source" type="String" db-name="Source" />
+		<column name="operatorID" type="String" db-name="OperatorID" />
+		<column name="transactionID" type="String"
+			db-name="transactionID" />
+		<column name="channelId" type="String" db-name="ChannelId" />
+		<column name="instanceId" type="String" db-name="instanceId" />
+		<finder return-type="Collection" name="UserAndEventIndex">
+			<finder-column name="userIndex" />
+			<finder-column name="operationsEventIndex" />
+		</finder>
+	</entity>
+
+	<entity name="OperationsErrorHistory"
+		table="operationsErrorhistory" local-service="true"
+		cache-enabled="false" remote-service="false">
+		<column name="eventLogIndex" type="long" primary="true"
+			db-name="EventLogIndex" />
+		<column name="userId" type="String" db-name="userId" />
+		<column name="operationsEventIndex" type="long"
+			db-name="OperationsEventIndex" />
+		<column name="eventDate" type="Date" db-name="EventDate" />
+		<column name="operationErrorMessage" type="String"
+			db-name="OperationErrorMessage" />
+		<column name="operationErrorCode" type="String"
+			db-name="OperationErrorCode" />
+		<column name="operationComment" type="String"
+			db-name="Comments" />
+		<column name="source" type="String" db-name="Source" />
+		<column name="operatorID" type="String" db-name="OperatorID" />
+		<column name="transactionID" type="String"
+			db-name="transactionID" />
+		<column name="channelId" type="String" db-name="ChannelId" />
+		<column name="instanceId" type="String" db-name="instanceId" />
+	</entity>
+
+	<!-- SystemConfigurations -->
+	<entity name="SystemConfigurations" table="systemconfigurations"
+		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="subSystemIndex" type="long" primary="true"
+			db-name="SubSystemIndex"></column>
+		<column name="configGroup" type="String" primary="true"
+			db-name="ConfigGroup"></column>
+		<column name="configKey" type="String" primary="true"
+			db-name="ConfigKey"></column>
+		<column name="configValue" type="String" db-name="ConfigValue"></column>
+		<column name="valueType" type="String" db-name="ValueType" />
+		<column name="description" type="String" db-name="Description" />
+		<column name="listValue" type="String" db-name="ListValue" />
+		<column name="disabled" type="boolean" db-name="Disabled" />
+		<column name="whoCanUpdate" type="int" db-name="WhoCanUpdate" />
+		<column name="tags" type="String" db-name="tags" />
+		<finder name="ConfigGroupAndSubSystemIndex"
+			return-type="Collection">
+			<finder-column name="configGroup" />
+			<finder-column name="subSystemIndex" />
+		</finder>
+	</entity>
+
+	<!-- language resources -->
+	<entity name="LanguageResources" table="languageresources"
+		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="languageKey" type="String" primary="true" />
+		<column name="content" type="String" />
+		<column name="locale" type="String" primary="true" />
+	</entity>
+
+	<!-- SqlQuery -->
+	<entity name="SqlQuery" table="sqlquery" local-service="true"
+		cache-enabled="true">
+		<column name="sqlid" type="long" primary="true" />
+		<column name="queryid" type="String" />
+		<column name="sqlquery" type="String" />
+		<column name="databasetype" type="String" />
+		<column name="description" type="String" />
+		<finder name="DatabaseType" return-type="Collection">
+			<finder-column name="databasetype" />
+		</finder>
+	</entity>
+
+	<!-- workflow entities -->
+	<!-- PipelineOperations -->
+	<entity name="PipelineOperations" table="pipelineoperations"
+		local-service="true" cache-enabled="true">
+		<column name="operationIndex" type="long" primary="true" />
+		<column name="operationName" type="String" />
+		<column name="operationDescription" type="String" />
+		<finder name="OperationName" return-type="PipelineOperations">
+			<finder-column name="operationName" />
+		</finder>
+	</entity>
+
+	<!-- PipelineProcessors -->
+	<entity name="PipelineProcessors" table="pipelineprocessors"
+		local-service="true" cache-enabled="true">
+		<column name="processorIndex" type="long" primary="true" />
+		<column name="operationIndex" type="long" />
+		<column name="processorType" type="String" />
+		<column name="processorData" type="String" />
+		<column name="processorArguments" type="String" />
+		<column name="parentProcessorIndex" type="long" />
+		<column name="returnExecution" type="boolean" />
+	</entity>
+
+	<!-- PipelineBeanShells -->
+	<entity name="PipelineBeanShells" table="pipelinebeanshells"
+		local-service="true" cache-enabled="true">
+		<column name="processorIndex" type="long" primary="true" />
+		<column name="beanShellScript" type="String" />
+	</entity>
+	<!-- ASE -->
+	<!-- CustomFieldsEntity -->
+	<entity name="CustomFieldsEntity" table="customFieldsEntity"
+		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="entityName" type="String" primary="true"
+			db-name="entityName" />
+		<column name="fieldName" type="String" primary="true"
+			db-name="fieldName" />
+		<column name="fieldlabel" type="String" db-name="fieldlabel" />
+		<column name="fieldvalues" type="String" db-name="fieldvalues" />
+		<column name="required" type="boolean" db-name="required" />
+		<column name="validation" type="String" db-name="validation" />
+		<column name="expression" type="String" db-name="expression" />
+		<column name="fieldtype" type="String" db-name="fieldtype" />
+		<column name="isnumeric" type="boolean" db-name="isnumeric" />
+		<column name="enabled" type="boolean" db-name="enabled" />
+		<column name="readonly" type="boolean" db-name="readonly" />
+		<column name="fieldLength" type="int" db-name="fieldLength" />
+		<column name="orderNumber" type="int" db-name="OrderNumber" />
+		<finder name="EntityName" return-type="Collection">
+			<finder-column name="entityName" />
+		</finder>
+	</entity>
+
+	<!-- role-restrictions -->
+	<!-- DataTableViewPreferences -->
+	<entity name="DataTableViewPreferences"
+		table="DataTableViewPreferences" local-service="true"
+		cache-enabled="true">
+		<column name="plId" type="long" primary="true" db-name="plId" />
+		<column name="userId" type="long" primary="true"
+			db-name="userid" />
+		<column name="tableId" type="String" primary="true"
+			db-name="tableId" />
+		<column name="hiddenColumns" type="String"
+			db-name="hiddenColumns" />
+		<column name="searchColumns" type="String"
+			db-name="searchColumns" />
+		<column name="columnOrder" type="String" db-name="columnOrder" />
+	</entity>
+	<entity name="ServerNode" table="servernodes"
+		local-service="true" cache-enabled="true">
+		<column name="serverIp" type="long" db-name="ip" primary="true" />
+		<column name="serverName" type="String" db-name="servername" />
+		<column name="port" type="int" db-name="port" />
+		<column name="secret" type="String" db-name="secret" />
+	</entity>
+
+	<!-- LogedInTableauClientIp -->
+	<entity name="LogedInTableauClientIp"
+		table="logedInTableauClientIp" local-service="true"
+		cache-enabled="false">
+		<column name="clientIp" type="String" db-name="ClientIp"
+			primary="true" />
+		<column name="tableauTicket" type="String"
+			db-name="TableauTicket" />
+		<column name="accessCount" type="int" db-name="AccessCount" />
+		<finder name="ClientIp" return-type="LogedInTableauClientIp">
+			<finder-column name="clientIp" />
+		</finder>
+	</entity>
+	
+	<!-- SubSystems entiry added from EMS  -->
+	<entity name="SubSystems" table="subsystems"
+		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="subSystemIndex" type="long" primary="true"
+			db-name="SubSystemIndex"></column>
+		<column name="subSystemId" type="String" db-name="SubSystemId"></column>
+		<column name="subSystemType" type="String"
+			db-name="SubSystemType"></column>
+		<finder name="SubSystemId" return-type="SubSystems">
+			<finder-column name="subSystemId" />
+		</finder>
+	</entity>
+</service-builder>
