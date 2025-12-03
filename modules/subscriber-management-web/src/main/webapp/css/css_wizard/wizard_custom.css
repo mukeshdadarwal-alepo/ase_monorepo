@@ -1,0 +1,99 @@
+	
+	#ServiceViewer table th,#ServiceViewer table td{
+		padding:4px;	
+	}
+	
+	#ServiceViewer table tr.header{
+		font-weight:bold;
+		background:#eee;
+		border:#999 1px solid; 
+	}
+	
+	.moon #ServiceViewer table tr.header{
+		font-weight:bold;
+		background:#272833 !important;
+		border:#999 1px solid; 
+	}
+	
+	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
+		padding:6px;
+	}
+	
+	#ServiceViewer table{
+		border:#999 1px solid;
+	}
+	
+	
+	.width2px{
+ min-width:2px;
+}  
+.width1px{
+ width:1px;
+}  
+
+.width120px{
+ width:120px
+} 
+
+.width126px{
+ width:126px
+} 
+
+.width136px{
+ width:136px
+} 
+.width145{
+width: 145px
+}
+ 
+.width138{
+width:138px;
+} 
+
+.width100{
+width:100px;
+}
+.width80{
+width:80px;
+}
+
+.hight22px{
+height:22px;
+}
+
+.width110{
+width: 110px !important;
+}
+
+.PENDING{
+	font-weight: bold;
+	color:#bcf271;
+}
+.ACTIVE{
+	font-weight: bold;
+	color:#01aa48;
+}
+.CANCELLED{
+	font-weight: bold;
+	color:#F00;
+}
+.CANCELED{
+	font-weight: bold;
+	color:#F00;
+}
+.EXPIRED{
+	font-weight: bold;
+	color:#FC0;
+}
+.SUSPENDED{
+	font-weight: bold;
+	color:#F00;
+}
+.BLOCKED{
+	font-weight: bold;
+	color:#868c71;
+}
+.FREEZE{
+	font-weight: bold;
+	color:#90b6f4;
+}
