@@ -1,0 +1,6 @@
+com.alepo.se.rest.api.application
+com.alepo.se.rest.api.config
+com.alepo.se.rest.api.filter
+com.alepo.se.rest.api.helper
+com.alepo.se.rest.api.mapper
+com.alepo.se.rest.api.resource

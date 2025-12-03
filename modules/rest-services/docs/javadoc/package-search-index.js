@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.alepo.se.rest.api.application"},{"l":"com.alepo.se.rest.api.config"},{"l":"com.alepo.se.rest.api.filter"},{"l":"com.alepo.se.rest.api.helper"},{"l":"com.alepo.se.rest.api.mapper"},{"l":"com.alepo.se.rest.api.resource"}]
