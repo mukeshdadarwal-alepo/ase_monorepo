@@ -1,0 +1,63 @@
+plugins {
+    id "org.sonarqube" version "3.4.0.2513"
+    id 'jacoco'
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.exclusions", "**/*UserObjectThreadLocal.java"
+        property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
+    }
+}
+configurations {
+    // configuration that holds jars to include in the jar
+    extraLibs
+}
+dependencies {
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:subscriber-management:subscriber-management-service")
+	compileOnly project(":modules:subscriber-management:subscriber-management-api")
+	compileOnly project(":modules:product-catalog:product-catalog-api")
+	compileOnly project(":modules:reports:reports-api")
+	compileOnly 'commons-io:commons-io:2.8.0'
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly project(":modules:liferay-extension:sso-connect")
+	extraLibs fileTree("./libs") {include "*.jar"}
+	extraLibs fileTree("./src/main/resources/platform/lib/") {
+        include "org.eclipse.datatools.connectivity.oda.consumer_3.4.101.201811012051.jar"
+        include "org.eclipse.datatools.connectivity_1.14.102.201911250848.jar"
+        include "org.osgi.service.prefs_1.1.2.202109301733.jar"
+    }
+	
+    configurations.compile.extendsFrom(configurations.extraLibs)
+}
+jar {
+    from {
+            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it).matching { exclude 'plugin.xml' } }
+        }
+    from('src/main/resources') {
+        include 'plugin.xml'
+        into '/'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'META-INF/versions/**'
+}
+sourceSets {
+    main {
+        java {
+            exclude 'src/main/resources/platform/**'
+        }
+        resources {
+            exclude 'platform/**'
+        }
+    }
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
+}
