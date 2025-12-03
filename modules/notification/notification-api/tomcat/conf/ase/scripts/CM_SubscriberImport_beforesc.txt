@@ -1,0 +1,13 @@
+import com.alepo.se.crm.subscriber.activity.service.facade.GenerateDunningRecords;
+try
+{
+  GenerateDunningRecords generateDunningRecords =GenerateDunningRecords.getInstance();
+    generateDunningRecords.perFormExtraction("subscriberID|subscriberName|emailID|mobile|address|subscriberTags|invoiceID|overdueSince|invoiceDate|invoiceTotal|unpaidAmount|comments|subscriptionTags");
+  generateDunningRecords.setDunningStatus();
+    resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+  resultMap.put("returnCode","100");
+}
