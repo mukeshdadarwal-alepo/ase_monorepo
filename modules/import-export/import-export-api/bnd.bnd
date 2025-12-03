@@ -1,0 +1,24 @@
+Bundle-Name: Alepo Import-Export API
+Bundle-SymbolicName: com.alepo.se.batchjob.api
+Bundle-Version: 12.3.1
+Export-Package:\
+	com.alepo.se.batchjob.exception,\
+	com.alepo.se.batchjob.model,\
+	com.alepo.se.batchjob.service,\
+	com.alepo.se.batchjob.service.persistence,\
+	com.alepo.se.batchjob.importutil.*,\
+	com.alepo.se.batchjob.processor,\
+	com.alepo.se.batchjob.bulkprocess*
+DynamicImport-Package: *	
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../import-export-service/service.xml
+-liferay-aggregate-resource-bundles: \
+	com.alepo.se.language
+Import-Package:\
+	!javax.microedition.io,\
+	!net.sf.ehcache.*,\
+	!org.apache.commons.configuration.*,\
+	!org.apache.commons.digester.*,\
+	!org.apache.commons.pool.*,\
+	!org.bouncycastle.*,\
+	*
