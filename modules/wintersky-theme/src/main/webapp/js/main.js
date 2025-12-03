@@ -1,0 +1,320 @@
+/**
+ * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
+ * 
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
+ * 
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
+ */
+
+/*
+ * This function gets loaded when all the HTML, not including the portlets, is
+ * loaded.
+ */
+AUI().ready(function() {
+});
+
+/*
+ * This function gets loaded after each and every portlet on the page.
+ * 
+ * portletId: the current portlet's id node: the Alloy Node object of the
+ * current portlet
+ */
+Liferay.Portlet.ready(function(_portletId, _node) {
+});
+
+/*
+ * This function gets loaded when everything, including the portlets, is on the
+ * page.
+ */
+Liferay.on('allPortletsReady', function() {
+	// Search Panel fields are aligned
+	jQuery('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
+	
+	jQuery('#search-list-panel .taglib-search-iterator tr').css('display','inline-flex');
+	jQuery('#search-list-panel .taglib-search-iterator td').css('display','inline-flex');
+	//
+	jQuery('.aleposewrapper select').addClass('form-control');
+	jQuery('.aleposewrapper input[type="text"]').addClass('form-control');
+	jQuery('.aleposewrapper input[type="password"]').addClass('form-control');
+	jQuery('.aleposewrapper input[type="number"]').addClass('form-control');
+	jQuery('.aleposewrapper textarea').addClass('form-control');
+	jQuery('.aleposewrapper .multiSelect').addClass('form-control');
+	//
+	jQuery('.aleposewrapper #add-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .add-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #update-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .update-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper .cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #import-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #export-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
+	jQuery('.aleposewrapper #refresh-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary');
+	// Notification module css
+	jQuery('.notificationwrapper select').addClass('form-control');
+	jQuery('.notificationwrapper input[type="text"]').addClass('form-control');
+	jQuery('.notificationwrapper input[type="password"]').addClass('form-control');
+	jQuery('.notificationwrapper input[type="number"]').addClass('form-control');
+	jQuery('.notificationwrapper textarea').addClass('form-control');
+	jQuery('.notificationwrapper .multiSelect').addClass('form-control');
+	//
+	jQuery('.notificationwrapper #save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper #cancel-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .cancel-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper #search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
+	
+	
+	//Generic Card classes
+	jQuery('.aleposewrapper .alepo-card-footer').addClass('card-footer-padding d-flex flex-row-reverse row border-top');
+	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-list-header').addClass('card-header list-header-padding border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body card-border-color');
+
+	jQuery('.notificationwrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
+	jQuery('.notificationwrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.notificationwrapper .alepo-list-header').addClass('card-header list-header-padding bg-white border-bottom card-border-color');
+	jQuery('.notificationwrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
+	jQuery('.notificationwrapper .alepo-card-body').addClass('card-body card-border-color');
+	$('.portlet-announcements a.btn.btn-secondary').removeClass('btn-secondary').addClass('btn-primary');
+	jQuery('.layout-content.portlet-layout').addClass('layout-bg');
+	jQuery('#content').addClass('alp-bg');
+
+    window.addEventListener('load', applyThemeOnLoad);
+
+	//Date
+	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
+	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
+	jQuery('.Date').removeClass('Date').addClass('dateTime');
+	jQuery('#toDate').addClass('dateTime toDate');
+	jQuery('#fromDate').addClass('dateTime fromDate');
+	
+	var calendarDateFormat = "dd-M-yy";
+	jQuery(".dateTime").datetimepicker({
+		showButtonPanel: true,
+		//buttonImage: "/o/alepo-theme/images/ase/calendar.png",
+		dateFormat: calendarDateFormat,
+		buttonImageOnly: false,
+		yearRange: "1900:2100",
+		onSelect: function(selectedDate) {
+			if (selectedDate != "") {
+				const currentDate = new Date();
+				var hour = jQuery('.ui-datepicker .dateimepicker-hour :selected').val() || currentDate.getHours();
+				var minutes = jQuery('.ui-datepicker .dateimepicker-minuts :selected').val() || currentDate.getMinutes();
+				var seconds = jQuery('.ui-datepicker .dateimepicker-second :selected').val() || currentDate.getSeconds();
+				
+				console.log('before hour', hour);
+				console.log('before minutes', minutes);
+				console.log('before seconds', seconds);
+
+				var clickedElement = event.target;
+				var dataHandlerValue = clickedElement.getAttribute('data-handler');
+				console.log('dataHandlerValue ', dataHandlerValue);
+				
+				if (dataHandlerValue && dataHandlerValue === 'today') {
+				  hour = currentDate.getHours();
+				  minutes = currentDate.getMinutes();
+				  seconds = currentDate.getSeconds();
+				}
+				
+				console.log('hour', hour);
+				console.log('minutes', minutes);
+				console.log('seconds', seconds);
+				
+				var hourString = hour.toString().padStart(2, '0');
+				var minString = minutes.toString().padStart(2, '0');
+				var secondString = seconds.toString().padStart(2, '0');
+				
+				jQuery('.ui-datepicker .dateimepicker-hour').val(hourString);
+				jQuery('.ui-datepicker .dateimepicker-minuts').val(minString);
+				jQuery('.ui-datepicker .dateimepicker-second').val(secondString);
+				var time = hourString + ":" + minString + ":" + secondString;
+				console.log('time ', time);
+				jQuery(this).val(selectedDate + " " + time);
+			} else {
+				jQuery(this).val("");
+			}
+			//jQuery(this).focus();
+			jQuery(".dateTime").closest(".row").click();
+			setTimeout(() => {
+				jQuery(".dateTime").closest(".row").click();
+			}, 10);
+		},
+		onClose: function(selectedDate, inst) {
+			jQuery(".dateTime").closest(".row").click();
+			setTimeout(() => {
+				jQuery(".dateTime").closest(".row").click();
+			}, 1000);
+			jQuery(jQuery(".dateTime").closest(".row")).focus();
+		}
+	});
+	//Following Is The Code For Go to Today Date
+	var old_goToToday = $.datepicker._gotoToday
+	$.datepicker._gotoToday = function(id) {
+	  old_goToToday.call(this,id)
+	  this._selectDate(id)
+	  jQuery(jQuery(".dateTime").closest(".row")).focus();
+	}
+	
+	var formid = "#" + jQuery('form').attr('id');
+	
+	jQuery.validator.addMethod("toDate", function(value, element) {
+		formid = jQuery(element).get(0).form;
+		var isSearchForm = jQuery(formid).hasClass('searchForm');
+		if (!isSearchForm) {
+			return true;
+		}
+		jQuery(".dateError").remove();
+		var fromDate = jQuery(element).parent().find(".fromDate").val();
+		if(fromDate == undefined) {
+			fromDate = jQuery(element).parent().parent().find(".fromDate").val();
+		}
+		var toDate = value;
+		var flag = true;
+		if (Date.parse(fromDate) >= Date.parse(toDate) && (fromDate != "" && toDate != "")) {
+			flag = false;
+			jQuery(element).parent().append('<b htmlfor="toDate" generated="true" class="error dateError" style="display: inline;">End Date should be after Start Date</b>');
+		} else {
+			jQuery(".dateError").remove();
+		}
+		return flag;
+	}, "");
+	
+	jQuery.validator.addMethod("fromDate", function(value, element) {
+		formid = jQuery(element).get(0).form;
+		var isSearchForm = jQuery(formid).hasClass('searchForm');
+		if (!isSearchForm) {
+			return true;
+		}
+		jQuery(".dateError").remove();
+		var fromDate = value;
+		var toDate = jQuery(element).parent().find(".toDate").val();
+		if(toDate == undefined) {
+			toDate = jQuery(element).parent().parent().find(".toDate").val();
+		}
+		var flag = true;
+		if (Date.parse(fromDate) >= Date.parse(toDate) && (fromDate != "" && toDate != "")) {
+			flag = false;
+			jQuery(element).parent().append('<b htmlfor="toDate" generated="true" class="error dateError" style="display: inline;">Start Date should be before End Date</b>');
+		} else {
+			jQuery(".dateError").remove();
+		}
+		return flag;
+	}, "");
+	
+	jQuery(formid).validate();
+	jQuery("#fm").validate();
+	jQuery("#fm_popup").validate();
+	jQuery('form').attr('autocomplete', 'off');
+	
+	jQuery('legend.colapsable').each(function() {
+		if (jQuery(this).hasClass("expand")) {
+			jQuery(this).parent('fieldset').children('.colapse-section').show();
+		}
+		if (jQuery(this).hasClass("colapse")) {
+			jQuery(this).parent('fieldset').children('.colapse-section').hide();
+		}
+	});
+	
+	jQuery('legend.colapsable').click(function() {
+		jQuery(this).parent('fieldset').children('.colapse-section').toggle();
+		if (jQuery(this).hasClass("expand")) {
+			jQuery(this).removeClass("expand");
+			jQuery(this).addClass("colapse");
+		} else if (jQuery(this).hasClass("colapse")) {
+			jQuery(this).removeClass("colapse");
+			jQuery(this).addClass("expand");
+		}
+	});
+	
+	// Loop for each select element on the page.
+	jQuery("select.sort").each(function() {
+		// Keep track of the selected option.
+		var selectedValue = jQuery(this).val();
+		// Sort all the options by text. I could easily sort these by val.
+		jQuery(this).html(jQuery("option", jQuery(this)).sort(function(a, b) {
+			return a.text == b.text ? 0 : a.text < b.text ? -1 : 1
+		}));
+		// Select one option.
+		jQuery(this).val(selectedValue);
+	});
+	
+	//Date related 
+	jQuery('.ui-datepicker-trigger').width(30).height(30);
+	jQuery('.ui-datepicker-trigger').css('margin-top','5px');
+});
+//Here follows navbar related js function
+(function($) {
+    var defaults={
+        sm : 540,
+        md : 720,
+        lg : 960,
+        xl : 1140,
+        navbar_expand: 'lg'
+    };
+    $.fn.bootnavbar = function() {
+        var screen_width = $(document).width();
+        if(screen_width >= defaults.lg){
+            $(this).find('.dropdown').hover(function() {
+                $(this).addClass('show');
+                $(this).find('.dropdown-menu').first().addClass('show').addClass('animated fadeIn').one('animationend oAnimationEnd mozAnimationEnd webkitAnimationEnd', function () {
+                    $(this).removeClass('animated fadeIn');
+                });
+            }, function() {
+                $(this).removeClass('show');
+                $(this).find('.dropdown-menu').first().removeClass('show');
+            });
+        }
+
+        $('.dropdown-menu a.dropdown-toggle').on('click', function(e) {
+          if (!$(this).next().hasClass('show')) {
+            $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
+          }
+          var $subMenu = $(this).next(".dropdown-menu");
+          $subMenu.toggleClass('show');
+
+          $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
+            $('.dropdown-submenu .show').removeClass("show");
+          });
+
+          return false;
+        });
+    };
+})(jQuery);
+$(function () {
+    $('#main_navbar').bootnavbar();
+})
