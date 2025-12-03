@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><liferay-portlet-app>
+    <portlet>
+        <portlet-name>usageactivity</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>usageactivity aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>rewardpointpolicies</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>rewardpointpolicies aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>BillingPolicy</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>BillingPolicy aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>TaxTypes</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>TaxTypes aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>Discountpolicies</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>Discountpolicies aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>Products</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>Products aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>services</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>services aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>giftingpolicy</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>giftingpolicy aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>accountsswitchfees</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>accountsswitchfees aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>freezeaccountpolicy</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>freezeaccountpolicy aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>paymentpromotion</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>paymentpromotion aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>contract</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>contract aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>onetimecharge</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>onetimecharge aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>rollover</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>rollover aleposewrapper</css-class-wrapper>
+    </portlet>
+    <role-mapper>
+        <role-name>administrator</role-name>
+        <role-link>Administrator</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>guest</role-name>
+        <role-link>Guest</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>power-user</role-name>
+        <role-link>Power User</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>user</role-name>
+        <role-link>User</role-link>
+    </role-mapper>
+</liferay-portlet-app>
