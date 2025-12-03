@@ -1,0 +1,178 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.crm.reseller">
+	<namespace>resellermanagement</namespace>
+	<!-- Reseller-management -->
+	<entity name="Affiliates" table="affiliates" local-service="true"
+		cache-enabled="true">
+		<column name="companyId" type="long"/>
+		<column name="affiliateIndex" type="long" primary="true"
+			db-name="affiliateIndex" />
+		<column name="affiliateName" type="String" db-name="affiliateName" />
+		<column name="address" type="String" db-name="address" />
+		<column name="city" type="String" db-name="city" />
+		<column name="phone" type="String" db-name="phone" />
+		<column name="affiliateCommission" type="float" db-name="affiliateCommission" />
+		<column name="userIndex" type="Long" db-name="userIndex" />	
+		<column name="partnerType" type="int" db-name="PartnerType" />
+		<column name="partnerSubType" type="String" db-name="PartnerSubType" />
+		<column name="zip" type="String" db-name="Zip" />
+		<column name="state" type="String" db-name="State" />
+		<column name="country" type="long" db-name="Country" />
+		<column name="email" type="String" db-name="Email" />
+		<column name="customField1" type="String" db-name="customField1" />
+		<column name="customField2" type="String" db-name="customField2" />       
+		<column name="customField3" type="String" db-name="customField3" />       
+		<column name="customField4" type="String" db-name="customField4" />
+		<column name="customField5" type="String" db-name="customField5" />       
+		<column name="customNumField1" type="Long" db-name="customNumField1" />    
+		<column name="customNumField2" type="Long" db-name="customNumField2" />    
+		<column name="customNumField3" type="Long" db-name="customNumField3" />    
+		<column name="customNumField4" type="Long" db-name="customNumField4" />    
+		<column name="customNumField5" type="Long" db-name="customNumField5" />    
+		<column name="customDate1" type="Date" db-name="customDate1" />        
+		<column name="customDate2" type="Date" db-name="customDate2" />        
+		<column name="customDate3" type="Date" db-name="customDate3" />
+		<column name="customDate4" type="Date" db-name="customDate4" />        
+		<column name="customDate5" type="Date" db-name="customDate5" />
+		<column name="policyIndex" type="Long" db-name="policyIndex" />
+		<column name="accountStatus" type="int" db-name="accountStatus" />
+		<column name="serviceIdentifier" type="String" db-name="ServiceIdentifier" />
+		<column name="airtimeReversalPolicyIndex" type="Long" db-name="airtimereversalpolicyindex" />
+		<column name="userPaymentBalance" type="double" db-name="UserPaymentBalance" />
+		<column name="creditLimit" type="double" db-name="CreditLimit"/>
+		<column name="creationDate" type="Date" db-name="CreationDate" />
+		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
+		<column name="assignTicketOnEscalationTo" type="long" db-name="AssignTicketOnEscalationTo" />
+		<order by="asc">
+			<order-column name="partnerType" />
+			<order-column name="affiliateName" />
+		</order>
+		<finder return-type="Affiliates" name="AffiliateName">
+			<finder-column name="affiliateName" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="AccountStatus">
+			<finder-column name="accountStatus" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="AccountStatusAndPartnerType">
+			<finder-column name="accountStatus" />
+			<finder-column name="partnerType" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Affiliates" name="MobileNumber">
+			<finder-column name="phone" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="AffiliateHierarchy" table="affiliateHierarchy" local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
+		<column name="affiliateIndex" type="long" db-name="affiliateIndex" primary="true"/>
+		<column name="affiliateName" type="String" db-name="affiliateName"/>
+		<column name="parentAffiliateIndex" type="Long" db-name="parentAffiliateIndex"/>
+		<column name="rootParent" type="Long" db-name="rootParent"/>
+		<column name="isRoot" type="Boolean" db-name="isRoot"/>
+		<column name="noOfChildAllowed" type="int" db-name="noOfChildAllowed"/>
+		<column name="level" type="int" db-name="level"/>
+		<column name="childHierarchyData" type="String" db-name="childHierarchyData"/>
+		<finder return-type="Collection" name="ParentAffiliateIndex">
+			<finder-column name="parentAffiliateIndex" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="IsRoot">
+			<finder-column name="isRoot" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="RootParentAndLevel">
+			<finder-column name="rootParent" />
+			<finder-column name="level" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="RootParent">
+			<finder-column name="rootParent" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="NoOfChildAllowed">
+			<finder-column name="noOfChildAllowed" comparator=">" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="ParentAndChildAllowed">
+			<finder-column name="parentAffiliateIndex" />
+			<finder-column name="noOfChildAllowed" comparator=">" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="AffiliateCommission" table="AffiliateCommission"
+		local-service="true" cache-enabled="true">
+		<column name="companyId" type="long"/>
+		<column name="affiliateCommissionIndex" type="long" primary="true"
+			db-name="AffiliateCommissionIndex" />
+		<column name="affiliateUserIndex" type="int" db-name="AffiliateUserIndex" />
+		<column name="billIndex" type="int" db-name="BillIndex" />
+		<column name="userIndex" type="int" db-name="UserIndex" />
+		<column name="commissionAmount" type="float" db-name="CommissionAmount" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="commissionPer" type="int" db-name="CommissionPer" />
+		<column name="locationId" type="int" db-name="locationId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="AirTimeReversalPolicy" table="airtimereversalpolicy" local-service="true" cache-enabled="false">
+        <column name="companyId" type="long"/>
+        <column name="airtimeReversalPolicyIndex" type="long" primary="true" db-name="airtimereversalpolicyindex"></column>
+        <column name="policyName" type="String" db-name="policyname"></column>
+        <column name="description" type="String" db-name="description"></column>
+        <column name="reversalTimeLimit" type="long" db-name="reversaltimelimit"></column>
+        <column name="reversalTimeUnit" type="int" db-name="reversaltimeunit"></column>
+        <column name="limitPerDay" type="long" db-name="limitperday"></column>
+		<column name="limitPerMonth" type="long" db-name="limitpermonth"></column>
+		<column name="affiliateIndex" type="long" db-name="affiliateindex"></column>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+    </entity>
+    
+    <entity name="AffiliateAllowances" table="affiliateAllowances" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="bankInstanceIndex" type="long" primary="true" db-name="bankInstanceIndex"></column>
+		<column name="affiliateIndex" type="Long" db-name="affiliateIndex"></column>
+		<column name="bankTypeIndex" type="Long" db-name="bankTypeIndex"></column>
+		<column name="balance" type="double" db-name="balance"></column>
+		<column name="startDate" type="Date" db-name="startDate"></column>
+		<column name="validityDate" type="Date" db-name="validityDate"></column>
+		<column name="creditLimit" type="double" db-name="creditLimit"></column>
+		<column name="isUnlimitedBank" type="boolean" db-name="isUnlimitedBank"></column>
+		<column name="customInfo1" type="String" db-name="customInfo1"></column>
+		<column name="customInfo2" type="String" db-name="customInfo2"></column>
+		<column name="customInfo3" type="String" db-name="customInfo3"></column>
+		<column name="customInfo4" type="String" db-name="customInfo4"></column>
+		<column name="customNumField1" type="Long" db-name="customNumField1" />    
+		<column name="customNumField2" type="Long" db-name="customNumField2" /> 
+		<finder name="AffiliateIndexAndBankTypeIndex" return-type="affiliateAllowances">
+			<finder-column name="affiliateIndex" />
+			<finder-column name="bankTypeIndex" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder name="AffiliateIndex" return-type="Collection">
+			<finder-column name="affiliateIndex" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+</service-builder>
