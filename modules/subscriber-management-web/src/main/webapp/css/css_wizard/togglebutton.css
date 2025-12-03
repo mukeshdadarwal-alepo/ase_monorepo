@@ -1,0 +1,97 @@
+.toggle-btn{
+  width: 210px;
+  height: 25px;
+  margin: 5px;
+  border-radius: 50px;
+  display: inline-block;
+  position: relative;
+  background : url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyklEQVQ4T42TaxHCQAyENw5wAhLACVUAUkABOCkSwEkdhNmbpHNckzv689L98toIAKjqGcAFwElEFr5ln6ruAMwA7iLyFBM/TPDuQSrxwf6fCKBoX2UMIYGYkg8BLOnVg2RiAEexGaQQq4w9e9klcxGLLAUwgDAcihlYAR1IvZA1sz/+AAaQjXhTQQVoe2Yo3E7UQiT2ijeQdojRtClOfVKvMVyVpU594kZK9zzySWTlcNqZY9tjCsUds00+A57z1e35xzlzJjee8xf0HYp+cOZQUQAAAABJRU5ErkJggg==') no-repeat 185px center var(--alepo-gray-dark-text);
+  cursor: pointer;
+  -webkit-transition: background-color .40s ease-in-out;
+  -moz-transition: background-color .40s ease-in-out;
+  -o-transition: background-color .40s ease-in-out;
+  transition: background-color .40s ease-in-out;
+  cursor:pointer;
+  }
+  .toggle-btn .round-btn{
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    margin-top: -10px;
+    -webkit-transition: all .30s ease-in-out;
+  -moz-transition: all .30s ease-in-out;
+  -o-transition: all .30s ease-in-out;
+  transition: all .30s ease-in-out;
+  }
+  .toggle-btn .cb-value{
+    position: absolute;
+    left:0;
+    right:0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    z-index: 9;
+    cursor:pointer;
+    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+  }
+  .toggle-btn.active{
+  	background : url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmUlEQVQ4T6WT0RWDMAhFeZs4ipu0mawZpaO4yevBc6hUIWLNd+4NeQDk5sE/PMkZwFvZywKSTxF5iUgH0C4JHGyF97IggFVSqyCFga0CvQSg70Mdwd8QSSr4sGBMcgavAgdvwQCtApvA2uKr1x7Pu++06ItrF5LXPB/CP4M0kKTwYRIDyRAOR9lJTuF0F0hOAJbKopVHOZN9ACS0UgowIx8ZAAAAAElFTkSuQmCC') no-repeat 10px center var(--alepo-color500);
+  }
+  
+  .active .round-btn {
+     left: 185px;
+	}
+	.toggle-text{
+		display: inline-block;
+	    font-weight: bold;
+	    color: #000111;
+	    position: absolute;
+	    left: 30px;
+	    top: 5px;
+	}
+	.active .toggle-text{
+	  color: #FFF;
+	  left: 30px;
+	}
+	
+	.toggle-text {
+		left:30px;
+		top:1px;
+	}
+	.PENDING{
+		font-weight: bold;
+		color:#f7ba4a;
+	}
+	.ACTIVE{
+		font-weight: bold;
+		color:#01aa48;
+	}
+	.CANCELLED{
+		font-weight: bold;
+		color:#F00;
+	}
+	.CANCELED{
+		font-weight: bold;
+		color:#F00;
+	}
+	.EXPIRED{
+		font-weight: bold;
+		color:#FC0;
+	}
+	.SUSPENDED{
+		font-weight: bold;
+		color:#F00;
+	}
+	.BLOCKED{
+		font-weight: bold;
+		color:#868c71;
+	}
+	.FREEZE{
+		font-weight: bold;
+		color:#90b6f4;
+	}
