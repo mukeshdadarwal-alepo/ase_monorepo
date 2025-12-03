@@ -1,0 +1,178 @@
+import com.alepo.se.workflow.handler.*;
+import org.apache.commons.lang.StringUtils;
+import com.alepo.se.workflow.utils.AjaxHelper;
+logger.info("==============================================================");
+logger.info("Provisioning Script");
+
+//added requestId for logging transactionId in log4j
+org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
+logger.info("=============================================================="+provisioningParam.get("transactionId"));
+
+def UPDATE_SUBSCRIPTION = "addonSubscriptionUpdate";
+def SERVICE_TRANSACTION_INDEX = "";
+def SUBSCRIPTIONINDEX = "";
+def SUBSCRIBERSTATE="";
+def SERVICESTATE="";
+DelegateContext ctx = new DelegateContext();
+ctx.getKeyparamMap().putAll(provisioningParam);
+ctx.setOperationCode(UPDATE_SUBSCRIPTION);
+ctx.setValue("callingOperationName",operationName);
+logger.info("The operation is called for "+operationName);
+//
+DelegateContext plpContext = new DelegateContext();
+plpContext.getKeyparamMap().putAll(provisioningParam);
+//
+ctx.getKeyparamMap().putAll(provisioningParam);
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
+SERVICESTATE = provisioningParam.get("SERVICESTATE");
+SUBSCRIBERSTATE = provisioningParam.get("SUBSCRIBERSTATE");
+SUBSCRIPTIONINDEX = provisioningParam.get("EXTERNAL_SYSTEM_IDENTIFIER");
+ctx.setValue("parentAccountId", provisioningParam.get("MBR_CORRELATION_ID"));
+ctx.setValue("subscriberId", provisioningParam.get("CRM_CORRELATION_INDEX"));
+ctx.setValue("subscriptionIndex", SUBSCRIPTIONINDEX);
+ctx.setValue("serviceTransactionIndex", SERVICE_TRANSACTION_INDEX);
+hasSubscriptionIdentifier = Boolean.valueOf(provisioningParam.get("hasSubscriptionIdentifier"));
+
+if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand") || "expireSubscriberService".equalsIgnoreCase(operationName))
+{
+	if("cancelService".equalsIgnoreCase(ctx.getValue("OPERATIONNAME")))
+	{
+		ctx.setValue("MSISDN", provisioningParam.get("OLD_MSISDN"));
+		ctx.setValue("IMSI", provisioningParam.get("OLD_IMSI"));
+	}
+	HOOK_OPERATION = "delete";
+}
+else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand"))
+{
+	HOOK_OPERATION = "update";
+}else{
+	HOOK_OPERATION = "add";
+}
+
+logger.info("Current State of Subscriber: " + SUBSCRIBERSTATE);
+if(SERVICESTATE.equalsIgnoreCase("-1") && !SUBSCRIBERSTATE.equalsIgnoreCase("NOT_STARTED"))
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning Skipped as service is in PENDING state");
+}
+else if(("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockSubscriberService".equalsIgnoreCase(operationName)) || ("ScheduledFreezeJob".equalsIgnoreCase(operationName)) || ("ScheduledUnfreezeJob".equalsIgnoreCase(operationName)) || ("cancelNotActivatedService".equalsIgnoreCase(operationName)) || ("SwitchProduct".equalsIgnoreCase(operationName) && HOOK_OPERATION.equalsIgnoreCase("delete")))
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning is skipped for " + operationName+ " service operation");
+}
+else
+{
+	if(!"PAYMENTPENDING".equalsIgnoreCase(SUBSCRIBERSTATE))
+	{
+		if(plpContext.containsKey("PLPMEMBER"))
+		{   
+			plpContext.setValue("subscriberId",provisioningParam.get("CRM_CORRELATION_INDEX"));	
+			plpContext.setValue("serviceTransactionIndex",provisioningParam.get("serviceTransactionIndex"));	
+			if(HOOK_OPERATION.equalsIgnoreCase("add"))
+			{ 
+				plpContext.setOperationCode("addPlpMember");
+			}
+			else if(HOOK_OPERATION.equalsIgnoreCase("delete"))
+			{
+			   plpContext.setValue("subscriptionIndex", SUBSCRIPTIONINDEX);
+			   plpContext.setOperationCode("deletePLPMember"); 
+			}
+			else if(HOOK_OPERATION.equalsIgnoreCase("update"))
+			{
+			   plpContext.setValue("subscriptionIndex", SUBSCRIPTIONINDEX);
+			   plpContext.setOperationCode("updatePLPMember"); 
+			}
+			//CSUP-5416_Added condition to Skipp updatePLPMember operation for Expiry service
+			if(SERVICESTATE.equalsIgnoreCase("5") && HOOK_OPERATION.equalsIgnoreCase("update") && ("updateSubscriberService".equalsIgnoreCase(operationName))){
+				logger.info("Skipping Update for Expiry service"); 
+			}
+			else{
+				logger.info("calling operation ==" + plpContext.getOperationCode());
+				DelegateResponse plpOpereationResponse = DelegateHandler.getInstance().process(plpContext);
+				logger.info("response of plpOpereationResponse ::"+plpOpereationResponse.getStatusCode());
+			}
+		}	
+		else if(plpContext.containsKey("CUG"))
+		{   
+			boolean cugOperationSet = false;
+			if(HOOK_OPERATION.equalsIgnoreCase("add") && plpContext.containsKey("MSISDN"))
+			{
+				cugOperationSet = true;
+				plpContext.setValue("msisdnNumber", plpContext.getValue("MSISDN"));
+				plpContext.setValue("CUGID", plpContext.getValue("CUG"));
+				plpContext.setOperationCode("addCugMember");
+			}
+			else if(HOOK_OPERATION.equalsIgnoreCase("delete") && plpContext.containsKey("OLD_MSISDN") && plpContext.containsKey("OLD_CUG"))
+			{
+				cugOperationSet = true;
+				plpContext.setValue("msisdnNumber", plpContext.getValue("OLD_MSISDN"));
+				plpContext.setValue("CUGID", plpContext.getValue("OLD_CUG"));
+				plpContext.setOperationCode("deleteCugMembers");
+				if("cancelService".equalsIgnoreCase(ctx.getValue("OPERATIONNAME")))
+				{
+					ctx.setValue("MSISDN", plpContext.getValue("OLD_MSISDN"));
+				}
+			}				
+
+			if(cugOperationSet)
+			{
+				logger.info("Calling CUG Operation == " + plpContext.getOperationCode());
+				DelegateResponse plpOpereationResponse = DelegateHandler.getInstance().process(plpContext);
+				logger.info("Response Code of CUG Operation :: " + plpOpereationResponse.getStatusCode());
+			}
+			else
+			{
+				logger.info("MSISDN or CUG related data for " + HOOK_OPERATION + " cug Member Operation is not present in the context, so skipping it");
+			}
+		}
+		
+		DelegateResponse operationResponse = DelegateHandler.getInstance().process(ctx);
+		String responseSubscritionIndex = null;
+		String subscriptionIndex = "";
+		if(operationResponse.getStatusCode() == 0){
+			subscriptionIndex =  (String) operationResponse.getKeyparamMap().get("subscriptionIndex");
+			responseSubscritionIndex = subscriptionIndex;
+		}else {
+			subscriptionIndex =  SUBSCRIPTIONINDEX;
+		}
+		if (StringUtils.isNotBlank(subscriptionIndex))
+		{
+			if(!"deleteSubscriber".equalsIgnoreCase(operationName)){
+				DelegateContext bankMappingContext = new DelegateContext();
+				bankMappingContext.setOperationCode("mapAllowancesWithSubscription");
+				bankMappingContext.setValue("externalSystemName", "OCS");	
+				bankMappingContext.setValue("serviceTransactionIndex", SERVICE_TRANSACTION_INDEX);
+				bankMappingContext.setValue("subscriptionIndex", subscriptionIndex);
+				bankMappingContext.setValue("transactionId", provisioningParam.get("transactionId"));
+				DelegateResponse bankMappingResponse =DelegateHandler.getInstance().process(bankMappingContext);
+				if (bankMappingResponse.getStatusCode() == 0)
+				{
+					logger.info("Bankmapping response : Request processed successfully.");
+				}else{
+					logger.error("Bankmapping response error: "+ bankMappingResponse.printStatusInfo());
+				}
+			}
+			DelegateContext correlationContext = new DelegateContext();
+			correlationContext.setOperationCode("manageCorrelationId");
+			correlationContext.setValue("externalSystemName", "OCS");
+			correlationContext.setValue("command", HOOK_OPERATION);
+			correlationContext.setValue("serviceTransactionIndex", SERVICE_TRANSACTION_INDEX);
+			correlationContext.setValue("externalSystemId", subscriptionIndex);
+			correlationContext.setValue("transactionId", provisioningParam.get("transactionId"));
+			DelegateResponse correlationResponse =DelegateHandler.getInstance().process(correlationContext);
+			logger.info("correlation response : "+ correlationResponse.printStatusInfo());
+		}
+		if(HOOK_OPERATION.equalsIgnoreCase("delete") && StringUtils.isBlank(responseSubscritionIndex)){
+			logger.fatal("Subscription not found in remove addon service, returning success and keeping response as is...");
+			response.setStatusCode(0);	
+		}else{
+			response.setStatusCode(operationResponse.getStatusCode());
+		}
+		System.out.println("Status=" + operationResponse.getStatusCode() + ", errorMessage=" + operationResponse.getStatusMessage());
+		response.setStatusMessage(operationResponse.getStatusMessage());
+		logger.info("==============================================================");
+	}else{
+		response.setStatusCode(0);
+		response.setStatusMessage("Provisioning is skipped as payment is pending");
+	}	
+}
