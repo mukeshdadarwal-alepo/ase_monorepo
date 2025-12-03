@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="PROVISIONING">
+        <portlet id="provisioninglogs"/>
+        <portlet id="provisioningtargets"/>
+        <portlet id="provisioningscript"/>
+        <portlet id="webhooks"/>
+        <portlet id="webhooklogs"/>
+    </category>
+</display>

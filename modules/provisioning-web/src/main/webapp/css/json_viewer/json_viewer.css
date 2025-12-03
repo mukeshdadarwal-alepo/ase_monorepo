@@ -1,0 +1,211 @@
+/* JSON Viewer Styles */
+.json-viewer-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 9999;
+    animation: fadeIn 0.2s ease;
+}
+
+.json-viewer-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 900px;
+    max-height: 80vh;
+    background: var(--alepo-color0);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.json-viewer-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--alepo-card-header-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--alepo-gray-light);
+    border-radius: 8px 8px 0 0;
+}
+
+.json-viewer-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--alepo-generic-text-color);
+    margin: 0;
+}
+
+.json-viewer-close {
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--alepo-gray-text);
+    transition: color 0.2s;
+}
+
+.json-viewer-close:hover {
+    color: var(--alepo-generic-text-color);
+}
+
+.json-viewer-content {
+    padding: 0;
+    overflow: auto;
+    flex: 1;
+    display: flex;
+    background-color: var(--alepo-color0);
+}
+
+.json-viewer-content pre {
+    margin: 0;
+    padding: 15px;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--alepo-generic-text-color);
+    background: var(--alepo-white50);
+    border: none;
+    white-space: pre-wrap;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.json-viewer-footer {
+    padding: 10px 20px;
+    margin:0px;
+    border-top: 1px solid var(--alepo-card-header-border);
+    text-align: right;
+    background: var(--alepo-gray-light);
+    border-radius: 0 0 8px 8px;
+}
+
+/* JSON Syntax Highlighting */
+.json-key {
+    color: var(--alepo-color500);
+}
+
+.json-string {
+    color: #198754;
+}
+
+.json-number {
+    color: #d63384;
+}
+
+.json-boolean {
+    color: #fd7e14;
+}
+
+.json-null {
+    color: var(--alepo-gray-text);
+}
+
+/* Action Icons */
+.action-icon {
+    color: var(--alepo-gray-text);
+    margin-right: 8px;
+    transition: color 0.2s;
+}
+
+.action-icon:hover {
+    color: var(--alepo-color500);
+}
+
+.action-icon.error {
+    color: #dc3545;
+}
+
+.action-icon.error:hover {
+    color: #bb2d3b;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Dark Mode Support */
+body.moon .json-viewer-container {
+    background: var(--alepo-dark300);
+}
+
+body.moon .json-viewer-header,
+body.moon .json-viewer-footer {
+    background: var(--alepo-dark700);
+    border-color: var(--alepo-dark800);
+}
+
+body.moon .json-viewer-title {
+    color: var(--alepo-gray-dark-text);
+}
+
+body.moon .json-viewer-content pre {
+    background: var(--alepo-dark500);
+    color: var(--alepo-gray-dark-text);
+}
+
+body.moon .json-key {
+    color: #6ea8fe;
+}
+
+body.moon .json-string {
+    color: #79dfa5;
+}
+
+body.moon .json-number {
+    color: #e685b5;
+}
+
+body.moon .json-boolean {
+    color: #ffc078;
+}
+
+body.moon .json-null {
+    color: #a1a1aa;
+}
+
+
+body.moon .action-icon:hover {
+    color: var(--alepo-color200);
+}
+
+/* Buttons using Alepo design system */
+
+.btn-icon {
+    margin-right: 0.5rem;
+}
+
+.btn-outline-icon {
+    margin-right: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--alepo-btn-primary-background-color);
+    border: 1px solid var(--alepo-btn-primary-border-color);
+    color: var(--alepo-btn-primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--alepo-btn-primary-hover-background-color);
+    border-color: var(--alepo-btn-primary-hover-border-color);
+    color: var(--alepo-btn-primary-hover-color);
+}
+
+.cancel-button {
+    background-color: transparent;
+    border: 1px solid var(--alepo-btn-outline-secondary-border-color);
+    color: var(--alepo-btn-outline-secondary-color);
+}
+
+.cancel-button:hover {
+    background-color: var(--alepo-btn-outline-secondary-hover-background-color);
+    border-color: var(--alepo-btn-outline-secondary-hover-border-color);
+    color: var(--alepo-btn-outline-secondary-hover-color);
+}
