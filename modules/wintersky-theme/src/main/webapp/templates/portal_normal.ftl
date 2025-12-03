@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<#include init />
+
+<html class="${root_css_class}" dir="<@liferay.language key="lang.dir" />" lang="${w3c_language_id}">
+
+<head>
+	<title><@liferay.language key="demo" /> ${html_title}</title>
+
+	<meta content="initial-scale=1.0, width=device-width" name="viewport" />
+
+	<@liferay_util["include"] page=top_head_include />
+</head>
+
+<body class="${css_class}">
+
+<@liferay_ui["quick-access"] contentId="#main-content" />
+
+<@liferay_util["include"] page=body_top_include />
+
+<script type="text/javascript">
+	globalDateFormat = "dd-MMM-yyyy";
+	globalTimeFormat = "HH:mm:ss";
+	globalServerDateTime = null;
+	calendarDateFormat = "dd-M-yy";
+	toastTimeProperty = '${toastTimeProperty!""}';
+	alepoColor50 = '${alepoColor50!"#fff0f1"}';
+	alepoColor100 = '${alepoColor100!"#ffe2e4"}';
+	alepoColor200 = '${alepoColor200!"#ffc9cf"}';
+	alepoColor300 = '${alepoColor300!"#ff9da9"}';
+	alepoColor400 = '${alepoColor400!"#ff667b"}';
+	alepoColor500 = '${alepoColor500!"#ff3152"}';
+	alepoColor600 = '${alepoColor600!"#f00e3c"}';
+	alepoColor700 = '${alepoColor700!"#e10538"}';
+	alepoColor800 = '${alepoColor800!"#aa0732"}';
+	alepoColor900 = '${alepoColor900!"#910a31"}';
+	alepoColor950 = '${alepoColor950!"#520016"}';
+	alepoColorWhite='#ffffff';
+	alepoColorBlack='#1b1e21';
+	var logoLightPath = '${logo_light_path!""}';
+    var logoDarkPath = '${logo_dark_path!""}';
+    var defaultLightLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-light.png';
+    var defaultDarkLogo = '${themeDisplay.getPathThemeImages()}/logo/logo-dark.png';
+    var initialIsDark = ${(is_dark_theme!false)?string};
+
+	<#if globalDateFormat??>
+		globalDateFormat = '${globalDateFormat!"dd-MMM-yyyy"}';
+		globalTimeFormat = '${globalTimeFormat!"HH:mm:ss"}';
+		globalServerDateTime = '${globalServerDateTime!""}';
+		calendarDateFormat = '${calendarDateFormat!"dd-M-yy"}';
+	</#if>
+		function loadLogo(isDark) {
+		var logoPath = isDark ? logoDarkPath : logoLightPath;
+				var fallbackPath = isDark ? defaultDarkLogo : defaultLightLogo;
+
+				var img = new Image();
+				img.onload = function() {
+		$('#adminLogo').attr('src', logoPath);
+		};
+				img.onerror = function() {
+		$('#adminLogo').attr('src', fallbackPath);
+		};
+				img.src = logoPath;
+			}
+
+			function updateTheme(isDark) {
+		if (isDark) {
+		$("#toggle-color use").attr("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
+		applyColor('moon');
+		} else {
+		$("#toggle-color use").attr("href", "/o/wintersky-theme/images/clay/icons.svg#moon");
+		applyColor('sun');
+		}
+				loadLogo(isDark);
+				document.cookie = "darkTheme=" + isDark + ";path=/;";
+			}
+
+	$(document).ready(function(){
+		$('[data-toggle="popover"]').popover();
+		var isDarkTheme = initialIsDark;
+
+		updateTheme(isDarkTheme);
+
+		$("#toggle-color").click(function() {
+		isDarkTheme = !isDarkTheme;
+		updateTheme(isDarkTheme);
+		});
+    });
+</script>
+<div class="d-flex flex-column min-vh-100">
+	<#if show_control_menu!false>
+        <@liferay.control_menu />
+    </#if>
+
+	<div class="d-flex flex-column flex-fill" id="wrapper">
+		<#if show_header!false>
+			<header id="banner">
+				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3 px-0" id="navbar-wrapper" >
+					<div class="container-fluid px-0">
+						<a class="${logo_css_class!""} align-items-center d-inline-flex d-md-none logo-xs" href="${site_default_url!""}" rel="nofollow">
+							<img alt="${logo_description!""}" class="mr-2" height="56" src="${site_logo!""}" />
+
+							<#if show_site_name!false>
+								<h2 class="font-weight-bold h2 mb-0 text-dark">${site_name!""}</h2>
+							</#if>
+						</a>
+
+						<#include "${full_templates_path}/navigation.ftl" />
+					</div>
+				</div>
+			</header>
+		</#if>
+
+		<section class="${portal_content_css_class!""} flex-fill" id="content">
+			<h2 class="sr-only" role="heading" aria-level="1">${the_title!""}</h2>
+
+			<#if selectable!false>
+				<@liferay_util["include"] page=content_include />
+			<#else>
+				${portletDisplay.recycle()}
+
+				${portletDisplay.setTitle(the_title!"")}
+
+				<@liferay_theme["wrap-portlet"] page="portlet.ftl">
+					<@liferay_util["include"] page=content_include />
+				</@>
+			</#if>
+		</section>
+
+		<#if show_footer!false>
+			<footer id="footer" role="contentinfo">
+				<div class="container-fluid p-3">
+					<div class="row px-2">
+						<div class="col-4 text-center text-md-left">
+							<@liferay.language key="footer-copyright" />
+							<a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;<@liferay.language key="footer.year" />&nbsp;
+						</div>
+						<div class="col text-center text-md-left">
+						<marquee class="license_expiration_message"> ${license_expiration_message!""} </marquee>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</#if>
+	</div>
+</div>
+
+<@liferay_util["include"] page=body_bottom_include />
+
+<@liferay_util["include"] page=bottom_include />
+
+<#if is_aiAgentAssist_enabled!false>
+	<#include "${full_templates_path}/agent_assist.ftl" />
+</#if>
+
+</body>
+
+</html>
