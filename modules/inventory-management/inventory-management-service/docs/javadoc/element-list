@@ -1,0 +1,8 @@
+com.alepo.se.crm.inventory.advice
+com.alepo.se.crm.inventory.model.aspect
+com.alepo.se.crm.inventory.model.impl
+com.alepo.se.crm.inventory.service.base
+com.alepo.se.crm.inventory.service.http
+com.alepo.se.crm.inventory.service.impl
+com.alepo.se.crm.inventory.service.persistence.impl
+com.alepo.se.crm.inventory.service.persistence.impl.constants
