@@ -1,0 +1,165 @@
+<?xml version="1.0"?>
+<!DOCTYPE liferay-portlet-app PUBLIC "-//Liferay//DTD Portlet Application 7.4.0//EN" "http://www.liferay.com/dtd/liferay-portlet-app_7_4_0.dtd">
+
+<liferay-portlet-app>
+	<portlet>
+        <portlet-name>sessions</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>sessions aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>sessioncalls</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>sessioncalls aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>plpmember</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>plpmember aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>banktypes</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>banktypes aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>chargeableevent</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>chargeableevent aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>avputil</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>avputil aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>cug</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>cug aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>cugmember</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>cugmember aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>tieredtariff</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>tieredtariff aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>tieredtariffpolicy</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>tieredtariffpolicy aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>rateplan</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>rateplan aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>rateplanperiod</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>rateplanperiod aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>voicerates</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>voicerates aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>voiceratenames</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>voiceratenames aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>ratereferencetable</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>ratereferencetable aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>publicholidays</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>publicholidays aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>holidaypolicy</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>holidaypolicy aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>subscription</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>subscription aleposewrapper</css-class-wrapper>
+    </portlet>
+	<role-mapper>
+		<role-name>administrator</role-name>
+		<role-link>Administrator</role-link>
+	</role-mapper>
+	<role-mapper>
+		<role-name>guest</role-name>
+		<role-link>Guest</role-link>
+	</role-mapper>
+	<role-mapper>
+		<role-name>power-user</role-name>
+		<role-link>Power User</role-link>
+	</role-mapper>
+	<role-mapper>
+		<role-name>user</role-name>
+		<role-link>User</role-link>
+	</role-mapper>
+</liferay-portlet-app>
