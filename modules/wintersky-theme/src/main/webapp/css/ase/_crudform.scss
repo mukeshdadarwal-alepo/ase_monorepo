@@ -1,0 +1,36 @@
+.crudform label {
+	display: block;
+    font-variant: normal;
+    font-weight: 600;
+    padding-right: 5px;
+    text-align: left;
+    white-space: nowrap;
+    margin-bottom: 2px;
+}
+
+.crudform  textarea {
+	height: 45px;
+	width:200px;
+	margin-bottom: 2px;
+}
+
+.crudform  input[type=text] {	
+	width:200px;
+	margin-bottom: 2px;	
+}
+
+.crudform  input[type=checkbox] {	
+	float:left;
+	margin-right: 10px;
+    margin-left: 25px;
+    margin-top: 3px;
+}
+
+.crudform  select {	
+	width:200px;
+	margin-bottom: 2px;
+}
+
+.btn {
+	margin: 0px 2px 0px 2px;
+}
