@@ -1,0 +1,79 @@
+<%@page import="java.io.File"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
+<%@page import="com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.subscriber.model.UserDocuments" %>
+
+<%
+String dir="documents"+File.separator;
+request.setAttribute("dir", dir);
+
+	String recordId = (String) request.getParameter("recId");
+	Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recordId));
+	SubscriberState subCurrentState = subscriberObj.getState();
+	
+	PortletRequest downloadPhotoReq=  (PortletRequest) request.getAttribute("javax.portlet.request");
+	PortletURL downloadPhotoURL = PortletURLFactoryUtil.create(downloadPhotoReq, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
+	downloadPhotoURL.setParameter("dir", dir+subscriberObj.getSubscriberId());
+	downloadPhotoURL.setParameter("downloadRequest", "downloadRequest");
+	UserDocuments userDocuments=UserDocumentsLocalServiceUtil.getSubscriberPic(subscriberObj.getSubscriberIndex());
+%>
+<liferay-portlet:renderURL windowState="pop_up" varImpl="uploadPhoto">
+				<portlet:param name="mvcPath" value="/userdocuments/userdocuments_form.jsp" />
+				<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
+				<portlet:param name="from360" value="true" />
+				<portlet:param name="uploadPhoto" value="uploadPhoto" />
+				<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
+</liferay-portlet:renderURL>
+
+
+<div class="container-fluid px-0">
+    <div class="user-profile-card mb-3">
+        <div class="row px-4">
+            <div class="col-6" id="header_profile_pic" dependson="profile_pic">
+                <div class="row">
+                    <div class="px-0 col-auto">
+                    	
+                        <%if(null!=userDocuments){ %>
+                            <img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');" src="<%= downloadPhotoURL%>&fileName=${cusPojo.profilePicDocument.filePathForBrowserDisplay}" class="profile-pic"/>
+                        <%}else { %>
+                        	<a href="javascript: void(0);">	<i class="fa-solid fa-circle-user profile-pic p-2 ml-2" onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');"></i></a>
+                        <%} %>
+                    </div>
+                    <div class="col-md-10 row">
+                        <div class="col-auto profile-name"><label>${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</label></div>
+                        <div class="col-auto profile-number">${cusPojo.subscriberDetail.mobile}</div>
+                        <div class="col-auto profile-email"><a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />', '${sendMailUrl}&CMD=sendemail','800','800');">${cusPojo.subscriberDetail.email}</a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 row d-flex justify-content-end">
+                <alepo-core:div class="col-5">
+                </alepo-core:div>
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" id="reload-account-summary">
+                    <div class="row profile-icon"><i class="fa-solid fa-arrow-rotate-right icon-color"></i></div>
+                    <div class="row profile-text"><liferay-ui:message key="REFRESH"/></div>
+                </alepo-core:div>
+                <%if(subCurrentState != SubscriberState.FINALIZED){%>
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" dependson="sendSMS" onclick="sendSms();">
+                    <div class="row profile-icon"><i class="fa-regular fa-comment icon-color"></i></div>
+                    <div class="row profile-text-sms"><liferay-ui:message key="CUSTOMER_DETAILS_SEND_SMS"/></div>
+                </alepo-core:div>
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" dependson="sendEmail" onclick="sendEmail();">
+                    <div class="row profile-icon"><i class="fa-regular fa-envelope icon-color"></i> </div>
+                     <div class="row profile-text-sms"><liferay-ui:message key="CUSTOMER_DETAILS_SEND_EMAIL"/></div>
+                </alepo-core:div>
+                <%} %>
+                <alepo-core:div class="col d-flex flex-column align-items-center profile-btn" dependson="deleteSubscriber" onClick="javascript:openDeletePopupLink();">
+                    <div class="row profile-icon"><i class="fa-regular fa-trash-can icon-color"></i></div>
+                    <div class="row profile-text"><liferay-ui:message key="CUSTOMER_DETAILS_DELETECUSTOMER"/></div>
+                </alepo-core:div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+.fa-solid.fa-circle-user{
+font-size:45px !important;
+}
+</style>
