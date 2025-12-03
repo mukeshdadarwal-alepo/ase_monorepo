@@ -1,0 +1,16 @@
+Bundle-Name: Alepo Inventory Management API
+Bundle-SymbolicName: com.alepo.se.crm.inventory.api
+Bundle-Version: 12.3.0
+Revision: HEAD
+Branch: main
+Export-Package: \
+	com.alepo.se.crm.inventory.exception,\
+	com.alepo.se.crm.inventory.model,\
+	com.alepo.se.crm.inventory.service,\
+	com.alepo.se.crm.inventory.service.persistence,\
+	com.alepo.se.crm.inventory.constants,\
+	com.alepo.se.crm.inventory.processor,\
+	com.alepo.se.crm.inventory.threadlocal,\
+	com.alepo.se.crm.inventory.util
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../inventory-management-service/service.xml
