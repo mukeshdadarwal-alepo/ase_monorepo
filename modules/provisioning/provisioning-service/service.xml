@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.crm.provisioning">
+	<namespace>provisioning</namespace>
+	<!-- Provisioning -->
+	<entity name="CorrelationIds" table="correlationids" local-service="true" cache-enabled="false">
+		<column name="serviceTransactionIndex" type="long" primary="true" db-name="servicetransactionindex" />
+		<column name="externalSystemName" type="String" primary="true" db-name="externalsystemname" />
+		<column name="externalSystemId" type="String" db-name="externalsystemid" />
+	</entity>
+	
+	<entity name="ProvisioningLogs" table="ProvisioningLogs" local-service="true" cache-enabled="false">
+		<column name="provisioningLogIndex" type="long" primary="true" db-name="provisioningLogIndex" />
+		<column name="provisioningLogIdentifier" type="String" db-name="provisioningLogIdentifier" />
+		<column name="userIndex" type="long" db-name="userIndex" />
+		<column name="command" type="String" db-name="command" />
+		<column name="errorCode" type="int" db-name="errorCode" />
+		<column name="errorMessage" type="String" db-name="errorMessage" />
+		<column name="retryCount" type="int" db-name="retryCount" />
+		<column name="dateOfProvisioning" type="Date" db-name="dateOfProvisioning" />
+		<column name="lastProvisionedDate" type="Date" db-name="lastProvisionedDate" />
+		<column name="commandName" type="String" db-name="commandName" />
+		<column name="provisioningTargetIndex" type="long" db-name="provisioningTargetIndex" />
+		<column name="serviceTransactionIndex" type="long" db-name="ServiceTransactionIndex" />
+		<column name="provisioningTransactionId" type="String" db-name="provisioningTransactionId" />
+		<column name="operationName" type="String" db-name="operationName" />
+		<column name="jobName" type="String" db-name="jobName" />
+		<finder name="ProvisioningTransactionIdAndUserIndex" return-type="ProvisioningLogs" unique="true">
+			<finder-column name="provisioningTransactionId" />
+			<finder-column name="userIndex" />
+		</finder>
+		<finder name="ProvisioningTransactionIdAndUserIndexAndDate" return-type="ProvisioningLogs" unique="true">
+			<finder-column name="provisioningTransactionId" />
+			<finder-column name="userIndex" />
+			<finder-column name="dateOfProvisioning" />
+		</finder>
+		<finder name="ProvisioningTransactionId" return-type="ProvisioningLogs" unique="true">
+			<finder-column name="provisioningTransactionId" />
+		</finder>
+		<finder name="UserIndexAndTransactionIndex" return-type="Collection">
+			<finder-column name="userIndex" />
+			<finder-column name="serviceTransactionIndex" />
+		</finder>
+		<finder name="ProvisioningIndexAndDate" return-type="ProvisioningLogs" unique="true">
+			<finder-column name="provisioningLogIndex" />
+			<finder-column name="dateOfProvisioning" />
+		</finder>
+	</entity>
+	
+	<entity name="ProvisioningRetryLogs" table="ProvisioningRetryLogs" local-service="true" cache-enabled="false">
+		<column name="provisioningRetryLogIndex" type="long" primary="true" db-name="provisioningRetryLogIndex" />
+		<column name="provisioningLogIndex" type="long" db-name="provisioningLogIndex" />
+		<column name="command" type="String" db-name="command" />
+		<column name="dateOfProvisioning" type="Date" db-name="dateOfProvisioning" />
+		<column name="retriedByUser" type="long" db-name="retriedByUser" />
+		<column name="errorMessage" type="String" db-name="ErrorMessage" />
+		<column name="errorCode" type="String" db-name="ErrorCode" />
+	</entity>
+	
+	<entity name="ExternalTransactionLog" table="externaltransactionlog" local-service="true" cache-enabled="false">
+		<column name="transactionLogIndex" type="int" db-name="TransactionLogIndex" primary="true" />
+		<column name="transactionTime" type="Date" db-name="TransactionTime" />
+		<column name="userId" type="String" db-name="UserId" />
+		<column name="transactionType" type="int" db-name="TransactionType" />
+		<column name="transactionData" type="String" db-name="TransactionData" />
+		<column name="externalSystem" type="int" db-name="ExternalSystem" />
+		<column name="transactionResult" type="int" db-name="TransactionResult" />
+		<column name="responseCode" type="int" db-name="ResponseCode" />
+		<column name="requestType" type="int" db-name="RequestType" />
+	</entity>
+	
+    <entity name="ProvisioningTargets" table="ProvisioningTargets" local-service="true" cache-enabled="true">
+		<column name="provisioningTargetIndex" type="long" primary="true" db-name="provisioningTargetIndex" />
+		<column name="provisioningTargetName" type="String" db-name="provisioningTargetName" />
+		<column name="provisioningTargetLabel" type="String" db-name="provisioningTargetLabel" />
+		<column name="targetDescription" type="String" db-name="description" />
+		<column name="executionOrder" type="int" db-name="executionOrder" />
+		<column name="webServiceEndPoint" type="String" db-name="webServiceEndPoint" />
+		<column name="webServiceEndPointUser" type="String" db-name="webServiceEndPointUser" />
+		<column name="encryptedWebServiceEndPointPassword" type="String" db-name="webServiceEndPointPassword" />
+		<column name="passwordEncryptionMethod" type="int" db-name="passwordEncryptionMethod" />
+		<column name="basicAuth" type="boolean" db-name="BasicAuth" />
+		<column name="async" type="boolean" db-name="async" />
+		<column name="active" type="boolean" db-name="active" />
+		<column name="dateFormat" type="String" db-name="dateFormat" />
+		<order by="asc">
+			<order-column name="executionOrder" />
+		</order>
+		<finder name="provisioningTargetName" return-type="ProvisioningTargets" unique="true">
+			<finder-column name="provisioningTargetName" />
+		</finder>
+		<finder name="Status" return-type="Collection">
+			<finder-column name="active" />
+		</finder>
+		<finder name="IsAsync" return-type="Collection">
+			<finder-column name="async" />
+		</finder>
+	</entity>
+	
+	<entity name="ProvisioningTargetParameters" table="ProvisioningTargetParameters"
+		local-service="true" cache-enabled="true">
+		<column name="targetParameterIndex" type="long" primary="true" db-name="targetParameterIndex" />
+		<column name="targetParameterName" type="String" db-name="targetParameterName" />
+		<column name="provisioningTargetIndex" type="long" db-name="provisioningTargetIndex" />
+		<column name="parameterDescription" type="String" db-name="description" />
+		<finder name="ProvisioningTargetIndex" return-type="Collection">
+			<finder-column name="provisioningTargetIndex" />
+		</finder>
+	</entity>
+</service-builder>
