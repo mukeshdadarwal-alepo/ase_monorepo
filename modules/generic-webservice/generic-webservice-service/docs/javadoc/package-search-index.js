@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.alepo.product.ase.model.impl"},{"l":"com.alepo.product.ase.service.base"},{"l":"com.alepo.product.ase.service.http"},{"l":"com.alepo.product.ase.service.impl"},{"l":"com.alepo.product.ase.service.persistence.impl"},{"l":"com.alepo.product.ase.service.persistence.impl.constants"}]

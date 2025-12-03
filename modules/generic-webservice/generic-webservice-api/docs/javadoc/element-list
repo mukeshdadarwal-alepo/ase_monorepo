@@ -1,0 +1,6 @@
+com.alepo.product.ase.exception
+com.alepo.product.ase.generic
+com.alepo.product.ase.model
+com.alepo.product.ase.service
+com.alepo.product.ase.service.persistence
+com.alepo.product.ase.util
