@@ -1,0 +1,40 @@
+.processing {
+    background-position: 6px 50%;
+    background-repeat: no-repeat;
+    padding-left: 30px;
+    border-color: transparent;
+    border-style: solid;
+    border-width: 0.0625rem;
+    border-radius: 0.25rem;
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    padding: 1.03125rem 1rem;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.modal-open .modal {
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+.alp-modal-sm-vertical {
+    height: 600px !important;
+    width: 450px !important;
+}
+
+.alp-modal-md-vertical {
+    height: 750px !important;
+    width: 600px !important;
+}
+
+.alp-modal-lg-vertical {
+    height: 1000px !important;
+    width: 750px !important;
+}
+
+.alp-modal-xl-vertical {
+    height: 1300px !important;
+    width: 750px !important;
+}
