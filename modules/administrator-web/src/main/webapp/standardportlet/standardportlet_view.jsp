@@ -1,0 +1,11 @@
+<%@page import="com.liferay.portal.kernel.theme.ThemeDisplay"%>
+<%@page import="com.liferay.portal.kernel.util.WebKeys"%>
+<%@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
+
+<%
+ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
+String title = themeDisplay.getLayout().getName(themeDisplay.getLocale());
+%>
+<div align="center">
+<span class="message-style"><liferay-ui:message key="DEFAULT_MESSAGE"/> "<%=title %>"</span>
+</div>
