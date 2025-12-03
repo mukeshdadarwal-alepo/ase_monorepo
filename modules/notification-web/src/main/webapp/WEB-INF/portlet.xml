@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?><portlet-app xmlns="http://xmlns.jcp.org/xml/ns/portlet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/portlet http://xmlns.jcp.org/xml/ns/portlet/portlet-app_3_0.xsd">
+    <portlet>
+        <portlet-name>events</portlet-name>
+        <display-name>Events Configuration</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/events/event_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Events Configuration</title>
+            <short-title>Events Configuration</short-title>
+            <keywords>Events Configuration</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>templateVariables</portlet-name>
+        <display-name>Template Variables</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/templateVariables/view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Template Variables</title>
+            <short-title>Template Variables</short-title>
+            <keywords>Template Variables</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>eventType</portlet-name>
+        <display-name>Event Types</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/eventtype/eventtype_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Event Types</title>
+            <short-title>Event Types</short-title>
+            <keywords>Event Types</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>smppconf</portlet-name>
+        <display-name>SMPP Configurations</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/smppconf/smppconf_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>SMPP Configurations</title>
+            <short-title>SMPP Configurations</short-title>
+            <keywords>SMPP Configurations</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>notificationLogs</portlet-name>
+        <display-name>Notifications Logs</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/notificationlogs/notificationlogs_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Notifications Logs</title>
+            <short-title>Notifications Logs</short-title>
+            <keywords>Notifications Logs</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>EventImport</portlet-name>
+        <display-name>EventImport</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/EventImport/view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Event Import</title>
+            <short-title>Event Import</short-title>
+            <keywords>Event Import</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>SchedulerView</portlet-name>
+        <display-name>SchedulerView</display-name>
+        <portlet-class>com.alepo.se.notification.web.portlet.ScheduledEventPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/scheduler/scheduler_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Event Scheduler</title>
+            <short-title>Event Scheduler</short-title>
+            <keywords>Event Scheduler</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>EmailUpdate</portlet-name>
+        <display-name>EmailUpdate</display-name>
+        <portlet-class>com.alepo.se.notification.web.portlet.EmailDataUpdatePortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/emailupdate/email_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Email Configuration Update</title>
+            <short-title>Email Configuration Update</short-title>
+            <keywords>Email Configuration Update</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>ConsumerInfo</portlet-name>
+        <display-name>ActiveMQ Consumers Information</display-name>
+        <portlet-class>com.alepo.se.notification.web.portlet.ConsumerInitializePortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/consumerinfo/consumers_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>ActiveMQ Consumers Information</title>
+            <short-title>ActiveMQ Consumers Information</short-title>
+            <keywords>ActiveMQ Consumers Information</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>emailrule</portlet-name>
+        <display-name>Email Rule</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/emailrule/view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Email Rule</title>
+            <short-title>Email Rule</short-title>
+            <keywords>Email Rule</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>CronBuilder</portlet-name>
+        <display-name>Cron Maker</display-name>
+        <portlet-class>com.alepo.se.notification.web.portlet.CronBuilderPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/cronbuilder/cronbuilder_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Cron Builder</title>
+            <short-title>Cron Builder</short-title>
+            <keywords>Cron Builder</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+</portlet-app>
