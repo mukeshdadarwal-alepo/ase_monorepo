@@ -1,0 +1,215 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.crm.tt.model.AppliedEscalationRule">
+		<field name="appliedEscalationRuleIndex" type="long" />
+		<field name="troubleTicketIndex" type="long" />
+		<field name="escalationRuleIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.EntityLocks">
+		<field name="lockIndex" type="long" />
+		<field name="entity" type="String" />
+		<field name="lockID" type="long" />
+		<field name="lockTime" type="Date" />
+		<field name="lockedBy" type="String" />
+		<field name="lockMode" type="String" />
+		<field name="unlockTime" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.EscalationJob">
+		<field name="escalationJobIndex" type="long" />
+		<field name="troubleTicketIndex" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="createdBy" type="String" />
+		<field name="updateDate" type="Date" />
+		<field name="escalationDate" type="Date" />
+		<field name="troubleTicketEscalationRuleIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TicketAttachments">
+		<field name="attachmentIndex" type="long" />
+		<field name="description" type="String" />
+		<field name="contents" type="String" />
+		<field name="contentType" type="String" />
+		<field name="contentLength" type="long" />
+		<field name="filename" type="String" />
+		<field name="ticketIndex" type="long" />
+		<field name="createdDate" type="Date" />
+		<field name="createdBy" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TicketHierarchy">
+		<field name="ticketIndex" type="long" />
+		<field name="parentTicketIndex" type="long" />
+		<field name="rootTicketIndex" type="long" />
+		<field name="isRoot" type="int" />
+		<field name="isParent" type="int" />
+		<field name="level" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TroubleTicketCategory">
+		<field name="ttCategoryIndex" type="long" />
+		<field name="ttType" type="String" />
+		<field name="ttCategoryName" type="String" />
+		<field name="ttCategoryDescription" type="String" />
+		<field name="ttApplicableFor" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TroubleTicketEscalationRule">
+		<field name="troubleTicketEscalationRuleIndex" type="long" />
+		<field name="categoryIndex" type="long" />
+		<field name="subCategoryIndex" type="long" />
+		<field name="escalationTime" type="int" />
+		<field name="autoAssignTo" type="String" />
+		<field name="createDate" type="Date" />
+		<field name="active" type="boolean" />
+		<field name="userRoleNames" type="String" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="double" />
+		<field name="customNumField2" type="double" />
+		<field name="customNumField3" type="double" />
+		<field name="customNumField4" type="double" />
+		<field name="customNumField5" type="double" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+		<field name="assignedTo" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TroubleTickets">
+		<field name="troubleTicketIndex" type="long" />
+		<field name="troubleTicketType" type="String" />
+		<field name="problemDescription" type="String" />
+		<field name="resoultionDescription" type="String" />
+		<field name="severity" type="String" />
+		<field name="raisedFor" type="String" />
+		<field name="status" type="int" />
+		<field name="lastStatusUpdateTime" type="Date" />
+		<field name="lastModify" type="Date" />
+		<field name="createDate" type="Date" />
+		<field name="createdBy" type="String" />
+		<field name="ttCategoryIndex" type="long" />
+		<field name="ticketOwner" type="String" />
+		<field name="priority" type="int" />
+		<field name="synopsis" type="String" />
+		<field name="subscriberIndex" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="mobile" type="long" />
+		<field name="masterTicketId" type="Integer" />
+		<field name="isMbr" type="boolean" />
+		<field name="hierarchyType" type="Integer" />
+		<field name="ttSubCategoryIndex" type="long" />
+		<field name="assignedAffiliateIndex" type="long" />
+		<field name="userGroupIndex" type="long" />
+		<field name="internalComments" type="String" />
+		<field name="externalComments" type="String" />
+		<field name="lastUpdatedFromIP" type="String" />
+		<field name="ticketDueDate" type="Date" />
+		<field name="ttCloseDate" type="Date" />
+		<field name="additionalDetails" type="String" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customField6" type="String" />
+		<field name="customField7" type="String" />
+		<field name="customField8" type="String" />
+		<field name="customField9" type="String" />
+		<field name="customField10" type="String" />
+		<field name="customField11" type="String" />
+		<field name="customField12" type="String" />
+		<field name="customField13" type="String" />
+		<field name="customField14" type="String" />
+		<field name="customField15" type="String" />
+		<field name="customField16" type="String" />
+		<field name="customField17" type="String" />
+		<field name="customField18" type="String" />
+		<field name="customField19" type="String" />
+		<field name="customField20" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TroubleTicketsHistory">
+		<field name="troubleTicketIndex" type="long" />
+		<field name="troubleTicketType" type="String" />
+		<field name="historyDate" type="Date" />
+		<field name="updatedBy" type="String" />
+		<field name="problemDescription" type="String" />
+		<field name="resoultionDescription" type="String" />
+		<field name="severity" type="String" />
+		<field name="raisedFor" type="String" />
+		<field name="status" type="int" />
+		<field name="lastStatusUpdateTime" type="Date" />
+		<field name="createDate" type="Date" />
+		<field name="createdBy" type="String" />
+		<field name="ttCategoryIndex" type="long" />
+		<field name="ttSubCategoryIndex" type="long" />
+		<field name="ticketOwner" type="String" />
+		<field name="priority" type="int" />
+		<field name="synopsis" type="String" />
+		<field name="subscriberIndex" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="mobile" type="long" />
+		<field name="masterTicketId" type="Integer" />
+		<field name="assignedAffiliateIndex" type="long" />
+		<field name="userGroupIndex" type="long" />
+		<field name="internalComments" type="String" />
+		<field name="externalComments" type="String" />
+		<field name="lastUpdatedFromIP" type="String" />
+		<field name="ticketDueDate" type="Date" />
+		<field name="ttCloseDate" type="Date" />
+		<field name="lastModify" type="Date" />
+		<field name="additionalDetails" type="String" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customField6" type="String" />
+		<field name="customField7" type="String" />
+		<field name="customField8" type="String" />
+		<field name="customField9" type="String" />
+		<field name="customField10" type="String" />
+		<field name="customField11" type="String" />
+		<field name="customField12" type="String" />
+		<field name="customField13" type="String" />
+		<field name="customField14" type="String" />
+		<field name="customField15" type="String" />
+		<field name="customField16" type="String" />
+		<field name="customField17" type="String" />
+		<field name="customField18" type="String" />
+		<field name="customField19" type="String" />
+		<field name="customField20" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TroubleTicketSubcategory">
+		<field name="ttSubcategoryIndex" type="long" />
+		<field name="ttSubcategoryName" type="String" />
+		<field name="ttSubcategoryDescription" type="String" />
+		<field name="ttSubcategoryPriority" type="String" />
+		<field name="ttSubcategorySeverity" type="String" />
+		<field name="estimatedHoursToClose" type="int" />
+		<field name="ttCategoryIndex" type="long" />
+		<field name="availableFor" type="String" />
+		<field name="additionalDetails" type="String" />
+		<field name="assignToAffiliate" type="boolean" />
+		<field name="ttApplicableFor" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TTReplyDept">
+		<field name="ttReplyDeptIndex" type="long" />
+		<field name="ttStandardReplyIndex" type="long" />
+		<field name="userGroupIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TTStandardReply">
+		<field name="ttStandardReplyIndex" type="long" />
+		<field name="title" type="String" />
+		<field name="status" type="int" />
+		<field name="forAffiliates" type="boolean" />
+		<field name="replyText" type="String" />
+		<field name="visibility" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.tt.model.TTSubcategoryDept">
+		<field name="ttSubcategoryDeptIndex" type="long" />
+		<field name="ttCategoryIndex" type="long" />
+		<field name="ttSubcategoryIndex" type="long" />
+		<field name="ttUserGroupIndex" type="long" />
+	</model>
+</model-hints>
