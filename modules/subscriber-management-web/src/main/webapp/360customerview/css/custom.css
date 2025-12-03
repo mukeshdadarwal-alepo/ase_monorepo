@@ -1,0 +1,541 @@
+/*
+ * Splitter container. Set this to the desired width and height
+ * of the combined left and right panes. In this example, the
+ * height is fixed and the width is the full width of the body,
+ * less the margin on the splitter itself.
+ */
+#MySplitter {
+	height: 500px;
+	width: 100%;		
+	
+}
+/*
+ * Left-side element of the splitter. Use pixel units for the
+ * min-width and max-width; the splitter plugin parses them to
+ * determine the splitter movement limits. Set the width to
+ * the desired initial width of the element; the plugin changes
+ * the width of this element dynamically.
+ */
+#LeftPane {	
+	width: 230px;		/* optional, initial splitbar position */
+	min-width: 50px;	/* optional */
+	
+	/* No margin or border allowed */
+}
+/*
+ * Right-side element of the splitter.
+ */
+#RightPane {
+	min-width: 100px;	
+	/* No margin or border allowed */
+}
+/* 
+ * Splitter bar style; the .active class is added when the
+ * mouse is over the splitter or the splitter is focused
+ * via the keyboard taborder or an accessKey. 
+ */
+#MySplitter .vsplitbar {
+	width: 3px;
+	cursor: e-resize;	/* in case col-resize isn't supported */
+	
+	background: #def url(../images/splitter.png) center repeat-y;
+}
+
+.line{
+	display:inline;
+}
+
+.lineno{
+	color:green;
+	padding-right:10px;
+}
+.loading_node{
+		background:transparent url(../images/loading_cmd.gif) no-repeat left;
+		height:16px;		
+		padding-left:19px;
+	}
+	
+/* 360Head.jsp */
+.td-plan
+{
+	display:block;
+    width:290px;
+    word-wrap:break-word; 
+}
+
+ 
+.align-right {
+		text-align:right;
+	}
+	
+.ui-tabs {
+    background: #fff none repeat scroll 0 0;
+    border-top: 0 none;
+    margin: 5px 0 6px;
+    padding: 0 15px;
+}
+
+
+/* accountsummary.jsp */
+
+.showable-line{
+	width:100%; 
+	height:2px; 
+	display:block;
+	background:grey
+}
+.row{
+	padding: 2px;
+}
+.alepo-block label {
+	font-weight: bold;
+}
+.nowraps div{
+	display: inline-block;
+	white-space: nowrap;
+}
+
+/*subscription.jsp */
+
+#block5{
+	margin-bottom:20px;
+}
+
+#block3{
+	margin-top:30px;
+}
+.service-block {	
+	display:none;
+}
+ 
+.alepo-block tr td:last-child {
+	padding-left:4px;
+}
+
+.alepo-block1 tr td {
+	padding: 0px;
+}
+.notDisplay{
+	display:none;
+}
+
+.alepo-block table.display td {
+    padding: 3px 5px;
+}
+.firstcolumn{
+	width: 40%;
+}
+
+.header-style h4{	
+	background-color: #efefef;
+    color: #565656;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.header-style {	
+	background-color: #efefef;
+}
+   
+.td-wrapper
+{
+	display:block;
+    width:200px;
+    word-wrap:break-word; 
+}
+
+
+/*account_and_billing.jsp */
+	
+.alepo-block{
+		background-color:#EFEFEF;
+		padding-bottom:15px;
+		width:100%
+	}
+	
+	.alepo-block h4{
+		font-size:20px;
+		font-weight:normal;
+		color:#565656;
+	}
+	
+	.alepo-block label{
+		font-weight: normal;
+	}
+	
+	 #block1 .alepo-block tr td:last-child ,#block2 .alepo-block tr td:last-child{
+		padding-left:15px;
+	}
+	
+	#block1 .collapsable a{
+		float:right;
+	}
+	
+	.collapsable .collapsable-expand{
+		width:25px;
+		height:25px;
+		background-image: url('/wintersky-theme/images/common/expand.png');
+		background-size: cover;
+	}
+	
+	.collapsable-expand{
+		width:25px;
+		height:25px;
+		background-image: url('/wintersky-theme/images/common/expand.png');
+		background-size: cover;
+	}
+	
+	.collapsable .collapsable-collapse{
+		width:25px;
+		height:25px;
+		background-image: url('/wintersky-theme/images/common/collapse.png');
+		background-size: cover;
+	}
+	
+	.collapsable-collapse{
+		width:25px;
+		height:25px;
+		background-image: url('/wintersky-theme/images/common/collapse.png');
+		background-size: cover;
+	}
+	
+	.a-collapse{
+		display:none;
+	}
+	
+	.b-collapse{
+		display:none;
+	}
+	
+	.edit-icon{
+		height:15px;
+		width:15px;
+		background-image: url('/wintersky-theme/images/ase/Edit_icon.png');
+		background-size: cover;
+	}
+	
+	.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 15px;
+}
+
+.switch input {display:none;}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .3s;
+  transition: .3s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 70%;
+  width: 25%;
+  left: 10%;
+  bottom: 17%;
+  background-color: white;
+  -webkit-transition: .3s;
+  transition: .3s;
+}
+
+input:checked + .slider {
+  background-color: var(--alepo-color500);
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #616378;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(230%);
+  -ms-transform: translateX(230%);
+  transform: translateX(230%);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* offers_and_reports.jsp */
+
+.alepo-block{
+padding-bottom:15px;
+width:100%
+}
+
+.alepo-block label{
+font-weight: normal;
+}
+
+#block7{
+		margin-top:30px;
+}
+
+.OperationTable td{
+	padding-left:10%;
+	padding-bottom : 2%;
+}
+.OperationTable img{
+	padding-left:65%;
+	height:20%;
+}
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+#block7 .tooltip {
+		opacity: 1; 
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 120px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 65%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+
+.header-style h5{
+	background-color: #efefef;
+    color: #565656;
+    font-size: 15px;
+    font-weight: normal;
+    padding-left:10%;
+}
+
+
+#block6
+{	
+	overflow: hidden;
+    width: 100%;
+    max-height: 1000px;
+    width: 100%;
+}
+
+#block6 h4{
+	margin-top:10px;
+}
+
+
+/*subscriptionbanksChart.jsp */
+#block4 .alepo-block table{
+	font: 12px "Open Sans",sans-serif
+}
+
+#block4 .banks-info{
+	padding-bottom:5px;
+}
+#block4 .Credit-Limit-Icon2{
+	width:23px;
+	height:23px;
+}
+
+#block4 .tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 0px;
+    opacity: 1;
+    z-index: 1;
+}
+
+#block4 .tooltip .tooltiptext {
+    visibility: hidden;
+    width: 140px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+#block4 .tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+#block4 .tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+#block4 .progressbarsone1{
+    position: relative;
+    text-align: right;
+    height: 25px;
+    border: 2px;
+    border-style: solid;
+    border-color: var(--alepo-nav300);
+    color: var(--alepo-color1000);
+    font-weight: bold;
+    background-color: var(--alepo-nav200);
+    padding-right: 20px;
+    line-height: 18px;
+    margin-top: 1px;
+}
+
+.moon #block4 .progressbarsone1 {
+    border-color: var(--alepo-dark600);
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-dark800);
+}
+
+#block4 .progressbarsone2 {
+    position: relative;
+    text-align: right;
+    height: 25px;
+    border: 2px;
+    border-style: solid;
+    border-color: var(--alepo-nav300);
+    color: var(--alepo-color1000);
+    font-weight: bold;
+    background-color: var(--alepo-nav200);
+    padding-right: 20px;
+    line-height: 18px;
+    margin-top: 1px;
+}
+.moon #block4 .progressbarsone2 {
+    border-color: var(--alepo-dark600);
+    color: var(--alepo-color1000);
+    background-color: var(--alepo-dark800);
+}
+
+#block4 .mybar{
+	position: absolute;    
+    height: 100%;
+	text-align: right;
+    background-color: var(--alepo-gray-dark-text);
+	padding-right: 20px;
+	line-height: 18px;
+	padding-top: 1px;
+}
+
+.moon #block4 .mybar {
+    background-color: var(--alepo-dark900);
+}
+
+#block4 .accordian1{
+    text-align: center;
+    width: 100%;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    color: var(--alepo-text-white);
+    border-radius: 20px;
+    -moz-border-radius: 9px;
+    border: 2px solid;
+	background-color: var(--alepo-color400);
+}
+
+#block4 .bank-block{
+display:none;
+}
+
+#block4 .service-block {	
+	display:none;
+}
+
+#block4 .alepo-block tr td:last-child {
+	padding-left:4px;
+}
+
+#block4 .alepo-block1 tr td {
+	padding: 0px;
+	vertical-align: top;
+}
+
+
+
+/*common for 360 view */
+.header-style .onclick-dropdown .onclick-Menu{
+	height: 30px;
+    float: right;	
+	padding-right: 39px;
+	background-image: url('/wintersky-theme/images/navigation/MenuIcon.png');
+	background-size: cover;
+}
+
+.popup-pane {
+	height: 350px;
+    width: 600px;
+	overflow:scroll;
+}
+
+.showCenter{
+	text-align: center !important;
+}
+
+/*common for 360 tabs*/
+.ui-tabs-nav {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    -ms-overflow-style: none;  
+    scrollbar-width: none; 
+}
+
+.ui-tabs-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.ui-tabs-nav li {
+    display: inline-block;
+    padding: 0 10px; 
+}
+
+.ui-tabs-nav li {
+    display: inline-block;
+    padding: 0 10px; 
+}
