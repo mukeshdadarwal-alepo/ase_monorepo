@@ -1,0 +1,75 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+		property "sonar.inclusions", ["src/main/java/com/alepo/se/*/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/*/model/impl/SystemUserExtendedImpl.java"]
+    }
+}
+pmd {
+    consoleOutput = false
+    toolVersion = "6.47.0"
+	ruleSetFiles = files("${rootDir}/codequality/pmd/AlepoCodeConventions_pmd.xml")
+    ruleSets = []
+	ignoreFailures = true
+}
+checkstyle {
+	configDirectory = file("${rootDir}/codequality/checkstyle")
+    configFile = file("${rootDir}/codequality/checkstyle/checkstyle.xml")
+	ignoreFailures = true
+}
+checkstyleMain {
+    source ='src/main/java'
+}
+checkstyleTest {
+    source ='src/test/java'
+}
+tasks.withType(Checkstyle) {
+    reports {
+        xml.required = false
+        html.required = true
+		resources.text.fromFile("${rootDir}/codequality/checkstyle/xsl/checkstyle-custom.xsl")
+    }
+}
+compileJava {
+	setActions([])
+
+	doLast {
+		ant.taskdef classpath: configurations.ajc.asPath, resource: "org/aspectj/tools/ant/taskdefs/aspectjTaskdefs.properties"
+
+		ant.iajc(classpath: compileJava.classpath.asPath, destDir: compileJava.destinationDir, source: compileJava.sourceCompatibility, target: compileJava.targetCompatibility, XlintFile: "src/main/resources/com/alepo/se/extension/aspectj/Xlint.properties") {
+			sourceRoots {
+				sourceSets.main.java.srcDirs.each {
+					File dir ->
+
+					pathelement location: dir
+				}
+			}
+		}
+	}
+}
+configurations {
+    // configuration that holds jars to include in the jar
+    ajc
+}
+dependencies {
+	compile project(":modules:liferay-extension:liferay-extension-api")
+	compile project(":modules:administrator:administrator-api")	
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly group: 'com.sun.mail', name: 'jakarta.mail', version: '1.6.6'
+	//
+	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
+	compileInclude group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
+	compileInclude group: "org.aspectj", name: "aspectjweaver", version: "1.9.5"
+}
+
+buildService {
+	apiDir = "../liferay-extension-api/src/main/java"
+	buildNumberIncrement=false
+}
+
+group = "com.alepo.se.extension"
