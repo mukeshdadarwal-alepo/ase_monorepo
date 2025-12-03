@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?><portlet-app xmlns="http://xmlns.jcp.org/xml/ns/portlet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/portlet http://xmlns.jcp.org/xml/ns/portlet/portlet-app_3_0.xsd">
+    <portlet>
+        <portlet-name>inventoryrepository</portlet-name>
+        <display-name>Inventory Repository</display-name>
+        <portlet-class>com.alepo.se.crm.inventory.web.InventoryRepositoryAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/inventoryrepository/inventoryrepository_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Inventory Repository</title>
+            <short-title>Inventory Repository</short-title>
+            <keywords>Inventory Repository</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>inventorytype</portlet-name>
+        <display-name>Inventory Type</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/inventorytype/inventorytype_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Inventory Type</title>
+            <short-title>Inventory Type</short-title>
+            <keywords>Inventory Type</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>stocktransfer</portlet-name>
+        <display-name>Stock Transfer</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/stocktransfer/view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Stock Transfer</title>
+            <short-title>Stock Transfer</short-title>
+            <keywords>Stock Transfer</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>inventorysale</portlet-name>
+        <display-name>inventorysale</display-name>
+        <portlet-class>com.alepo.se.crm.inventory.web.DispatchInvoiceAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/inventorysale/inventorysale_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Inventory Sale</title>
+            <short-title>Inventory Sale</short-title>
+            <keywords>Inventory Sale</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>dispatchorder</portlet-name>
+        <display-name>dispatchorder</display-name>
+        <portlet-class>com.alepo.se.crm.inventory.web.InventoryReturnAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/dispatchorder/dispatchorder_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Dispatch Order</title>
+            <short-title>Dispatch Order</short-title>
+            <keywords>Dispatch Order</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>inventorytypetaxdiscount</portlet-name>
+        <display-name>Inventory Sale Configuration</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/inventorytypetaxdiscount/inventorytypetaxdiscount_view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Inventory Sale Configuration</title>
+            <short-title>Inventory Sale Configuration</short-title>
+            <keywords>Inventory Sale Configuration</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>salesreturn</portlet-name>
+        <display-name>Sales Return</display-name>
+        <portlet-class>com.alepo.se.crm.inventory.web.DispatchInvoiceAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/salesreturn/salesreturn_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Sales Return</title>
+            <short-title>Sales Return</short-title>
+            <keywords>Sales Return</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>returninventory</portlet-name>
+        <display-name>Return Inventory</display-name>
+        <portlet-class>com.alepo.se.crm.inventory.web.DispatchInvoiceAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/returninventory/returninventory_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Return Inventory</title>
+            <short-title>Return Inventory</short-title>
+            <keywords>Return Inventory</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>airtimereversal</portlet-name>
+        <display-name>Airtime Reversal</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/airtimereversal/airtimereversal_list.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Airtime Reversal</title>
+            <short-title>Airtime Reversal</short-title>
+            <keywords>Airtime Reversal</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>stocktransferpolicy</portlet-name>
+        <display-name>Stock Transfer Policy</display-name>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/stocktransferpolicy/view.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Stock Transfer Policy</title>
+            <short-title>Stock Transfer Policy</short-title>
+            <keywords>Stock Transfer Policy</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+</portlet-app>
