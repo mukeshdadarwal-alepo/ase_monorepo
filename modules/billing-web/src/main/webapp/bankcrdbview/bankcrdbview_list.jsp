@@ -1,0 +1,165 @@
+<%@ include file="../init.jsp" %>
+<%@include file="banktypes.js.jsp" %>
+
+
+<%
+	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
+		
+	String userId = "";
+	
+	if (request.getParameter("userId") != null && !request.getParameter("userId").equals("")){
+		userId = request.getParameter("userId");
+	}	
+%>
+
+<script type="text/javascript">
+	function pushfunction(searchFormId,data)
+	{
+		var userId="<%=userId%>";
+		if(userId != ''){
+			data['appFilter']="table.USERS.USERID:"+ userId;
+		}
+	}
+    function excludeReset()
+    {
+        <%if(StringUtils.isNotEmpty(userId)){%>
+           $('input[name="table.USERS.USERID"]').val('<%=userId%>');
+           oTableBL.draw(true);
+        <%}%>
+    }
+	jQuery(document).ready(function() {
+		<%if(StringUtils.isNotEmpty(userId)){%>
+			<!--TODO:Can only be tested once Customer View is implemented-->
+			$('[name="table.USERS.USERID"]').val('<%=userId%>'); 
+			$("[for='table.USERS.USERID']").parent().css("display", "none");				
+			<!--TODO:REPLACE-END-->
+		<%}%>		
+	});
+</script>
+
+
+<alepo-datatable:datatable tableIdentifier="oTableBL"	
+	datatableColumns="
+	        table.USERS.USERID,
+			table.BANKTYPES.BANKNAME,
+			table.BANKCATEGORY.CONFIGVALUE@BANKCATEGORY,
+	        [d]table.USERBANKLOG.CREATEDATE,
+			table.USERBANKLOG.type,
+	        table.USERBANKLOG.TRANSACTIONVALUE,
+		    table.USER_.SCREENNAME,
+		    table.USERS.USERINDEX,
+			table.USERBANKLOG.remark,
+			table.OPERATIONSEVENT.COMMANDNAME"
+			
+	searchColumns="
+	        table.USERS.USERID=userId,
+            table.BANKTYPES.BANKNAME,
+			table.BANKCATEGORY.CONFIGVALUE,
+			[d]table.USERBANKLOG.CREATEDATE,
+			table.USER_.SCREENNAME"
+		    
+	queryId="USERBANKLOG"	
+	
+	languageKeyPrefix="BANK_TRANS"
+    addVisible="false"
+	entityClass="<%=UserBankLog.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+    hiddenColumnsIndex="6,7,8"
+    sortedColumnIndex="3"
+	aaSorting="[[ 3, 'asc' ]]" 
+	beforecallbackfunction="pushfunction" 
+	defaultDate="1" 
+	dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">
+	
+	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">
+            eq=Is,ge=Greater Than Equals,le=Less Than Equals
+	</searchColumnCriterias>
+		
+	<searchColumnCriterias columnName="table.BANKTYPES.BANKNAME">
+	</searchColumnCriterias>
+	
+	<searchColumnValues columnName="table.BANKTYPES.BANKNAME">
+	=All,
+	<%List<BankTypes> banktypeList = BankTypesLocalServiceUtil.getBankTypeses(0, BankTypesLocalServiceUtil.getBankTypesesCount());
+		int count2=0;
+		for (Object obj : banktypeList) 
+		{
+			BankTypes banktypeObj = (BankTypes) obj;
+			String key=Long.toString(banktypeObj.getBankTypeIndex());
+			String value=banktypeObj.getBankName();
+			Integer isExternalBank=banktypeObj.getIsExternalBank();
+			
+		 count2++;
+		 
+		%>
+		<% if(isExternalBank != 2){%>
+		<%=value%>=<%=value%><%} %>
+		<%if(count2!=banktypeList.size()) {%>,<%}%>
+		<%          
+		 }
+		%> 
+		
+	</searchColumnValues>
+	
+	<searchColumnCriterias columnName="table.BANKCATEGORY.CONFIGVALUE">
+           
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.BANKCATEGORY.CONFIGVALUE">
+      =All,
+		<%
+		   Map<String,String> bankCategoryValues=ConfUtil.getInstance().getKeyValues("[BankCategory]","admin.conf");
+		   Set<String> keySet1=bankCategoryValues.keySet();
+		   int count1=0;
+		   for(Iterator<String> iterator=keySet1.iterator();iterator.hasNext();)
+		   {
+			String key=iterator.next();
+			String value=bankCategoryValues.get(key);
+		 count1++;
+		%>
+		<%=value%>=<%=value%>
+		<%if(count1!=keySet1.size()) {%>,<%}%>
+		<%          
+		 }
+		%> 
+	</searchColumnValues>
+	
+	<searchColumnCriterias columnName="table.USER_.SCREENNAME">
+            eq=Is
+	</searchColumnCriterias>
+		
+	<searchColumnCriterias columnName="table.USERS.USERINDEX">
+            eq=Is,ge=Greater Than Equals,le=Less Than Equals
+	</searchColumnCriterias>
+	
+    <fnrender columnIndex="4"> 
+      if(row['type']== "1")
+	    {
+	        return "Credit";
+	    } 
+	  else 
+	    {
+			return "Debit";
+	    }
+   </fnrender>
+ 	<fnrender columnIndex="5"> 
+	if((row['TRANSACTIONVALUE'] != null) || (row['TRANSACTIONVALUE'] != "")) 
+		{
+			var transactionValue = 0;
+			if(parseFloat(row['TRANSACTIONVALUE']) < 0) 
+			{
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']) * (-1);
+			} else 
+			{				
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
+			}
+			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE'])[0];
+
+			return convertedValue + " " +unitValue;
+		} else 
+		{
+			return "0";
+		}
+									
+  </fnrender>   
+ </alepo-datatable:datatable>
