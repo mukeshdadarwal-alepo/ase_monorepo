@@ -1,0 +1,14 @@
+Bundle-Name: Alepo Utils
+Bundle-SymbolicName: com.alepo.se.utils
+Bundle-Version: 12.3.2
+Revision: HEAD
+Branch: main
+Export-Package: com.alepo.se.utils.user,\
+    com.alepo.se.utils,\
+    com.alepo.se.utils.action,\
+    com.alepo.se.utils.billing,\
+    com.alepo.se.utils.constants,\
+    com.alepo.se.utils.io,\
+    com.alepo.se.utils.exception,\
+    com.alepo.se.utils.logger,\
+    com.alepo.se.utils.pojo
