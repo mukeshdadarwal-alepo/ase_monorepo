@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="Import Export">
+        <portlet id="importutility"/>
+        <portlet id="querybuilder"/>
+        <portlet id="purgedata" />
+    </category>
+</display>
