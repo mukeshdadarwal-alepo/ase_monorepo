@@ -1,0 +1,35 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/*/exception/**", "src/main/java/com/alepo/se/*/model/**", "src/main/java/com/alepo/se/*/service/**"]
+    }
+}
+dependencies {
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+task copyArtifacts { project ->
+        // Task configuration
+		print "project : ${project} \n"
+        doLast {
+			// Task actions
+            println "Executing copyArtifacts... ${project.name}"
+            // Task actions
+			ext.srcTomcatPath = "${projectDir}/tomcat";
+			ext.destTomcatPath = "${tomcatPath}";
+
+			print "srcTomcatPath : ${srcTomcatPath} \n"
+			print "destTomcatPath : ${destTomcatPath} \n"
+			//Copy artifcats
+			copy {
+				from "${srcTomcatPath}"
+				into "${destTomcatPath}"
+			}
+
+        }
+    }
