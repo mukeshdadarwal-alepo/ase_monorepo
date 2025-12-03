@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.alepo.se.batchjob.model.impl"},{"l":"com.alepo.se.batchjob.service.base"},{"l":"com.alepo.se.batchjob.service.http"},{"l":"com.alepo.se.batchjob.service.impl"},{"l":"com.alepo.se.batchjob.service.persistence.impl"},{"l":"com.alepo.se.batchjob.service.persistence.impl.constants"}]

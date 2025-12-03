@@ -1,0 +1,6 @@
+com.alepo.se.batchjob.model.impl
+com.alepo.se.batchjob.service.base
+com.alepo.se.batchjob.service.http
+com.alepo.se.batchjob.service.impl
+com.alepo.se.batchjob.service.persistence.impl
+com.alepo.se.batchjob.service.persistence.impl.constants
