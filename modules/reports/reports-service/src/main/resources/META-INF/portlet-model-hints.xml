@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.report.birt.model.ReportRoleMapping">
+		<field name="companyId" type="long" />
+		<field name="mappingIndex" type="long" />
+		<field name="reportIndex" type="long" />
+		<field name="roleId" type="long" />
+	</model>
+	<model name="com.alepo.report.birt.model.Reports">
+		<field name="companyId" type="long" />
+		<field name="reportIndex" type="long" />
+		<field name="reportLanguageKey" type="String" />
+		<field name="rptFileName" type="String" />
+		<field name="tabLanguageKey" type="String" />
+		<field name="enabled" type="boolean" />
+		<field name="iconPath" type="String" />
+		<field name="lastUpdatedOn" type="Date" />
+		<field name="lastUpdatedBy" type="String" />
+	</model>
+</model-hints>

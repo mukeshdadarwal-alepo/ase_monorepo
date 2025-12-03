@@ -1,0 +1,10 @@
+Bundle-Name: reports-api
+Bundle-SymbolicName: com.alepo.report.birt.api
+Bundle-Version: 12.3.2
+Export-Package:\
+	com.alepo.report.birt.exception,\
+	com.alepo.report.birt.model,\
+	com.alepo.report.birt.service,\
+	com.alepo.report.birt.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../reports-service/service.xml
