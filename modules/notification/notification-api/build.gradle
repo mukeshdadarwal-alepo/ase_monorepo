@@ -1,0 +1,103 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+	id 'jacoco'
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/*/exception/**", "src/main/java/com/alepo/se/*/model/**", "src/main/java/com/alepo/se/*/service/**"]
+		property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
+    }
+}
+pmd {
+    consoleOutput = false
+    toolVersion = "6.47.0"
+	ruleSetFiles = files("${rootDir}/codequality/pmd/AlepoCodeConventions_pmd.xml")
+    ruleSets = []
+	ignoreFailures = true
+}
+checkstyle {
+	configDirectory = file("${rootDir}/codequality/checkstyle")
+    configFile = file("${rootDir}/codequality/checkstyle/checkstyle.xml")
+	ignoreFailures = true
+}
+checkstyleMain {
+    source ='src/main/java'
+}
+checkstyleTest {
+    source ='src/test/java'
+}
+tasks.withType(Checkstyle) {
+    reports {
+        xml.required = false
+        html.required = true
+		resources.text.fromFile("${rootDir}/codequality/checkstyle/xsl/checkstyle-custom.xsl")
+    }
+}
+configurations {
+    // configuration that holds jars to include in the jar
+    extraLibs
+}
+dependencies {
+	compileOnly project(":modules:utils")
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileInclude group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
+	compile 'com.sun.mail:jakarta.mail:1.6.6'
+	compileInclude('org.jsmpp:jsmpp:2.3.11') {
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+    }
+	compileInclude 'com.google.guava:guava:30.1.1-jre'
+	compileInclude group: 'com.google.code.gson', name: 'gson', version: '2.8.5'
+	compileInclude('org.apache.activemq:activemq-core:5.7.0') {
+       exclude group: 'org.slf4j', module: 'slf4j-api'
+	   exclude group: 'org.springframework', module: 'spring-aop'
+	   exclude group: 'org.springframework', module: 'spring-beans'
+	   exclude group: 'org.springframework', module: 'spring-context'
+	   exclude group: 'org.springframework', module: 'spring-core'
+	   exclude group: 'org.springframework', module: 'spring-expression'
+	   exclude group: 'org.springframework', module: 'spring-jcl'
+    }
+	//
+	extraLibs fileTree("../../../libs") {include "*.jar"}
+    configurations.compile.extendsFrom(configurations.extraLibs)
+}
+
+jar {
+    from {
+            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
+        }
+}
+
+task copyArtifacts { project ->
+        // Task configuration
+		print "project : ${project} \n"
+        doLast {
+			// Task actions
+            println "Executing copyArtifacts for notification scripts ${project.name}"
+            // Task actions
+			ext.srcTomcatPath = "${projectDir}/tomcat";
+			ext.destTomcatPath = "${tomcatPath}";
+
+			print "srcTomcatPath : ${srcTomcatPath} \n"
+			print "destTomcatPath : ${destTomcatPath} \n"
+			//Copy artifcats
+			copy {
+				from "${srcTomcatPath}"
+				into "${destTomcatPath}"
+			}
+
+        }
+    }
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
+}	
