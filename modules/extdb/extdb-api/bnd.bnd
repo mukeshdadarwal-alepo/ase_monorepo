@@ -1,0 +1,10 @@
+Bundle-Name: extdb-api
+Bundle-SymbolicName: com.alepo.se.extdb.api
+Bundle-Version: 12.3.0
+Export-Package:\
+	com.alepo.se.extdb.exception,\
+	com.alepo.se.extdb.model,\
+	com.alepo.se.extdb.service,\
+	com.alepo.se.extdb.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../extdb-service/service.xml
