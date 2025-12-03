@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.product.ase.model.BusinessDomain">
+		<field name="webserivceIndex" type="long" />
+	</model>
+	<model name="com.alepo.product.ase.model.FunctionalDomain">
+		<field name="WebserivceIndex" type="long" />
+	</model>
+	<model name="com.alepo.product.ase.model.Notification">
+		<field name="WebserivceIndex" type="long" />
+	</model>
+</model-hints>
