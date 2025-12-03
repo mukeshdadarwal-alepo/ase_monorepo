@@ -1,0 +1,28 @@
+Bundle-Name: Alepo Config Management API
+Bundle-SymbolicName: com.alepo.se.config.management.api
+Bundle-Version: 12.3.0
+Revision: HEAD
+Branch: main
+Export-Package:\
+	com.alepo.se.config.management.exception,\
+	com.alepo.se.config.management.model,\
+	com.alepo.se.config.management.service,\
+	com.alepo.se.config.management.service.persistence,\
+	com.alepo.se.config.management.cm.hooks,\
+	com.alepo.se.config.management.cm.notify,\
+	com.alepo.se.config.management.helpers,\
+	com.alepo.se.config.management.intf,\
+	com.alepo.se.config.management.factory,\
+	javax.management.remote.rmi.*
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../config-management-service/service.xml
+Import-Package:\
+	!java.awt.peer,\
+	!org.antlr.stringtemplate,\
+	*
+DynamicImport-Package: \
+	javax.management.remote.rmi,\
+	com.alepo.jmx.api,\
+	com.alepo.jmx.beans,\
+	com.alepo.jmx.main,\
+	com.alepo.jmx.process
