@@ -1,0 +1,19 @@
+Bundle-Name: Alepo Customfields Taglib
+Bundle-SymbolicName: com.alepo.se.taglib.customfields
+Bundle-Version: 12.3.1
+Revision: HEAD
+Branch: main
+Export-Package: com.alepo.se.taglib.customfields
+Provide-Capability:\
+	osgi.extender;\
+		osgi.extender="jsp.taglib";\
+		uri="http://www.alepo.com/customfields";\
+		version:Version="${Bundle-Version}"
+Web-ContextPath: /customfields-taglib
+DynamicImport-Package: com.alepo.se.administrator.model,\
+    com.alepo.se.administrator.service,\
+    com.alepo.se.administrator.model.impl,\
+    com.alepo.se.extension.model,\
+    com.alepo.se.extension.service,\
+    com.alepo.se.extension.model.impl,\
+    *
