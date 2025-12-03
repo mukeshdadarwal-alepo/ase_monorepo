@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.alepo.stateful"},{"l":"com.alepo.stateful.api"},{"l":"com.alepo.stateful.config"},{"l":"com.alepo.stateful.config.factory"},{"l":"com.alepo.stateful.config.impl"},{"l":"com.alepo.stateful.context"},{"l":"com.alepo.stateful.exception"},{"l":"com.alepo.stateful.impl"}]

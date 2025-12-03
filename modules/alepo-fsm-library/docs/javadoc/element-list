@@ -1,0 +1,8 @@
+com.alepo.stateful
+com.alepo.stateful.api
+com.alepo.stateful.config
+com.alepo.stateful.config.factory
+com.alepo.stateful.config.impl
+com.alepo.stateful.context
+com.alepo.stateful.exception
+com.alepo.stateful.impl
