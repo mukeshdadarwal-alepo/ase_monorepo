@@ -1,0 +1,7 @@
+com.alepo.se.extension.aspect
+com.alepo.se.extension.model.impl
+com.alepo.se.extension.service.base
+com.alepo.se.extension.service.http
+com.alepo.se.extension.service.impl
+com.alepo.se.extension.service.persistence.impl
+com.alepo.se.extension.service.persistence.impl.constants

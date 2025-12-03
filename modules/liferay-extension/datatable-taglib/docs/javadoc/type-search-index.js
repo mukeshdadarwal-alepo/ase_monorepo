@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes","url":"allclasses-index.html"},{"p":"com.alepo.se.taglib.datatable","l":"DataTableTag"},{"p":"com.alepo.se.taglib.datatable","l":"DataTableTagAttributes"},{"p":"com.alepo.se.taglib.datatable","l":"RoleBasedAccess"},{"p":"com.alepo.se.taglib.datatable","l":"SearchCriteriasHelper"}]
