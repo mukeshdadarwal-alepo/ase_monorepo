@@ -1,0 +1,576 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.crm.pc.model.AccountsSwitchFees">
+		<field name="companyId" type="long" />
+		<field name="accountsSwitchFeesIndex" type="long" />
+		<field name="origAccountIndex" type="int" />
+		<field name="destAccountIndex" type="int" />
+		<field name="charge" type="float" />
+		<field name="adminImmediate" type="boolean" />
+		<field name="adminPeriodEnd" type="boolean" />
+		<field name="userImmediate" type="boolean" />
+		<field name="userPeriodEnd" type="boolean" />
+		<field name="servicesSetupFee" type="boolean" />
+		<field name="switchGlCode" type="int" />
+		<field name="resetCycleCountonSwitch" type="boolean" />
+		<field name="noRefundOnSwitch" type="boolean" />
+		<field name="carryOverBank" type="boolean" />
+		<field name="accountResetRemainBank" type="int" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="int" />
+		<field name="customNumField2" type="int" />
+		<field name="customNumField3" type="int" />
+		<field name="customNumField4" type="int" />
+		<field name="customNumField5" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.AffiliatePlan">
+		<field name="companyId" type="long" />
+		<field name="affiliatePlanIndex" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="planIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.BillingPolicy">
+		<field name="companyId" type="long" />
+		<field name="billingPolicyIndex" type="long" />
+		<field name="billingPolicyName" type="String" />
+		<field name="description" type="String" />
+		<field name="isWithdrawn" type="boolean" />
+		<field name="billingThreshold" type="int" />
+		<field name="cycleDuration" type="int" />
+		<field name="cyclesBeforeInvoicing" type="int" />
+		<field name="billingAction" type="int" />
+		<field name="maxPaymentDebt" type="long" />
+		<field name="isActive" type="boolean" />
+		<field name="cycleDate" type="int" />
+		<field name="isBillInAdvance" type="boolean" />
+		<field name="prorateFirstPeriod" type="boolean" />
+		<field name="billOnAnniversary" type="boolean" />
+		<field name="isPrepaid" type="boolean" />
+		<field name="taxPolicyIndex" type="int" />
+		<field name="startOnFirstConnect" type="boolean" />
+		<field name="gracePeriodDays" type="int" />
+		<field name="discountPolicyIndexes" type="String" />
+		<field name="maxBalanceThenBill" type="int" />
+		<field name="autoDeleteDays" type="Integer" />
+		<field name="newAccountIndex" type="Integer" />
+		<field name="invoiceTemplate" type="String" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="double" />
+		<field name="customNumField2" type="double" />
+		<field name="customNumField3" type="double" />
+		<field name="customNumField4" type="double" />
+		<field name="customNumField5" type="double" />
+		<field name="customNumField6" type="long" />
+		<field name="customNumField7" type="long" />
+		<field name="customNumField8" type="long" />
+		<field name="customNumField9" type="long" />
+		<field name="customNumField10" type="long" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+		<field name="freezeAccountPolicyIndex" type="long" />
+		<field name="refundRecurringFee" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ChargePolicy">
+		<field name="companyId" type="long" />
+		<field name="chargePolicyIndex" type="long" />
+		<field name="chargeType" type="int" />
+		<field name="chargePolicyName" type="String" />
+		<field name="chargePolicyDescription" type="String" />
+		<field name="active" type="boolean" />
+		<field name="glcode" type="int" />
+		<field name="charge" type="double" />
+		<field name="taxPolicy" type="int" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="long" />
+		<field name="customNumField2" type="long" />
+		<field name="customNumField3" type="long" />
+		<field name="customNumField4" type="long" />
+		<field name="customNumField5" type="long" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.Contract">
+		<field name="companyId" type="long" />
+		<field name="contractIndex" type="long" />
+		<field name="name" type="String" />
+		<field name="description" type="String" />
+		<field name="tenure" type="int" />
+		<field name="availableFrom" type="Date" />
+		<field name="withdrawOn" type="Date" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="double" />
+		<field name="customNumField2" type="double" />
+		<field name="customNumField3" type="double" />
+		<field name="customNumField4" type="double" />
+		<field name="customNumField5" type="double" />
+		<field name="customNumField6" type="long" />
+		<field name="customNumField7" type="long" />
+		<field name="customNumField8" type="long" />
+		<field name="customNumField9" type="long" />
+		<field name="customNumField10" type="long" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.CreditTransferLimits">
+		<field name="companyId" type="long" />
+		<field name="creditTransferLimitIndex" type="long" />
+		<field name="creditTransferPolicyIndex" type="Long" />
+		<field name="bankTypeIndex" type="Long" />
+		<field name="limitType" type="Integer" />
+		<field name="minTransactionValue" type="float" />
+		<field name="maxTransactionValue" type="float" />
+		<field name="offerId" type="String" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="double" />
+		<field name="customNumField2" type="double" />
+		<field name="customNumField3" type="double" />
+		<field name="customNumField4" type="double" />
+		<field name="customNumField5" type="double" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.CreditTransferPolicy">
+		<field name="companyId" type="long" />
+		<field name="creditTransferPolicyIndex" type="long" />
+		<field name="policyName" type="String" />
+		<field name="allowedPlanIndex" type="String" />
+		<field name="destPlanIndex" type="String" />
+		<field name="allowedTransfer" type="String" />
+		<field name="dataCommissionUnit" type="String" />
+		<field name="chargeAmount" type="double" />
+		<field name="dataCommission" type="double" />
+		<field name="chargeAmountType" type="Integer" />
+		<field name="dataCommissionType" type="Integer" />
+		<field name="startDate" type="Date" />
+		<field name="endDate" type="Date" />
+		<field name="description" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.DiscountPolicies">
+		<field name="companyId" type="long" />
+		<field name="discountPolicyIndex" type="long" />
+		<field name="discountPolicyName" type="String" />
+		<field name="active" type="boolean" />
+		<field name="description" type="String" />
+		<field name="referralCount" type="int" />
+		<field name="percentDiscount" type="double" />
+		<field name="fixedDiscount" type="double" />
+		<field name="minReferralRevenue" type="int" />
+		<field name="creditGlCode" type="int" />
+		<field name="promotionOfferId" type="String" />
+		<field name="rule" type="String" />
+		<field name="ignoreInvoiceTotal" type="boolean" />
+		<field name="type" type="int" />
+		<field name="noOfRentals" type="int" />
+		<field name="offerDetails" type="String" />
+		<field name="prorateFlatDiscount" type="boolean" />
+		<field name="priority" type="int" />
+		<field name="cap" type="double" />
+		<field name="startDate" type="Date" />
+		<field name="endDate" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.FeesType">
+		<field name="companyId" type="long" />
+		<field name="feeTypeIndex" type="long" />
+		<field name="name" type="String" />
+		<field name="description" type="String" />
+		<field name="glCode" type="int" />
+		<field name="feeCategory" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.FreezeAccountPolicy">
+		<field name="companyId" type="long" />
+		<field name="freezeAccountPolicyIndex" type="long" />
+		<field name="freezeAccountPolicyName" type="String" />
+		<field name="description" type="String" />
+		<field name="maxFreezePeriod" type="int" />
+		<field name="minInterval" type="int" />
+		<field name="maxTimesInYear" type="int" />
+		<field name="fixedFreezeFee" type="double" />
+		<field name="glCodeForFixedFreezeFee" type="int" />
+		<field name="active" type="boolean" />
+		<field name="freezeFeePerBillingCycle" type="double" />
+		<field name="glCodePerBillingCycle" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.InternetUsageActivity">
+		<field name="companyId" type="long" />
+		<field name="activityID" type="long" />
+		<field name="activityGroupID" type="String" />
+		<field name="activityName" type="String" />
+		<field name="activityUnitName" type="String" />
+		<field name="activityDescription" type="String" />
+		<field name="usageCalcFactor" type="int" />
+		<field name="calcFactorDataUnit" type="String" />
+		<field name="usageCalcFactorInBytes" type="long" />
+		<field name="isActive" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.LocationMapping">
+		<field name="companyId" type="long" />
+		<field name="locationMappingIndex" type="long" />
+		<field name="portalId" type="String" />
+		<field name="startIP" type="Integer" />
+		<field name="endIP" type="Integer" />
+		<field name="affiliateIndex" type="long" />
+		<field name="identificationmethod" type="String" />
+		<field name="commision" type="long" />
+		<field name="SSID" type="String" />
+		<field name="macAddress" type="String" />
+		<field name="locationName" type="String" />
+		<field name="locationId" type="String" />
+		<field name="locationDescription" type="String" />
+		<field name="accessControllerMAC" type="String" />
+		<field name="nasIndex" type="Integer" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.LocationPlanMapping">
+		<field name="companyId" type="long" />
+		<field name="locationPlanMappingIndex" type="long" />
+		<field name="locationIndex" type="long" />
+		<field name="planIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PackageAdvisor">
+		<field name="companyId" type="long" />
+		<field name="packageAdvisorID" type="long" />
+		<field name="planID" type="int" />
+		<field name="minUsageIndicator" type="double" />
+		<field name="maxUsageIndicator" type="double" />
+		<field name="usageIndicatorUnit" type="String" />
+		<field name="minBandwidthIndicator" type="int" />
+		<field name="maxBandwidthIndicator" type="int" />
+		<field name="bandwidthUnit" type="String" />
+		<field name="SuitablePlanPeriod" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PackageAdvisorActivityLog">
+		<field name="companyId" type="long" />
+		<field name="packageAdvisorActivityLogID" type="long" />
+		<field name="packageAdvisorLogIndex" type="long" />
+		<field name="activityName" type="String" />
+		<field name="ActivityUsageValue" type="int" />
+		<field name="activityUsagePeriod" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PackageAdvisorLog">
+		<field name="companyId" type="long" />
+		<field name="packageAdvisorLogIndex" type="long" />
+		<field name="sessionID" type="String" />
+		<field name="userID" type="int" />
+		<field name="totalUsage" type="int" />
+		<field name="inputPlanPeriod" type="String" />
+		<field name="inputBillType" type="String" />
+		<field name="timestamp" type="Date" />
+		<field name="suggestedPlanList" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ParameterMapping">
+		<field name="companyId" type="long" />
+		<field name="parameterMappingIndex" type="long" />
+		<field name="provisioningTargetIndex" type="long" />
+		<field name="serviceParameterIndex" type="long" />
+		<field name="targetParameterIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PaymentPromotionPolicy">
+		<field name="companyId" type="long" />
+		<field name="promotionIndex" type="long" />
+		<field name="paymentMethod" type="long" />
+		<field name="description" type="String" />
+		<field name="availableFrom" type="Date" />
+		<field name="availableUpto" type="Date" />
+		<field name="promotionType" type="int" />
+		<field name="createDate" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail">
+		<field name="companyId" type="long" />
+		<field name="promotionDetailIndex" type="long" />
+		<field name="promotionIndex" type="long" />
+		<field name="minAmount" type="Double" />
+		<field name="maxAmount" type="Double" />
+		<field name="cashback" type="Double" />
+		<field name="cashbackType" type="int" />
+		<field name="rewardPoints" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.Plan">
+		<field name="companyId" type="long" />
+		<field name="planIndex" type="long" />
+		<field name="planName" type="String" />
+		<field name="description" type="String" />
+		<field name="billingPolicyIndex" type="long" />
+		<field name="active" type="boolean" />
+		<field name="autoApprove" type="boolean" />
+		<field name="customInfo1" type="String" />
+		<field name="customInfo2" type="String" />
+		<field name="customInfo3" type="String" />
+		<field name="customInfo4" type="String" />
+		<field name="allowedRoles" type="String" />
+		<field name="startDate" type="Date" />
+		<field name="endDate" type="Date" />
+		<field name="availableOnDays" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PlanContractMapping">
+		<field name="companyId" type="long" />
+		<field name="planContractMappingIndex" type="long" />
+		<field name="planIndex" type="long" />
+		<field name="contractIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PlanServiceOptions">
+		<field name="companyId" type="long" />
+		<field name="planServiceOptionIndex" type="long" />
+		<field name="serviceIndex" type="long" />
+		<field name="serviceOptionIndex" type="long" />
+		<field name="planIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ProductLocation">
+		<field name="companyId" type="long" />
+		<field name="productlocationindex" type="long" />
+		<field name="planIndex" type="Long" />
+		<field name="locationIndex" type="int" />
+		<field name="affiliateIndex" type="int" />
+		<field name="ppCardTemplateIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PromotionalOffer">
+		<field name="companyId" type="long" />
+		<field name="promotionalOfferIndex" type="long" />
+		<field name="promotionalOfferName" type="String" />
+		<field name="offerDescription" type="String" />
+		<field name="offerStartDate" type="Date" />
+		<field name="offerEndDate" type="Date" />
+		<field name="sqlQuery" type="String" />
+		<field name="imageName" type="String" />
+		<field name="priority" type="int" />
+		<field name="products" type="String" />
+		<field name="promotionType" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.PromotionalPolicy">
+		<field name="companyId" type="long" />
+		<field name="promotionalPolicyIndex" type="long" />
+		<field name="name" type="String" />
+		<field name="promotionalRule" type="String" />
+		<field name="action" type="int" />
+		<field name="actionData" type="int" />
+		<field name="description" type="String" />
+		<field name="promotionalGlCode" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.RewardPointPolicies">
+		<field name="companyId" type="long" />
+		<field name="rewardPointPolicyIndex" type="long" />
+		<field name="planIndex" type="long" />
+		<field name="rewardPoints" type="int" />
+		<field name="amount" type="float" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.RolloverPolicies">
+		<field name="companyId" type="long" />
+		<field name="rolloverPolicyIndex" type="long" />
+		<field name="rolloverPolicyName" type="String" />
+		<field name="description" type="String" />
+		<field name="bankCategory" type="long" />
+		<field name="rolloverAmountType" type="int" />
+		<field name="rolloverAmount" type="long" />
+		<field name="carryForwardRolloverAmountInto" type="int" />
+		<field name="rolloverBank" type="long" />
+		<field name="maxBankLimit" type="long" />
+		<field name="validFor" type="long" />
+		<field name="carryForwardAcrossCycles" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ServiceAllowance">
+		<field name="companyId" type="long" />
+		<field name="ServiceAllowanceIndex" type="long" />
+		<field name="serviceOptionIndex" type="long" />
+		<field name="bankTypeIndex" type="long" />
+		<field name="isUnlimited" type="boolean" />
+		<field name="creditValue" type="long" />
+		<field name="creditLimit" type="long" />
+		<field name="validity" type="long" />
+		<field name="rollOverRule" type="String" />
+		<field name="rolloverpoliciesindex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ServiceOptionContractFees">
+		<field name="companyId" type="long" />
+		<field name="serviceOptionContractFeeIndex" type="long" />
+		<field name="serviceOptionIndex" type="long" />
+		<field name="contractIndex" type="long" />
+		<field name="feeTypeIndex" type="long" />
+		<field name="feeAmount" type="double" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ServiceOptions">
+		<field name="companyId" type="long" />
+		<field name="serviceOptionIndex" type="long" />
+		<field name="serviceIndex" type="int" />
+		<field name="active" type="boolean" />
+		<field name="autoRenew" type="boolean" />
+		<field name="purchaseOption" type="int" />
+		<field name="purchaseCount" type="Integer" />
+		<field name="recurringFeeCycle" type="int" />
+		<field name="serviceOptionName" type="String" />
+		<field name="serviceOptionDisplayName" type="String" />
+		<field name="providesTokens" type="String" />
+		<field name="requiredTokens" type="String" />
+		<field name="disallowedTokens" type="String" />
+		<field name="validityDays" type="int" />
+		<field name="validityHours" type="int" />
+		<field name="expiresAfterCycles" type="int" />
+		<field name="perpetual" type="boolean" />
+		<field name="ratingTokens" type="String" />
+		<field name="description" type="String" />
+		<field name="reactivationAfterDays" type="int" />
+		<field name="startDate" type="Date" />
+		<field name="endDate" type="Date" />
+		<field name="cancelAllowed" type="boolean" />
+		<field name="cancelAllowedAfterDays" type="int" />
+		<field name="blockAllowed" type="boolean" />
+		<field name="rewardPoint" type="long" />
+		<field name="setupFeeInstalmentPeriod" type="int" />
+		<field name="taxPolicyIndex" type="int" />
+		<field name="currency" type="String" />
+		<field name="updateAllowed" type="boolean" />
+		<field name="driveAccountValidity" type="boolean" />
+		<field name="autoTopUp" type="boolean" />
+		<field name="rewardPointsOnRenewal" type="long" />
+		<field name="isPlanLevelTaxApplied" type="boolean" />
+		<field name="isPlanLevelDiscountApplied" type="boolean" />
+		<field name="discountPolicyIndexes" type="String" />
+		<field name="commitmentPeriod" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ServiceOptionsFees">
+		<field name="companyId" type="long" />
+		<field name="serviceOptionFeeIndex" type="long" />
+		<field name="serviceOptionIndex" type="Long" />
+		<field name="feeTypeIndex" type="long" />
+		<field name="feeType" type="boolean" />
+		<field name="feeAmount" type="double" />
+		<field name="referenceColumn" type="String" />
+		<field name="feeMultiplier" type="double" />
+		<field name="feeCategory" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.ServiceParameters">
+		<field name="companyId" type="long" />
+		<field name="serviceParameterIndex" type="long" />
+		<field name="serviceIndex" type="int" />
+		<field name="serviceOptionIndex" type="int" />
+		<field name="eventType" type="int" />
+		<field name="parameterName" type="String" />
+		<field name="accessMode" type="String" />
+		<field name="value" type="String" />
+		<field name="inventoryTypeIndex" type="int" />
+		<field name="actionLink" type="String" />
+		<field name="subscriptionColumn" type="String" />
+		<field name="serviceTransactionColumn" type="String" />
+		<field name="valueInputControl" type="int" />
+		<field name="mapstoUsersColumn" type="String" />
+		<field name="displayOrder" type="int" />
+		<field name="displayType" type="int" />
+		<field name="validation" type="String" />
+		<field name="externalProcessor" type="String" />
+		<field name="storeValueIn" type="String" />
+		<field name="regex" type="String" />
+		<field name="serviceIdentifier" type="boolean" />
+		<field name="packageName" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.Services">
+		<field name="companyId" type="long" />
+		<field name="serviceIndex" type="long" />
+		<field name="serviceName" type="String" />
+		<field name="description" type="String" />
+		<field name="serviceType" type="int" />
+		<field name="onAddCommand" type="String" />
+		<field name="onUpdateCommand" type="String" />
+		<field name="onRemoveCommand" type="String" />
+		<field name="subscriptionType" type="String" />
+		<field name="serviceDisplayName" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.TagsAndTokens">
+		<field name="companyId" type="long" />
+		<field name="entity" type="String" />
+		<field name="entityIndex" type="long" />
+		<field name="type" type="int" />
+		<field name="tagToken" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.TaxTypes">
+		<field name="companyId" type="long" />
+		<field name="taxTypeIndex" type="long" />
+		<field name="name" type="String" />
+		<field name="state" type="String" />
+		<field name="taxOneDesc" type="String" />
+		<field name="taxOneRate" type="float" />
+		<field name="taxOneApplyState" type="boolean" />
+		<field name="taxTwoDesc" type="String" />
+		<field name="taxTwoRate" type="float" />
+		<field name="taxTwoApplyState" type="boolean" />
+		<field name="taxThreeDesc" type="String" />
+		<field name="taxThreeRate" type="float" />
+		<field name="taxThreeApplyState" type="boolean" />
+		<field name="taxOneGlCode" type="int" />
+		<field name="taxTwoGlCode" type="int" />
+		<field name="taxThreeGlCode" type="int" />
+		<field name="inclusive" type="boolean" />
+		<field name="useExternalTaxService" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.TaxTypesExtended">
+		<field name="companyId" type="long" />
+		<field name="taxTypeExtendedIndex" type="long" />
+		<field name="taxTypeIndex" type="long" />
+		<field name="taxFourDesc" type="String" />
+		<field name="taxFourRate" type="float" />
+		<field name="taxFourApplyState" type="boolean" />
+		<field name="taxFourGlCode" type="int" />
+		<field name="taxFiveDesc" type="String" />
+		<field name="taxFiveRate" type="float" />
+		<field name="taxFiveApplyState" type="boolean" />
+		<field name="taxFiveGlCode" type="int" />
+		<field name="taxSixDesc" type="String" />
+		<field name="taxSixRate" type="float" />
+		<field name="taxSixApplyState" type="boolean" />
+		<field name="taxSixGlCode" type="int" />
+		<field name="taxSevenDesc" type="String" />
+		<field name="taxSevenRate" type="float" />
+		<field name="taxSevenApplyState" type="boolean" />
+		<field name="taxSevenGlCode" type="int" />
+		<field name="taxEightDesc" type="String" />
+		<field name="taxEightRate" type="float" />
+		<field name="taxEightApplyState" type="boolean" />
+		<field name="taxEightGlCode" type="int" />
+		<field name="taxNineDesc" type="String" />
+		<field name="taxNineRate" type="float" />
+		<field name="taxNineApplyState" type="boolean" />
+		<field name="taxNineGlCode" type="int" />
+		<field name="taxTenDesc" type="String" />
+		<field name="taxTenRate" type="float" />
+		<field name="taxTenApplyState" type="boolean" />
+		<field name="taxTenGlCode" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.pc.model.UsageActivityRange">
+		<field name="companyId" type="long" />
+		<field name="activityRangeID" type="long" />
+		<field name="activityID" type="int" />
+		<field name="activityRangePeriod" type="String" />
+		<field name="lowUsageValue" type="int" />
+		<field name="normalUsageValue" type="int" />
+		<field name="heavyUsageValue" type="int" />
+	</model>
+</model-hints>

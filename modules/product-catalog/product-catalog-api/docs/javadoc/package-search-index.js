@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.alepo.se.crm.pc.constants"},{"l":"com.alepo.se.crm.pc.exception"},{"l":"com.alepo.se.crm.pc.model"},{"l":"com.alepo.se.crm.pc.processor"},{"l":"com.alepo.se.crm.pc.service"},{"l":"com.alepo.se.crm.pc.service.persistence"},{"l":"com.alepo.se.crm.pc.wrapper"}]
