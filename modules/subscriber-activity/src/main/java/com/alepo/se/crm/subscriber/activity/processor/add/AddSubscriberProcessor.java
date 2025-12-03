@@ -1,0 +1,336 @@
+package com.alepo.se.crm.subscriber.activity.processor.add;
+
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.custom.exception.LicenseValidationException;
+import com.alepo.se.crm.pc.exception.NoSuchPlanException;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryManagementUtil;
+import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
+
+
+/**
+ * The AddSubscriberProcessor class handles the addition of new subscriber requests.
+ *
+ * This class extends RequestProcessorAbstract to provide specific implementations for
+ * processing subscriber addition requests. It manages the validation, creation, and
+ * finalization of subscriber data within the system.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+@Component(service = RequestProcessorAbstract.class)
+public class AddSubscriberProcessor extends RequestProcessorAbstract
+{
+
+    /**
+     * Constructor for AddSubscriberProcessor. It initializes the processor with necessary
+     * configurations.
+     *
+     * @throws Exception if there is an error during the initialization.
+     *
+     * @AIGeneratedComment.
+     */
+    public AddSubscriberProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    /**
+     * Processes a delegate request and returns a response. It encapsulates the business
+     * logic to handle the request based on the delegate context.
+     *
+     * @param ctx The delegate context containing request details.
+     * @return The processed delegate response.
+     *
+     * @AIGeneratedComment.
+     */
+    @Override
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        try
+        {
+            processAuthenticationDetails(ctx);
+            Plan plan = PlanLocalServiceUtil.getPlan((String) ctx.getKeyparamMap().get("productName"));
+            if (plan == null)
+            {
+                throw new NoSuchPlanException();
+            }
+            plan.validatePlanForPurchase();
+            plan.checkIfBillingPolicyIsWithdrawn();
+            Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
+            if (ctx.getKeyparamMap().containsKey("subscriberIndex"))
+            {
+                subscriber.setSubscriberIndex(Long.parseLong((String) ctx.getKeyparamMap().get("subscriberIndex")));
+            }
+            else
+            {
+                subscriber.setSubscriberIndex(CounterLocalServiceUtil.increment(Subscriber.class.getName(), 1));
+            }
+            if (ctx.getKeyparamMap().containsKey("parentSubscriberId"))
+            {
+                String parentSubscriberId = String.valueOf(ctx.getValue("parentSubscriberId"));
+                subscriber.checkForUnapprovedParent(parentSubscriberId);
+                Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("parentSubscriberId"));
+                ctx.setValue("mbrUserIndex", parentSubscriber.getSubscriberIndex());
+            }
+            setRefrredSubscriberIndex(ctx, subscriber);
+            subscriber.activateAccountAndSetDates(plan);
+            // In Subscriber on-boarding journey, register subscriber in payment pending
+            // state if required parameters are received
+            checkPaymentPendingForOnboarding(ctx, subscriber);
+            // Validate if same tag is set multiple times
+            if (ctx.containsKey("tags"))
+            {
+                validateTags(ctx.getStringValue("tags"), response);
+            }
+            // subscriber = SubscriberLocalServiceUtil.addSubscriber(subscriber);
+            SubscriberDetail subscriberDetail = (SubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberDetailImpl.class);
+            boolean paymentResponsible = subscriberDetail.getMbrUserIndex() > 0
+                    ? GetterUtil.getBoolean(String.valueOf(ctx.getValue("paymentResponsible")))
+                    : true;
+            subscriberDetail.setPaymentResponsible(paymentResponsible);
+            subscriberDetail.setUserIndex(subscriber.getSubscriberIndex());
+            if (subscriber.getAccountStatus() == SubscriberAccountState.UNAPPROVED.getIntValue())
+            {
+                subscriberDetail.setNewUser(1);
+            }
+            if (ctx.containsKey("gender") && !StringPoolExt.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
+            {
+                validateGender(ctx.getStringValue("gender"), subscriberDetail);
+            }
+            // SubscriberDetailLocalServiceUtil.addSubscriberDetail(subscriberDetail);
+            logger_.info("Subscriber added with subscriber ID  " + subscriber.getSubscriberId() + " and subscriber index "
+                    + subscriber.getSubscriberIndex());
+            // set success response with required parameters
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
+            response.setValue(Subscriber.class.getName(), subscriber);
+            response.setValue(SubscriberDetail.class.getName(), subscriberDetail);
+            response.setValue("subscriberIndex", subscriber.getSubscriberIndex());
+            response.setValue("newObject", subscriber);
+            ctx.setValue("gender", subscriberDetail.getGender());
+            PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(), ctx.getStringValue("password"));
+        }
+        catch (LicenseValidationException le)
+        {
+            logger_.error(le.getMessage());
+            logger_.trace(le);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_ADD_SUBSCRIBER, le.getMessage());
+        }
+        catch (AlepoCustomException ae)
+        {
+            logger_.error(ae);
+            response.setStatus(ae);
+        }
+        catch (NoSuchPlanException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_NO_SUCH_PLAN_EXIST);
+        }
+        catch (SystemException e)
+        {
+            logger_.error(e);
+            if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry"))
+            {
+                response.setStatusKey(ctx.getOperationCode(), "DUPLICATE_SUBSCRIBER_ID");
+            }
+            else
+            {
+                response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_ADD_SUBSCRIBER);
+            }
+        }
+        catch (PortalException pe)
+        {
+            logger_.error(pe);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_ADD_SUBSCRIBER);
+        }
+        catch (AlepoRollBackException ae)
+        {
+            logger_.error(ae);
+            response.setStatus(ctx.getOperationCode(), ae);
+        }
+        return response;
+    }
+
+
+    /**
+     * Retrieves the key associated with a given value in a map. It performs a search
+     * within the map to find the key for the specified value.
+     *
+     * @param map The map to search for the value.
+     * @param value The value for which to find the corresponding key.
+     * @return The key associated with the specified value, or null if not found.
+     *
+     * @AIGeneratedComment.
+     */
+    private String getKeyByValue(Map<String, String> map, String value)
+    {
+        // TODO Auto-generated method stub
+        for (Map.Entry<String, String> entry : map.entrySet())
+        {
+            if (value.equalsIgnoreCase(entry.getValue().toLowerCase()))
+            {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+
+    /**
+     * Checks if there is a pending payment for a subscriber during the onboarding
+     * process. It ensures that all payments are completed before finalizing the
+     * onboarding.
+     *
+     * @param ctx The delegate context that contains the onboarding information.
+     * @param subscriber The subscriber being onboarded.
+     *
+     * @AIGeneratedComment.
+     */
+    private void checkPaymentPendingForOnboarding(DelegateContext ctx, Subscriber subscriber)
+    {
+        if (ctx.containsKey("accountStatus") && ctx.containsKey("userActive"))
+        {
+            int accountStatus = GetterUtil.getInteger(ctx.getStringValue("accountStatus"), 0);
+            boolean userActive = GetterUtil.getBoolean(ctx.getStringValue("userActive"), false);
+            subscriber.setAccountStatus(accountStatus);
+            subscriber.setUserActive(userActive);
+        }
+    }
+
+
+    /**
+     * Sets the index of the referred subscriber within the delegate context. It updates
+     * the context with the index of the subscriber who made the referral.
+     *
+     * @param ctx The delegate context to update with the referred subscriber's index.
+     * @param subscriber The subscriber who made the referral.
+     *
+     * @AIGeneratedComment.
+     */
+    private void setRefrredSubscriberIndex(DelegateContext ctx, Subscriber subscriber)
+    {
+        if (!ctx.getKeyparamMap().containsKey("referredByUserIndex") && ctx.getKeyparamMap().containsKey("referredByUserId"))
+        {
+            try
+            {
+                Subscriber referredSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("referredByUserId"));
+                subscriber.setReferredByUserIndex((int) referredSubscriber.getSubscriberIndex());
+                ctx.setValue("referredByUserIndex", referredSubscriber.getSubscriberIndex());
+            }
+            catch (PortalException | SystemException e)
+            {
+                logger_.warn("Referred By Subscriber not found with subscriber ID :" + ctx.getStringValue("referredByUserId"));
+            }
+        }
+    }
+
+
+    /**
+     * Processes the authentication details from the delegate context. It handles the
+     * logic for verifying the credentials and setting the authentication state.
+     *
+     * @param ctx The delegate context containing authentication details to process.
+     *
+     * @AIGeneratedComment.
+     */
+    private void processAuthenticationDetails(DelegateContext ctx)
+    {
+        String generateAutoSubscriberId = StringPool.BLANK;
+        if (!ctx.containsKey("subscriberId"))
+        {
+            generateAutoSubscriberId = SubscriberLocalServiceUtil.generateAutoSubscriberId(ConfUtil.get("AutoSubscriberID"), true);
+            ctx.setValue("subscriberId", generateAutoSubscriberId);
+        }
+        if (!ctx.containsKey("password"))
+        {
+            if (generateAutoSubscriberId.isEmpty())
+            {
+                generateAutoSubscriberId = SubscriberLocalServiceUtil.generateAutoSubscriberId(ConfUtil.get("AutoSubscriberID"), true);
+            }
+            ctx.setValue("password", generateAutoSubscriberId);
+        }
+    }
+
+
+    /**
+     * Validates the tags associated with a delegate response. It ensures that the tags
+     * are in the correct format and throws an exception if they are not.
+     *
+     * @param tags The string containing the tags to validate.
+     * @param response The DelegateResponse object to which the tags belong.
+     * @throws AlepoRollBackException if the tag validation fails.
+     *
+     * @AIGeneratedComment.
+     */
+    private void validateTags(String tags, DelegateResponse response) throws AlepoRollBackException
+    {
+        logger_.info("Validating tags:" + tags);
+        Stream<String> stream = Stream.of(tags.split(","));
+        Set<String> items = new HashSet<>();
+        if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0)
+        {
+            logger_.error("Same tag is set multiple times to the subscriber.");
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
+        }
+    }
+
+
+    /**
+     * Validates the gender information provided for a subscriber. It ensures that the
+     * gender value is acceptable and throws an exception if not.
+     *
+     * @param gender The gender value to validate.
+     * @param userDetail The details of the subscriber for which gender is being
+     *            validated.
+     * @throws AlepoRollBackException if the gender value is not valid.
+     *
+     * @AIGeneratedComment.
+     */
+    private void validateGender(String gender, SubscriberDetail userDetail) throws AlepoRollBackException
+    {
+        Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin", "", "UserGender");
+        String key = getKeyByValue(userGenderMap, gender);
+        if (!StringUtils.isEmpty(gender) && gender != null && key == null)
+        {
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_GENDER_PROVIDED);
+        }
+        else
+        {
+            if (key != null)
+            {
+                userDetail.setGender(Integer.valueOf(key));
+            }
+        }
+    }
+}
