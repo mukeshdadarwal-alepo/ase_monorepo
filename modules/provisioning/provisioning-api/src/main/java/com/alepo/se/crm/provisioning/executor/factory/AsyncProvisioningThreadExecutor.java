@@ -1,0 +1,116 @@
+package com.alepo.se.crm.provisioning.executor.factory;
+
+import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
+import com.alepo.crm.provisioning.client.threadlocal.TokenThreadObject;
+import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
+import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
+import com.alepo.se.crm.provisioning.executor.ScriptExecutor;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.pojo.Subsystem;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+
+import org.apache.log4j.MDC;
+
+
+/**
+ * The AsyncProvisioningThreadExecutor class is designed to handle asynchronous
+ * provisioning tasks. It implements the Runnable interface, allowing instances of this
+ * class to be executed by a thread. The class manages a list of provisioning commands and
+ * executes them when the thread is run.
+ *
+ * @AIGeneratedComment.
+ *
+ * @author jitendra.jaware
+ */
+public class AsyncProvisioningThreadExecutor implements Runnable
+{
+
+    ProvisioningList commandList;
+    String requestId;
+    private UserThreadObject userThreadObject;
+    private static Log logger = LogFactoryUtil.getLog(AsyncProvisioningThreadExecutor.class);
+    TokenThreadObject tokenThreadObject;
+    private ServiceContext serviceContext;
+
+
+    /**
+     * Constructs an AsyncProvisioningThreadExecutor with the specified list of
+     * provisioning commands, request identifier, and token thread object. This
+     * constructor is called to create a new executor that can run the provisioning
+     * commands in a separate thread.
+     *
+     * @param commandList The list of provisioning commands to be executed.
+     * @param requestId The unique identifier for the provisioning request.
+     * @param tokenThreadObject The token object that manages thread synchronization and
+     *            state.
+     * @param serviceContext 
+     *
+     * @AIGeneratedComment.
+     */
+    public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, TokenThreadObject tokenThreadObject,
+            UserThreadObject userThreadObject, ServiceContext serviceContext)
+    {
+        this.commandList = commandList;
+        this.requestId = requestId;
+        this.tokenThreadObject = tokenThreadObject;
+        this.userThreadObject = userThreadObject;
+        this.serviceContext = serviceContext;
+    }
+
+
+    /**
+     * Executes the provisioning commands contained within the commandList. This method is
+     * invoked when the thread starts and iterates over the commands to process them
+     * asynchronously.
+     *
+     * @AIGeneratedComment.
+     */
+    @Override
+    public void run()
+    {
+        try
+        {
+            MDC.put("RequestId", requestId);
+            TokenObjectThreadLocal.setObject(this.tokenThreadObject);
+            UserObjectThreadLocal.setObject(userThreadObject);
+            ServiceContextThreadLocal.pushServiceContext(serviceContext);
+            while (!commandList.isEmpty())
+            {
+                ProvisioningCommandVO provisioningCommandVO = null;
+                try
+                {
+                    provisioningCommandVO = commandList.poll();
+                    MDC.put("subscriberIndex", provisioningCommandVO.getSubscriberIndex());
+                    MDC.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningCommandVO.getProvisioningTargetName());
+                    logger.debug("Triggering script for command, provisioningCommandVO :" + provisioningCommandVO);
+                    ScriptExecutor.getInstance(provisioningCommandVO.getScriptFilePath()).executeProvisioning(provisioningCommandVO);
+                    MDC.remove("instanceId");
+                    MDC.remove("subscriberIndex");
+                }
+                catch (RuntimeException e)
+                {
+                    logger.error(e);
+                }
+                finally
+                {
+                    provisioningCommandVO = null;
+                }
+            }
+        }
+        finally
+        {
+            MDC.remove("RequestId");
+            requestId = null;
+            commandList = null;
+            tokenThreadObject = null;
+            TokenObjectThreadLocal.remove();
+            UserObjectThreadLocal.remove();
+            ServiceContextThreadLocal.popServiceContext();
+        }
+    }
+}
