@@ -1,0 +1,98 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/subscriber/model/impl/BankInstancesImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/PasswordHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/PinHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/ServicesTransactionsImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/ServicesTransactionsUpdateHistoryImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberAccountImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberDetailImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriberRewardPointImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/SubscriptionIdentifierImpl.java","src/main/java/com/alepo/se/crm/subscriber/model/impl/UserDocumentsImpl.java"]
+    }
+}
+pmd {
+    consoleOutput = false
+    toolVersion = "6.47.0"
+	ruleSetFiles = files("${rootDir}/codequality/pmd/AlepoCodeConventions_pmd.xml")
+    ruleSets = []
+	ignoreFailures = true
+}
+checkstyle {
+	configDirectory = file("${rootDir}/codequality/checkstyle")
+    configFile = file("${rootDir}/codequality/checkstyle/checkstyle.xml")
+	ignoreFailures = true
+}
+checkstyleMain {
+    source ='src/main/java'
+}
+checkstyleTest {
+    source ='src/test/java'
+}
+tasks.withType(Checkstyle) {
+    reports {
+        xml.required = false
+        html.required = true
+		resources.text.fromFile("${rootDir}/codequality/checkstyle/xsl/checkstyle-custom.xsl")
+    }
+}
+compileJava {
+	setActions([])
+
+	doLast {
+		ant.taskdef classpath: configurations.ajc.asPath, resource: "org/aspectj/tools/ant/taskdefs/aspectjTaskdefs.properties"
+
+		ant.iajc(classpath: compileJava.classpath.asPath, destDir: compileJava.destinationDir, source: compileJava.sourceCompatibility, target: compileJava.targetCompatibility, XlintFile: "src/main/resources/com/alepo/se/crm/subscriber/aspectj/Xlint.properties") {
+			sourceRoots {
+				sourceSets.main.java.srcDirs.each {
+					File dir ->
+
+					pathelement location: dir
+				}
+			}
+		}
+	}
+}
+configurations {
+    // configuration that holds jars to include in the jar
+	extraLibs
+    ajc
+}
+dependencies {
+	compileOnly project(":modules:utils")
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:rating-charging:rating-charging-api")
+	compileOnly project(":modules:product-catalog:product-catalog-api")
+	compileOnly project(":modules:billing:billing-api")
+	compileOnly project(":modules:inventory-management:inventory-management-api")
+	compileOnly project(":modules:reseller-management:reseller-management-api")
+	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:provisioning:provisioning-api")
+	compile project(":modules:subscriber-management:subscriber-management-api")
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly 'commons-collections:commons-collections:3.2.2'
+	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileOnly group: 'com.google.code.gson', name: 'gson', version: '2.8.5'
+	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
+	compileOnly group: 'com.google.guava', name: 'guava', version: '31.1-jre'
+	compileOnly group: 'org.slf4j', name: 'slf4j-api', version: '1.7.26'
+	//
+	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
+	compileInclude group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
+	compileInclude group: "org.aspectj", name: "aspectjweaver", version: "1.9.5"
+	//
+	extraLibs fileTree("../../../libs") {include "*.jar"}
+    configurations.compile.extendsFrom(configurations.extraLibs)
+}
+
+jar {
+    from {
+            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
+        }
+}
+
+buildService {
+	apiDir = "../subscriber-management-api/src/main/java"
+	buildNumberIncrement=false
+}
+
+group = "com.alepo.se.crm.subscriber"
