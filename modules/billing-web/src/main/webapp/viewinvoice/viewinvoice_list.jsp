@@ -1,0 +1,682 @@
+<jsp:directive.include file="../init.jsp" />
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"%>
+
+
+<%
+   
+    Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+    String currencySymbol = constantsMap.get("CurrencySymbol");
+    String userIndex = ParamUtil.getString(request, "userIndex");
+    String searchColumns = "";
+    Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
+    Map<String, String> statusMap = new HashMap<String,String>();
+    statusMap.put("0","Cancelled");
+    statusMap.put("1","Others");
+    statusMap.put("2","Transferred");
+    
+	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
+        searchColumns = "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.status";
+    
+    ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	downloadURL.setParameter("CMD", "downloadFile");
+
+	PortletURL openAllocatePaymentPopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    openAllocatePaymentPopup.setParameter("mvcPath", "/viewinvoice/paymentallocation_list.jsp");
+	openAllocatePaymentPopup.setParameter("CMD", "allocatePaymentPopup"); 
+	openAllocatePaymentPopup.setWindowState(LiferayWindowState.POP_UP);
+    
+	
+	ResourceURL sendEmailURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
+	sendEmailURL.setParameter("CMD", "sendInvoice");
+	sendEmailURL.setParameter("templateName","invoice.rptdesign");
+	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
+	Map<Long, String> preferredCurrencyInvoiceAmountMap = new HashMap<Long, String>();
+    Map<Long, String> preferredCurrencyUnpaidAmountMap = new HashMap<Long, String>();
+    Map<Long, String> preferredCurrencyPaidAmountMap = new HashMap<Long, String>();
+    Map<Long, String> preferredCurrencyMap = new HashMap<Long, String>();
+    Log logger = LogFactoryUtil.getLog(Bills.class);
+    JSONArray billsJsonArray = JSONFactoryUtil.createJSONArray();
+    try
+    {
+        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
+        if (request.getParameter("userIndex") != null)
+        {
+            dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", GetterUtil.getLong(request.getParameter("userIndex"))));
+        }
+        List<Bills> billsList = (List) BillsLocalServiceUtil.dynamicQuery(dynamicQuery);
+        for (Bills bill : billsList)
+        {
+            double exchangeRate = bill.getToForeignCurrencyExchRate();
+            String foreignCurrencyUnpaidValue = "";
+            if (bill.getUnpaidAmount() != 0)
+            {
+                foreignCurrencyUnpaidValue += bill.getUnpaidAmount() * exchangeRate;
+            }
+            else
+            {
+                foreignCurrencyUnpaidValue += "0";
+            }
+            preferredCurrencyInvoiceAmountMap.put(bill.getBillIndex(), bill.getForeignCurrencyTotal() + "");
+            preferredCurrencyUnpaidAmountMap.put(bill.getBillIndex(), foreignCurrencyUnpaidValue);
+            String foreignCurrencypaidValue = "";
+            if ((bill.getTotal() - bill.getUnpaidAmount()) != 0)
+            {
+                foreignCurrencypaidValue += (bill.getTotal() - bill.getUnpaidAmount()) * exchangeRate;
+            }
+            else
+            {
+                foreignCurrencypaidValue += "0";
+            }
+            preferredCurrencyPaidAmountMap.put(bill.getBillIndex(), foreignCurrencypaidValue);
+            preferredCurrencyMap.put(bill.getBillIndex(), SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
+                    "PreferredCurrency", bill.getPreferredCurrency()));
+            JSONObject billJson = JSONFactoryUtil.createJSONObject();
+            billJson.put("billIndex", bill.getBillIndex());
+            billJson.put("status",bill.getStatus());
+            billsJsonArray.put(billJson);
+        }
+        request.setAttribute("billsJsonArray", billsJsonArray.toString());
+        request.setAttribute("preferredCurrencyInvoiceAmountMap", preferredCurrencyInvoiceAmountMap);
+        request.setAttribute("preferredCurrencyUnpaidAmountMap", preferredCurrencyUnpaidAmountMap);
+        request.setAttribute("preferredCurrencyPaidAmountMap", preferredCurrencyPaidAmountMap);
+        request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
+    }
+    catch (Exception e)
+    {
+        logger.info("Error occured : " + e.getStackTrace());
+    }
+	
+	String pName = "customerview_WAR_subscribermanagement";
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/360view");
+	PortletURL pUsersURL =PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+    pUsersURL.setWindowState(LiferayWindowState.NORMAL);
+    pUsersURL.setParameter("mvcPath", "/bankcrdbview/bankcrdbview_view.jsp");
+    pUsersURL.setParameter("CMD", "view");
+    
+    String currentTime = String.valueOf(System.currentTimeMillis());
+%>
+
+<script>
+function pushFunctionInvoices(formId, data){
+	<%if(isFromCust360){%>
+		data['appFilter']= "table.b.userIndex:<%=userIndex%>";
+	<%}%>
+}
+
+var pcInvoiceAmountMap = new Map();
+var pcUnpaidAmountMap = new Map();
+var pcPaidAmountMap = new Map();
+var pcMap = new Map();
+
+jQuery(document).ready(function() {
+	  $("input").remove("#delete-button");
+	<%
+	Set<Long> pcInvoiceAmountMapKeySet = preferredCurrencyInvoiceAmountMap.keySet();
+			Iterator<Long> setIterator = pcInvoiceAmountMapKeySet.iterator();
+			while (setIterator.hasNext()) {
+				Long key = setIterator.next();
+				String value = preferredCurrencyInvoiceAmountMap.get(key);
+				%>
+		pcInvoiceAmountMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	
+	<%
+	Set<Long> pcUnpaidAmountMapKeySet = preferredCurrencyUnpaidAmountMap.keySet();
+			Iterator<Long> setUnpaidAmountIterator = pcUnpaidAmountMapKeySet.iterator();
+			while (setUnpaidAmountIterator.hasNext()) {
+				Long key = setUnpaidAmountIterator.next();
+				String value = preferredCurrencyUnpaidAmountMap.get(key);
+				%>
+		pcUnpaidAmountMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	
+	<%
+	Set<Long> pcPaidAmountMapKeySet = preferredCurrencyPaidAmountMap.keySet();
+			Iterator<Long> setPaidAmountIterator = pcPaidAmountMapKeySet.iterator();
+			while (setPaidAmountIterator.hasNext()) {
+				Long key = setPaidAmountIterator.next();
+				String value = preferredCurrencyPaidAmountMap.get(key);
+				%>
+		pcPaidAmountMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	
+	<%
+	Set<Long> pcMapKeySet = preferredCurrencyMap.keySet();
+			Iterator<Long> setPCIterator = pcMapKeySet.iterator();
+			while (setPCIterator.hasNext()) {
+				Long key = setPCIterator.next();
+				String value = preferredCurrencyMap.get(key);
+				%>
+		pcMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	<%if(isFromCust360 ){%>
+           $("[for='table.b.UserId']").parent().css("display", "none");
+    <%}else{%>
+          $("[for='table.b.UserId']").parent().css("display", "");
+    <%}%>
+	
+});
+
+function sendEmail(billIndex, ele) {
+	   var postData = {};
+	   var selectedBill;
+       var renderUrl = "<%=sendEmailURL%>";
+       var finalUrl;
+       console.log("parsedbilljsonrray",parsedBillsJsonArray);
+       for (var i = 0; i < parsedBillsJsonArray.length; i++) {
+           var bill = parsedBillsJsonArray[i];
+           if(parseInt(bill.billIndex) == billIndex){
+               selectedBill = bill;
+               if (selectedBill.status) {
+                   finalUrl='<%=sendEmailURL%>'+'&templateName=invoice.rptdesign'+
+                   '&billIndex='+billIndex;
+               }
+               else {
+                   finalUrl='<%=sendEmailURL%>'+'&templateName=cancelledinvoice.rptdesign'+
+                   '&billIndex='+billIndex;
+               }
+               break;
+           }   
+       }
+		$.ajax({
+		url: finalUrl,
+		type: 'POST',
+		dataType: 'json',
+		data:postData,
+		beforeSend: function(){
+			$('.response').remove();
+			return true;
+		},
+		success: function(data) {
+			if(data.code === "100"){
+				alert('\nEmail address not found. Please update subscriber\'s email address\n');
+			}else if(data.downloadFilePath!=null || data.downloadFilePath!='undefined'){
+			alert("\nInvoice is successfully sent to registered email address\n");}  		    
+		},
+		error: function(data)
+		{	
+			alert('\nEmail address not found. Please update subscriber\'s email address\n');					
+		}
+		
+	});
+}
+
+$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableInvoices-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableInvoices.row(tr);
+
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			row.child(getTable(row.data())).show();
+			tr.addClass('shown');
+			loadDataTable(row.data());
+		}
+	});
+});
+
+var parsedBillsJsonArray = <%= request.getAttribute("billsJsonArray") %>;
+
+function openInvoicePopUp(billIndex, ele) {
+
+    var selectedBill;
+    var renderUrl = "<%=downloadURL%>";
+    var finalUrl;
+    for (var i = 0; i < parsedBillsJsonArray.length; i++) {
+        var bill = parsedBillsJsonArray[i];
+        if(parseInt(bill.billIndex) == billIndex){
+            selectedBill = bill;
+            if (selectedBill.status) {
+                console.log("select bill is active");
+                finalUrl='<%=downloadURL%>'+'&templateName=invoice.rptdesign'+
+                '&billIndex='+billIndex;
+            }
+            else {
+                console.log("Selected bill is not active");
+                finalUrl='<%=downloadURL%>'+'&templateName=cancelledinvoice.rptdesign'+
+                '&billIndex='+billIndex;
+            }
+            break;
+        }   
+    }
+    window.open(finalUrl);
+    return false;
+}
+
+    function renderURL(userId, userIndex) { 
+        var url = '<%=pUsersURL%>' +
+            '&userIndex=' + userIndex +
+            '&_' + '<%=pName%>' +
+            '_recId=' + userIndex +
+            '&userId=' + userId +
+            '&refreshTime=<%=currentTime%>';
+        return '<a href="' + url + '">' + userId + '</a>'
+    }
+
+	function openPostPaymentPopUp(userIndex, invoiceNumber) { <% PortletURL pUsersURL_1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+        pUsersURL_1.setWindowState(LiferayWindowState.POP_UP);
+        pUsersURL_1.setParameter("mvcPath", "/ase/postpayment_action");
+        pUsersURL_1.setParameter("CMD", "form"); %>
+        var url_1 = '<%=pUsersURL_1%>' +
+            '&userIndex=' + userIndex +
+            '&_' + '<%=pName%>' +
+            '_recId=' + userIndex +
+            '&outstandingInvoiceNumber=' + invoiceNumber +
+            '&refreshTime=<%=currentTime%>';
+        modalPopup("Post Payment", url_1);
+    }
+
+
+	function redirectToUser(recId) { <% PortletURL userDetails = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+        userDetails.setParameter("recId", "<recId>");
+        userDetails.setParameter("mvcPath", "<mvcPath>");
+        userDetails.setParameter("CMD", "edit");
+        userDetails.setParameter("Source", "<Source>"); %>
+        var userDetails = "<%=userDetails%>";
+        var unescaped = unescape(userDetails)
+        unescaped = unescaped.replace("<recId>", recId);
+
+        if ($('[name=queryType]').val() == 'user') {
+            unescaped = unescaped.replace("<mvcPath>", "/ase/customerdetails_action");
+            unescaped = unescaped.replace("<Source>", "viewInvoices");
+        } 
+        window.location = unescaped;
+    }
+	
+
+    function UserCategory(index) {
+        if (index == '') {
+            return '';
+        }
+        var categorymap = new Object(); <% Iterator < Map.Entry < String, String >> category = paramOption1.entrySet().iterator();
+        while (category.hasNext()) {
+            Map.Entry < String, String > entry = category.next(); %>
+            categorymap['<%=entry.getKey()%>'] = ('<%=StringEscapeUtils.escapeJavaScript(entry.getValue())%>'); <%
+        } %>
+        return categorymap[index];
+    }
+
+    function showStatus(newinvoiceamount,newPaidAmount,newDUEDATE,status){
+        var newcurrencySymbol = '<%=currencySymbol%>';
+        var total = $.trim(newinvoiceamount.replace(newcurrencySymbol, ''));
+        var paid = $.trim(newPaidAmount.replace(newcurrencySymbol, ''));
+        var invoiceamount = parseFloat(currencyFormater(parseFloat(total),'<%=currencyPattern%>'));
+        var PaidAmount = parseFloat(currencyFormater(parseFloat(paid),'<%=currencyPattern%>'));
+        var currAmount ='<%=currencyPattern%>'.replace(/#/g, '0');
+        var currentDate = new Date();
+        var DueDate = '--';
+         if(newDUEDATE)
+         {
+           DueDate = new Date(newDUEDATE.replace(/<\/?[^>]+(>|$)/g, ''));
+         }
+		 if(status == '1'){
+            if(DueDate == '--')
+            {
+                return 'Overdue';
+            }
+			if(DueDate > currentDate  &&  PaidAmount == parseFloat(currAmount))
+            {
+             return 'Pending';
+            }
+            else if(invoiceamount == PaidAmount)
+            {
+                return 'Paid';
+            }
+             else if (PaidAmount < invoiceamount)
+            {
+                if (DueDate > currentDate)
+                {
+                    return 'Partially Paid';
+                }
+                if (DueDate < currentDate )
+                {
+                return 'Overdue'; 
+                }
+            }
+		 }
+		  else if (status =="0"){
+         			return 'Cancelled';
+          }
+          else if(status =="2")
+          {
+              return "Transferred";
+           }
+
+	}
+
+    function loadDataTable(row){
+		
+    	oTableChildMbrUsers = jQuery('#alepo-bills-table-'+row['BillIndex']).DataTable({
+	        'processing': true,
+	        'serverSide': true,
+	        'colReorder': true,
+	        'paging': false,
+	        'info': false,
+	        'dom': '<"alptabletopa">r<"alptablewrappers"t>ip<"alptablebottoms">',
+	        'autoWidth': false,
+	        'aaSorting': [[0, "asc"]],
+	        'sTaglibTable': 'true',
+	        'ajax': {
+	            'url': '<%=cleanResourceURL.toString()%>',
+	            'type': 'POST',
+	            'data': function(data, callback) {
+	                data['processorType'] = 'com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor';
+	                data['queryId'] = 'ase.invoice.child.query';
+	                data['appFilter'] = 'table.a.billindex:'+row['BillIndex'];
+	                data['ADD_NO_SELECT'] = 'ADD_NO_SELECT';
+	                return data;
+	            }
+	        },
+	        'columnDefs': [{
+	            'targets': 0,
+	            'visible': true,
+	            'orderable': true
+	        },{
+	            'targets': 1,
+	            'visible': true,
+	            'orderable': true
+	        },{
+	            'targets': 2,
+	            'visible': false,
+	            'orderable': false
+	        },{
+	            'targets': 3,
+	            'visible': true,
+	            'orderable': true
+	        },{
+	            'targets': 4,
+	            'visible': false,
+	            'orderable': false
+	        },{
+	            'targets': 5,
+	            'visible': false,
+	            'orderable': false
+	        },{
+	            'targets': 6,
+	            'visible': false,
+	            'orderable': false
+	        },{
+	            'targets': 7,
+	            'visible': false,
+	            'orderable': false
+	        },{
+	            'targets': 8,
+	            'visible': false,
+	            'orderable': false
+	        }],
+			'columns': [{
+	            'data': 'billsectionindex',
+	            'name': 'table.a.billsectionindex',
+	        },
+	        {
+	            'data': 'configvalue',
+	            'name': 'table.b.configvalue',
+	        },
+	        {
+	            'data': 'remark',
+	            'name': 'table.a.remark',
+	        },
+	        {
+	            'data': 'charge',
+	            'name': 'table.a.charge',
+	        },
+	        {
+	            'data': 'type',
+	            'name': 'table.a.type',
+	        },
+	        {
+	            'data': 'info1',
+	            'name': 'table.a.info1',
+	        },
+	        {
+	            'data': 'info2',
+	            'name': 'table.a.info2',
+	        },
+	        {
+	            'data': 'info3',
+	            'name': 'table.a.info3',
+	        },
+	        {
+	            'data': 'foreigncurrencycharge',
+	            'name': 'table.a.foreigncurrencycharge',
+	        }]
+	    });
+	}
+
+    function getTable(row) {
+        var str = "";
+        str = str + "<table id='alepo-bills-table-" + row['BillIndex'] + "' class='display' >";
+        str = str + "<thead>";
+        str = str + "	<tr class='portlet-section-header results-header'>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="SR_NO" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="ITEM_CODE" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="ITEM_DESCRIPTION" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="AMOUNT" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="TYPE" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="INFO_1" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="INFO_2" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="INFO_3" />";
+        str = str + "</th>";
+        str = str + "<th>";
+        str = str + "<liferay-ui:message key="FOREIGN_CURRENCY_CHARGE" />";
+        str = str + "</th>";
+        str = str + "</tr>";
+        str = str + "</thead>";
+        str = str + "<tbody>";
+        str = str + "<tr class='odd'>";
+        str = str + "<td colspan='14' class='dataTables_empty' >Loading data from server</td>";
+        str = str + "</tr>";
+        str = str + "</tbody>";
+        str = str + "</table>";
+        return str;
+    }
+
+	function viewAllocatedPayments() 
+    {
+      var invoiceArray = new Array();
+      invoiceArray = getInvoiceList();
+      if(invoiceArray.length > 0)
+      {
+        var allocatePaymentUrl = '<%=openAllocatePaymentPopup%>' +
+              '&billIndex=' + invoiceArray;
+          modalPopup("View Payment Allocations", allocatePaymentUrl,'800','500');
+      }
+      else
+        return false;
+    }
+    
+    
+    function getInvoiceList()
+  {
+    var tempArray = new Array();
+    var index = 0;
+    var checkedCount = 0;
+    
+    var items = document.getElementsByName("deleteItem");
+    
+    for (i = 0; i < items.length; i++)
+    {
+          if(items[i].checked)
+          {
+        checkedCount++;
+        if(checkedCount > 1)
+        {
+          alert("Please select single invoice to view payments");
+          return false;
+        }
+        else
+        {
+          var src = items[i].value;
+          tempArray[index++] = src;
+        }
+      }
+    }
+    return tempArray;
+  }
+    
+    function returnMenu(index) {
+        var str = '';
+        str += '<div class="ml-3" onclick="toggleDropdown(this);">';
+        str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
+        str += '<ul class ="context-menu">';
+        str += '<li class="pb-1">';
+        str += '<a href="javascript:;;" onclick="return openInvoicePopUp(' + index + ', this);"><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
+        str += '</li>';
+        <% if (isShowable("EmailUserInvoice")) { %>
+        str += '<li class="pb-1">';
+        str += '<a href="javascript:;;" id="sendInvoice" onclick="return sendEmail(' + index + ', this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
+        str += '</li>';
+        <% } %>
+        str += '</ul>';
+        str += '</div>';
+        return str;
+    }
+
+    function toggleDropdown(element) {
+        var dropdown = element.querySelector('ul');
+        dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
+    }
+
+     
+	function getPCInvoiceAmount(billIndex) {
+		var PCInvoiceAmountValue = "";
+		PCInvoiceAmountValue = pcInvoiceAmountMap.get(billIndex);
+		return PCInvoiceAmountValue;
+	}
+
+	function getPCUnpaidAmount(billIndex) {
+		var PCUnpaidAmountValue = "";
+		PCUnpaidAmountValue = pcUnpaidAmountMap.get(billIndex);
+		return PCUnpaidAmountValue;
+	}
+
+	function getPCPaidAmount(billIndex) {
+		var PCPaidAmountValue = "";
+		PCPaidAmountValue = pcPaidAmountMap.get(billIndex);
+		return PCPaidAmountValue;
+	}
+
+	function getPC(billIndex) {
+		var PCValue = "";
+		PCValue = pcMap.get(billIndex);
+		return PCValue;
+	}
+	
+	function getPaidAmount(row)
+	{
+		var total = row["total@InvoiceAmount"];
+	    var unPaid = row["unpaidAmount@UnpaidAmount"];
+	    var currencySymbol = '<%=currencySymbol%>';
+	    total = $.trim(total.replace(currencySymbol, ''));
+	    unPaid = $.trim(unPaid.replace(currencySymbol, ''));
+	    return currencySymbol + ' ' + currencyFormater((parseFloat(total) - parseFloat(unPaid)), '<%=currencyPattern%>');
+	}
+</script>
+
+<alepo-datatable:datatable tableIdentifier="oTableInvoices" 
+	datatableColumns="
+		checkBox,
+		table.a.BillIndex@InvoiceNumber,
+		table.b.UserId,
+		table.a.BillIndex,				
+		[d]table.a.BillStartDate,
+		[d]table.a.BillEndDate,
+		table.a.total@preferredCurrencyInvoiceAmount,
+		table.a.total@InvoiceAmount,
+		table.a.unpaidAmount@preferredCurrencyUnPaidAmount,
+		table.a.unpaidAmount@UnpaidAmount,
+		table.a.total@preferredCurrencyPaidAmount,
+    	PaidAmount,
+		[d]table.a.createdate,
+	    table.ud.userCategory,
+		[d]table.a.DUEDATE,
+        table.a.status,
+		viewInvoice@InvoiceAction,
+		table.b.UserIndex,
+		null" 
+	searchColumns="<%=searchColumns %>"
+	queryId="ase.invoice.user" 
+	languageKeyPrefix="InvoiceList" 
+	entityClass="<%= Bills.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	hiddenColumnsIndex="1,6,8,10,13,17"
+	sortedColumnIndex="1,2,4,5,7,12,17" 
+	aaSorting="[[ 10, 'desc' ]]" 
+	addVisible="false"
+	deleteVisible="false" 
+	defaultDate="1" 
+	autoAlignDates="true"
+	beforecallbackfunction="pushFunctionInvoices"
+	dataColumnToAddDefaultDateSearch="table.a.CreateDate"
+	usePostMethod="true">
+	
+    <searchColumnValues columnName="table.b.userIndex"><%=ParamUtil.getString(request,"userIndex") %>=<%=ParamUtil.getString(request,"userIndex")  %></searchColumnValues>
+    <searchColumnValues columnName="table.a.status">
+     <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
+    </searchColumnValues> 
+     <searchColumnCriterias columnName="table.a.status">
+    </searchColumnCriterias> 
+	<fnrender columnIndex="6">
+    return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCInvoiceAmount(row["BillIndex@InvoiceNumber"]), '<%=currencyPattern%>');
+	</fnrender>
+
+    <fnrender columnIndex="7">
+    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["unpaidAmount@preferredCurrencyUnPaidAmount"], '<%=currencyPattern%>');
+</fnrender>
+
+    <fnrender columnIndex="8">
+    	 return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCUnpaidAmount(row["BillIndex@InvoiceNumber"]),'<%=currencyPattern%>');
+  	</fnrender>    
+  	 <fnrender columnIndex="9">
+    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["total@preferredCurrencyPaidAmount"], '<%=currencyPattern%>');
+</fnrender>
+  <fnrender columnIndex="10">
+    	 return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCPaidAmount(row["BillIndex@InvoiceNumber"]),'<%=currencyPattern%>');
+  	</fnrender>
+  	
+    <fnrender columnIndex="11">
+    	return getPaidAmount(row);
+</fnrender>
+
+    <fnrender columnIndex="15">
+    	return showStatus(row["total@InvoiceAmount"],getPaidAmount(row),row["DUEDATE"],row["status"]);
+  	</fnrender>
+    <fnrender columnIndex="16">
+    	return returnMenu(row["BillIndex@InvoiceNumber"]);
+  	</fnrender>
+  	
+  	
+  	<actionHTML>
+    	<alepo-core:button id="paymentallocation-button" class="oTableInvoices_delete-button viewAllocationButton float-right btn btn-primary" iconClass="fa-solid fa-eye btn-icon" style="display:none;" languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();"/>
+    </actionHTML>
+	
+</alepo-datatable:datatable>
+<style>
+th[aria-label^="User ID:"]::after {
+  content: ""; /* Create a pseudo-element for spacing */
+  margin-left: 0.7em; /* Adjust the spacing as needed */
+}
+</style>
