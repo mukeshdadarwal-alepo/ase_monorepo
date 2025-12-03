@@ -1,0 +1,9 @@
+Bundle-Name: Alepo Rest Services
+Bundle-SymbolicName: com.alepo.se.rest.api
+Bundle-Version: 12.3.1
+Revision: HEAD
+Branch: main
+Liferay-Configuration-Path: /configuration
+Require-Capability: osgi.contract; filter:="(&(osgi.contract=JavaJAXRS)(version=2))"
+-sources: true
+-fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning
