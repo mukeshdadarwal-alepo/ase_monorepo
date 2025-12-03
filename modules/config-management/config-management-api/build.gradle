@@ -1,0 +1,56 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+    id 'jacoco'
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/config/*/exception/**", "src/main/java/com/alepo/se/config/*/model/**", "src/main/java/com/alepo/se/config/*/service/**"]
+        property "sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/test/jacocoTestReport.xml"
+    }
+}
+pmd {
+    consoleOutput = false
+    toolVersion = "6.47.0"
+	ruleSetFiles = files("${rootDir}/codequality/pmd/AlepoCodeConventions_pmd.xml")
+    ruleSets = []
+	ignoreFailures = true
+}
+checkstyle {
+	configDirectory = file("${rootDir}/codequality/checkstyle")
+    configFile = file("${rootDir}/codequality/checkstyle/checkstyle.xml")
+	ignoreFailures = true
+}
+checkstyleMain {
+    source ='src/main/java'
+}
+checkstyleTest {
+    source ='src/test/java'
+}
+tasks.withType(Checkstyle) {
+    reports {
+        xml.required = false
+        html.required = true
+		resources.text.fromFile("${rootDir}/codequality/checkstyle/xsl/checkstyle-custom.xsl")
+    }
+}
+dependencies {
+	compileOnly project(":modules:utils")
+    compileOnly project(":modules:administrator:administrator-api")
+    compileOnly project(":modules:jmxagent")
+	compileOnly 'commons-io:commons-io:2.8.0'
+    compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileInclude group: 'org.tmatesoft.svnkit', name: 'svnkit', version: '1.9.1'
+}
+
+jacocoTestReport {
+    reports {
+        xml.enabled true
+        html.enabled true
+        csv.enabled false
+    }
+}
