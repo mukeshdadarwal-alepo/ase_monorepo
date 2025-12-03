@@ -1,0 +1,62 @@
+import com.alepo.se.crm.subscriber.model.QrCode;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.activity.processor.qrcode.QRCodeHelper;
+import com.alepo.se.administrator.utils.QRCodeGenerator;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.QrCodeLocalServiceUtil;
+import org.apache.commons.lang.StringUtils;
+import java.io.ByteArrayOutputStream;
+import java.util.Iterator;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+
+try
+{
+	DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+    int subscriberIndex = Integer.parseInt((String) resultMap.get("SUBSCRIBERINDEX"));
+    long serviceTransactionIndex = Long.parseLong(context.getStringValue("serviceTransactionIndex"));
+    SubscriberDetail subscriber = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
+    QrCode qrCode = QrCodeLocalServiceUtil.getQrCodeBySubscriberAndEntity(subscriberIndex, ServicesTransactions.class.getName(), serviceTransactionIndex);
+    
+    if (qrCode != null)
+    {
+        JSONObject jsonObj = JSONFactoryUtil.createJSONObject(qrCode.getQrcodeString());
+        Iterator<String> keysIterator = jsonObj.keys();
+        while (keysIterator.hasNext())
+        {
+            String key = keysIterator.next();
+            if (key.equals("SM-DP+Address"))
+            {
+                resultMap.put("smdpPlusAddress", StringUtils.defaultString(jsonObj.getString(key)));
+            }
+            if (key.equals("MatchingId"))
+            {
+                resultMap.put("activationCode", StringUtils.defaultString(jsonObj.getString(key)));
+            }
+        }
+        String generatedQrString = QRCodeHelper.createQRCode(qrCode.getQrcodeString());
+        QRCodeGenerator qrGenerator = new QRCodeGenerator(generatedQrString);
+        ByteArrayOutputStream baos = qrGenerator.generateQRCodeBuffer(200, 200, "png");
+        byte[] byteArray = qrGenerator.getQrByteArray(baos);
+        resultMap.put("byteArray", byteArray);
+        resultMap.put("generatedQrString", generatedQrString);
+        resultMap.put("contentId", "qrImage");
+        resultMap.put("firstName", subscriber.getFirstName());
+        resultMap.put("lastName", subscriber.getLastName());
+        resultMap.put("email", subscriber.getEmail());
+        logger.info(resultMap.toString());
+    }
+    else
+    {
+        logger.info("\n QR code not found\n");
+    }
+}
+catch (Exception e)
+{
+    logger.error(e);
+}

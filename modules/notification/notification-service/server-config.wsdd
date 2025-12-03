@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+	<globalConfiguration>
+		<parameter name="adminPassword" value="admin" />
+		<parameter name="attachments.implementation" value="org.apache.axis.attachments.AttachmentsImpl" />
+		<parameter name="sendXsiTypes" value="true" />
+		<parameter name="sendMultiRefs" value="false" />
+		<parameter name="sendXMLDeclaration" value="true" />
+		<parameter name="axis.sendMinimizedElements" value="true" />
+		<requestFlow>
+			<handler type="java:org.apache.axis.handlers.JWSHandler">
+				<parameter name="scope" value="session" />
+			</handler>
+			<handler type="java:org.apache.axis.handlers.JWSHandler">
+				<parameter name="scope" value="request" />
+				<parameter name="extension" value=".jwr" />
+			</handler>
+		</requestFlow>
+	</globalConfiguration>
+	<handler name="LocalResponder" type="java:org.apache.axis.transport.local.LocalResponder" />
+	<handler name="URLMapper" type="java:org.apache.axis.handlers.http.URLMapper" />
+	<handler name="Authenticate" type="java:org.apache.axis.handlers.SimpleAuthenticationHandler" />
+	<transport name="http">
+		<requestFlow>
+			<handler type="URLMapper" />
+			<handler type="java:org.apache.axis.handlers.http.HTTPAuthHandler" />
+		</requestFlow>
+	</transport>
+	<transport name="local">
+		<responseFlow>
+			<handler type="LocalResponder" />
+		</responseFlow>
+	</transport>
+	<service name="Plugin_notification_EmailRuleLogService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.EmailRuleLogServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="EmailRuleLogServiceSoap" />
+		<parameter name="wsdlServiceElement" value="EmailRuleLogServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_EmailRuleLogService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_EmailRuleService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.EmailRuleServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="EmailRuleServiceSoap" />
+		<parameter name="wsdlServiceElement" value="EmailRuleServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_EmailRuleService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_EmailRuleTransactionLogService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.EmailRuleTransactionLogServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="EmailRuleTransactionLogServiceSoap" />
+		<parameter name="wsdlServiceElement" value="EmailRuleTransactionLogServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_EmailRuleTransactionLogService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_EventService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.EventServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="EventServiceSoap" />
+		<parameter name="wsdlServiceElement" value="EventServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_EventService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_EventTypeService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.EventTypeServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="EventTypeServiceSoap" />
+		<parameter name="wsdlServiceElement" value="EventTypeServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_EventTypeService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_EventVariablesService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.EventVariablesServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="EventVariablesServiceSoap" />
+		<parameter name="wsdlServiceElement" value="EventVariablesServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_EventVariablesService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_NotificationLogService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.NotificationLogServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="NotificationLogServiceSoap" />
+		<parameter name="wsdlServiceElement" value="NotificationLogServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_NotificationLogService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_NotificationObjService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.NotificationObjServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="NotificationObjServiceSoap" />
+		<parameter name="wsdlServiceElement" value="NotificationObjServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_NotificationObjService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_NotificationService" provider="java:RPC" style="rpc" use="encoded">
+		<arrayMapping xmlns:ns="urn:http.service.notification.se.alepo.com" xmlns:cmp-ns="http://pojo.processors.notification.se.alepo.com" qname="ns:ArrayOf_tns2_DataItem" type="java:com.alepo.se.notification.processors.pojo.DataItem[]" innerType="cmp-ns:DataItem" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.notification.se.alepo.com" xmlns:cmp-ns="http://pojo.processors.notification.se.alepo.com" qname="ns:ArrayOf_tns2_TriggerRequest" type="java:com.alepo.se.notification.processors.pojo.TriggerRequest[]" innerType="cmp-ns:TriggerRequest" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.notification.se.alepo.com" xmlns:cmp-ns="http://pojo.processors.notification.se.alepo.com" qname="ns:ArrayOf_tns2_TriggerResponse" type="java:com.alepo.se.notification.processors.pojo.TriggerResponse[]" innerType="cmp-ns:TriggerResponse" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<typeMapping xmlns:ns="http://pojo.processors.notification.se.alepo.com" qname="ns:DataItem" type="java:com.alepo.se.notification.processors.pojo.DataItem" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://pojo.processors.notification.se.alepo.com" qname="ns:TriggerRequest" type="java:com.alepo.se.notification.processors.pojo.TriggerRequest" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://pojo.processors.notification.se.alepo.com" qname="ns:TriggerResponse" type="java:com.alepo.se.notification.processors.pojo.TriggerResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<operation xmlns:operNS="urn:http.service.notification.se.alepo.com" xmlns:rtns="urn:http.service.notification.se.alepo.com" xmlns:tns2="http://pojo.processors.notification.se.alepo.com" name="trigger" qname="operNS:trigger" returnQName="triggerReturn" returnType="rtns:ArrayOf_tns2_TriggerResponse" returnItemType="tns2:TriggerResponse" soapAction="">
+			<parameter xmlns:tns="urn:http.service.notification.se.alepo.com" qname="events" type="tns:ArrayOf_tns2_TriggerRequest"></parameter>
+		</operation>
+		<parameter name="allowedMethods" value="trigger" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.NotificationServiceSoap" />
+		<parameter name="schemaUnqualified" value="http://pojo.processors.notification.se.alepo.com,urn:http.service.notification.se.alepo.com" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="NotificationServiceSoap" />
+		<parameter name="wsdlServiceElement" value="NotificationServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_NotificationService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+	<service name="Plugin_notification_SMPPConfigurationService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.SMPPConfigurationServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="SMPPConfigurationServiceSoap" />
+		<parameter name="wsdlServiceElement" value="SMPPConfigurationServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_SMPPConfigurationService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+</deployment>
