@@ -1,0 +1,514 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.crm.inventory">
+	<namespace>FOO</namespace>
+	<!-- Inventory-management -->
+	<entity name="InventoryRepository" table="inventoryrepository"
+		local-service="true" cache-enabled="false">
+		<column name="inventoryRepositoryIndex" type="long" primary="true"
+			db-name="InventoryRepositoryIndex" /> <!--Not Null -->
+		<column name="inventoryItem" type="String" db-name="InventoryItem" /> <!--Not Null -->
+		<column name="userIndex" type="long" db-name="UserIndex" />
+		<column name="dateOfUse" type="Date" db-name="DateOfUse" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="inventoryTypeIndex" type="int" db-name="InventoryTypeIndex" />
+		<column name="status" type="int" db-name="Status" /> <!--Not Null -->
+		<column name="inputData1" type="String" db-name="InputData1" />
+		<column name="inputData2" type="String" db-name="InputData2" />
+		<column name="inputData3" type="String" db-name="InputData3" />
+		<column name="inputData4" type="String" db-name="InputData4" />
+		<column name="inputData5" type="String" db-name="InputData5" />
+		<column name="inputData6" type="String" db-name="InputData6" />
+		<column name="inputData7" type="String" db-name="InputData7" />
+		<column name="inputData8" type="String" db-name="InputData8" />
+		<column name="inputData9" type="String" db-name="InputData9" />
+		<column name="inputData10" type="String" db-name="InputData10" />
+		<column name="inputData11" type="String" db-name="InputData11" />
+		<column name="inputData12" type="String" db-name="InputData12" />
+		<column name="inputData13" type="String" db-name="InputData13" />
+		<column name="inputData14" type="String" db-name="InputData14" />
+		<column name="inputData15" type="String" db-name="InputData15" />
+		<column name="inputData16" type="String" db-name="InputData16" />
+		<column name="inputData17" type="String" db-name="InputData17" />
+		<column name="inputData18" type="String" db-name="InputData18" />
+		<column name="inputData19" type="String" db-name="InputData19" />
+		<column name="inputData20" type="String" db-name="InputData20" />
+		<column name="inputData21" type="String" db-name="InputData21" />
+		<column name="inputData22" type="String" db-name="InputData22" />
+		<column name="inputData23" type="String" db-name="InputData23" />
+		<column name="inputData24" type="String" db-name="InputData24" />
+		<column name="inputData25" type="String" db-name="InputData25" />
+		<column name="inputData26" type="String" db-name="InputData26" />
+		<column name="inputData27" type="String" db-name="InputData27" />
+		<column name="inputData28" type="String" db-name="InputData28" />
+		<column name="inputData29" type="String" db-name="InputData29" />
+		<column name="inputData30" type="String" db-name="InputData30" />
+		<column name="releaseDate" type="Date" db-name="ReleaseDate" />
+		<column name="inventoryType" type="int" db-name="InventoryType" />
+		<column name="quarantinePeriod" type="int" db-name="QuarantinePeriod" /> <!--Not Null -->
+		<column name="batchNumber" type="String" db-name="BatchNumber" />
+		<column name="location" type="String" db-name="Location" />
+		<column name="cost" type="double" db-name="cost" />
+		<column name="serialNumber" type="String" db-name="serialNumber" />
+		<column name="totalCapacity" type="int" db-name="totalCapacity" />
+		<column name="availableCapacity" type="int" db-name="availableCapacity" />
+		<column name="reservedCapacity" type="int" db-name="reservedCapacity" />
+		<finder return-type="Collection" name="UserInventory">
+			<finder-column name="userIndex" />
+			<finder-column name="status" />
+		</finder>
+		<finder return-type="Collection" name="AffiliateInventories">
+			<finder-column name="location" />
+		</finder>
+		<finder return-type="Collection" name="UserInventoryByInventoryTypeIndex">
+			<finder-column name="userIndex" />
+			<finder-column name="dateOfUse" comparator="!=" />
+			<finder-column name="status" />
+			<finder-column name="inventoryTypeIndex" />
+		</finder>
+		<finder return-type="Collection" name="InventoryType">
+			<finder-column name="inventoryTypeIndex" />
+		</finder>
+		<finder return-type="InventoryRepository" name="InventoryItem">
+			<finder-column name="inventoryItem" />
+		</finder>
+		<finder return-type="InventoryRepository" name="SubscriberAndInventory">
+			<finder-column name="userIndex" />
+			<finder-column name="inventoryTypeIndex" />
+		</finder>
+		<finder return-type="InventoryRepository" name="InventoryTypeAndSerialNumber">
+			<finder-column name="inventoryTypeIndex" />
+			<finder-column name="serialNumber" />
+			<finder-column name="location" />
+			<finder-column name="status" />
+		</finder>
+		<finder return-type="InventoryRepository" name="RandomAvailableInventory">
+			<finder-column name="inventoryTypeIndex" />
+			<finder-column name="location" />
+			<finder-column name="status" />
+		</finder>
+		<finder return-type="InventoryRepository" name="SerialNumberAndLocation">
+			<finder-column name="serialNumber" />
+			<finder-column name="location" />
+		</finder>
+		<finder return-type="InventoryRepository" name="SerialNumberAndStatus">
+			<finder-column name="serialNumber" />
+			<finder-column name="status" />
+		</finder>
+		<finder return-type="InventoryRepository" name="SerialNumber">
+			<finder-column name="serialNumber" />
+		</finder>
+		<finder return-type="InventoryRepository" name="SerialNumberAndSubscriberIndex">
+			<finder-column name="serialNumber" />
+			<finder-column name="userIndex" />
+		</finder>
+		<finder return-type="InventoryRepository" name="SerialNumberLocationAndSubscriberIndex">
+			<finder-column name="serialNumber" />
+			<finder-column name="location" />
+			<finder-column name="userIndex" />
+		</finder>
+		<finder return-type="Collection" name="SubscriberReservedInventories">
+			<finder-column name="userIndex" />
+			<finder-column name="reservedCapacity" comparator=">=" />
+		</finder>
+	</entity>
+	<entity name="InventoryType" table="inventorytype"
+		local-service="true" cache-enabled="true">
+		<column name="inventoryTypeIndex" type="long" primary="true"
+			db-name="InventoryTypeIndex" /> <!--Not Null -->
+		<column name="inventoryTypeName" type="String" db-name="InventoryTypeName" /> <!--Not Null -->
+		<column name="description" type="String" db-name="Description" />
+		<column name="category" type="Integer" db-name="InventoryType" />   <!--Not Null -->
+		<column name="subcategory" type="Integer" db-name="InventorySubType" />
+		<column name="quarantinePeriod" type="Integer" db-name="QuarantinePeriod" />
+		<column name="threshold" type="Integer" db-name="DepletionalertThreshold" />
+		<column name="inputDataLabel1" type="String" db-name="InputDataLabel1" />
+		<column name="inputDataLabel2" type="String" db-name="InputDataLabel2" />
+		<column name="inputDataLabel3" type="String" db-name="InputDataLabel3" />
+		<column name="inputDataLabel4" type="String" db-name="InputDataLabel4" />
+		<column name="inputDataLabel5" type="String" db-name="InputDataLabel5" />
+		<column name="inputDataLabel6" type="String" db-name="InputDataLabel6" />
+		<column name="inputDataLabel7" type="String" db-name="InputDataLabel7" />
+		<column name="inputDataLabel8" type="String" db-name="InputDataLabel8" />
+		<column name="inputDataLabel9" type="String" db-name="InputDataLabel9" />
+		<column name="inputDataLabel10" type="String" db-name="InputDataLabel10" />
+		<column name="inputDataLabel11" type="String" db-name="InputDataLabel11" />
+		<column name="inputDataLabel12" type="String" db-name="InputDataLabel12" />
+		<column name="inputDataLabel13" type="String" db-name="InputDataLabel13" />
+		<column name="inputDataLabel14" type="String" db-name="InputDataLabel14" />
+		<column name="inputDataLabel15" type="String" db-name="InputDataLabel15" />
+		<column name="inputDataLabel16" type="String" db-name="InputDataLabel16" />
+		<column name="inputDataLabel17" type="String" db-name="InputDataLabel17" />
+		<column name="inputDataLabel18" type="String" db-name="InputDataLabel18" />
+		<column name="inputDataLabel19" type="String" db-name="InputDataLabel19" />
+		<column name="inputDataLabel20" type="String" db-name="InputDataLabel20" />
+		<column name="inputDataLabel21" type="String" db-name="InputDataLabel21" />
+		<column name="inputDataLabel22" type="String" db-name="InputDataLabel22" />
+		<column name="inputDataLabel23" type="String" db-name="InputDataLabel23" />
+		<column name="inputDataLabel24" type="String" db-name="InputDataLabel24" />
+		<column name="inputDataLabel25" type="String" db-name="InputDataLabel25" />
+		<column name="inputDataLabel26" type="String" db-name="InputDataLabel26" />
+		<column name="inputDataLabel27" type="String" db-name="InputDataLabel27" />
+		<column name="inputDataLabel28" type="String" db-name="InputDataLabel28" />
+		<column name="inputDataLabel29" type="String" db-name="InputDataLabel29" />
+		<column name="inputDataLabel30" type="String" db-name="InputDataLabel30" />
+		<column name="cost" type="double" db-name="cost" />
+		<column name="isSaleable" type="boolean" db-name="isSaleable" />
+		<column name="saleableTag" type="String" db-name="SaleableTag" />
+		<column name="totalCapacity" type="int" db-name="totalCapacity" />
+		<column name="isAutoAccept" type="boolean" db-name="isAutoAccept" />
+		<order by="asc">
+			<order-column name="inventoryTypeName" />
+			<order-column name="saleableTag"/>
+		</order>
+		<finder return-type="InventoryType" name="InventoryTypeName">
+			<finder-column name="inventoryTypeName" />
+		</finder>
+		<finder return-type="Collection" name="CategoryAndSubcategory">
+			<finder-column name="category" />
+			<finder-column name="subcategory" />
+		</finder>
+		<finder return-type="Collection" name="Category">
+			<finder-column name="category" />
+		</finder>
+    		<finder return-type="Collection" name="IsSaleable">
+      			<finder-column name="isSaleable" />
+    		</finder>
+		<finder return-type="Collection" name="SaleableTag">
+			<finder-column name="saleableTag" />
+			<finder-column name="isSaleable" />
+		</finder>
+		 <finder return-type="Collection" name="isAutoAccept">
+      			<finder-column name="isAutoAccept" />
+    	</finder>
+	</entity>
+
+	<entity name="StockTransferNotes" table="StockTransferNotes"
+		local-service="true" cache-enabled="false">
+		<column name="noteIndex" type="long" primary="true" db-name="NoteIndex" />
+		<column name="transferType" type="String" db-name="TransferType" />
+		<column name="creationTime" type="Date" db-name="CreationTime" />
+		<column name="createdBy" type="String" db-name="CreatedBy" />
+		<column name="issuedWhen" type="Date" db-name="IssuedWhen" />
+		<column name="issuedBy" type="String" db-name="IssuedBy" />
+		<column name="status" type="int" db-name="Status" />
+		<column name="salesTerm" type="int" db-name="SalesTerm" />
+		<column name="transferFrom" type="String" db-name="TransferFrom" />
+		<column name="transferTo" type="String" db-name="TransferTo" />
+		<column name="comment" type="String" db-name="Remark" />
+		<finder return-type="Collection" name="AffiliateStock">
+			<finder-column name="transferTo" />
+		</finder>
+	</entity>
+
+	<entity name="StockTransferItems" table="StockTransferItems"
+		local-service="true" cache-enabled="false">
+		<column name="transferItemIndex" type="long" primary="true"
+			db-name="TransferItemIndex" />
+		<column name="itemIndex" type="long" db-name="ItemIndex" />
+		<column name="noteIndex" type="long" db-name="NoteIndex" />
+		<finder return-type="Collection" name="NoteIndex">
+			<finder-column name="noteIndex" />
+		</finder>
+	</entity>
+	<entity name="StockTransferNoteDetail" table="StockTransferNoteDetail" local-service="true"
+		cache-enabled="false">
+		<column name="stockTransferNoteDetailIndex" type="long" primary="true"
+			db-name="stockTransferNoteDetailIndex" />
+		<column name="noteIndex" type="long" db-name="NoteIndex" />
+		<column name="inventoryTypeIndex" type="long" db-name="InventoryTypeIndex" />
+		<column name="quantity" type="long" db-name="quantity" />
+		<column name="cost" type="double" db-name="cost" />
+		<column name="tax" type="double" db-name="tax" />
+		<column name="calculatedTax" type="double" db-name="calculatedTax" />
+		<column name="discount" type="double" db-name="discount" />
+		<column name="calculatedDiscount" type="double" db-name="calculatedDiscount" />
+		<column name="taxExclusiveAmount" type="double" db-name="taxExclusiveAmount" />
+		<column name="discountType" type="int" db-name="discountType" />
+		<column name="total" type="double" db-name="total" />
+		<column name="totalWaiverAmount" type="double" db-name="totalWaiverAmount" />
+		<column name="taxTypeIndex" type="long" db-name="taxTypeIndex" />
+	</entity>
+
+	<entity name="SalesOrder" table="SalesOrder" local-service="true"
+		cache-enabled="false">
+		<column name="salesOrderIndex" type="long" primary="true"
+			db-name="SalesOrderIndex" />
+		<column name="salesOrderDate" type="Date" db-name="SalesOrderDate" />
+		<column name="customerName" type="String" db-name="customerName" />
+		<column name="customerMobile" type="String" db-name="customerMobile" />
+		<column name="affiliateIndex" type="long" db-name="AffiliateIndex" />
+		<column name="systemUserIndex" type="long" db-name="SystemUserIndex" />
+		<column name="dispatched" type="boolean" db-name="dispatched" />
+		<finder return-type="Collection" name="SystemUserIndex">
+			<finder-column name="systemUserIndex" />
+		</finder>
+		<finder return-type="SalesOrder" name="AffiliateIndexSystemUserIndex">
+			<finder-column name="affiliateIndex" />
+			<finder-column name="systemUserIndex" />
+			<finder-column name="dispatched" />
+		</finder>
+	</entity>
+
+	<entity name="SalesOrderDetail" table="SalesOrderDetail"
+		local-service="true" cache-enabled="false">
+		<column name="salesOrderDetailIndex" type="long" primary="true"
+			db-name="SalesOrderDetailIndex" />
+		<column name="salesOrderIndex" type="long" db-name="SalesOrderIndex" />
+		<column name="inventoryTypeIndex" type="long" db-name="InventoryTypeIndex" />
+		<column name="deviceType" type="String" db-name="DeviceType" />
+		<column name="quantity" type="long" db-name="quantity" />
+		<column name="cost" type="double" db-name="cost" />
+		<column name="taxPercent" type="double" db-name="taxPercent" />
+		<column name="discountPercent" type="double" db-name="discountPercent" />
+		<column name="serialNumber" type="String" db-name="SerialNumber" />
+		<column name="discountFlat" type="double" db-name="DiscountFlat" />
+		<column name="taxExclusiveAmount" type="double" db-name="taxExclusiveAmount" />
+		<column name="taxTypeIndex" type="long" db-name="taxTypeIndex" />
+		<finder return-type="Collection" name="SalesOrderIndex">
+			<finder-column name="salesOrderIndex" />
+		</finder>
+		<finder return-type="SalesOrderDetail" name="SalesOrderIndexAndSerialNumber">
+			<finder-column name="salesOrderIndex" />
+			<finder-column name="serialNumber" />
+		</finder>
+	</entity>
+
+	<entity name="DispatchOrder" table="DispatchOrder"
+		local-service="true" cache-enabled="false">
+		<column name="dispatchOrderIndex" type="long" primary="true"
+			db-name="DispatchOrderIndex" />
+		<column name="DispatchDate" type="Date" db-name="DispatchDate" />
+		<column name="salesOrderIndex" type="long" db-name="SalesOrderIndex" />
+		<column name="customerName" type="String" db-name="customerName" />
+		<column name="customerMobile" type="String" db-name="customerMobile" />
+		<column name="affiliateIndex" type="long" db-name="AffiliateIndex" />
+		<column name="SystemUserIndex" type="long" db-name="SystemUserIndex" />
+		<column name="taxTotal" type="double" db-name="TaxTotal" />
+		<column name="discountTotal" type="double" db-name="DiscountTotal" />
+		<column name="costTotal" type="double" db-name="CostTotal" />
+		<column name="totalPayable" type="double" db-name="TotalPayable" />
+		<column name="paymentMethod" type="int" db-name="paymentMethod" />
+		<column name="downloadFilePath" type="String" db-name="downloadFilePath" />
+		<column name="remark" type="String" db-name="remark" />
+		<column name="glCode" type="int" db-name="glCode" />
+		<column name="debitedFrom" type="long" db-name="debitedFrom" />
+		<column name="creditedTo" type="long" db-name="creditedTo" />
+		<column name="rewardPoints" type="String" db-name="rewardPoints" />
+		<column name="paymentMethodsDetails" type="String" db-name="paymentMethodsDetails" />
+	</entity>
+
+	<entity name="DispatchOrderDetail" table="DispatchOrderDetail"
+		local-service="true" cache-enabled="false">
+		<column name="dispatchOrderDetailIndex" type="long" primary="true"
+			db-name="DispatchOrderDetailIndex" />
+		<column name="dispatchOrderIndex" type="long" db-name="DispatchOrderIndex" />
+		<column name="inventoryTypeIndex" type="long" db-name="InventoryTypeIndex" />
+		<column name="deviceType" type="String" db-name="DeviceType" />
+		<column name="quantity" type="long" db-name="Quantity" />
+		<column name="cost" type="double" db-name="Cost" />
+		<column name="serialNumber" type="String" db-name="SerialNumber" />
+		<column name="taxPercent" type="double" db-name="TaxPercent" />
+		<column name="taxTotal" type="double" db-name="TaxTotal" />
+		<column name="discountPercent" type="double" db-name="DiscountPercent" />
+		<column name="discountTotal" type="double" db-name="DiscountTotal" />
+		<column name="itemTotal" type="double" db-name="ItemTotal" />
+		<column name="isReturned" type="boolean" db-name="isReturned" />
+		<column name="discountFlat" type="double" db-name="DiscountFlat" />
+		<column name="taxExclusiveAmount" type="double" db-name="taxExclusiveAmount" />
+		<column name="taxTypeIndex" type="long" db-name="taxTypeIndex" />
+		<finder return-type="Collection" name="DispatchOrderIndex">
+			<finder-column name="dispatchOrderIndex" />
+		</finder>
+	</entity>
+	
+	<entity name="SalesReturn" table="SalesReturn"
+		local-service="true" cache-enabled="false">
+		<column name="returnIndex" type="long" primary="true" db-name="returnIndex" />
+		<column name="dispatchOrderIndex" type="long" db-name="DispatchOrderIndex" />
+		<column name="refundTotal" type="double" db-name="RefundTotal" />
+		<column name="dateOfReturn" type="Date" db-name="DateOfReturn" />
+		<column name="performedBy" type="long" db-name="PerformedBy" />
+		<column name="downloadFilePath" type="String" db-name="downloadFilePath" />
+	</entity>
+	
+	<entity name="SalesReturnDetail" table="SalesReturnDetail"
+		local-service="true" cache-enabled="false">
+		<column name="returnDetailIndex" type="long" primary="true" db-name="returnDetailIndex" />
+		<column name="returnIndex" type="long" db-name="returnIndex" />
+		<column name="dispatchOrderItemIndex" type="long" db-name="DispatchOrderItemIndex" />
+		<column name="reason" type="String" db-name="Reason" />
+		<column name="remark" type="String" db-name="Remark" />
+		<column name="refund" type="double" db-name="Refund" />
+		<finder return-type="SalesReturnDetail" name="DispatchOrderItemIndex">
+			<finder-column name="dispatchOrderItemIndex" />
+		</finder>
+	</entity>
+
+	<entity name="InventoryTypeConfig" table="InventoryTypeConfig"
+		local-service="true" cache-enabled="false">
+		<column name="configIndex" type="long" primary="true" db-name="configIndex" />
+		<column name="inventorySalesConfigName" type="String" db-name="inventorySalesConfigName" />
+		<column name="description" type="String" db-name="description" />
+		<column name="inventoryTypeIndex" type="long" db-name="InventoryTypeIndex" />
+		<column name="discountPolicyIndex" type="long" db-name="discountPolicyIndex" />
+		<column name="globalTaxPolicyIndex" type="long" db-name="globalTaxPolicyIndex" />
+		<column name="stateTaxPolicyIndex" type="String" db-name="stateTaxPolicyIndex" />
+		<finder return-type="InventoryTypeConfig" name="inventoryTypeIndex">
+			<finder-column name="inventoryTypeIndex" />
+		</finder>
+	</entity>
+	<entity name="InventoryDepletionThreshold" table="InventoryDepletionThreshold" local-service="true" cache-enabled="false">
+		<column name="thresholdIndex" type="long" primary="true" db-name="thresholdIndex"></column>
+		<column name="inventoryTypeIndex" type="long" db-name="InventoryTypeIndex"></column>
+		<column name="affiliateIndex" type="long" db-name="affiliateIndex"></column>
+		<column name="depletionAlertThreshold" type="long" db-name="depletionAlertThreshold"></column>
+		<finder return-type="Collection" name="InventoryDepletionThresholds">
+			<finder-column name="affiliateIndex"></finder-column>
+		</finder>
+		<finder return-type="InventoryDepletionThreshold" name="InventoryDepletionThreshold">
+			<finder-column name="affiliateIndex"></finder-column>
+			<finder-column name="inventoryTypeIndex"></finder-column>
+		</finder>
+	</entity>
+	<entity name="StockTransferHistory" table="StockTransferHistory" local-service="true" cache-enabled="false">
+		<column name="id" type="long" primary="true" db-name="id"></column>
+		<column name="stockTransferId" type="long" db-name="stockTransferId"></column>
+		<column name="status" type="int" db-name="status"></column>
+		<column name="transactionDate" type="Date" db-name="transactionDate"></column>
+		<column name="performedBy" type="String" db-name="performedBy"></column>
+		<finder return-type="Collection" name="StockTransferHistory">
+			<finder-column name="stockTransferId"></finder-column>
+		</finder>		
+	</entity>
+	<!-- Affiliate Wise Inventory Price -->
+	<entity name="StockTransferPolicy" table="stockTransferPolicy"
+		local-service="true" cache-enabled="false">
+		<column name="policyIndex" type="long" primary="true"  db-name="policyIndex" />
+		<column name="affiliateIndex" type="long" db-name="affiliateIndex" />
+		<column name="description" type="String" db-name="description" />
+		<column name="tags" type="String" db-name="tags" />
+		<column name="stockTransferPolicyName" type="String" db-name="stockTransferPolicyname" />
+		<column name="allowOutsideHierarchy" type="boolean" db-name="allowOutsideHierarchy" />
+		<column name="allowExternalToInternalTransfers" type="boolean" db-name="allowExternalToInternalTransfers" />
+		<column name="allowTransfersUpwardsInHierarchy" type="boolean" db-name="allowTransfersUpwardsInHierarchy" />
+		<finder return-type="Collection" name="Affiliate">
+			<finder-column name="affiliateIndex" />
+		</finder>
+		<finder return-type="StockTransferPolicy" name="stockTransferPolicyName">
+			<finder-column name="stockTransferPolicyName"/>
+		</finder>
+	</entity>
+	<!-- Affiliate Wise Inventory Price -->
+	<entity name="StockTransferPolicyDetail" table="stockTransferPolicyDetail"
+		local-service="true" cache-enabled="false">
+		<column name="policyDetailIndex" type="long" primary="true"  db-name="policyDetailIndex" />
+		<column name="policyIndex" type="long" db-name="policyIndex" />
+		<column name="taxTypeIndex" type="long" db-name="taxTypeIndex" />
+		<column name="discountType" type="int" db-name="discountType"/>
+		<column name="discount" type="double" db-name="discount"/>
+		<column name="inventoryTypeIndex" type="long" primary="true"  db-name="InventoryTypeIndex" />
+		<column name="cost" type="double" db-name="cost" />
+		<finder return-type="Collection" name="Policy">
+			<finder-column name="policyIndex" />
+		</finder>
+		<finder return-type="StockTransferPolicyDetail" name="PolicyAndInventory">
+			<finder-column name="policyIndex" />
+			<finder-column name="inventoryTypeIndex" />
+		</finder>
+	</entity>
+	<entity name="AirtimeTransaction" table="airtimeTransaction" local-service="true" cache-enabled="true">
+		<column name="airtimeTransactionIndex" type="long" primary="true" db-name="airtimeTransactionIndex"></column>
+		<column name="historyIndex" type="long" db-name="historyIndex"></column>
+		<column name="afiliateIndex" type="long" db-name="afiliateIndex"></column>
+		<column name="banktypeIndex" type="int" db-name="banktypeIndex"></column>
+		<column name="senderMobile" type="String" db-name="senderMobile" />
+		<column name="receiverMobile" type="String" db-name="receiverMobile" />
+		<column name="quantity" type="double" db-name="quantity"></column>
+		<column name="calculatedTax" type="double" db-name="calculatedTax"></column>
+		<column name="tax" type="double" db-name="tax"></column>
+		<column name="discount" type="double" db-name="discount"></column>
+		<column name="discounttype" type="int" db-name="discounttype"></column>
+		<column name="calculatedDiscount" type="double" db-name="calculatedDiscount"></column>
+		<column name="cost" type="double" db-name="cost"></column>
+		<column name="total" type="double" db-name="total"></column>
+		<column name="taxExclusiveAmount" type="double" db-name="taxExclusiveAmount"></column>
+		<column name="customField1" type="String" db-name="CustomField1"/>
+		<column name="customField2" type="String" db-name="CustomField2"/>
+		<column name="customField3" type="String" db-name="CustomField3"/>
+		<column name="customField4" type="String" db-name="CustomField4"/>
+		<column name="customField5" type="String" db-name="CustomField5"/>
+		<column name="customDateField1" type="Date" db-name="CustomDateField1"/>
+		<column name="customDateField2" type="Date" db-name="CustomDateField2"/>
+		<column name="customDateField3" type="Date" db-name="CustomDateField3"/>
+		<column name="customDateField4" type="Date" db-name="CustomDateField4"/>
+		<column name="customDateField5" type="Date" db-name="CustomDateField5"/>
+		<column name="customNumField1" type="long" db-name="CustomNumField1"/>
+		<column name="customNumField2" type="long" db-name="CustomNumField2"/>
+		<column name="customNumField3" type="long" db-name="CustomNumField3"/>
+		<column name="customNumField4" type="long" db-name="CustomNumField4"/>
+		<column name="customNumField5" type="long" db-name="CustomNumField5"/>
+		<column name="taxTypeIndex" type="long" db-name="taxTypeIndex" />
+		<finder name="afiliateIndex" return-type="airtimeTransfaction">
+			<finder-column name="afiliateIndex" />
+		</finder>
+	</entity>
+	<entity name="InventoryRepositoryHistory" table="inventoryRepositoryHistory" local-service="true" cache-enabled="false">
+		<column name="inventoryRepositoryHistoryIndex" type="long" primary="true" db-name="inventoryRepositoryHistoryIndex"/> 
+		<column name="inventoryRepositoryIndex" type="long" db-name="inventoryRepositoryIndex"/>
+		<column name="quarantinePeriod" type="int" db-name="QuarantinePeriod" />
+		<column name="releaseDate" type="Date" db-name="ReleaseDate" />
+		<column name="operation" type="String" db-name="operation"/>
+		<column name="performedOn" type="Date" db-name="performedOn" />
+		<column name="performedBy" type="String"/>
+		<column name="performedByType" type="String"/>
+		<column name="toLocation" type="String"/>
+		<column name="toLocationType" type="String"/>
+		<column name="fromLocation" type="String"/>
+		<column name="fromLocationType" type="String"/>
+		<column name="oldStatus" type="int"/>
+		<column name="newStatus" type="int"/>
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customNumField1" type="double" db-name="CustomNumField1" />
+		<column name="customNumField2" type="double" db-name="CustomNumField2" />
+		<column name="customNumField3" type="double" db-name="CustomNumField3" />
+		<column name="customNumField4" type="double" db-name="CustomNumField4" />
+		<column name="customNumField5" type="double" db-name="CustomNumField5" />
+		<column name="customDate1" type="Date" db-name="customDateField1" />
+		<column name="customDate2" type="Date" db-name="customDateField2" />
+		<column name="customDate3" type="Date" db-name="customDateField3" />
+		<column name="customDate4" type="Date" db-name="customDateField4" />
+		<column name="customDate5" type="Date" db-name="customDateField5" />
+	</entity>
+	<entity name="AirtimeReversals" table="airtimereversals" local-service="true" cache-enabled="false">
+		<column name="airtimeReversalIndex" type="long" primary="true"  db-name="AIRTIMEREVERSALINDEX" />
+		<column name="salesOrderIndex" type="long" db-name="SALESORDERINDEX" />
+		<column name="dispatchOrderDetailIndex" type="long" db-name="DISPATCHORDERDETAILINDEX" />
+		<column name="affiliateIndex" type="long" db-name="AFFILIATEINDEX"/>
+		<column name="systemUserIndex" type="long" db-name="SYSTEMUSERINDEX"/>
+		<column name="serialNumber" type="String" db-name="SERIALNUMBER"/>
+		<column name="transactionDate" type="Date" db-name="TRANSACTIONDATE"/>
+		<column name="comments" type="String" db-name="COMMENTS"/>
+		<column name="debitedFrom" type="long" db-name="DebitedFrom"></column>
+		<column name="creditedTo" type="long" db-name="CreditedTo"></column>
+		<column name="glCode" type="int" db-name="glCode"/>
+		<column name="remark" type="String" db-name="remark"></column>
+		<column name="rewardPoints" type="String" db-name="rewardPoints"></column>
+		<finder return-type="Collection" name="affiliateIndex">
+			<finder-column name="affiliateIndex" />
+		</finder>
+		<finder return-type="AirtimeReversals" name="dispatchOrderDetailIndex">
+			<finder-column name="dispatchOrderDetailIndex" />
+		</finder>
+	</entity>
+  <!-- CustomQuery -->
+	<entity name="CustomQuery" table="QustomQuery"
+		local-service="true" remote-service="false">
+		<column name="queryId" type="long" primary="true" />
+	</entity>
+</service-builder>
