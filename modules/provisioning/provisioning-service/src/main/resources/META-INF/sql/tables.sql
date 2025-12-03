@@ -1,0 +1,69 @@
+create table ProvisioningLogs (
+	provisioningLogIndex LONG not null primary key,
+	provisioningLogIdentifier VARCHAR(75) null,
+	userIndex LONG,
+	command VARCHAR(75) null,
+	errorCode INTEGER,
+	errorMessage VARCHAR(75) null,
+	retryCount INTEGER,
+	dateOfProvisioning DATE null,
+	lastProvisionedDate DATE null,
+	commandName VARCHAR(75) null,
+	provisioningTargetIndex LONG,
+	ServiceTransactionIndex LONG,
+	provisioningTransactionId VARCHAR(75) null,
+	operationName VARCHAR(75) null,
+	jobName VARCHAR(75) null
+);
+
+create table ProvisioningRetryLogs (
+	provisioningRetryLogIndex LONG not null primary key,
+	provisioningLogIndex LONG,
+	command VARCHAR(75) null,
+	dateOfProvisioning DATE null,
+	retriedByUser LONG,
+	ErrorMessage VARCHAR(75) null,
+	ErrorCode VARCHAR(75) null
+);
+
+create table ProvisioningTargetParameters (
+	targetParameterIndex LONG not null primary key,
+	targetParameterName VARCHAR(75) null,
+	provisioningTargetIndex LONG,
+	description VARCHAR(75) null
+);
+
+create table ProvisioningTargets (
+	provisioningTargetIndex LONG not null primary key,
+	provisioningTargetName VARCHAR(75) null,
+	provisioningTargetLabel VARCHAR(75) null,
+	description VARCHAR(75) null,
+	executionOrder INTEGER,
+	webServiceEndPoint VARCHAR(75) null,
+	webServiceEndPointUser VARCHAR(75) null,
+	webServiceEndPointPassword VARCHAR(75) null,
+	passwordEncryptionMethod INTEGER,
+	BasicAuth BOOLEAN,
+	async BOOLEAN,
+	active BOOLEAN,
+	dateFormat VARCHAR(75) null
+);
+
+create table correlationids (
+	servicetransactionindex LONG not null,
+	externalsystemname VARCHAR(75) not null,
+	externalsystemid VARCHAR(75) null,
+	primary key (servicetransactionindex, externalsystemname)
+);
+
+create table externaltransactionlog (
+	TransactionLogIndex INTEGER not null primary key,
+	TransactionTime DATE null,
+	UserId VARCHAR(75) null,
+	TransactionType INTEGER,
+	TransactionData VARCHAR(75) null,
+	ExternalSystem INTEGER,
+	TransactionResult INTEGER,
+	ResponseCode INTEGER,
+	RequestType INTEGER
+);
