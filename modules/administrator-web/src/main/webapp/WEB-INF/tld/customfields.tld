@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+
+<taglib version="2.1" xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-jsptaglibrary_2_1.xsd">
+	<description>Provides the Liferay Asset component tags, prefixed with <![CDATA[<code>alepo-customfields:</code>]]>.</description>
+	<tlib-version>1.0</tlib-version>
+	<short-name>alepo-customfields</short-name>
+	<uri>http://www.alepo.com/customfields</uri>
+	<tag>
+		<name>customfields</name>
+		<tag-class>com.alepo.se.taglib.customfields.CustomFieldsTaglib</tag-class>
+		<body-content>JSP</body-content>
+		<attribute>
+			<name>entity</name>
+			<required>true</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
+			<name>recordId</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+	</tag>
+</taglib>
