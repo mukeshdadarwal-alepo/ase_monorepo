@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="Product-Catalog">
+        <portlet id="usageactivity"/>
+        <portlet id="BillingPolicy"/>
+        <portlet id="TaxTypes"/>
+        <portlet id="Discountpolicies"/>
+        <portlet id="Products"/>
+        <portlet id="services"/>
+        <portlet id="giftingpolicy"/>
+        <portlet id="accountsswitchfees"/>
+        <portlet id="rewardpointpolicies"/>
+        <portlet id="freezeaccountpolicy"/>
+        <portlet id="paymentpromotion"/>
+        <portlet id="contract"/>
+        <portlet id="onetimecharge"/>
+        <portlet id="rollover"/>
+    </category>
+</display>
