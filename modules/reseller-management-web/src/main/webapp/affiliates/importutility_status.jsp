@@ -1,0 +1,174 @@
+<%@ include file="../init.jsp" %>
+
+
+
+
+<%
+   long logindex = ParamUtil.getLong(request,"recId");
+   boolean fromimport = ParamUtil.getBoolean(request,"fromimport");
+   boolean fromDeleteSubscriber = GetterUtil.getBoolean(request.getParameter("fromDeleteSubscriber"),false);
+   String tableIdentifier = "otable"+logindex;
+   
+   BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(logindex);
+   String strutsPath = "/ase/affiliates_view"; 
+   actionURL.setParameter("CMD", "getImportStatus");   
+   
+   String pushVariables = "appFilter=table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
+	 
+%>
+
+<fieldset  class="fl crudform" id="statusFieldset_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
+            <legend>
+                <label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label>
+            </legend>         
+	         <table class="taglib-search-iterator" width="90%">
+	            <tr>
+	               <td width="200"> <label> <liferay-ui:message key="BatchImportLogs_BatchImportLogIndex"/></label> </td>
+	               <td align="LEFT">
+	               		<span id="import_status_identifier_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><%=batchImportStatusObj.getBatchImportLogIndex() %></span>
+	               </td>	               
+	            </tr>
+	             <tr>
+	               <td width="200"> <label><liferay-ui:message key="BatchImportLogs_CURRENTSTUTS"/></label> </td>
+	               <td align="LEFT">
+	               		<span id="status_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><% if(batchImportStatusObj.getStatus() == 1){ %>
+	               			Running
+	               		<% }else if(batchImportStatusObj.getStatus() == 2){ %>
+	               			Finished
+	               		<% }else if(batchImportStatusObj.getStatus() == 3){ %>
+	               			Cancelled
+	               		<% }else if(batchImportStatusObj.getStatus() == 5){ %>
+	               			Failed
+	               		<% } %>	</span>               		
+	               </td>	               
+	            </tr>
+	            <tr>
+	               <td width="200"> <label> <liferay-ui:message key="BatchImportLogs_ImportedBy"/></label> </td>
+	               <td align="LEFT">
+	               		<%=batchImportStatusObj.getImportedBy() %>
+	               </td>	               
+	            </tr>
+	             <tr>
+	               <td width="200"> <label> <liferay-ui:message key="NUMBER_OF_THREADS"/></label> </td>
+	               <td align="LEFT">
+	               		<%=batchImportStatusObj.getNumOfThreads() %>
+	               </td>	               
+	            </tr>
+	             <tr>
+	               <td width="200"> <label> <liferay-ui:message key="BatchImportLogs_ImportFileName"/></label> </td>
+	               <td align="LEFT">
+	               		<%=batchImportStatusObj.getImportFileName() %>
+	               </td>	               
+	            </tr>
+	            	            
+       		  </table>
+       		  <br />
+       		  
+       		  <hr />  
+       		   		 
+       		  <div class="actions">
+				<% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
+					<button type="button" class="remove-button" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><i class="fa-solid fa-stop btn-icon"></i>
+						<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />
+					</button>
+				<% } %>       		  	 
+				<% if(!fromimport){ %>
+					<button id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()"><i class="fa-solid fa-arrow-left btn-outline-icon"></i><liferay-ui:message key="BACK" />
+					</button>
+				<% } %>
+				<% if(fromDeleteSubscriber){ %>
+					<button id="cancel-button" type="button" class="cancel" onclick="redirectToDelSubcscriber()">
+						<i class="fa-solid fa-arrow-left btn-outline-icon"></i>
+						<liferay-ui:message key="BACK" />
+					</button>
+				<%}%>
+				<% if(batchImportStatusObj.getStatus() == 1){ %>
+					<span id="import_in_progress_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><span class="processing" style="display:inline;padding:0 200px 0 0"><i class="fa fa-spinner fa-spin"></i></span></span>
+				<% } %>
+					 
+       		  </div>
+         </fieldset>
+     
+         <fieldset  class="fl">
+            <legend>
+                <label><liferay-ui:message key="BATCHIMPORT_STATUSINFO"/></label>
+            </legend>
+            <span id="importInfo_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
+            	<%=batchImportStatusObj.getImportInfo() %>
+            </span>
+         </fieldset>
+     <div style="clear:both"></div>
+   
+<alepo-datatable:datatable tableIdentifier="<%=tableIdentifier %>"
+   datatableColumns="
+   table.BatchImportedRecords.RecordIndex,
+   table.BatchImportedRecords.ErrorCode,
+   table.BatchImportedRecords.ErrorMessage,	
+   table.BatchImportedRecords.RecordData"	
+   languageKeyPrefix="BATCHIMPORTROWS"
+   addUpdateWithPopup="false"
+   aaSorting="[[ 0, 'desc' ]]"	
+   addVisible="false"
+   pushVariables="<%=pushVariables %>"
+   entityClass="<%=BatchImportedRecords.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
+   queryId="importlogs.recordslist"	
+   >
+   <fnrender columnIndex="1">
+      return row['ErrorCode'];
+   </fnrender>
+</alepo-datatable:datatable>
+<script>
+   jQuery(document).ready(function() {		
+	 <% if(batchImportStatusObj.getStatus() == 1){ %>		 	
+	 	updateImportStatus('<%=batchImportStatusObj.getBatchImportLogIndex() %>');
+	 <% }else if(fromimport){%>
+		updateImportStatus('<%=batchImportStatusObj.getBatchImportLogIndex() %>');
+	 <% }%>	
+	});
+   
+   function redirectToDelSubcscriber(){
+	    $(location).attr('href', '/group/admin/add-end-customer')
+	  }
+	  function updateImportStatus(importLogIndex){    
+	    if($("#import_status_identifier_"+importLogIndex).length > 0){          
+	      $.ajax({
+	        url:  '<%=actionURL%>',
+	        type: 'POST', 
+	        dataType: 'json',
+	        data: {"batchImportLogIndex" : importLogIndex},
+	        async: false,      
+	        success: function(data) {
+	          var entity = data.entity;
+	          var status;
+	          if((entity.Status == 2)) {
+	            status =  "Finished";  
+	          }else if((entity.Status == 3)) {
+	            status = "Cancelled";  
+	          }else if((entity.Status == 5)) {
+	            status =  "Failed";  
+	          }else if((entity.Status == 1)) {
+	            status =  "Running";  
+	          }else{
+	            status =  "Queued";
+	          }
+	          $("#status_"+entity.BatchImportLogIndex).html(status);
+	          $("#importInfo_"+entity.BatchImportLogIndex).html(entity.ImportInfo);
+	          if(entity.Status !=1 ){
+	            $("#cancel_button_"+entity.BatchImportLogIndex).remove();
+	            $("#import_in_progress_"+entity.BatchImportLogIndex).remove();
+	          }
+	          if(entity.Status == 1){            
+	            setTimeout(function(){updateImportStatus(entity.BatchImportLogIndex);}, 1000);
+	          }  
+	          window['otable'+ entity.BatchImportLogIndex].draw(true);    
+	        },
+	        error: function(error, data){
+	        }
+	      });
+	    }
+	  }
+	  
+</script> 
