@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+	<globalConfiguration>
+		<parameter name="adminPassword" value="admin" />
+		<parameter name="attachments.implementation" value="org.apache.axis.attachments.AttachmentsImpl" />
+		<parameter name="sendXsiTypes" value="true" />
+		<parameter name="sendMultiRefs" value="false" />
+		<parameter name="sendXMLDeclaration" value="true" />
+		<parameter name="axis.sendMinimizedElements" value="true" />
+		<requestFlow>
+			<handler type="java:org.apache.axis.handlers.JWSHandler">
+				<parameter name="scope" value="session" />
+			</handler>
+			<handler type="java:org.apache.axis.handlers.JWSHandler">
+				<parameter name="scope" value="request" />
+				<parameter name="extension" value=".jwr" />
+			</handler>
+			<handler type="java:com.alepo.product.ase.util.SoapHeaderParser" />
+		</requestFlow>
+	</globalConfiguration>
+	<handler name="LocalResponder" type="java:org.apache.axis.transport.local.LocalResponder" />
+	<handler name="URLMapper" type="java:org.apache.axis.handlers.http.URLMapper" />
+	<handler name="Authenticate" type="java:org.apache.axis.handlers.SimpleAuthenticationHandler" />
+	<transport name="http">
+		<requestFlow>
+			<handler type="URLMapper" />
+			<handler type="java:org.apache.axis.handlers.http.HTTPAuthHandler" />
+		</requestFlow>
+	</transport>
+	<transport name="local">
+		<responseFlow>
+			<handler type="LocalResponder" />
+		</responseFlow>
+	</transport>
+	<service name="Plugin_ase_BusinessDomainService" provider="java:RPC" style="rpc" use="encoded">
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://generic.ase.product.alepo.com" qname="ns:ArrayOf_tns2_KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray[]" innerType="cmp-ns:KeyParamArray" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://model.ase.product.alepo.com" qname="ns:ArrayOf_tns3_KeyParam" type="java:com.alepo.product.ase.model.KeyParam[]" innerType="cmp-ns:KeyParam" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Request" type="java:com.alepo.product.ase.generic.Request" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Response" type="java:com.alepo.product.ase.generic.Response" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://model.ase.product.alepo.com" qname="ns:KeyParam" type="java:com.alepo.product.ase.model.KeyParam" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="ASE_BusinessService" qname="operNS:ASE_BusinessService" returnQName="ASE_BusinessServiceReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="request" type="tns:Request"></parameter>
+			<parameter xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="operation" type="tns:string"></parameter>
+		</operation>
+		<parameter name="allowedMethods" value="ASE_BusinessService" />
+		<parameter name="className" value="com.alepo.product.ase.service.http.BusinessDomainServiceSoap" />
+		<parameter name="schemaUnqualified" value="http://generic.ase.product.alepo.com,http://model.ase.product.alepo.com,urn:http.service.ase.product.alepo.com" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="BusinessDomainServiceSoap" />
+		<parameter name="wsdlServiceElement" value="BusinessDomainServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_ase_BusinessDomainService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.ase.product.alepo.com" />
+	</service>
+	<service name="Plugin_ase_FunctionalDomainService" provider="java:RPC" style="rpc" use="encoded">
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://generic.ase.product.alepo.com" qname="ns:ArrayOf_tns2_KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray[]" innerType="cmp-ns:KeyParamArray" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://model.ase.product.alepo.com" qname="ns:ArrayOf_tns3_KeyParam" type="java:com.alepo.product.ase.model.KeyParam[]" innerType="cmp-ns:KeyParam" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Request" type="java:com.alepo.product.ase.generic.Request" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Response" type="java:com.alepo.product.ase.generic.Response" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://model.ase.product.alepo.com" qname="ns:KeyParam" type="java:com.alepo.product.ase.model.KeyParam" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="addUserExt" qname="operNS:addUserExt" returnQName="addUserExtReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="deleteUser" qname="operNS:deleteUser" returnQName="deleteUserReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="getEnum" qname="operNS:getEnum" returnQName="getEnumReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="getFailedLogins" qname="operNS:getFailedLogins" returnQName="getFailedLoginsReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="getOnlineSessions" qname="operNS:getOnlineSessions" returnQName="getOnlineSessionsReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="listAccountLog" qname="operNS:listAccountLog" returnQName="listAccountLogReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="process" qname="operNS:process" returnQName="processReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="request" type="tns:Request"></parameter>
+			<parameter xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="operation" type="tns:string"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="readUserDetailsExt" qname="operNS:readUserDetailsExt" returnQName="readUserDetailsExtReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="terminateSession" qname="operNS:terminateSession" returnQName="terminateSessionReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="updateUserDetailsExt" qname="operNS:updateUserDetailsExt" returnQName="updateUserDetailsExtReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<parameter name="allowedMethods" value="addUserExt deleteUser getEnum getFailedLogins getOnlineSessions listAccountLog process readUserDetailsExt terminateSession updateUserDetailsExt" />
+		<parameter name="className" value="com.alepo.product.ase.service.http.FunctionalDomainServiceSoap" />
+		<parameter name="schemaUnqualified" value="http://generic.ase.product.alepo.com,http://model.ase.product.alepo.com,urn:http.service.ase.product.alepo.com" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="FunctionalDomainServiceSoap" />
+		<parameter name="wsdlServiceElement" value="FunctionalDomainServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_ase_FunctionalDomainService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.ase.product.alepo.com" />
+	</service>
+	<service name="Plugin_ase_NotificationService" provider="java:RPC" style="rpc" use="encoded">
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://vo.processors.notification.alepo.com" qname="ns:ArrayOf_tns2_DataItem" type="java:com.alepo.notification.processors.vo.DataItem[]" innerType="cmp-ns:DataItem" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://vo.processors.notification.alepo.com" qname="ns:ArrayOf_tns2_TriggerRequest" type="java:com.alepo.notification.processors.vo.TriggerRequest[]" innerType="cmp-ns:TriggerRequest" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://vo.processors.notification.alepo.com" qname="ns:ArrayOf_tns2_TriggerResponse" type="java:com.alepo.notification.processors.vo.TriggerResponse[]" innerType="cmp-ns:TriggerResponse" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<typeMapping xmlns:ns="http://vo.processors.notification.alepo.com" qname="ns:DataItem" type="java:com.alepo.notification.processors.vo.DataItem" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://vo.processors.notification.alepo.com" qname="ns:TriggerRequest" type="java:com.alepo.notification.processors.vo.TriggerRequest" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://vo.processors.notification.alepo.com" qname="ns:TriggerResponse" type="java:com.alepo.notification.processors.vo.TriggerResponse" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="urn:http.service.ase.product.alepo.com" xmlns:tns2="http://vo.processors.notification.alepo.com" name="trigger" qname="operNS:trigger" returnQName="triggerReturn" returnType="rtns:ArrayOf_tns2_TriggerResponse" returnItemType="tns2:TriggerResponse" soapAction="">
+			<parameter xmlns:tns="urn:http.service.ase.product.alepo.com" qname="events" type="tns:ArrayOf_tns2_TriggerRequest"></parameter>
+		</operation>
+		<parameter name="allowedMethods" value="trigger" />
+		<parameter name="className" value="com.alepo.product.ase.service.http.NotificationServiceSoap" />
+		<parameter name="schemaUnqualified" value="http://vo.processors.notification.alepo.com,urn:http.service.ase.product.alepo.com" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="NotificationServiceSoap" />
+		<parameter name="wsdlServiceElement" value="NotificationServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_ase_NotificationService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.ase.product.alepo.com" />
+	</service>
+</deployment>
