@@ -1,0 +1,108 @@
+.rtl .actions .float-right{
+    float : left !important;
+}
+
+.rtl  .alepo-card-header .accordion-toggle:after {
+    float: left !important;   
+}
+
+.rtl  .alepo-accordion-header .accordion-toggle:after {
+    float: left !important;
+}
+
+.rtl .flex-row-reverse {
+    flex-direction: row !important;
+}
+
+.rtl .multiSelect {
+    background-position: left 0.4em center !important;
+    text-align: right;
+}
+
+.rtl .multiSelectOptions input[type=checkbox] {
+    float: left !important;
+}
+
+.rtl select.form-control {
+    background-position: left 0.8em center !important;
+    text-align: right;
+}
+
+.rtl .breadcrumb-item + .breadcrumb-item::before {
+    transform: rotate(180deg) !important;
+}
+
+.rtl .vertical-bar {
+    border-right: none;
+}
+
+.rtl .aleposewrapper legend,.rtl .notificationwrapper legend {
+    text-align: right !important;
+}   
+
+.rtl .vertical-row {
+    float: left;
+}
+
+.rtl .view-show-text {
+    position: static;;
+    float: left;
+}
+
+.rtl .search-date-group.input-group .search.form-control, .input-group .body-input {
+    border-top-left-radius: 8px !important;
+    border-bottom-left-radius: 8px !important;
+}
+
+.rtl .input-group .search-condition-select.form-control,.rtl .input-group-prepend .form-control {
+    margin-right: 5px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-left: 0px !important; 
+    border-right: 2px solid var(--form-border-inactive) !important;
+}
+
+
+.rtl .input-group .search-condition-select.form-control:focus,.rtl .input-group-prepend .form-control:focus {
+    border-right: 2px solid var(--nav-bg-color) !important;
+}
+.rtl .input-group .search.form-control,.rtl .input-group .body-input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.rtl .crudform input[type="checkbox"] {
+    margin-right: 3em !important;
+}
+
+//Pipeline Workflow completely distorted in rtl hence changing to ltr
+.rtl .jiten {
+    direction: ltr;
+}
+
+.rtl .aleposewrapper input[type=radio], .rtl .notificationwrapper input[type=radio] {
+    margin-right: 1em ;
+    margin-left: 1em;
+}
+
+.rtl #navbar-wrapper .fa-solid.fa-caret-right.fa-xs{
+    transform: rotate(180deg) !important;
+}
+
+.rtl body header .user-personal-bar .user-avatar-link .panel-notifications-count {
+    padding-left:0.6rem;
+}
+
+.rtl .badge-item-expand{
+	min-width:1rem;
+}
+    
+.rtl label.error {
+    direction: ltr; 
+}
+
+.rtl .edit-icon {
+    float: left !important; 
+}
