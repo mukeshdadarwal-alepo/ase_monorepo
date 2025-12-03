@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.crm.pg.model.PaymentGatewayConfig">
+		<field name="companyId" type="long" />
+		<field name="gatewayIndex" type="long" />
+		<field name="gatewayName" type="String" />
+		<field name="gatewayURL" type="String" />
+		<field name="isEnabled" type="boolean" />
+		<field name="showCreditCardPanel" type="boolean" />
+		<field name="skipReturedURLValidation" type="boolean" />
+		<field name="gatewayIdentifier" type="String" />
+		<field name="gatewayType" type="int" />
+		<field name="parametersBeanshell" type="String" />
+		<field name="hashEnabled" type="boolean" />
+		<field name="hashRequestKey" type="String" />
+		<field name="hashCalculationType" type="int" />
+		<field name="responseValidationType" type="int" />
+		<field name="hashMethod" type="String" />
+		<field name="queryHashMethod" type="String" />
+		<field name="responseHashMethod" type="String" />
+		<field name="hashParamData" type="String" />
+		<field name="hashBeanShell" type="String" />
+		<field name="responseHashKey" type="String" />
+		<field name="responseHashParameters" type="String" />
+		<field name="responseBeanShell" type="String" />
+		<field name="responseStatusKey" type="String" />
+		<field name="responseCancelCodes" type="String" />
+		<field name="responsePendingCodes" type="String" />
+		<field name="responseSuccessCodes" type="String" />
+		<field name="hostedPostPaymentOperation" type="String" />
+		<field name="retryQueryURL" type="String" />
+		<field name="retryResponseType" type="String" />
+		<field name="retryRequestType" type="String" />
+		<field name="responseCodeStructure" type="String" />
+		<field name="responseMessageStructure" type="String" />
+		<field name="cronTextDescription" type="String" />
+		<field name="cronText" type="String" />
+		<field name="queryHashRequestKey" type="String" />
+		<field name="queryHashParamData" type="String" />
+		<field name="queryHashBeanShell" type="String" />
+		<field name="s2sBeanShell" type="String" />
+		<field name="s2sPostAmountOperation" type="String" />
+		<field name="queryHashCalculationType" type="int" />
+		<field name="paymentFailedNotifications" type="String" />
+		<field name="paymentSuccessNotifications" type="String" />
+		<field name="numberOfRetries" type="int" />
+		<field name="responseValidationEnabled" type="boolean" />
+		<field name="retryProcessingEnabled" type="boolean" />
+		<field name="postParameterValidationEnabled" type="boolean" />
+		<field name="queryHashEnabled" type="boolean" />
+		<field name="queryHashInHeader" type="boolean" />
+		<field name="responseValidationURL" type="String" />
+		<field name="responseValidURLParameters" type="String" />
+		<field name="responseValidHashKey" type="String" />
+		<field name="responseValidHashParameters" type="String" />
+		<field name="responseValidHashMethod" type="String" />
+		<field name="responseValidOtherParameters" type="String" />
+		<field name="clientId" type="String" />
+		<field name="secretkey" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pg.model.PaymentGatewayParameters">
+		<field name="companyId" type="long" />
+		<field name="parameterIndex" type="long" />
+		<field name="gatewayIndex" type="long" />
+		<field name="parameterName" type="String" />
+		<field name="parameterValue" type="String" />
+		<field name="requestParam" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.pg.model.WebPaymentLogs">
+		<field name="companyId" type="long" />
+		<field name="paymentLogIndex" type="long" />
+		<field name="version" type="long" />
+		<field name="gatewayIndex" type="long" />
+		<field name="userIndex" type="long" />
+		<field name="amount" type="double" />
+		<field name="retryCount" type="int" />
+		<field name="paymentStatus" type="int" />
+		<field name="paymentDate" type="Date" />
+		<field name="lastProcessingDate" type="Date" />
+		<field name="txn_ref" type="String" />
+		<field name="paymentGatewayCode" type="String" />
+		<field name="paymentGatewayMessage" type="String" />
+		<field name="postAmountStatusCode" type="String" />
+		<field name="postAmountMessage" type="String" />
+		<field name="failureReason" type="String" />
+		<field name="userIpAddress" type="String" />
+		<field name="transactionFee" type="float" />
+		<field name="invoiceNumber" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pg.model.WebPaymentRequestParams">
+		<field name="companyId" type="long" />
+		<field name="paymentLogIndex" type="long" />
+		<field name="parameterIndex" type="long" />
+		<field name="parameterName" type="String" />
+		<field name="parameterValue" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pg.model.WebPaymentResponseParams">
+		<field name="companyId" type="long" />
+		<field name="paymentLogIndex" type="long" />
+		<field name="parameterIndex" type="long" />
+		<field name="parameterName" type="String" />
+		<field name="parameterValue" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.pg.model.WebPaymentRetryResponse">
+		<field name="companyId" type="long" />
+		<field name="responseLogIndex" type="long" />
+		<field name="paymentLogIndex" type="long" />
+		<field name="responseString" type="String" />
+		<field name="processingDate" type="Date" />
+	</model>
+</model-hints>
