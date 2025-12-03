@@ -1,0 +1,253 @@
+package com.alepo.se.rest.api.util;
+
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.pojo.KeyParam;
+import com.alepo.se.workflow.pojo.KeyParamArray;
+import com.alepo.se.workflow.pojo.Response;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.stream.Collectors;
+
+import javax.ws.rs.core.MultivaluedMap;
+
+
+public class RestConverter
+{
+
+    private static final Log logger_ = LogFactoryUtil.getLog(RestConverter.class);
+
+
+    /**
+     * Creates the response object.
+     *
+     * @param delegateResponse the delegate response
+     * @return the response
+     */
+    public static Response createResponseObject(DelegateResponse delegateResponse)
+    {
+        Response webserviceResponse = new Response();
+        webserviceResponse.setErrorCode(String.valueOf(delegateResponse.getStatusCode()));
+        webserviceResponse.setErrorMessage(delegateResponse.getStatusMessage());
+        if (delegateResponse.isSucceeded())
+        {
+            List<KeyParam> listKeyParam = new ArrayList<KeyParam>();
+            List<KeyParamArray> listKeyParamArray = new ArrayList<KeyParamArray>();
+            KeyParamArray[] keyParamArrays = null;
+            for (Entry<String, Object> entry : delegateResponse.getKeyparamMap().entrySet())
+            {
+                if (entry.getKey().equals("rowMap"))
+                {
+                    keyParamArrays = getKeyParams(entry);
+                }
+                else
+                {
+                    String value = String.valueOf(entry.getValue());
+                    value = value.equalsIgnoreCase("NULL") ? StringPool.BLANK : value;
+                    KeyParam keyParam = new KeyParam();
+                    keyParam.setKey(entry.getKey());
+                    keyParam.setValue(value);
+                    listKeyParam.add(keyParam);
+                }
+            }
+            webserviceResponse = setKeyParamsInResponse(webserviceResponse, listKeyParam, listKeyParamArray, keyParamArrays);
+        }
+        return webserviceResponse;
+    }
+
+
+    /**
+     * Sets the key params in response.
+     *
+     * @param webserviceResponse the webservice response
+     * @param listKeyParam the list key param
+     * @param listKeyParamArray the list key param array
+     * @param keyParamArrays the key param arrays
+     * @return the response
+     */
+    protected static Response setKeyParamsInResponse(Response webserviceResponse, List<KeyParam> listKeyParam, List<KeyParamArray> listKeyParamArray,
+            KeyParamArray[] keyParamArrays)
+    {
+        KeyParam[] keyParams = new KeyParam[listKeyParam.size()];
+        int count = 0;
+        for (KeyParam keyParam : listKeyParam)
+        {
+            keyParams[count++] = keyParam;
+        }
+        for (KeyParamArray keyParamArray : listKeyParamArray)
+        {
+            keyParamArrays[count++] = keyParamArray;
+        }
+        webserviceResponse.setKeyParam(keyParams);
+        webserviceResponse.setKeyParamArray(keyParamArrays);
+        return webserviceResponse;
+    }
+
+
+    /**
+     * Gets the key params.
+     *
+     * @param entry the entry
+     * @return the key params
+     */
+    @SuppressWarnings("unchecked")
+    protected static KeyParamArray[] getKeyParams(Entry<String, Object> entry)
+    {
+        KeyParamArray[] keyParamArrays;
+        Map<String, String>[] maps = (Map[]) entry.getValue();
+        keyParamArrays = new KeyParamArray[maps.length];
+        int count = 0;
+        for (Map<String, String> map : maps)
+        {
+            keyParamArrays[count] = new KeyParamArray();
+            List<KeyParam> keyParamList = new ArrayList<>();
+            KeyParam[] keyParams = null;
+            for (Entry<String, String> newEntry : map.entrySet())
+            {
+                String value = String.valueOf(newEntry.getValue());
+                value = value.equalsIgnoreCase("NULL") ? StringPool.BLANK : value;
+                KeyParam kp = new KeyParam();
+                kp.setKey(newEntry.getKey());
+                kp.setValue(value);
+                keyParamList.add(kp);
+            }
+            keyParams = new KeyParam[keyParamList.size()];
+            int counter = 0;
+            for (KeyParam keyParam : keyParamList)
+            {
+                keyParams[counter++] = keyParam;
+            }
+            keyParamArrays[count++].setKeyParam(keyParams);
+        }
+        return keyParamArrays;
+    }
+
+
+    public static RestResponse createRestResponse(DelegateResponse delegateResponse)
+    {
+        Response responseObject = RestConverter.createResponseObject(delegateResponse);
+        //
+        RestResponse restResponse = new RestResponse();
+        restResponse.setErrorCode(responseObject.getErrorCode());
+        restResponse.setErrorMessage(responseObject.getErrorMessage());
+        KeyParam[] responseKeyParam = responseObject.getKeyParam();
+        // Set RestResponse Object values
+        if (responseKeyParam != null)
+        {
+            JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+            for (KeyParam param : responseKeyParam)
+            {
+                repObjKeyParam.put(param.getKey(), param.getValue());
+            }
+            restResponse.setKeyParam(repObjKeyParam);
+        }
+        //
+        KeyParamArray[] responseKeyParamArray = responseObject.getKeyParamArray();
+        if (responseKeyParamArray != null)
+        {
+            JSONArray keyParamArray = JSONFactoryUtil.createJSONArray();
+            for (KeyParamArray paramArray : responseKeyParamArray)
+            {
+                KeyParam[] responseKeyParam1 = paramArray.getKeyParam();
+                JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+                for (KeyParam param : responseKeyParam1)
+                {
+                    repObjKeyParam.put(param.getKey(), param.getValue());
+                }
+                keyParamArray.put(repObjKeyParam);
+            }
+            restResponse.setKeyParamArray(keyParamArray);
+        }
+        return restResponse;
+    }
+
+
+    public static DelegateContext convertRequestToDelegateContext(String operation, MultivaluedMap<String, String> formParams)
+            throws AlepoCustomException
+    {
+        Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
+            return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
+        }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
+        return convertContextToDelegateContextFromMap(operation, keyparamMap);
+    }
+
+
+    public static DelegateContext convertRequestToDelegateContext(String operation, Map<String, String[]> parameterMap) throws AlepoCustomException
+    {
+        Map<String, Object> keyparamMap = parameterMap.entrySet().stream()
+                .filter(entry -> !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().length > 0 && entry.getValue()[0] != null)
+                .collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue()[0]));
+        return convertContextToDelegateContextFromMap(operation, keyparamMap);
+    }
+
+
+    private static DelegateContext convertContextToDelegateContextFromMap(String operation, Map<String, Object> keyparamMap)
+            throws AlepoCustomException
+    {
+        keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
+        DelegateContext context = new DelegateContext();
+        try
+        {
+            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+            User user = UserLocalServiceUtil.getUser(serviceContext.getUserId());
+            UserObjectThreadLocal.setObject(
+                    new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
+            context.setOperationCode(operation);
+            context.getKeyparamMap().putAll(keyparamMap);
+            context.setUser(user);
+            context.setPerformedBy(user.getUserId());
+            context.setSource(getSource(user));
+        }
+        catch (PortalException e)
+        {
+            throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, e.getMessage());
+        }
+        return context;
+    }
+
+
+    private static String getOperationNameOrThrowError(Map<String, Object> keyparamMap) throws AlepoCustomException
+    {
+        if (keyparamMap.containsKey(StringPoolExt.OPERATION))
+        {
+            return GetterUtil.getString(keyparamMap.get(StringPoolExt.OPERATION));
+        }
+        throw new AlepoCustomException(BasicErrorCodes.KEY_OPERATION_NOT_SUPPORTED);
+    }
+
+
+    private static String getSource(User user)
+    {
+        try
+        {
+            return user.getExpandoBridge().hasAttribute("source")
+                    ? GetterUtil.getString(user.getExpandoBridge().getAttribute("source"))
+                    : user.getFullName();
+        }
+        catch (Exception e)
+        {
+            return user.getFullName();
+        }
+    }
+}
