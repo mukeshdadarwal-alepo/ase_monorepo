@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:reports:reports-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../reports-api/src/main/java"
+}
+
+group = "com.alepo.report.birt"
