@@ -1,0 +1,159 @@
+<%@ include file="../init.jsp"%>
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
+
+<%
+	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
+	Log logger = LogFactoryUtil.getLog("airTime_transfer");
+	
+	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
+	
+	Map<String,String>  affiliateMap=new LinkedHashMap<String,String>();
+	Affiliates affiliate = null;
+	actionURL.setParameter("ENTITY", Affiliates.class.getName());
+	if (isAssociateAffiliateWithPlan)
+	{
+		actionURL.setParameter("CMD", "TransferAirtime");	
+	}
+	else
+	{
+		actionURL.setParameter("CMD", "TransferAffiliateAllowances");	
+	}
+	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"),0);
+	long affIndex =0L;	
+	boolean allowExternalToInternalTransfers = true;
+	boolean allowTransfersUpwardsInHierarchy = true;
+	boolean allowoutsideHierarchy=true;
+	try
+	{
+		affIndex =affiliateIndex;		 
+		allowExternalToInternalTransfers = StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(affiliateIndex);
+		allowTransfersUpwardsInHierarchy = StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(affiliateIndex);
+		affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
+		if(!StockTransferPolicyLocalServiceUtil.isAllowedOutsideHierarchcy(affiliateIndex))
+		{
+			allowoutsideHierarchy = false;
+		}				
+    }
+	catch(Exception e)
+	{
+        logger.error("AlepoRollBackException "+e.getClass().getName());
+        SessionErrors.add(request, e.getClass().getName());
+    }
+	
+	request.setAttribute("affiliateMap",affiliateMap);
+	String strutsPath = "/ase/affiliates_view";
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setWindowState(LiferayWindowState.NORMAL);
+	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
+	addURL.setParameter("CMD", "form");
+	addURL.setParameter("recId", String.valueOf(affiliateIndex));
+	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(affiliate.getAffiliateName());
+	
+	List<BankInstances> walletBanks = null;
+	List<AffiliateAllowances> affiliateBanks = null;
+	
+	if (isAssociateAffiliateWithPlan)
+	{
+		walletBanks = subscriber.fetchAllWalletBanks();
+		request.setAttribute("walletBanks",walletBanks);
+	}
+	else
+	{
+		affiliateBanks = affiliate.fetchAllWalletBanks();
+		request.setAttribute("affiliateBanks",affiliateBanks);
+	}
+	
+	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "Message.properties");
+	String currencySymbol = constantsMap.get("currencySymbol");
+
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/inventory-repository");
+	String pName = "inventoryrepository_WAR_inventorymanagement";
+	PortletURL affListURL = PortletURLFactoryUtil.create(httpRequest,pName, layout1.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL.setParameter("mvcPath", "/inventoryrepository/transferTo_popup.jsp");
+	affListURL.setParameter("CMD", "transferToList");	
+	affListURL.setWindowState(LiferayWindowState.POP_UP);
+	affListURL.setParameter("affiliateELE", "#alepo-hierarchy-fm #affiliateIndex");
+	affListURL.setParameter("affIndex", affIndex+"");
+	affListURL.setParameter("allowoutsideHierarchy", allowoutsideHierarchy+"");
+	affListURL.setParameter("allowExternalToInternalTransfers", allowExternalToInternalTransfers+"");
+	affListURL.setParameter("allowTransfersUpwardsInHierarchy", allowTransfersUpwardsInHierarchy+"");	
+%>
+<script type="text/javascript">	
+	jQuery(document).ready(function() 
+	{
+		$('.selectParent').hide();
+			$('[name=_<%= pName %>_parentAffiliateName]').val('0');
+		makeAjaxSubmit('alepo-hierarchy-fm', false, true);
+    });
+	function onSuccessExecute(data){
+		$("#update-button").css("display","none");
+	}
+	
+</script>
+
+<div class="container-fluid">
+    <form id="alepo-hierarchy-fm" class="crudform" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" >
+            <div class="taglib-search-iterator row px-4">
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <label><alepo-core:message key="AFFILIATE_NAME"/></label>&nbsp;
+                        <span><%=affiliate.getAffiliateName() %></span>
+                        <input type="hidden" name="transferFrom" value="<%=affiliate.getAffiliateName() %>" />
+                    </alepo-core:div>
+                </alepo-core:div>
+                <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
+                    <alepo-core:div class="row" >
+                        <label><alepo-core:message key="TRANSFER_TO"></alepo-core:message></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" >
+						<alepo-core:buttonsearch class="mr-3 required" id="affiliateIndex" buttonId="affiliate-assign-search" buttonClass="" iconClass="" name="transferTo" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="800" popupId="affiliateListPopup" />
+                    </alepo-core:div>
+                </alepo-core:div>
+                <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
+                    <alepo-core:div class="row" >
+                        <label><alepo-core:message key="SELECT_BANK"></alepo-core:message> <font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" >
+                        <select name="sourceBankName" class="required"  id="sourceBankName" >
+                            <option value="">--None--</option>
+                            <% if (isAssociateAffiliateWithPlan)
+                            {%>
+                                <%for(BankInstances affiliateBank : walletBanks)
+                                {%>
+                                    <option value="<%=affiliateBank.getBankName()%>"><%=affiliateBank.getBankName()%></option>	
+                                <%}
+                            } 
+                            else 
+                            {
+                                for(AffiliateAllowances affiliateAllowance : affiliateBanks)
+                                {%>
+                                    <option value="<%=affiliateAllowance.getBankName()%>"><%=affiliateAllowance.getBankName()%></option>	
+                                <%}
+                            }%>
+                        </select>
+                    </alepo-core:div>
+                </alepo-core:div>
+                <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
+                    <alepo-core:div class="row" >
+                        <label><alepo-core:message key="cr_allowedToTransferAmount"></alepo-core:message> <font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" >
+                        <input type="text" name="transactionValue" class="number required" min="0" id="transactionValue" />
+                    </alepo-core:div>
+                </alepo-core:div>		
+                <alepo-core:div class="col-md-6 pb-2">
+                    <div class="row">
+                        <label><liferay-ui:message key="Comments" />	<font color="red">*</font></label>
+                    </div>
+                    <div class="row">
+                        <textarea name="operationComment" class="required" maxlength="750"></textarea>
+                    </div>
+                </alepo-core:div>
+            </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <alepo-core:submit  id="save-button" languageKey="SAVE"  iconClass="fa-solid fa-floppy-disk btn-icon" dependson="SAVE"/>
+            <alepo-core:button id="cancel-button" class="back-button"  iconClass="fa-solid fa-xmark btn-outline-icon" languageKey="CANCEL_BUTTON" onclick="Liferay.Popup.close(this);"  />
+        </div>
+    </form>
+</div>
