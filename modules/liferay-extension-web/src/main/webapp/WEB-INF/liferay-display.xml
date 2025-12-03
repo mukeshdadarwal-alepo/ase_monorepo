@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<display>
+	<category name="Liferay Extensions">
+		<portlet id="logintracker" />
+		<portlet id="liferayusers" />
+		<portlet id="managerba" />
+		<portlet id="managepipelinepermission" />
+		<portlet id="imposerestriction" />
+		<portlet id="usergroup" />
+		<portlet id="applicationrole" />
+	</category>
+</display>
