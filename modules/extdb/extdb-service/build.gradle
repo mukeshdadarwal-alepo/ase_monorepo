@@ -1,0 +1,12 @@
+dependencies {
+	compile project(":modules:extdb:extdb-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../extdb-api/src/main/java"
+	buildNumberIncrement=false
+}
+
+group = "com.alepo.se.extdb"
