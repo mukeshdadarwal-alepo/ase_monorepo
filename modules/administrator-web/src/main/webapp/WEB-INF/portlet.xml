@@ -1,0 +1,658 @@
+<?xml version="1.0"?>
+
+<portlet-app xmlns="http://xmlns.jcp.org/xml/ns/portlet"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/portlet http://xmlns.jcp.org/xml/ns/portlet/portlet-app_3_0.xsd"
+	version="3.0">
+	<portlet>
+		<portlet-name>accounthistory</portlet-name>
+		<display-name>Account History (Operations History)</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/account_history/account_history_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Account History</title>
+			<short-title>Account History</short-title>
+			<keywords>Account History</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>customfields</portlet-name>
+		<display-name>Custom Fields</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/customfields/customfields_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Custom Fields</title>
+			<short-title>Custom Fields</short-title>
+			<keywords>Custom Fields</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>failureaccounthistory</portlet-name>
+		<display-name>Failure Operation History</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/failureaccount_history/failureaccount_history_list.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Failure Operation History</title>
+			<short-title>Failure Operation History</short-title>
+			<keywords>Failure Operation History</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>systemconfiguration</portlet-name>
+		<display-name>System Configuration</display-name>
+		<portlet-class>com.alepo.se.administrator.web.portlet.SystemConfigurationPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/systemconfiguration/view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>System Configuration</title>
+			<short-title>System Configuration</short-title>
+			<keywords>System Configuration</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>groupedconfiguration</portlet-name>
+		<display-name>Grouped Configuration</display-name>
+		<portlet-class>com.alepo.se.administrator.web.portlet.SystemConfigurationPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/groupedconfiguration/view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Grouped Configuration</title>
+			<short-title>Grouped Configuration</short-title>
+			<keywords>Grouped Configuration</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>pipelineportlet</portlet-name>
+		<display-name>Operations Workflow</display-name>
+		<portlet-class>com.alepo.se.administrator.web.portlet.PipelineWorkflowPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/workflow/pipeline_main.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/managepermission_view.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Operations Workflow</title>
+			<short-title>Operations Workflow</short-title>
+			<keywords>Operations Workflow</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>servernodes</portlet-name>
+		<display-name>Server Nodes</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/servernodes/view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Server Nodes</title>
+			<short-title>Server Nodes</short-title>
+			<keywords>Server Nodes</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>versioninfo</portlet-name>
+		<display-name>Version Info</display-name>
+		<portlet-class>com.alepo.se.administrator.web.portlet.VersionInfoPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/versioninfo/view.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Version Info</title>
+			<short-title>Version Info</short-title>
+			<keywords>Version Info</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>licenseinformation</portlet-name>
+		<display-name>License Information</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/licenseinformation/licenseinformation_view.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>License Information</title>
+			<short-title>License Information</short-title>
+			<keywords>License Information</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>audittrail</portlet-name>
+		<display-name>Audit Trail</display-name>
+		<portlet-class>com.alepo.se.administrator.web.portlet.AuditTrailPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/audittrail/audit_trail_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Audit Trail</title>
+			<short-title>Audit Trail</short-title>
+			<keywords>Audit Trail</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>convertpipeline</portlet-name>
+		<display-name>Convert Pipeline to Workflow</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/account_history/account_history_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Convert Pipeline to Workflow</title>
+			<short-title>Convert Pipeline to Workflow</short-title>
+			<keywords>Convert Pipeline to Workflow</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>administration</portlet-name>
+		<display-name>Administration</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/administration/view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Administration</title>
+			<short-title>Administration</short-title>
+			<keywords>Administration</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>standardportlet</portlet-name>
+		<display-name>standardportlet</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/standardportlet/standardportlet_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Standard Portlet</title>
+			<short-title>Standard Portlet</short-title>
+			<keywords>Standard Portlet</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>systeminformation</portlet-name>
+		<display-name>System Information</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/systeminformation/systeminformation_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+            <title>System Information</title>
+            <short-title>System Information</short-title>
+            <keywords>System Information</keywords>
+        </portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>loginimageportlet</portlet-name>
+		<display-name>loginimageportlet</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/login/loginimageportlet_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Login Image Portlet</title>
+			<short-title>Login Image Portlet</short-title>
+			<keywords>Login Image Portlet</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>tenantinformation</portlet-name>
+		<display-name>Tenant Information</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/tenantinformation/tenantinformation_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+            <title>Tenant Information</title>
+            <short-title>Tenant Information</short-title>
+            <keywords>Tenant Information</keywords>
+        </portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>tenantbarchart</portlet-name>
+		<display-name>Tenant Chart</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/tenantinformation/tenantbarchart.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+            <title>Tenant Chart</title>
+            <short-title>Tenant Chart</short-title>
+            <keywords>Tenant Chart</keywords>
+        </portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+</portlet-app>
