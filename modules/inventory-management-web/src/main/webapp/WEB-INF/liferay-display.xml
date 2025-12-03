@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="Inventory-Management">
+        <portlet id="inventoryrepository"/>
+        <portlet id="inventorytype"/>
+        <portlet id="stocktransfer"/>
+        <portlet id="inventorysale"/>
+        <portlet id="dispatchorder"/>
+        <portlet id="inventorytypetaxdiscount"/>
+        <portlet id="salesreturn"/>
+        <portlet id="returninventory"/>
+        <portlet id="airtimereversal"/>
+        <portlet id="stocktransferpolicy"/>
+    </category>
+</display>
