@@ -1,0 +1,41 @@
+import com.alepo.se.workflow.handler.*;
+import java.util.Map.Entry;
+
+def AAA_COMMAND = "updateAAAUsers";
+def SERVICE_CANCEL=false;
+def SERVICE_TRANSACTION_INDEX="";
+def SUBSCRIBERSTATE="";
+def AAA_USER_INDEX="";
+def client = factory.getClient(targetServerUser, targetServerPassword);
+def accountStatus="0";
+
+
+//added requestId for logging transactionId in log4j
+org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
+logger.info("=============================================================="+provisioningParam.get("transactionId"));
+logger.info("Provisioning Script");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
+SUBSCRIBERSTATE=provisioningParam.get("SUBSCRIBERSTATE");
+
+client.addAllParameter(provisioningParam);
+accountStatus = provisioningParam.get("ACCOUNTSTATUS");
+if(provisioningParam.containsKey("CANCEL"))
+{
+	SERVICE_CANCEL=true;
+}
+if(provisioningParam.containsKey("USERIP"))
+{
+	client.addParameter("USERIP", factory.convertIPToLong(provisioningParam.get("USERIP")));
+}
+
+if(!"7".equalsIgnoreCase(accountStatus)){
+	def provResponse = client.commit(targetServerURL, AAA_COMMAND);
+	AAA_USER_INDEX = provResponse.getValue("userIndex");
+	logger.info("Status=" + provResponse.getStatusCode() + ", errorMessage="+ provResponse.getStatusMessage()+" AAA_USER_INDEX :"+AAA_USER_INDEX);
+	response.setStatusCode(provResponse.getStatusCode());
+	response.setStatusMessage(provResponse.getStatusMessage());
+}else{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning is skipped as payment is pending");
+}
+	
