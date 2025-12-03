@@ -1,0 +1,793 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.crm.pc">
+	<namespace>productcatalog</namespace>
+	<entity name="DiscountPolicies" table="discountpolicies" local-service="true" cache-enabled="true">
+		<column name="discountPolicyIndex" type="long" primary="true" db-name="DiscountPolicyIndex" />
+		<column name="discountPolicyName" type="String" db-name="DiscountPolicyName" />
+		<column name="active" type="boolean" db-name="Active" />
+		<column name="description" type="String" db-name="Description" />
+		<column name="referralCount" type="int" db-name="ReferralCount" />
+		<column name="percentDiscount" type="double" db-name="PercentDiscount" />
+		<column name="fixedDiscount" type="double" db-name="FixedDiscount" />
+		<column name="minReferralRevenue" type="int" db-name="minReferralRevenue" />
+		<column name="creditGlCode" type="int" />
+		<column name="promotionOfferId" type="String" db-name="PromotionOfferId"/>
+		<column name="rule" type="String" db-name="rule" />
+		<column name="ignoreInvoiceTotal" type="boolean" db-name="ignoreInvoiceTotal" />
+		<column name="type" type="int" db-name="type" />
+		<column name="noOfRentals" type="int" db-name="NoOfRentals" />
+		<column name="offerDetails" type="String" db-name="OfferDetails" />
+		<column name="prorateFlatDiscount" type="boolean" db-name="PRORATEFLATDISCOUNT" />
+		<column name="priority" type="int" db-name="priority" />
+		<column name="cap" type="double" db-name="cap" />
+		<column name="startDate" type="Date" db-name="StartDate" />
+		<column name="endDate" type="Date" db-name="EndDate" />
+		<finder name="discountPolicyName" return-type="DiscountPolicies" unique="true">
+			<finder-column name="discountPolicyName" />
+		</finder>
+		<finder name="discountPoliciesByNoOfRentals" return-type="DiscountPolicies" unique="true">
+			<finder-column name="noOfRentals" />
+		</finder>
+	</entity>
+
+	<entity name="TaxTypes" table="taxtypes" local-service="true"
+		cache-enabled="true">
+		<column name="taxTypeIndex" type="long" primary="true" db-name="TaxTypeIndex" /> <!--Not Null -->
+		<column name="name" type="String" db-name="Name" />  <!--Not Null -->
+		<column name="state" type="String" db-name="State" />
+		<column name="taxOneDesc" type="String" db-name="Tax1Desc"
+			convert-null="true" />
+		<column name="taxOneRate" type="float" db-name="Tax1Rate" />
+		<column name="taxOneApplyState" type="boolean" db-name="Tax1ApplyState" />  <!--Not Null -->
+		<column name="taxTwoDesc" type="String" db-name="Tax2Desc"
+			convert-null="true" />
+		<column name="taxTwoRate" type="float" db-name="Tax2Rate" />
+		<column name="taxTwoApplyState" type="boolean" db-name="Tax2ApplyState" />  <!--Not Null -->
+		<column name="taxThreeDesc" type="String" db-name="Tax3Desc"
+			convert-null="true" />
+		<column name="taxThreeRate" type="float" db-name="Tax3Rate" />
+		<column name="taxThreeApplyState" type="boolean" db-name="Tax3ApplyState" />  <!--Not Null -->
+		<column name="taxOneGlCode" type="int" db-name="Tax1GLCode" />  <!--Not Null -->
+		<column name="taxTwoGlCode" type="int" db-name="Tax2GLCode" /> <!--Not Null -->
+		<column name="taxThreeGlCode" type="int" db-name="Tax3GLCode" /> <!--Not Null -->
+		<column name="inclusive" type="boolean" db-name="inclusive" />
+		<finder name="Name" return-type="TaxTypes" unique="true">
+			<finder-column name="name" />
+		</finder>
+	</entity>
+	<entity name="BillingPolicy" table="billingPolicies" local-service="true" cache-enabled="true">
+		<column name="billingPolicyIndex" type="long" primary="true" />
+		<column name="billingPolicyName" type="String" />
+		<column name="description" type="String" />
+		<column name="isWithdrawn" type="boolean" />
+		<column name="billingThreshold" type="int" />
+		<column name="cycleDuration" type="int" />
+		<column name="cyclesBeforeInvoicing" type="int" />
+		<column name="billingAction" type="int" />
+		<column name="maxPaymentDebt" type="long" />
+		<column name="isActive" type="boolean" />
+		<column name="cycleDate" type="int" />
+		<column name="isBillInAdvance" type="boolean" />
+		<column name="prorateFirstPeriod" type="boolean" />
+		<column name="billOnAnniversary" type="boolean" />
+		<column name="isPrepaid" type="boolean" />
+		<column name="taxPolicyIndex" type="int" />
+		<column name="startOnFirstConnect" type="boolean" />
+		<column name="gracePeriodDays" type="int" />
+		<column name="discountPolicyIndexes" type="String" convert-null="false" />
+		<column name="maxBalanceThenBill" type="int" />
+		<column name="autoDeleteDays" type="Integer" />
+		<column name="newAccountIndex" type="Integer" />
+		<column name="invoiceTemplate" type="String" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customNumField1" type="double" db-name="CustomNumField1" />
+		<column name="customNumField2" type="double" db-name="CustomNumField2" />
+		<column name="customNumField3" type="double" db-name="CustomNumField3" />
+		<column name="customNumField4" type="double" db-name="CustomNumField4" />
+		<column name="customNumField5" type="double" db-name="CustomNumField5" />
+		<column name="customNumField6" type="long" db-name="CustomNumField6" />
+		<column name="customNumField7" type="long" db-name="CustomNumField7" />
+		<column name="customNumField8" type="long" db-name="CustomNumField8" />
+		<column name="customNumField9" type="long" db-name="CustomNumField9" />
+		<column name="customNumField10" type="long" db-name="CustomNumField10" />
+		<column name="customDate1" type="Date" db-name="customDate1" />
+		<column name="customDate2" type="Date" db-name="customDate2" />
+		<column name="customDate3" type="Date" db-name="customDate3" />
+		<column name="customDate4" type="Date" db-name="customDate4" />
+		<column name="customDate5" type="Date" db-name="customDate5" />
+		<column name="freezeAccountPolicyIndex" type="long" db-name="FreezeAccountPolicyIndex"/>
+		<column name="refundRecurringFee" type="int" db-name="RefundRecurringFee"/>
+		<finder name="taxTypeIndex" return-type="Collection">
+			<finder-column name="taxPolicyIndex" />
+		</finder>
+		<finder name="BillingPolicyName" return-type="BillingPolicy" unique="true">
+			<finder-column name="billingPolicyName" />
+		</finder>
+	</entity>
+	<entity name="Plan" table="plans" local-service="true"
+		cache-enabled="true">
+		<column name="planIndex" type="long" primary="true" />
+		<column name="planName" type="String" />
+		<column name="description" type="String" />
+		<column name="billingPolicyIndex" type="long" />
+		<column name="active" type="boolean" db-name="active" />
+		<column name="autoApprove" type="boolean" />
+		<column name="customInfo1" type="String" />
+		<column name="customInfo2" type="String" />
+		<column name="customInfo3" type="String" />
+		<column name="customInfo4" type="String" />
+		<column name="allowedRoles" type="String" />
+		<column name="startDate" type="Date" />
+		<column name="endDate" type="Date" />
+		<column name="availableOnDays" type="int" />
+		<finder return-type="Plan" name="planName">
+			<finder-column name="planName" />
+		</finder>
+		<finder name="BillingIndex" return-type="Collection">
+			<finder-column name="billingPolicyIndex" />
+		</finder>
+	</entity>
+	<entity name="AccountsSwitchFees" table="accountsswitchfees"
+		local-service="true" cache-enabled="true">
+		<column name="accountsSwitchFeesIndex" type="long" primary="true"
+			db-name="AccountsSwitchFeesIndex" />
+		<column name="origAccountIndex" type="int" db-name="OrigAccountIndex" />
+		<column name="destAccountIndex" type="int" db-name="DestAccountIndex" />
+		<column name="charge" type="float" db-name="Charge" />
+		<column name="adminImmediate" type="boolean" db-name="AdminImmediate" />
+		<column name="adminPeriodEnd" type="boolean" db-name="AdminPeriodEnd" />
+		<column name="userImmediate" type="boolean" db-name="UserImmediate" />
+		<column name="userPeriodEnd" type="boolean" db-name="UserPeriodEnd" />
+		<column name="servicesSetupFee" type="boolean" db-name="ServicesSetupFee" />
+		<column name="switchGlCode" type="int" db-name="SwitchGLCode" />
+		<column name="resetCycleCountonSwitch" type="boolean"
+			db-name="ResetCycleCountonSwitch" />
+		<column name="noRefundOnSwitch" type="boolean" db-name="NoRefundOnSwitch" />
+		<column name="carryOverBank" type="boolean" db-name="carryOverBank" />
+		<column name="accountResetRemainBank" type="int" db-name="AccountResetRemainBank" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="customField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customNumField1" type="int" db-name="CustomNumField1" />
+		<column name="customNumField2" type="int" db-name="CustomNumField2" />
+		<column name="customNumField3" type="int" db-name="CustomNumField3" />
+		<column name="customNumField4" type="int" db-name="CustomNumField4" />
+		<column name="customNumField5" type="int" db-name="CustomNumField5" />
+	</entity>
+	<entity name="PromotionalPolicy" table="promotionalpolicy"
+		local-service="true" cache-enabled="true">
+		<column name="promotionalPolicyIndex" type="long" primary="true"
+			db-name="PromotionalPolicyIndex" />  <!--Not Null -->
+		<column name="name" type="String" db-name="Name" /> <!--Not Null -->
+		<column name="promotionalRule" type="String" db-name="PromotionalRule" />
+		<column name="action" type="int" db-name="Action" />
+		<column name="actionData" type="int" db-name="ActionData" />
+		<column name="description" type="String" db-name="Description" />
+		<column name="promotionalGlCode" type="int" db-name="PromotionalGLCode" />
+	</entity>
+	<entity name="InternetUsageActivity" table="internetusageactivity"
+		local-service="true" cache-enabled="false">
+		<column name="activityID" type="long" primary="true" db-name="ActivityID" />
+		<column name="activityGroupID" type="String" db-name="ActivityGroup" />
+		<column name="activityName" type="String" db-name="ActivityName" />
+		<column name="activityUnitName" type="String" db-name="ActivityUnitName" />
+		<column name="activityDescription" type="String" db-name="ActivityDescription" />
+		<column name="usageCalcFactor" type="int" db-name="UsageCalcFactor" />
+		<column name="calcFactorDataUnit" type="String" db-name="CalcFactorDataUnit" />
+		<column name="usageCalcFactorInBytes" type="long"
+			db-name="UsageCalcFactorInBytes" />
+		<column name="isActive" type="boolean" db-name="isActive" />
+	</entity>
+	<entity name="UsageActivityRange" table="usageactivityrange"
+		local-service="true" cache-enabled="false">
+		<column name="activityRangeID" type="long" primary="true"
+			db-name="ActivityRangeID" />
+		<column name="activityID" type="int" db-name="ActivityID" />
+		<column name="activityRangePeriod" type="String" db-name="ActivityRangePeriod" />
+		<column name="lowUsageValue" type="int" db-name="LowUsageValue" />
+		<column name="normalUsageValue" type="int" db-name="NormalUsageValue" />
+		<column name="heavyUsageValue" type="int" db-name="HeavyUsageValue" />
+	</entity>
+	<entity name="PackageAdvisor" table="packageadvisor"
+		local-service="true" cache-enabled="false">
+		<column name="packageAdvisorID" type="long" primary="true"
+			db-name="PackageAdvisorID" />
+		<column name="planID" type="int" db-name="PlanID" />
+		<column name="minUsageIndicator" type="double" db-name="MinUsageIndicator" />
+		<column name="maxUsageIndicator" type="double" db-name="MaxUsageIndicator" />
+		<column name="usageIndicatorUnit" type="String" db-name="UsageIndicatorUnit" />
+		<column name="minBandwidthIndicator" type="int"
+			db-name="MinBandwidthIndicator" />
+		<column name="maxBandwidthIndicator" type="int"
+			db-name="MaxBandwidthIndicator" />
+		<column name="bandwidthUnit" type="String" db-name="BandwidthUnit" />
+		<column name="SuitablePlanPeriod" type="String" db-name="SuitablePlanPeriod" />
+	</entity>
+	<entity name="PackageAdvisorLog" table="packageadvisorlog"
+		local-service="true" cache-enabled="false">
+		<column name="packageAdvisorLogIndex" type="long" primary="true"
+			db-name="PackageAdvisorLogIndex" />
+		<column name="sessionID" type="String" db-name="sessionID" />
+		<column name="userID" type="int" db-name="UserID" />
+		<column name="totalUsage" type="int" db-name="TotalUsage" />
+		<column name="inputPlanPeriod" type="String" db-name="InputPlanPeriod" />
+		<column name="inputBillType" type="String" db-name="InputBillType" />
+		<column name="timestamp" type="Date" db-name="Timestamp" />
+		<column name="suggestedPlanList" type="String" db-name="SuggestedPlanList" />
+	</entity>
+	<entity name="PackageAdvisorActivityLog" table="packageadvisoractivitylog"
+		local-service="true" cache-enabled="false">
+		<column name="packageAdvisorActivityLogID" type="long" primary="true"
+			db-name="PackageAdvisorActivityLogID" />
+		<column name="packageAdvisorLogIndex" type="long"
+			db-name="PackageAdvisorLogIndex" />
+		<column name="activityName" type="String" db-name="ActivityName" />
+		<column name="ActivityUsageValue" type="int" db-name="ActivityUsageValue" />
+		<column name="activityUsagePeriod" type="String" db-name="ActivityUsagePeriod" />
+	</entity>
+	<entity name="PromotionalOffer" table="promotionalOffer"
+		local-service="true" cache-enabled="true">
+		<column name="promotionalOfferIndex" type="long" primary="true"
+			db-name="PromotionalOfferIndex" />
+		<column name="promotionalOfferName" type="String" db-name="PromotionalOfferName" />
+		<column name="offerDescription" type="String" db-name="OfferDescription" />
+		<column name="offerStartDate" type="Date" db-name="OfferStartDate" />
+		<column name="offerEndDate" type="Date" db-name="OfferEndDate" />
+		<column name="sqlQuery" type="String" db-name="SqlQuery" />
+		<column name="imageName" type="String" db-name="ImageName" />
+		<column name="priority" type="int" db-name="Priority" />
+		<column name="products" type="String" db-name="Products" />
+		<column name="promotionType" type="int" db-name="PromotionType" />
+	</entity>
+	<entity name="Services" table="services" local-service="true"
+		cache-enabled="true">
+		<column name="serviceIndex" type="long" primary="true" db-name="ServiceIndex" />
+		<column name="serviceName" type="String" db-name="ServiceName" />
+		<column name="description" type="String" db-name="Description" />
+		<column name="serviceType" type="int" db-name="ServiceType" />
+		<column name="onAddCommand" type="String" db-name="OnAddCommand" />
+		<column name="onUpdateCommand" type="String" db-name="OnUpdateCommand" />
+		<column name="onRemoveCommand" type="String" db-name="OnRemoveCommand" />
+		<column name="subscriptionType" type="String" db-name="subscriptionType" />
+		<column name="serviceDisplayName" type="String" db-name="ServiceDisplayName" />
+		<finder name="ServiceName" return-type="Services" unique="true">
+			<finder-column name="serviceName" />
+		</finder>
+		<finder name="SubscriptionTypeAndServiceIndex" return-type="ServiceName">
+			<finder-column name="subscriptionType" />
+			<finder-column name="serviceIndex" />
+		</finder>
+		<finder name="SubscriptionType" return-type="Collection">
+			<finder-column name="subscriptionType" />
+		</finder>
+	</entity>
+	<entity name="ServiceParameters" table="ServiceParameters"
+		local-service="true" cache-enabled="true">
+		<column name="serviceParameterIndex" type="long" primary="true" />
+		<column name="serviceIndex" type="int" />
+		<column name="serviceOptionIndex" type="int" />
+		<column name="eventType" type="int" />
+		<column name="parameterName" type="String" />
+		<column name="accessMode" type="String" />
+		<column name="value" type="String" db-name="defaultValue" />
+		<column name="inventoryTypeIndex" type="int" />
+		<column name="actionLink" type="String" />
+		<column name="subscriptionColumn" type="String" />
+		<column name="serviceTransactionColumn" type="String" />
+		<column name="valueInputControl" type="int" />
+		<column name="mapstoUsersColumn" type="String" />
+		<column name="displayOrder" type="int" />
+		<column name="displayType" type="int" />
+		<column name="validation" type="String" />
+		<column name="externalProcessor" type="String" />
+		<column name="storeValueIn" type="String" />
+		<column name="regex" type="String" />
+		<column name="serviceIdentifier" type="boolean" db-name="isServiceIdentifier"/>
+		<column name="packageName" type="String" />
+		<!-- Order -->
+		<order by="asc">
+			<order-column name="displayOrder" />
+		</order>
+		<finder name="OverridenAllParameter" return-type="Collection">
+			<finder-column name="serviceIndex" />
+			<finder-column name="serviceOptionIndex" />
+		</finder>
+		<finder name="OverridenParameterName" return-type="ServiceParameters">
+			<finder-column name="parameterName" />
+			<finder-column name="serviceIndex" />
+			<finder-column name="serviceOptionIndex" />
+		</finder>	
+		<finder name="ServiceAndOptionIndex" return-type="ServiceParameters">
+			<finder-column name="serviceIndex" />
+			<finder-column name="serviceOptionIndex" />
+			<finder-column name="serviceTransactionColumn"/>
+		</finder>
+		<finder name="InventoryType" return-type="Collection">
+			<finder-column name="inventoryTypeIndex" />
+		</finder>
+		<finder name="SubscriptionIdentifierParameter" return-type="Collection">
+			<finder-column name="serviceIdentifier"/>
+		</finder>
+		<finder name="ServiceAndSubscriptionIdentifierParameter" return-type="Collection">
+			<finder-column name="serviceIndex" />
+			<finder-column name="serviceIdentifier"/>
+		</finder>
+	</entity>
+	<entity name="ServiceOptions" table="serviceoptions"
+		local-service="true" cache-enabled="true">
+		<column name="serviceOptionIndex" type="long" primary="true"
+			db-name="ServiceOptionIndex" />
+		<column name="serviceIndex" type="int" db-name="ServiceIndex" />
+		<column name="active" type="boolean" db-name="Active" />
+		<column name="autoRenew" type="boolean" db-name="AutoRenew" />
+		<column name="purchaseOption" type="int" db-name="PurchaseOption" />
+		<column name="purchaseCount" type="Integer" db-name="PurchaseCount" />
+		<column name="recurringFeeCycle" type="int" db-name="RecurringFeeCycle" />
+		<column name="serviceOptionName" type="String" db-name="ServiceOptionName" />
+		<column name="serviceOptionDisplayName" type="String" db-name="ServiceOptionDisplayName" />
+		<column name="providesTokens" type="String" db-name="ProvidesTokens" />
+		<column name="requiredTokens" type="String" db-name="RequiredTokens" />
+		<column name="disallowedTokens" type="String" db-name="DisallowedTokens" />
+		<column name="validityDays" type="int" />
+		<column name="validityHours" type="int" />
+		<column name="expiresAfterCycles" type="int" />
+		<column name="perpetual" type="boolean" />
+		<column name="ratingTokens" type="String" />
+		<column name="description" type="String" db-name="Description" />
+		<column name="reactivationAfterDays" type="int" db-name="ReactivationAfterDays" />
+		<column name="startDate" type="Date" />
+		<column name="endDate" type="Date" />
+		<column name="cancelAllowed" type="boolean" />
+		<column name="cancelAllowedAfterDays" type="int" />
+		<column name="blockAllowed" type="boolean" db-name="BlockAllowed"/>
+		<column name="rewardPoint" type="long"/>
+		<column name="setupFeeInstalmentPeriod" type="int" db-name="SetupFeeInstalmentPeriod" />
+		<column name="taxPolicyIndex" type="int" db-name="TaxPolicyIndex"/>
+		<column name="currency" type="String" db-name="currency"/>
+		<column name="updateAllowed" type="boolean" />
+		<column name="driveAccountValidity" type="boolean" db-name="driveAccountValidity"/>
+		<column name="autoTopUp" type="boolean" db-name="autoTopUp"/>
+		<column name="rewardPointsOnRenewal" type="long" db-name="rewardPointsOnRenewal"/>
+		<column name="isPlanLevelTaxApplied" type="boolean" db-name="ISPLANLEVELTAXAPPLIED"></column>
+		<column name="isPlanLevelDiscountApplied" type="boolean" db-name="ISPLANLEVELDISCOUNTAPPLIED"></column>
+		<column name="discountPolicyIndexes" type="String" db-name="DISCOUNTPOLICYINDEXES"></column>
+		<column name="commitmentPeriod" type="int" db-name="CommitmentPeriod"></column>
+		<finder return-type="ServiceOptions" name="ServiceIndexAndServiceOptionName">
+			<finder-column name="serviceIndex" />
+			<finder-column name="serviceOptionName" />
+		</finder>
+		<finder return-type="ServiceOptions" name="ServiceOptionName">
+			<finder-column name="serviceOptionName" />
+		</finder>
+		<finder return-type="Collection" name="ServiceOptionNames">
+			<finder-column name="serviceIndex" />
+		</finder>
+	</entity>
+	<entity name="TagsAndTokens" table="tagsandtokens"
+		local-service="true" cache-enabled="true">
+		<column name="entity" type="String" primary="true" db-name="entity" />
+		<column name="entityIndex" type="long" primary="true" db-name="entityindex" />
+		<column name="type" type="int" db-name="type" />
+		<column name="tagToken" type="String" primary="true" db-name="tag_token" />
+		<finder return-type="Collection" name="TagsAndTokensByPlan">
+			<finder-column name="entityIndex" />
+		</finder>
+	</entity>
+	
+	<entity name="PlanServiceOptions" table="planserviceoptions" local-service="true" cache-enabled="true">
+		<column name="planServiceOptionIndex" type="long" primary="true" db-name="planserviceoptionindex" />
+		<column name="serviceIndex" type="long" db-name="serviceindex" />
+		<column name="serviceOptionIndex" type="long" db-name="serviceoptionindex" />
+		<column name="planIndex" type="long" db-name="planindex" />
+		<finder name="PlanServiceOptionsEntity" return-type="PlanServiceOptions">
+			<finder-column name="planIndex" />
+			<finder-column name="serviceIndex" />
+			<finder-column name="serviceOptionIndex" />
+		</finder>	
+		<finder return-type="Collection" name="PlanServiceOptionsByPlan">
+			<finder-column name="planIndex" />
+		</finder>
+		<finder return-type="Collection" name="ServiceOption">
+			<finder-column name="serviceOptionIndex" />
+		</finder>
+	</entity>
+
+	<entity name="RewardPointPolicies" table="rewardPointPolicies" local-service="true" cache-enabled="true">
+		<column name="rewardPointPolicyIndex" type="long" primary="true" db-name="RewardPointPolicyIndex" />
+		<column name="planIndex" type="long" db-name="PlanIndex" />
+		<column name="rewardPoints" type="int" db-name="RewardPoints" />
+		<column name="amount" type="float" db-name="Amount" />
+		<finder name="PlanIndex" return-type="Collection">
+			<finder-column name="planIndex" />
+		</finder>
+	</entity>
+	
+	<entity name="CreditTransferPolicy" table="creditTransferPolicy"
+		local-service="true" cache-enabled="true">
+		<column name="creditTransferPolicyIndex" type="long" primary="true"
+			db-name="CreditTransferPolicyIndex" />
+		<column name="policyName" type="String" 
+			db-name="PolicyName" />
+		<column name="allowedPlanIndex" type="String" 
+			db-name="AllowedPlanIndex" />
+		<column name="destPlanIndex" type="String" db-name="DestPlanIndex" />
+		<column name="allowedTransfer" type="String" db-name="AllowedTransfer" />
+		<column name="dataCommissionUnit" type="String" db-name="DataCommissionUnit" />
+		<column name="chargeAmount" type="double" db-name="chargeAmount" />
+		<column name="dataCommission" type="double" db-name="dataCommission" />
+		<column name="chargeAmountType" type="Integer"
+			db-name="ChargeAmountType" />
+		<column name="dataCommissionType" type="Integer"
+			db-name="DataCommissionType" />
+		<column name="startDate" type="Date" />
+		<column name="endDate" type="Date" />
+		<column name="description" type="String" db-name="Description" />
+		<finder return-type="CreditTransferPolicy" name="GifterAndGifteePlan">			
+			<finder-column name="allowedPlanIndex"/>
+			<finder-column name="destPlanIndex"/>
+		</finder>
+	</entity>
+	
+	<entity name="CreditTransferLimits" table="creditTransferLimits"
+		local-service="true" cache-enabled="true">
+		<column name="creditTransferLimitIndex" type="long" primary="true" db-name="CREDITTRANSFERLIMITINDEX" />
+		<column name="creditTransferPolicyIndex" type="Long" db-name="CREDITTRANSFERPOLICYINDEX" />
+		<column name="bankTypeIndex" type="Long" db-name="BANKTYPEINDEX" />
+		<column name="limitType" type="Integer" db-name="LIMITTYPE" />
+		<column name="minTransactionValue" type="float" db-name="MINIMUMTRANSACTIONVALUE" />
+		<column name="maxTransactionValue" type="float" db-name="MAXIMUMTRANSACTIONVALUE" />		
+		<column name="offerId" type="String" db-name="OFFERID" />
+		<column name="customField1" type="String" db-name="CUSTOMFIELD1"/>
+		<column name="customField2" type="String" db-name="CUSTOMFIELD2"/>
+		<column name="customField3" type="String" db-name="CUSTOMFIELD3"/>
+		<column name="customField4" type="String" db-name="CUSTOMFIELD4"/>
+		<column name="customField5" type="String" db-name="CUSTOMFIELD5"/>
+		<column name="customNumField1" type="double" db-name="CUSTOMNUMFIELD1"/>
+		<column name="customNumField2" type="double" db-name="CUSTOMNUMFIELD2"/>
+		<column name="customNumField3" type="double" db-name="CUSTOMNUMFIELD3"/>
+		<column name="customNumField4" type="double" db-name="CUSTOMNUMFIELD4"/>
+		<column name="customNumField5" type="double" db-name="CUSTOMNUMFIELD5"/>		
+		<column name="customDate1" type="Date" db-name="CUSTOMDATE1"/>
+		<column name="customDate2" type="Date" db-name="CUSTOMDATE2"/>
+		<column name="customDate3" type="Date" db-name="CUSTOMDATE3"/>
+		<column name="customDate4" type="Date" db-name="CUSTOMDATE4"/>
+		<column name="customDate5" type="Date" db-name="CUSTOMDATE5"/>
+		<finder return-type="Collection" name="CreditTransferPolicyIndex">			
+			<finder-column name="creditTransferPolicyIndex" />
+		</finder>
+		<finder return-type="CreditTransferLimits" name="PolicyLimitypeAndBank">			
+			<finder-column name="creditTransferPolicyIndex" />
+			<finder-column name="limitType" />
+			<finder-column name="bankTypeIndex" />
+		</finder>
+	</entity>
+	
+	<!-- Datapass -->
+	<entity name="LocationMapping" table="locationMapping"
+		local-service="true" remote-service="false" cache-enabled="true">
+		<column name="locationMappingIndex" type="long" primary="true"
+			db-name="LocationMappingIndex" />
+		<column name="portalId" type="String" db-name="PortalId" />
+		<column name="startIP" type="Integer" db-name="StartIP" />
+		<column name="endIP" type="Integer" db-name="EndIP" />
+		<column name="affiliateIndex" type="long" db-name="AffiliateIndex" />
+		<column name="identificationmethod" type="String" db-name="IdentificationMethod" />
+		<column name="commision" type="long" db-name="commision" />
+		<column name="SSID" type="String" db-name="SSID" />
+		<column name="macAddress" type="String" db-name="MacAddress" />
+		<column name="locationName" type="String" db-name="locationName" />
+		<column name="locationId" type="String" db-name="locationId" />
+		<column name="locationDescription" type="String" db-name="locationDescription" />
+		<column name="accessControllerMAC" type="String" db-name="AccessControllerMAC" />
+		<column name="nasIndex" type="Integer" db-name="NASIndex" />
+	</entity>
+	<entity name="ProductLocation" table="productLocation"
+		local-service="true" cache-enabled="true">
+		<column name="productlocationindex" type="long" primary="true"
+			db-name="productlocationindex" />
+		<column name="planIndex" type="Long" db-name="PlanIndex" />
+		<column name="locationIndex" type="int" db-name="locationIndex" />
+		<column name="affiliateIndex" type="int" db-name="affiliateIndex" />
+		<column name="ppCardTemplateIndex" type="long" db-name="PPCardTemplateIndex" />
+	</entity>
+	<entity name="ParameterMapping" table="ParameterMapping"
+		local-service="true" cache-enabled="true">
+		<column name="parameterMappingIndex" type="long" primary="true"
+			db-name="parameterMappingIndex" />
+		<column name="provisioningTargetIndex" type="long"
+			db-name="provisioningTargetIndex" />
+		<column name="serviceParameterIndex" type="long"
+			db-name="serviceParameterIndex" />
+		<column name="targetParameterIndex" type="long" db-name="targetParameterIndex" />
+		<finder name="ProvisioningTargetAndServiceParameter"
+			return-type="Collection">
+			<finder-column name="provisioningTargetIndex" />
+			<finder-column name="serviceParameterIndex" />
+		</finder>
+		<finder name="ServiceParameter" return-type="Collection">
+			<finder-column name="serviceParameterIndex" />
+		</finder>
+		<finder name="ProvisioningTargetIndex" return-type="Collection">
+			<finder-column name="provisioningTargetIndex" />
+		</finder>
+	</entity>
+
+	<entity name="ServiceAllowance" table="ServiceAllowances" local-service="true" cache-enabled="true">
+		<column name="ServiceAllowanceIndex" type="long" primary="true" />
+		<column name="serviceOptionIndex" type="long" />
+		<column name="bankTypeIndex" type="long" />
+		<column name="isUnlimited" type="boolean" />
+		<column name="creditValue" type="long" />
+		<column name="creditLimit" type="long" />
+		<column name="validity" type="long" />
+		<column name="rollOverRule" type="String" />
+		<column name="rolloverpoliciesindex" type="long" />
+		<finder name="ServiceOptionIndex" return-type="Collection">
+			<finder-column name="serviceOptionIndex" />
+		</finder>
+		<finder name="ServiceOptionAndBankType" return-type="Collection">
+			<finder-column name="serviceOptionIndex" />
+			<finder-column name="bankTypeIndex" />
+		</finder>
+	</entity>
+
+	<entity name="AffiliatePlan" table="AffiliatePlans"
+		local-service="true" cache-enabled="true">
+		<column name="affiliatePlanIndex" type="long" primary="true" />
+		<column name="affiliateIndex" type="long" />
+		<column name="planIndex" type="long" />
+		<finder name="AffiliatePlans" return-type="Collection">
+			<finder-column name="planIndex" />
+		</finder>
+	</entity>
+
+	<entity name="LocationPlanMapping" table="LocationPlanMappings"
+		local-service="true" cache-enabled="true">
+		<column name="locationPlanMappingIndex" type="long" primary="true" />
+		<column name="locationIndex" type="long" />
+		<column name="planIndex" type="long" />
+		<finder name="PlanLocations" return-type="Collection">
+			<finder-column name="planIndex" />
+		</finder>
+	</entity>
+	
+	<entity name="FreezeAccountPolicy" table="freezeAccountPolicy" local-service="true" cache-enabled="true">
+		<column name="freezeAccountPolicyIndex" type="long" primary="true" db-name="FreezeAccountPolicyIndex"/>
+		<column name="freezeAccountPolicyName" type="String" db-name="FreezeAccountPolicyName"/>
+		<column name="description" type="String" db-name="Description"/>
+		<column name="maxFreezePeriod" type="int" db-name="MaxFreezePeriod"/>
+		<column name="minInterval" type="int" db-name="MinInterval" />
+		<column name="maxTimesInYear" type="int" db-name="MaxTimesInYear" />
+		<column name="fixedFreezeFee" type="double" db-name="FixedFreezeFee"/>
+		<column name="glCodeForFixedFreezeFee" type="int" db-name="GlCodeForFixedFreezeFee" />
+		<column name="active" type="boolean" db-name="Active" />
+		<column name="freezeFeePerBillingCycle" type="double" db-name="FreezeFeePerBillingCycle"/>
+		<column name="glCodePerBillingCycle" type="int" db-name="GlCodePerBillingCycle" />
+		<finder name="FreezeAccountPolicyName" return-type="FreezeAccountPolicy" unique="true">
+			<finder-column name="freezeAccountPolicyName" />
+		</finder>
+		<finder name="ActiveFreezePolicies" return-type="Collection">
+			<finder-column name="active" />
+		</finder>
+	</entity>
+	
+	<entity name="PaymentPromotionPolicy" table="paymentPromotionPolicy" local-service="true" cache-enabled="true">
+		<column name="promotionIndex" type="long" primary="true" db-name="PromotionIndex"/>
+		<column name="paymentMethod" type="long" db-name="PaymentMethod"/>
+		<column name="description" type="String" db-name="Description"/>
+		<column name="availableFrom" type="Date" db-name="AvailableFrom"/>
+		<column name="availableUpto" type="Date" db-name="AvailableUpto" />
+		<column name="promotionType" type="int" db-name="PromotionType" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<finder name="PaymentMethod" return-type="PaymentPromotionPolicy">
+   			<finder-column name="paymentMethod" />
+  		</finder>
+	</entity>
+	
+	<entity name="PaymentPromotionPolicyDetail" table="paymentPromotionPolicyDetail" local-service="true" cache-enabled="true">
+		<column name="promotionDetailIndex" type="long" primary="true" db-name="PromotionDetailIndex"/>
+		<column name="promotionIndex" type="long" db-name="PromotionIndex"/>
+		<column name="minAmount" type="Double" db-name="MinAmount"/>
+		<column name="maxAmount" type="Double" db-name="MaxAmount"/>
+		<column name="cashback" type="Double" db-name="Cashback" />
+		<column name="cashbackType" type="int" db-name="CashbackType" />
+		<column name="rewardPoints" type="int" db-name="RewardPoints" />
+		<finder name="PromotionIndex" return-type="Collection">
+   			<finder-column name="promotionIndex" />
+  		</finder>
+  		<finder name="PromotionAndDetail" return-type="PaymentPromotionPolicyDetail">
+   			<finder-column name="promotionDetailIndex" />
+   			<finder-column name="promotionIndex" />
+  		</finder>
+	</entity>
+	
+	<entity name="Contract" table="contract" local-service="true" cache-enabled="true">
+		<column name="contractIndex" type="long" primary="true" db-name="ContractIndex"/>
+		<column name="name" type="String" db-name="Name"/>
+		<column name="description" type="String" db-name="Description"/>
+		<column name="tenure" type="int" db-name="Tenure"/>
+		<column name="availableFrom" type="Date" db-name="AvailableFrom"/>
+		<column name="withdrawOn" type="Date" db-name="WithdrawOn"/>
+		<column name="customField1" type="String" db-name="CustomField1"/>
+		<column name="customField2" type="String" db-name="CustomField2"/>
+		<column name="customField3" type="String" db-name="CustomField3"/>
+		<column name="customField4" type="String" db-name="CustomField4"/>
+		<column name="customField5" type="String" db-name="CustomField5"/>
+		<column name="customNumField1" type="double" db-name="CustomNumField1"/>
+		<column name="customNumField2" type="double" db-name="CustomNumField2"/>
+		<column name="customNumField3" type="double" db-name="CustomNumField3"/>
+		<column name="customNumField4" type="double" db-name="CustomNumField4"/>
+		<column name="customNumField5" type="double" db-name="CustomNumField5"/>
+		<column name="customNumField6" type="long" db-name="CustomNumField6"/>
+		<column name="customNumField7" type="long" db-name="CustomNumField7"/>
+		<column name="customNumField8" type="long" db-name="CustomNumField8"/>
+		<column name="customNumField9" type="long" db-name="CustomNumField9"/>
+		<column name="customNumField10" type="long" db-name="CustomNumField10"/>
+		<column name="customDate1" type="Date" db-name="CustomDate1"/>
+		<column name="customDate2" type="Date" db-name="CustomDate2"/>
+		<column name="customDate3" type="Date" db-name="CustomDate3"/>
+		<column name="customDate4" type="Date" db-name="CustomDate4"/>
+		<column name="customDate5" type="Date" db-name="CustomDate5"/>
+  		<finder name="Name" return-type="Contract">
+			<finder-column name="name" />
+		</finder>
+	</entity>
+	
+	<entity name="PlanContractMapping" table="planContractMapping" local-service="true" cache-enabled="true">
+		<column name="planContractMappingIndex" type="long" primary="true" db-name="PlanContractMappingIndex"></column>
+		<column name="planIndex" type="long" db-name="PlanIndex"></column>
+		<column name="contractIndex" type="long" db-name="ContractIndex"></column>
+		<finder return-type="Collection" name="PlanContracts">
+			<finder-column name="planIndex" />
+		</finder>
+	</entity>
+	
+	<entity name="FeesType" table="feesType" local-service="true" cache-enabled="true">
+		<column name="feeTypeIndex" type="long" primary="true" db-name="FeeTypeIndex"></column>
+		<column name="name" type="String" db-name="Name"></column>
+		<column name="description" type="String" db-name="Description"></column>
+		<column name="glCode" type="int" db-name="GLCode"></column>
+		<column name="feeCategory" type="int" db-name="FeeCategory"></column>
+		<finder return-type="FeesType" name="Name">
+			<finder-column name="name"/>
+		</finder>
+		<finder return-type="FeesType" name="GLCode">
+			<finder-column name="glCode"/>
+		</finder>	
+		<finder return-type="Collection" name="FeeCategory">
+			<finder-column name="feeCategory"/>
+ 		</finder>	
+	</entity>
+	
+	<entity name="ServiceOptionsFees" table="serviceOptionsFees" local-service="true" cache-enabled="true">
+		<column name="serviceOptionFeeIndex" type="long" primary="true" db-name="ServiceOptionFeeIndex"/>
+		<column name="serviceOptionIndex" type="Long" db-name="ServiceOptionIndex"/>
+		<column name="feeTypeIndex" type="long" db-name="FeeTypeIndex"></column>
+		<column name="feeType" type="boolean" db-name="FeeType"></column>
+		<column name="feeAmount" type="double" db-name="FeeAmount"></column>
+		<column name="referenceColumn" type="String" db-name="ReferenceColumn"/>
+		<column name="feeMultiplier" type="double" db-name="FeeMultiplier"/>
+		<column name="feeCategory" type="int" db-name="FeeCategory"/>
+		<finder name="ServiceOption" return-type="Collection">
+			<finder-column name="serviceOptionIndex" />
+		</finder>
+		<finder name="ServiceOptionAndFeeType" return-type="ServiceOptionsFees">
+			<finder-column name="serviceOptionIndex" />
+			<finder-column name="feeTypeIndex" />
+		</finder>
+		<finder name="ServiceOptionAndFeeCategory" return-type="Collection">
+			<finder-column name="serviceOptionIndex" />
+			<finder-column name="feeCategory" />
+		</finder>
+	</entity>
+	
+	<entity name="ServiceOptionContractFees" table="serviceOptionContractFees" local-service="true" cache-enabled="true">
+		<column name="serviceOptionContractFeeIndex" type="long" primary="true" db-name="ServiceOptionContractFeeIndex"></column>
+		<column name="serviceOptionIndex" type="long" db-name="ServiceOptionIndex"/>
+		<column name="contractIndex" type="long" db-name="ContractIndex"/>
+		<column name="feeTypeIndex" type="long" db-name="FeeTypeIndex"></column>
+		<column name="feeAmount" type="double" db-name="FeeAmount"></column>
+		<!-- Order -->
+		<order by="asc">
+			<order-column name="serviceOptionIndex" />
+			<order-column name="contractIndex" />
+		</order>
+		<finder name="ServiceOption" return-type="Collection">
+			<finder-column name="serviceOptionIndex" />
+		</finder>
+		<finder name="ContractSpecificFee" return-type="Collection">
+			<finder-column name="serviceOptionIndex" />
+			<finder-column name="feeTypeIndex" />
+			<finder-column name="contractIndex" />
+		</finder>
+	</entity>
+	
+	<entity name="ChargePolicy" table="ChargePolicy" local-service="true" cache-enabled="true">
+		<column name="chargePolicyIndex" type="long" primary="true" db-name="chargePolicyIndex"></column>
+		<column name="chargeType" type="int" db-name="chargeType"></column>
+		<column name="chargePolicyName" type="String" db-name="chargePolicyName"></column>
+		<column name="chargePolicyDescription" type="String" db-name="chargePolicyDescription"></column>
+		<column name="active" type="boolean" db-name="active"></column>
+		<column name="glcode" type="int" db-name="glcode"></column>
+		<column name="charge" type="double" db-name="charge"></column>
+		<column name="taxPolicy" type="int" db-name="taxPolicy"></column>
+		<column name="customField1" type="String" db-name="customField1"></column>
+		<column name="customField2" type="String" db-name="customField2"></column>
+		<column name="customField3" type="String" db-name="customField3"></column>
+		<column name="customField4" type="String" db-name="customField4"></column>
+		<column name="customField5" type="String" db-name="customField5"></column>
+		<column name="customNumField1" type="long" db-name="customNumField1"></column>
+		<column name="customNumField2" type="long" db-name="customNumField2"></column>
+		<column name="customNumField3" type="long" db-name="customNumField3"></column>
+		<column name="customNumField4" type="long" db-name="customNumField4"></column>
+		<column name="customNumField5" type="long" db-name="customNumField5"></column>
+		<column name="customDate1" type="Date" db-name="customDate1"></column>
+		<column name="customDate2" type="Date" db-name="customDate2"></column>
+		<column name="customDate3" type="Date" db-name="customDate3"></column>
+		<column name="customDate4" type="Date" db-name="customDate4"></column>
+		<column name="customDate5" type="Date" db-name="customDate5"></column>
+		<finder name="ChargePolicyName" return-type="ChargePolicy">
+			<finder-column name="chargePolicyName" />
+		</finder>
+	</entity>
+	
+	<entity name="RolloverPolicies" table="rolloverpolicies" local-service="true" cache-enabled="true">
+		<column name="rolloverPolicyIndex" type="long" primary="true" db-name="rolloverpolicyindex"></column>
+		<column name="rolloverPolicyName" type="String" db-name="rolloverpolicyname"></column>
+		<column name="description" type="String" db-name="description"></column>
+		<column name="bankCategory" type="long" db-name="bankcategory"></column>
+		<column name="rolloverAmountType" type="int" db-name="rolloveramounttype"></column>
+		<column name="rolloverAmount" type="long" db-name="rolloveramount"></column>
+		<column name="carryForwardRolloverAmountInto" type="int" db-name="carryforwardrolloveramountinto"></column>
+		<column name="rolloverBank" type="long" db-name="rolloverbank"></column>
+		<column name="maxBankLimit" type="long" db-name="maxbanklimit"></column>
+		<column name="validFor" type="long" db-name="validfor"></column>
+		<finder name="RolloverPoliciesName" return-type="RolloverPolicies">
+			<finder-column name="rolloverPolicyName" />
+		</finder>
+	</entity>
+	
+	<entity name="TaxTypesExtended" table="taxtypesextended" local-service="true" cache-enabled="true">
+		<column name="taxTypeExtendedIndex" type="long" primary="true" db-name="TAXTYPEEXTENDEDINDEX"></column>
+		<column name="taxTypeIndex" type="long" db-name="TAXTYPEINDEX"></column>
+		<column name="taxFourDesc" type="String" db-name="TAX4DESC"></column>
+		<column name="taxFourRate" type="float" db-name="TAX4RATE"></column>
+		<column name="taxFourApplyState" type="boolean" db-name="TAX4APPLYSTATE"></column>
+		<column name="taxFourGlCode" type="int" db-name="TAX4GLCODE"></column>
+		<column name="taxFiveDesc" type="String" db-name="TAX5DESC"></column>
+		<column name="taxFiveRate" type="float" db-name="TAX5RATE"></column>
+		<column name="taxFiveApplyState" type="boolean" db-name="TAX5APPLYSTATE"></column>
+		<column name="taxFiveGlCode" type="int" db-name="TAX5GLCODE"></column>
+		<column name="taxSixDesc" type="String" db-name="TAX6DESC"></column>
+		<column name="taxSixRate" type="float" db-name="TAX6RATE"></column>
+		<column name="taxSixApplyState" type="boolean" db-name="TAX6APPLYSTATE"></column>
+		<column name="taxSixGlCode" type="int" db-name="TAX6GLCODE"></column>
+		<column name="taxSevenDesc" type="String" db-name="TAX7DESC"></column>
+		<column name="taxSevenRate" type="float" db-name="TAX7RATE"></column>
+		<column name="taxSevenApplyState" type="boolean" db-name="TAX7APPLYSTATE"></column>
+		<column name="taxSevenGlCode" type="int" db-name="TAX7GLCODE"></column>
+		<column name="taxEightDesc" type="String" db-name="TAX8DESC"></column>
+		<column name="taxEightRate" type="float" db-name="TAX8RATE"></column>
+		<column name="taxEightApplyState" type="boolean" db-name="TAX8APPLYSTATE"></column>
+		<column name="taxEightGlCode" type="int" db-name="TAX8GLCODE"></column>
+		<column name="taxNineDesc" type="String" db-name="TAX9DESC"></column>
+		<column name="taxNineRate" type="float" db-name="TAX9RATE"></column>
+		<column name="taxNineApplyState" type="boolean" db-name="TAX9APPLYSTATE"></column>
+		<column name="taxNineGlCode" type="int" db-name="TAX9GLCODE"></column>
+		<column name="taxTenDesc" type="String" db-name="TAX10DESC"></column>
+		<column name="taxTenRate" type="float" db-name="TAX10RATE"></column>
+		<column name="taxTenApplyState" type="boolean" db-name="TAX10APPLYSTATE"></column>
+		<column name="taxTenGlCode" type="int" db-name="TAX10GLCODE"></column>
+		<finder name="TaxTypeIndex" return-type="TaxTypesExtended">
+			<finder-column name="taxTypeIndex" />
+		</finder>
+	</entity>
+</service-builder>
