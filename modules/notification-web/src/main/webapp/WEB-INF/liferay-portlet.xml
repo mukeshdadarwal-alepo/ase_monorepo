@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><liferay-portlet-app>
+    <portlet>
+        <portlet-name>events</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>events notificationwrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>templateVariables</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>templateVariables aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>eventType</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>eventType aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>smppconf</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>smppconf aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>notificationLogs</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>notificationLogs aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>EventImport</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>EventImport aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>SchedulerView</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>SchedulerView aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>EmailUpdate</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>EmailUpdate aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>ConsumerInfo</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>ConsumerInfo aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>emailrule</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>emailrule aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>CronBuilder</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>CronBuilder aleposewrapper</css-class-wrapper>
+    </portlet>
+    <role-mapper>
+        <role-name>administrator</role-name>
+        <role-link>Administrator</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>guest</role-name>
+        <role-link>Guest</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>power-user</role-name>
+        <role-link>Power User</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>user</role-name>
+        <role-link>User</role-link>
+    </role-mapper>
+</liferay-portlet-app>
