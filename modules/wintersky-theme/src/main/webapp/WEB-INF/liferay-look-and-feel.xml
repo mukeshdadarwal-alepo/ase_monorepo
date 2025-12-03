@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<!DOCTYPE look-and-feel PUBLIC "-//Liferay//DTD Look and Feel 7.0.0//EN" "http://www.liferay.com/dtd/liferay-look-and-feel_7_0_0.dtd">
+
+<look-and-feel>
+	<compatibility>
+		<version>7.4.0+</version>
+	</compatibility>
+	<theme id="wintersky-theme" name="wintersky-theme">
+		<template-extension>ftl</template-extension>
+		<settings>
+			<setting configurable="true" key="navigation-type"
+				options="fixed-navigation,static-navigation" type="select"
+				value="fixed-navigation" />
+			<setting configurable="false" key="color-palette"
+				value="primary,success,danger,warning,info,dark,gray-dark,secondary,light,lighter,white" />
+			<setting configurable="true" key="show-footer"
+				type="checkbox" value="true" />
+			<setting configurable="true" key="show-header"
+				type="checkbox" value="true" />
+			<setting configurable="true" key="show-header-search"
+				type="checkbox" value="true" />
+			<setting configurable="true"
+				key="show-maximize-minimize-application-links" type="checkbox"
+				value="false" />
+			<setting configurable="false" key="show-site-name-default"
+				value="true" />
+			<setting configurable="false" key="show-site-name-supported"
+				value="true" />
+			<setting configurable="true" key="wrap-widget-page-content"
+				type="checkbox" value="true" />
+			<setting configurable="true" key="rtl" type="checkbox" value="true" />
+			<setting key="light-logo" value="logo-light.png" />
+			<setting key="dark-logo" value="logo-dark.png" />
+		</settings>
+		<roles>
+			<role-name>User</role-name>
+		</roles>
+		<color-scheme id="01" name="Alepo Default">
+	       <default-cs>true</default-cs>
+	       <css-class>default</css-class>
+	       <color-scheme-images-path>
+	           ${images-path}/color_schemes/${css-class}
+	       </color-scheme-images-path>
+	   </color-scheme>
+	   <color-scheme id="02" name="Dark">
+			<css-class>dark</css-class>
+		</color-scheme>
+		<color-scheme id="03" name="Light">
+			<css-class>light</css-class>
+		</color-scheme>
+		<color-scheme id="04" name="Red">
+			<css-class>red</css-class>
+		</color-scheme>
+		<color-scheme id="05" name="STC">
+			<css-class>stc</css-class>
+		</color-scheme>
+		<portlet-decorator id="barebone" name="Barebone">
+			<portlet-decorator-css-class>portlet-barebone</portlet-decorator-css-class>
+		</portlet-decorator>
+		<portlet-decorator id="borderless" name="Borderless">
+			<default-portlet-decorator>true</default-portlet-decorator>
+			<portlet-decorator-css-class>portlet-borderless</portlet-decorator-css-class>
+		</portlet-decorator>
+		<portlet-decorator id="decorate" name="Decorate">
+			<portlet-decorator-css-class>portlet-decorate</portlet-decorator-css-class>
+		</portlet-decorator>
+		
+	</theme>
+</look-and-feel>
