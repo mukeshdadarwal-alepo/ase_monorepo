@@ -1,0 +1,57 @@
+/*
+ * Splitter container. Set this to the desired width and height
+ * of the combined left and right panes. In this example, the
+ * height is fixed and the width is the full width of the body,
+ * less the margin on the splitter itself.
+ */
+#MySplitter {
+	height: 500px;
+	width: 100%;
+	left: 18% !important;		
+	
+}
+/*
+ * Left-side element of the splitter. Use pixel units for the
+ * min-width and max-width; the splitter plugin parses them to
+ * determine the splitter movement limits. Set the width to
+ * the desired initial width of the element; the plugin changes
+ * the width of this element dynamically.
+ */
+#LeftPane {	
+	width: 230px;		/* optional, initial splitbar position */
+	min-width: 50px;	/* optional */
+	
+	/* No margin or border allowed */
+}
+/*
+ * Right-side element of the splitter.
+ */
+#RightPane {
+	min-width: 100px;	
+	/* No margin or border allowed */
+}
+/* 
+ * Splitter bar style; the .active class is added when the
+ * mouse is over the splitter or the splitter is focused
+ * via the keyboard taborder or an accessKey. 
+ */
+#MySplitter .vsplitbar {
+	width: 3px;
+	cursor: e-resize;	/* in case col-resize isn't supported */
+	
+	background: #def url(../images/splitter.png) center repeat-y;
+}
+
+.line{
+	display:inline;
+}
+
+.lineno{
+	color:green;
+	padding-right:10px;
+}
+.loading_node{
+		background:transparent url(../images/loading_cmd.gif) no-repeat left;
+		height:16px;		
+		padding-left:19px;
+	}
