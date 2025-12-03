@@ -1,0 +1,238 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.crm.billing.model.BillingStatistics">
+		<field name="billingStatisticsIndex" type="long" />
+		<field name="actionDate" type="Date" />
+		<field name="startTime" type="Date" />
+		<field name="endTime" type="Date" />
+		<field name="status" type="String" />
+		<field name="totalNoOfUsersPicked" type="long" />
+		<field name="totalNoOfUsersProcessed" type="long" />
+		<field name="noOfUsersBilledSuccessfully" type="long" />
+		<field name="noOfUsersFailed" type="long" />
+		<field name="noOfInvoices" type="long" />
+		<field name="duration" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.Bills">
+		<field name="billIndex" type="long" />
+		<field name="billType" type="int" />
+		<field name="userIndex" type="long" />
+		<field name="paymentNumber" type="int" />
+		<field name="billStartDate" type="Date" />
+		<field name="billEndDate" type="Date" />
+		<field name="createDate" type="Date" />
+		<field name="emailed" type="boolean" />
+		<field name="charged" type="boolean" />
+		<field name="emailedSessions" type="boolean" />
+		<field name="exported1" type="boolean" />
+		<field name="exported2" type="boolean" />
+		<field name="paymentBalance" type="double" />
+		<field name="total" type="double" />
+		<field name="subTotal" type="double" />
+		<field name="exported3" type="int" />
+		<field name="dueDate" type="Date" />
+		<field name="invoicePath" type="String" />
+		<field name="preferredCurrency" type="String" />
+		<field name="totalForeignCurrencyCharge" type="float" />
+		<field name="toForeignCurrencyExchRate" type="float" />
+		<field name="fromForeignCurrencyExchRate" type="float" />
+		<field name="foreignCurrencyTotal" type="double" />
+		<field name="foreignCurrencySubTotal" type="double" />
+		<field name="unpaidAmount" type="double" />
+		<field name="payBydate" type="Date" />
+		<field name="sendForAllocation" type="boolean" />
+		<field name="status" type="int" />
+		<field name="referenceBillIndex" type="int" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="lastUpdateDate" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.BillsSections">
+		<field name="billSectionIndex" type="long" />
+		<field name="billIndex" type="int" />
+		<field name="type" type="int" />
+		<field name="charge" type="float" />
+		<field name="infoOne" type="int" />
+		<field name="infoTwo" type="int" />
+		<field name="infoThree" type="int" />
+		<field name="remark" type="String" />
+		<field name="glCode" type="int" />
+		<field name="foreignCurrencyCharge" type="float" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="serviceTransactionIndex" type="Long" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.CashRegister">
+		<field name="cashRegisterIndex" type="long" />
+		<field name="cashRegisterId" type="String" />
+		<field name="description" type="String" />
+		<field name="currentBalance" type="double" />
+		<field name="affiliateIndex" type="long" />
+		<field name="assignedTo" type="String" />
+		<field name="updatedBy" type="String" />
+		<field name="updatedDate" type="Date" />
+		<field name="clockInOutTime" type="Date" />
+		<field name="status" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.CashRegisterAudit">
+		<field name="auditIndex" type="long" />
+		<field name="cashRegisterId" type="String" />
+		<field name="remarks" type="String" />
+		<field name="openBalance" type="double" />
+		<field name="closeBalance" type="double" />
+		<field name="balanceDifference" type="double" />
+		<field name="updatedBy" type="String" />
+		<field name="closeTime" type="Date" />
+		<field name="startDate" type="Date" />
+		<field name="status" type="int" />
+		<field name="isVerified" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.CashRegisterLedger">
+		<field name="ledgerIndex" type="long" />
+		<field name="cashRegisterIndex" type="long" />
+		<field name="cashTendered" type="double" />
+		<field name="transactionValue" type="double" />
+		<field name="changeReturned" type="double" />
+		<field name="balance" type="double" />
+		<field name="transactionType" type="String" />
+		<field name="transactionBy" type="String" />
+		<field name="transactionDate" type="Date" />
+		<field name="remarks" type="String" />
+		<field name="subscriberId" type="String" />
+		<field name="paymentMethod" type="int" />
+		<field name="operation" type="String" />
+		<field name="reference" type="int" />
+		<field name="adjustmentType" type="String" />
+		<field name="number" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.CurrencyExchangeRates">
+		<field name="currencyRatesIndex" type="long" />
+		<field name="fromCurrencyName" type="String" />
+		<field name="toCurrencyName" type="String" />
+		<field name="exchangeRate" type="Double" />
+		<field name="importDate" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.InstalmentCharge">
+		<field name="instalmentChargeIndex" type="long" />
+		<field name="serviceOptionIndex" type="Long" />
+		<field name="serviceIndex" type="Long" />
+		<field name="billed" type="int" />
+		<field name="charge" type="double" />
+		<field name="userIndex" type="Long" />
+		<field name="chargeDate" type="Date" />
+		<field name="billDate" type="Date" />
+		<field name="productIndex" type="Long" />
+		<field name="chargeType" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.ManualBilling">
+		<field name="manualBillingIndex" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="type" type="int" />
+		<field name="userIndex" type="long" />
+		<field name="creator" type="long" />
+		<field name="charge" type="float" />
+		<field name="remark" type="String" />
+		<field name="chargeGlCode" type="int" />
+		<field name="chargePolicyIndex" type="int" />
+		<field name="status" type="int" />
+		<field name="info1" type="String" />
+		<field name="info2" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.PaymentAllocation">
+		<field name="paymentAllocationIndex" type="long" />
+		<field name="userIndex" type="long" />
+		<field name="paymentIndex" type="long" />
+		<field name="billIndex" type="long" />
+		<field name="debitPaymentIndex" type="long" />
+		<field name="allocatedAmount" type="double" />
+		<field name="billDueDate" type="Date" />
+		<field name="paymentDate" type="Date" />
+		<field name="discrepancyAdjusted" type="int" />
+		<field name="adjustedGlCode" type="int" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="double" />
+		<field name="customNumField2" type="double" />
+		<field name="customNumField3" type="double" />
+		<field name="customNumField4" type="double" />
+		<field name="customNumField5" type="double" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.Payments">
+		<field name="paymentNumber" type="long" />
+		<field name="paymentMethod" type="int" />
+		<field name="createDate" type="Date" />
+		<field name="userIndex" type="long" />
+		<field name="amount" type="double" />
+		<field name="remark" type="String" />
+		<field name="exported1" type="int" />
+		<field name="prepayCardId" type="String" />
+		<field name="paymentId" type="String" />
+		<field name="paymentReceiver" type="String" />
+		<field name="paymentCurrency" type="String" />
+		<field name="paymentAmount" type="float" />
+		<field name="paymentCurrencyRate" type="float" />
+		<field name="paymentInfo1" type="String" />
+		<field name="paymentInfo2" type="String" />
+		<field name="paymentInfo3" type="String" />
+		<field name="paymentInfo4" type="String" />
+		<field name="paymentInfo5" type="String" />
+		<field name="paymentInfo6" type="String" />
+		<field name="paymentInfo7" type="String" />
+		<field name="paymentInfo8" type="String" />
+		<field name="paymentInfo9" type="String" />
+		<field name="paymentInfo10" type="String" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="transactionFee" type="double" />
+		<field name="unAllocatedAmount" type="double" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.ProvisioningTransaction">
+		<field name="provisioningTransactionIndex" type="long" />
+		<field name="createDate" type="Date" />
+		<field name="billIndex" type="long" />
+		<field name="operationName" type="String" />
+		<field name="serviceTransactionIndex" type="Long" />
+		<field name="subscriberIndex" type="Long" />
+		<field name="serviceOptionIndex" type="Long" />
+		<field name="serviceOptionName" type="String" />
+		<field name="serviceIndex" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.SystemActionHistory">
+		<field name="actionType" type="int" />
+		<field name="actionDate" type="Date" />
+		<field name="startTime" type="Date" />
+		<field name="endTime" type="Date" />
+		<field name="status" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.billing.model.UserAccumulateDays">
+		<field name="accumulateDaysIndex" type="long" />
+		<field name="userIndex" type="long" />
+		<field name="adjustedOnDate" type="Date" />
+		<field name="days" type="int" />
+		<field name="months" type="int" />
+		<field name="minutes" type="int" />
+		<field name="transactionType" type="int" />
+		<field name="comments" type="String" />
+		<field name="adminUser" type="String" />
+		<field name="operationEventIndex" type="long" />
+		<field name="bankName" type="String" />
+		<field name="bankCategory" type="int" />
+		<field name="serviceIndices" type="String" />
+		<field name="serviceIdentifier" type="String" />
+	</model>
+</model-hints>
