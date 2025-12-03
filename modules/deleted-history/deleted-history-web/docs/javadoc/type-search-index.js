@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes","url":"allclasses-index.html"},{"p":"com.alepo.product.deletedhistory.action","l":"InvoiceAction"},{"p":"com.alepo.product.deletedhistory.action","l":"PurgeDataAction"}]
