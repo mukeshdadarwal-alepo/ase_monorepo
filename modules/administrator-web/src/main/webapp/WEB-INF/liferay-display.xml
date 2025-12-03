@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+
+<display>
+	<category name="Core Library">
+		<portlet id="accounthistory" />
+		<portlet id="customfields" />
+		<portlet id="failureaccounthistory" />
+		<portlet id="systemconfiguration" />
+		<portlet id="groupedconfiguration" />
+		<portlet id="versioninfo" />
+		<portlet id="licenseinformation" />
+		<portlet id="audittrail" />
+		<portlet id="administration" />
+		<portlet id="standardportlet" />
+		<portlet id="systeminformation"/>
+		<portlet id="loginimageportlet"/>
+	</category>
+	<category name="Workflow">
+		<portlet id="pipelineportlet" />
+		<portlet id="convertpipeline" />
+	</category>
+	<category name="Server Nodes">
+		<portlet id="servernodes"></portlet>
+	</category>
+</display>
