@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes","url":"allclasses-index.html"},{"p":"com.alepo.se.automation.api","l":"OpenIDConfigAction"},{"p":"com.alepo.se.automation.api","l":"OpenIdConfigHelper"}]
