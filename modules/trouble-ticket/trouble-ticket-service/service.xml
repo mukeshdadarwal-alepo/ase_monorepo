@@ -1,0 +1,284 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.crm.tt">
+	<namespace>troubletickets</namespace>
+	<!-- TroubleTickets -->
+	<entity name="TroubleTickets" table="troubletickets" local-service="true" cache-enabled="false">
+		<column name="troubleTicketIndex" type="long" primary="true" db-name="TroubleTicketIndex" />
+		<column name="troubleTicketType" type="String" />
+		<column name="problemDescription" type="String" db-name="ProblemDescription" />
+		<column name="resoultionDescription" type="String" db-name="ResoultionDescription" />
+		<column name="severity" type="String" />
+		<column name="raisedFor" type="String" />
+		<column name="status" type="int" db-name="Status" />
+		<column name="lastStatusUpdateTime" type="Date" db-name="LastStatusUpdateTime" />
+		<column name="lastModify" type="Date" db-name="LastModify" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="createdBy" type="String" db-name="createdBy" />
+		<column name="ttCategoryIndex" type="long" />
+		<column name="ticketOwner" type="String" db-name="ticketOwner" />
+		<column name="priority" type="int" db-name="Priority" />
+		<column name="synopsis" type="String" db-name="Synopsis" />
+		<column name="subscriberIndex" type="long" db-name="userIndex" />
+		<column name="affiliateIndex" type="long" db-name="affiliateIndex" />
+		<column name="mobile" type="long" db-name="mobile" />
+		<column name="masterTicketId" type="Integer" db-name="MasterTicketId" convert-null="false" />
+		<column name="isMbr" type="boolean" db-name="IsMbr" />
+		<column name="hierarchyType" type="Integer" db-name="hierarchyType" />
+		<column name="ttSubCategoryIndex" type="long" />
+		<column name="assignedAffiliateIndex" type="long"/>
+		<column name="userGroupIndex" type="long" />
+		<column name="internalComments" type="String" />
+		<column name="externalComments" type="String" />
+		<column name="lastUpdatedFromIP" type="String" />
+		<column name="ticketDueDate" type="Date" />
+		<column name="ttCloseDate" type="Date" />
+		<column name="additionalDetails" type="String" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customField6" type="String" db-name="CustomField6" />
+		<column name="customField7" type="String" db-name="CustomField7" />
+		<column name="customField8" type="String" db-name="CustomField8" />
+		<column name="customField9" type="String" db-name="CustomField9" />
+		<column name="customField10" type="String" db-name="CustomField10" />
+		<column name="customField11" type="String" db-name="CustomField11" />
+		<column name="customField12" type="String" db-name="CustomField12" />
+		<column name="customField13" type="String" db-name="CustomField13" />
+		<column name="customField14" type="String" db-name="CustomField14" />
+		<column name="customField15" type="String" db-name="CustomField15" />
+		<column name="customField16" type="String" db-name="CustomField16" />
+		<column name="customField17" type="String" db-name="CustomField17" />
+		<column name="customField18" type="String" db-name="CustomField18" />
+		<column name="customField19" type="String" db-name="CustomField19" />
+		<column name="customField20" type="String" db-name="CustomField20" />
+	</entity>
+	<!-- TroubleTicketsHistory -->
+	<entity name="TroubleTicketsHistory" table="troubleticketshistory"
+		local-service="true" cache-enabled="false">
+		<column name="troubleTicketIndex" type="long" db-name="TroubleTicketIndex" 	primary="true" />
+		<column name="troubleTicketType" type="String" />
+		<column name="historyDate" type="Date" db-name="HistoryDate"/>
+		<column name="updatedBy" type="String" db-name="operator" />
+		<column name="problemDescription" type="String" db-name="ProblemDescription" />
+		<column name="resoultionDescription" type="String" db-name="ResoultionDescription" />
+		<column name="severity" type="String" />
+		<column name="raisedFor" type="String" />
+		<column name="status" type="int" db-name="Status" />
+		<column name="lastStatusUpdateTime" type="Date" db-name="LastStatusUpdateTime" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="createdBy" type="String" db-name="createdBy" />
+		<column name="ttCategoryIndex" type="long" />
+		<column name="ttSubCategoryIndex" type="long"/>
+		<column name="ticketOwner" type="String" db-name="ticketOwner" />
+		<column name="priority" type="int" db-name="Priority" />
+		<column name="synopsis" type="String" db-name="Synopsis" />
+		<column name="subscriberIndex" type="long" db-name="userIndex" />
+		<column name="affiliateIndex" type="long" db-name="affiliateIndex" />
+		<column name="mobile" type="long" db-name="mobile" />
+		<column name="masterTicketId" type="Integer" db-name="MasterTicketId" />
+		<column name="assignedAffiliateIndex" type="long"/>
+		<column name="userGroupIndex" type="long"/>
+		<column name="internalComments" type="String" />
+		<column name="externalComments" type="String" />
+		<column name="lastUpdatedFromIP" type="String" />
+		<column name="ticketDueDate" type="Date" />
+		<column name="ttCloseDate" type="Date" />
+		<column name="lastModify" type="Date" db-name="LastModify" />
+		<column name="additionalDetails" type="String" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customField6" type="String" db-name="CustomField6" />
+		<column name="customField7" type="String" db-name="CustomField7" />
+		<column name="customField8" type="String" db-name="CustomField8" />
+		<column name="customField9" type="String" db-name="CustomField9" />
+		<column name="customField10" type="String" db-name="CustomField10" />
+		<column name="customField11" type="String" db-name="CustomField11" />
+		<column name="customField12" type="String" db-name="CustomField12" />
+		<column name="customField13" type="String" db-name="CustomField13" />
+		<column name="customField14" type="String" db-name="CustomField14" />
+		<column name="customField15" type="String" db-name="CustomField15" />
+		<column name="customField16" type="String" db-name="CustomField16" />
+		<column name="customField17" type="String" db-name="CustomField17" />
+		<column name="customField18" type="String" db-name="CustomField18" />
+		<column name="customField19" type="String" db-name="CustomField19" />
+		<column name="customField20" type="String" db-name="CustomField20" />
+	</entity>
+	
+	<!-- Start Standard reply entities	-->
+	<entity name="TTStandardReply" table="ttstandardreply"
+		local-service="true" cache-enabled="false">
+		<column name="ttStandardReplyIndex" type="long" primary="true" />
+		<column name="title" type="String" />
+		<column name="status" type="int" />
+		<column name="forAffiliates" type="boolean" db-name="ForAffiliates" />
+		<column name="replyText" type="String" />
+		<column name="visibility" type="int" />
+		<finder name="Title" return-type="TTStandardReply" unique="true">
+			<finder-column name="title" />
+		</finder>
+	</entity>
+	
+	<entity name="TTReplyDept" table="ttreplydept" local-service="true" cache-enabled="false">
+		<column name="ttReplyDeptIndex" type="long" primary="true" />
+		<column name="ttStandardReplyIndex" type="long" />
+		<column name="userGroupIndex" type="long" />
+		<finder name="ttStandardReplyIndex" return-type="Collection">
+			<finder-column name="ttStandardReplyIndex" />
+		</finder>
+	</entity>
+	<!-- End Standard reply entities	-->
+	
+	<entity name="TroubleTicketCategory" table="troubleTicketcategory" local-service="true" cache-enabled="false">
+		<column name="ttCategoryIndex" type="long" primary="true" />
+		<column name="ttType" type="String" />
+		<column name="ttCategoryName" type="String" />
+		<column name="ttCategoryDescription" type="String" />
+		<column name="ttApplicableFor" type="String" />
+		<finder return-type="Collection" name="TroubleTicketApplicableFor">
+			<finder-column name="ttApplicableFor"/>
+		</finder>
+	</entity>
+	
+	<!-- Start subcategory entities	-->
+	<entity name="TroubleTicketSubcategory" table="troubleTicketsubcategory" local-service="true" cache-enabled="false">
+		<column name="ttSubcategoryIndex" type="long" primary="true" />
+		<column name="ttSubcategoryName" type="String" />
+		<column name="ttSubcategoryDescription" type="String" />
+		<column name="ttSubcategoryPriority" type="String" />
+		<column name="ttSubcategorySeverity" type="String" />
+		<column name="estimatedHoursToClose" type="int" />
+		<column name="ttCategoryIndex" type="long" />
+		<column name="availableFor" type="String" />
+		<column name="additionalDetails" type="String" />
+		<column name="assignToAffiliate" type="boolean" />
+		<column name="ttApplicableFor" type="String" />
+		<finder return-type="TroubleTicketSubcategory" name="TroubleTicketSubcategoryNameAndCategoryIndex">
+			<finder-column name="ttSubcategoryName" />
+			<finder-column name="ttCategoryIndex" />
+		</finder>
+
+	</entity>
+	
+	<entity name="TTSubcategoryDept" table="TTSubcategoryDept" local-service="true" cache-enabled="false">
+		<column name="ttSubcategoryDeptIndex" type="long" primary="true" />
+		<column name="ttCategoryIndex" type="long" />
+		<column name="ttSubcategoryIndex" type="long" />
+		<column name="ttUserGroupIndex" type="long" />
+		<finder return-type="Collection" name="SubCategoryDepartment">
+			<finder-column name="ttSubcategoryIndex"/>
+		</finder>
+		<finder return-type="Collection" name="CategoryDepartment">
+			<finder-column name="ttCategoryIndex"/>
+		</finder>
+	</entity>
+	
+	<!-- End subcategory entities	-->
+	
+	<entity name="EntityLocks" table="entitylocks" local-service="true" cache-enabled="false">
+		<column name="lockIndex" type="long" primary="true" />
+		<column name="entity" type="String" />
+		<column name="lockID" type="long" />
+		<column name="lockTime" type="Date" />
+		<column name="lockedBy" type="String"/>
+		<column name="lockMode" type="String" />
+		<column name="unlockTime" type="Date" />
+	</entity>
+	
+	<entity name="TicketAttachments" table="ticketAttachments" local-service="true" cache-enabled="false">
+		<column name="attachmentIndex" type="long" primary="true" db-name="attachmentIndex" />
+		<column name="description" type="String" db-name="Description" />
+		<column name="contents" type="String" db-name="Contents" />
+		<column name="contentType" type="String" db-name="ContentType" />
+		<column name="contentLength" type="long" db-name="ContentLength" />
+		<column name="filename" type="String" db-name="FileName" />
+		<column name="ticketIndex" type="long" db-name="ticketIndex" />
+		<column name="createdDate" type="Date" db-name="CreatedDate" />
+		<column name="createdBy" type="String" db-name="createdBy" />
+		<finder return-type="Collection" name="TicketAttachmentsByTicketIndex">
+			<finder-column name="ticketIndex" />
+		</finder>
+	</entity>
+
+	<!-- Escalation Rule entities -->
+	<entity name="TroubleTicketEscalationRule" table="troubleTicketEscalationRule" local-service="true" cache-enabled="true">
+		<column name="troubleTicketEscalationRuleIndex" type="long" primary="true" db-name="TroubleTicketEscalationRuleIndex"/>
+		<column name="categoryIndex" type="long" db-name="CategoryIndex"/>
+		<column name="subCategoryIndex" type="long" db-name="SubCategoryIndex"/>
+		<column name="escalationTime" type="int" db-name="EscalationTime"/>
+		<column name="autoAssignTo" type="String" db-name="AutoAssignTo" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="active" type="boolean" db-name="Active" />
+		<column name="userRoleNames" type="String" db-name="UserRoleNames" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customNumField1" type="double" db-name="CustomNumField1" />
+		<column name="customNumField2" type="double" db-name="CustomNumField2" />
+		<column name="customNumField3" type="double" db-name="CustomNumField3" />
+		<column name="customNumField4" type="double" db-name="CustomNumField4" />
+		<column name="customNumField5" type="double" db-name="CustomNumField5" />
+		<column name="customDate1" type="Date" db-name="customDate1" />
+		<column name="customDate2" type="Date" db-name="customDate2" />
+		<column name="customDate3" type="Date" db-name="customDate3" />
+		<column name="customDate4" type="Date" db-name="customDate4" />
+		<column name="customDate5" type="Date" db-name="customDate5" />
+		<column name="assignedTo" type="boolean" db-name="AssignedTo" />
+		<!-- Order -->
+		<order by="asc">
+        	<order-column name="escalationTime" />
+		</order>
+		<finder return-type="Collection" name="EscalationRuleByCategoryAndSubCategory">
+			<finder-column name="categoryIndex"></finder-column>
+			<finder-column name="subCategoryIndex"></finder-column>
+		</finder>
+	</entity>
+	
+	<!-- Escalation Job entities -->
+	<entity name="EscalationJob" table="escalationJob" local-service="true" cache-enabled="false">
+		<column name="escalationJobIndex" type="long" primary="true" db-name="EscalationJobIndex"></column>
+		<column name="troubleTicketIndex" type="long" db-name="TroubleTicketIndex"></column>
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="createdBy" type="String" db-name="CreatedBy" />
+		<column name="updateDate" type="Date" db-name="UpdateDate" />
+		<column name="escalationDate" type="Date" db-name="EscalationDate" />
+		<column name="troubleTicketEscalationRuleIndex" type="long" db-name="TroubleTicketEscalationRuleIndex"/>
+		<finder return-type="EscalationJob" name="EscalationJobByTroubleTicket">
+			<finder-column name="troubleTicketIndex"></finder-column>
+		</finder>
+	</entity>
+	
+	<!-- Escalation Job entities -->
+	<entity name="AppliedEscalationRule" table="ttappliedescalationrule" local-service="true" cache-enabled="false">
+		<column name="appliedEscalationRuleIndex" type="long" primary="true" db-name="AppliedEscalationRuleIndex"></column>
+		<column name="troubleTicketIndex" type="long" db-name="TroubleTicketIndex"></column>
+		<column name="escalationRuleIndex" type="long" db-name="EscalationRuleIndex"/>
+		<finder return-type="Collection" name="EscalationByTroubleTicket">
+			<finder-column name="troubleTicketIndex"></finder-column>
+		</finder>
+	</entity>
+	
+	<entity name="TicketHierarchy" table="tickethierarchy" local-service="true" cache-enabled="false">
+		<column name="ticketIndex" type="long" primary="true" db-name="ticketIndex"></column>
+		<column name="parentTicketIndex" type="long" db-name="parentTicketIndex"></column>
+		<column name="rootTicketIndex" type="long" db-name="rootTicketIndex" />
+		<column name="isRoot" type="int" db-name="isRoot" />
+		<column name="isParent" type="int" db-name="isParent" />
+		<column name="level" type="int" db-name="level" />
+		<finder return-type="Collection" name="ParentTicketIndex">
+			<finder-column name="parentTicketIndex"></finder-column>
+		</finder>
+		
+		<finder return-type="Collection" name="RootTicketIndex">
+			<finder-column name="rootTicketIndex"></finder-column>
+		</finder>
+	</entity>
+</service-builder>
