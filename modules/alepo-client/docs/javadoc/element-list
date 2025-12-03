@@ -1,0 +1,6 @@
+com.alepo.crm.encoder
+com.alepo.crm.provisioning.client
+com.alepo.crm.provisioning.client.threadlocal
+com.alepo.crm.provisioning.rest.client
+com.alepo.se.crm.web.client.api
+com.alepo.websevice.generic
