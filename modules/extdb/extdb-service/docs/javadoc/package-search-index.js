@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"com.alepo.se.extdb.config"},{"l":"com.alepo.se.extdb.model.impl"},{"l":"com.alepo.se.extdb.service.base"},{"l":"com.alepo.se.extdb.service.impl"},{"l":"com.alepo.se.extdb.service.persistence.impl"},{"l":"com.alepo.se.extdb.service.persistence.impl.constants"}]

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.extdb">
+	<namespace>extdb</namespace>
+	<!-- CustomQuery -->
+	<entity name="CustomQuery" table="QustomQuery" data-source="extDataSource"
+		local-service="true" remote-service="false">
+		<column name="companyId" type="long"/>
+		<column name="queryId" type="long" primary="true" />
+	</entity>
+</service-builder>
