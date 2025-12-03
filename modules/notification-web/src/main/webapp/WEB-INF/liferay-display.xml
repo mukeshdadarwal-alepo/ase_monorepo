@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<display>
+    <category name="Notifications">
+        <portlet id="events"/>
+        <portlet id="templateVariables"/>
+        <portlet id="eventType"/>
+        <portlet id="smppconf"/>
+        <portlet id="notificationLogs"/>
+        <portlet id="EventImport"/>
+        <portlet id="SchedulerView"/>
+        <portlet id="EmailUpdate"/>
+        <portlet id="ConsumerInfo"/>
+        <portlet id="emailrule"/>
+        <portlet id="CronBuilder"/>
+    </category>
+</display>
