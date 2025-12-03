@@ -1,0 +1,12 @@
+Bundle-Name: Alepo Extension Hooks
+Bundle-SymbolicName: com.alepo.se.extension.hooks
+Bundle-Version: 12.3.2
+Revision: HEAD
+Branch: main
+Export-Package: com.alepo.se.hooks.constants,\
+	com.alepo.se.extension.listener,\
+	com.alepo.se.extension.larimport
+-includeresource: @commons-httpclient-3.1.jar,@commons-codec-1.13.jar
+-sources: true
+-jsp: *.jsp,*.jspf
+-plugin.jsp: com.liferay.ant.bnd.jsp.JspAnalyzerPlugin

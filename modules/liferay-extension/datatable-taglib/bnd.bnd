@@ -1,0 +1,17 @@
+Bundle-Name: Alepo Datatable Taglib
+Bundle-SymbolicName: com.alepo.se.taglib.datatable
+Bundle-Version: 12.3.2
+Revision: HEAD
+Branch: main
+Import-Package:\
+	!com.liferay.portlet.internal,\
+	\
+	*
+Export-Package: com.alepo.se.taglib.datatable
+
+Provide-Capability:\
+	osgi.extender;\
+		osgi.extender="jsp.taglib";\
+		uri="http://www.alepo.com/alepodatatable";\
+		version:Version="${Bundle-Version}"
+Web-ContextPath: /datatable-taglib
