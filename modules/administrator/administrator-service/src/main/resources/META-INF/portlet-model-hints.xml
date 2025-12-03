@@ -1,0 +1,155 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.administrator.model.ActionLog">
+		<field name="actionLogIndex" type="long" />
+		<field name="actionTime" type="Date" />
+		<field name="userId" type="String" />
+		<field name="operation" type="int" />
+		<field name="tableName" type="String" />
+		<field name="recordId" type="String" />
+		<field name="IPAddress" type="long" />
+		<field name="comments" type="String" />
+		<field name="actionLogData" type="String" />
+		<field name="reason" type="String" />
+		<field name="sourceIp" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.CustomFieldsEntity">
+		<field name="entityName" type="String" />
+		<field name="fieldName" type="String" />
+		<field name="fieldlabel" type="String" />
+		<field name="fieldvalues" type="String" />
+		<field name="required" type="boolean" />
+		<field name="validation" type="String" />
+		<field name="expression" type="String" />
+		<field name="fieldtype" type="String" />
+		<field name="isnumeric" type="boolean" />
+		<field name="enabled" type="boolean" />
+		<field name="readonly" type="boolean" />
+		<field name="fieldLength" type="int" />
+		<field name="orderNumber" type="int" />
+	</model>
+	<model name="com.alepo.se.administrator.model.CustomQuery">
+		<field name="queryId" type="long" />
+	</model>
+	<model name="com.alepo.se.administrator.model.DataTableViewPreferences">
+		<field name="plId" type="long" />
+		<field name="userId" type="long" />
+		<field name="tableId" type="String" />
+		<field name="hiddenColumns" type="String" />
+		<field name="searchColumns" type="String" />
+		<field name="columnOrder" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.LanguageResources">
+		<field name="languageKey" type="String" />
+		<field name="content" type="String" />
+		<field name="locale" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.LogedInTableauClientIp">
+		<field name="clientIp" type="String" />
+		<field name="tableauTicket" type="String" />
+		<field name="accessCount" type="int" />
+	</model>
+	<model name="com.alepo.se.administrator.model.OperationLimits">
+		<field name="operationLimitIndex" type="long" />
+		<field name="operationsEventIndex" type="long" />
+		<field name="applyLimitFor" type="int" />
+		<field name="roleId" type="long" />
+		<field name="limitType" type="int" />
+		<field name="limitConfiguration" type="String" />
+		<field name="description" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.OperationsErrorHistory">
+		<field name="eventLogIndex" type="long" />
+		<field name="userId" type="String" />
+		<field name="operationsEventIndex" type="long" />
+		<field name="eventDate" type="Date" />
+		<field name="operationErrorMessage" type="String" />
+		<field name="operationErrorCode" type="String" />
+		<field name="operationComment" type="String" />
+		<field name="source" type="String" />
+		<field name="operatorID" type="String" />
+		<field name="transactionID" type="String" />
+		<field name="channelId" type="String" />
+		<field name="instanceId" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.OperationsEvent">
+		<field name="operationsEventIndex" type="long" />
+		<field name="commandName" type="String" />
+		<field name="displayEventName" type="String" />
+		<field name="fieldsUpdated" type="String" />
+		<field name="entityClass" type="String" />
+		<field name="isCommentable" type="boolean" />
+		<field name="relative" type="boolean" />
+		<field name="rolesLimit" type="String" />
+		<field name="rollBackSupported" type="boolean" />
+		<field name="fieldPermissionKey" type="String" />
+		<field name="operationHistorySupported" type="boolean" />
+	</model>
+	<model name="com.alepo.se.administrator.model.OperationsHistory">
+		<field name="eventLogIndex" type="long" />
+		<field name="userIndex" type="long" />
+		<field name="operationsEventIndex" type="long" />
+		<field name="sourceIp" type="long" />
+		<field name="eventDate" type="Date" />
+		<field name="updateSummary" type="String" />
+		<field name="operationComment" type="String" />
+		<field name="source" type="String" />
+		<field name="operatorID" type="String" />
+		<field name="transactionID" type="String" />
+		<field name="channelId" type="String" />
+		<field name="instanceId" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.PipelineBeanShells">
+		<field name="processorIndex" type="long" />
+		<field name="beanShellScript" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.PipelineOperations">
+		<field name="operationIndex" type="long" />
+		<field name="operationName" type="String" />
+		<field name="operationDescription" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.PipelineProcessors">
+		<field name="processorIndex" type="long" />
+		<field name="operationIndex" type="long" />
+		<field name="processorType" type="String" />
+		<field name="processorData" type="String" />
+		<field name="processorArguments" type="String" />
+		<field name="parentProcessorIndex" type="long" />
+		<field name="returnExecution" type="boolean" />
+	</model>
+	<model name="com.alepo.se.administrator.model.ServerNode">
+		<field name="serverIp" type="long" />
+		<field name="serverName" type="String" />
+		<field name="port" type="int" />
+		<field name="secret" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.SqlQuery">
+		<field name="sqlid" type="long" />
+		<field name="queryid" type="String" />
+		<field name="sqlquery" type="String" />
+		<field name="databasetype" type="String" />
+		<field name="description" type="String" />
+		<field name="exportEnabled" type="boolean" />
+	</model>
+	<model name="com.alepo.se.administrator.model.SubSystems">
+		<field name="subSystemIndex" type="long" />
+		<field name="subSystemId" type="String" />
+		<field name="subSystemType" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.SystemConfigurations">
+		<field name="subSystemIndex" type="long" />
+		<field name="configGroup" type="String" />
+		<field name="configKey" type="String" />
+		<field name="configValue" type="String" />
+		<field name="valueType" type="String" />
+		<field name="description" type="String" />
+		<field name="listValue" type="String" />
+		<field name="disabled" type="boolean" />
+		<field name="whoCanUpdate" type="int" />
+		<field name="tags" type="String" />
+	</model>
+	<model name="com.alepo.se.administrator.model.TransactionHandler">
+		<field name="queryId" type="long" />
+	</model>
+</model-hints>
