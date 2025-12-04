@@ -71,7 +71,7 @@ $(document).ready(function() {
 		            'name': '[d]table.sessions.startDateTime',
 		            'title': 'STARTDATETIME',
 					'render': function(data, type, row) {
-		                return toDateTimeFormat(row['startDateTime']);
+		                return row['startDateTime'];
 		            },
 		            'orderable': false
 		        }, {
@@ -79,7 +79,7 @@ $(document).ready(function() {
 		            'name': '[d]table.sessions.lastUpdateTime',
 		            'title': 'LASTUPDATETIME',
 					'render': function(data, type, row) {
-		                return toDateTimeFormat(row['lastUpdateTime']);
+		                return row['lastUpdateTime'];
 		            },
 		            'orderable': false
 		        }, {
@@ -296,11 +296,11 @@ $(document).ready(function() {
 	
 	
 	<fnrender columnIndex="8"> 
-		return toDateTimeFormat(row['startDateTime']);
+		return row['startDateTime'];
 	</fnrender>
 	
 	<fnrender columnIndex="9"> 
-		return toDateTimeFormat(row['lastUpdateTime']);
+		return row['lastUpdateTime'];
 	</fnrender>
 	
 </alepo-datatable:datatable>
