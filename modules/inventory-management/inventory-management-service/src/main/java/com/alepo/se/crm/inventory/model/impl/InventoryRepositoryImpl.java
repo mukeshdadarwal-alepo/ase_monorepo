@@ -37,4 +37,5 @@ public class InventoryRepositoryImpl extends InventoryRepositoryBaseImpl
     public InventoryRepositoryImpl()
     {
     }
+
 }
