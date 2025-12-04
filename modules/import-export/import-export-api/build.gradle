@@ -41,14 +41,14 @@ dependencies {
 	compile project(":modules:administrator:administrator-api")
 	compile project(":modules:config-management:config-management-api")
 	compileOnly 'commons-lang:commons-lang:2.6'
-	compileOnly 'commons-io:commons-io:2.8.0'
+	compileOnly 'commons-io:commons-io:2.14.0'
 	compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
 	compileOnly 'com.sun.xml.ws:jaxws-rt:2.3.3'
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	compileOnly group: "javax.servlet", name: "javax.servlet-api", version: "3.0.1"
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
 	compileOnly group: 'commons-configuration', name: 'commons-configuration', version: '1.10'
-	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileOnly group: 'org.json', name: 'json', version: '20231013'
 }
 
 jacocoTestReport {

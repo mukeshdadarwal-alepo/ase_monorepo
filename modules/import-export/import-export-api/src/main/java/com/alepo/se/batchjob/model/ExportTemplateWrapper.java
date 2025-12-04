@@ -50,6 +50,9 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
         attributes.put("tplTables", getTplTables());
         attributes.put("selectedFields", getSelectedFields());
         attributes.put("whereClause", getWhereClause());
+        attributes.put("outputFormat", getOutputFormat());
+        attributes.put("queryType", getQueryType());
+        attributes.put("queryId", getQueryId());
         return attributes;
     }
 
@@ -102,6 +105,21 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
         {
             setWhereClause(whereClause);
         }
+        Integer outputFormat = (Integer) attributes.get("outputFormat");
+        if (outputFormat != null)
+        {
+            setOutputFormat(outputFormat);
+        }
+        Integer queryType = (Integer) attributes.get("queryType");
+        if (queryType != null)
+        {
+            setQueryType(queryType);
+        }
+        String queryId = (String) attributes.get("queryId");
+        if (queryId != null)
+        {
+            setQueryId(queryId);
+        }
     }
 
 
@@ -142,6 +160,18 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
 
 
     /**
+     * Returns the output format of this export template.
+     *
+     * @return the output format of this export template
+     */
+    @Override
+    public int getOutputFormat()
+    {
+        return model.getOutputFormat();
+    }
+
+
+    /**
      * Returns the primary key of this export template.
      *
      * @return the primary key of this export template
@@ -150,6 +180,30 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
     public long getPrimaryKey()
     {
         return model.getPrimaryKey();
+    }
+
+
+    /**
+     * Returns the query ID of this export template.
+     *
+     * @return the query ID of this export template
+     */
+    @Override
+    public String getQueryId()
+    {
+        return model.getQueryId();
+    }
+
+
+    /**
+     * Returns the query type of this export template.
+     *
+     * @return the query type of this export template
+     */
+    @Override
+    public int getQueryType()
+    {
+        return model.getQueryType();
     }
 
 
@@ -269,6 +323,18 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
 
 
     /**
+     * Sets the output format of this export template.
+     *
+     * @param outputFormat the output format of this export template
+     */
+    @Override
+    public void setOutputFormat(int outputFormat)
+    {
+        model.setOutputFormat(outputFormat);
+    }
+
+
+    /**
      * Sets the primary key of this export template.
      *
      * @param primaryKey the primary key of this export template
@@ -277,6 +343,30 @@ public class ExportTemplateWrapper extends BaseModelWrapper<ExportTemplate> impl
     public void setPrimaryKey(long primaryKey)
     {
         model.setPrimaryKey(primaryKey);
+    }
+
+
+    /**
+     * Sets the query ID of this export template.
+     *
+     * @param queryId the query ID of this export template
+     */
+    @Override
+    public void setQueryId(String queryId)
+    {
+        model.setQueryId(queryId);
+    }
+
+
+    /**
+     * Sets the query type of this export template.
+     *
+     * @param queryType the query type of this export template
+     */
+    @Override
+    public void setQueryType(int queryType)
+    {
+        model.setQueryType(queryType);
     }
 
 

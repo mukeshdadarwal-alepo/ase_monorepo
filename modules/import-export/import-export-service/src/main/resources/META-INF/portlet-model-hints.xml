@@ -32,5 +32,8 @@
 		<field name="tplTables" type="String" />
 		<field name="selectedFields" type="String" />
 		<field name="whereClause" type="String" />
+		<field name="outputFormat" type="int" />
+		<field name="queryType" type="int" />
+		<field name="queryId" type="String" />
 	</model>
 </model-hints>

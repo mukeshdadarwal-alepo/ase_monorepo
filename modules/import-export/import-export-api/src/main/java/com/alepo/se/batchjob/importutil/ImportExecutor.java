@@ -36,6 +36,7 @@ public class ImportExecutor implements Runnable
     private static Log logger = LogFactoryUtil.getLog(ImportExecutor.class);
     //
     UserThreadObject userThreadObject;
+    private static final String DEFAULT_API_VERSION = "12.0";
 
 
     /**
@@ -96,16 +97,27 @@ public class ImportExecutor implements Runnable
             String IsOperationLimitNotConsider = GetterUtil.getString(ConfUtil.get("SkipLimitRestrictionForBatchImport"), "true");
             DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
+            // Sets the context value to indicate that the import operation is in
+            // progress.
+            ctx.setValue("isImport", true);
             List<String> importHeader = importProcessor_.getImportHeader();
             for (int index = 0; index < importData_.length; index++)
             {
                 String value = importData_[index];
-                if (!StringUtils.isEmpty(value))
+                if (value.equals(StringPoolExt.NULL))
+                {
+                    value = "";
+                }
+                else
                 {
                     value = value.trim();
                 }
                 // call Method
                 ctx = prepareContext(importHeader, value, ctx, index);
+            }
+            if (!ctx.containsKey("apiversion"))
+            {
+                ctx.setValue("apiversion", DEFAULT_API_VERSION);
             }
             if (IsOperationLimitNotConsider.equals("true"))
             {
