@@ -1,7 +1,6 @@
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.utils.DateUtil;
 import com.alepo.se.crm.pc.model.FreezeAccountPolicy;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
