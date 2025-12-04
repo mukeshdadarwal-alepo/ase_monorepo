@@ -1,0 +1,94 @@
+.scrollContainer{
+	width: 96%;
+}
+/*.tagContainer{
+	height: 150px;
+	overflow-y: auto;
+    overflow-x: auto;
+}*/
+/*the container must be positioned relative:*/
+.autocomplete {
+  position: relative;
+  display: inline-block;
+}
+
+.autocomplete-items {
+  position: absolute;
+  border: 1px solid #d4d4d4;
+  border-bottom: none;
+  border-top: none;
+  z-index: 999;
+  /*position the autocomplete items to be the same width as the container:*/
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+
+.autocomplete-items div {
+  padding: 10px;
+  cursor: pointer;
+  background-color: #fff; 
+  border-bottom: 1px solid #d4d4d4; 
+}
+
+/*when hovering an item:*/
+.autocomplete-items div:hover {
+  background-color: #e9e9e9; 
+}
+
+/*when navigating through the items using the arrow keys:*/
+.autocomplete-active {
+  background-color: DodgerBlue !important; 
+  color: #ffffff; 
+}
+
+/***************************/
+.simple-tags {
+	border: 2px solid var(--alepo-nav200) !important;
+	box-sizing: border-box;
+	display: -webkit-box;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: inherit;
+	border-radius: 5px
+}
+
+.moon .simple-tags {
+	border: 2px solid var(--alepo-dark950) !important;
+}
+
+.simple-tags>ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: -webkit-box;
+	display: flex;
+	flex-wrap: wrap
+}
+
+.simple-tags ul li {
+	margin: .5em .2em;
+	padding: .5em;
+	color: #fff;
+	background-color: #1e87f0;
+	border-radius: 5px
+}
+
+.simple-tags ul li a {
+	margin: .5em .2em;
+	text-decoration: none;
+	color: inherit;
+	cursor: pointer;
+}
+
+.simple-tags input {
+	padding: .9em .5em;
+	box-sizing: border-box;
+	-webkit-box-flex: 1;
+	flex-grow: 1;
+	border: none;
+	outline: none;
+	font-size: inherit;
+	font-family: inherit;
+	color: inherit
+}
