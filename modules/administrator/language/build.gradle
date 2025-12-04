@@ -1,0 +1,13 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+    }
+}
+dependencies {
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
