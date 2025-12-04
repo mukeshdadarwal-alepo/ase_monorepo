@@ -1,0 +1,18 @@
+Bundle-Name: Alepo Subscriber Management Service
+Bundle-SymbolicName: com.alepo.se.crm.subscriber.service
+Bundle-Version: 12.3.2
+Revision: HEAD
+Branch: main
+Liferay-Require-SchemaVersion: 1.0.0
+Liferay-Service: true
+-dsannotations-options: inherit
+Export-Package:\
+	com.alepo.se.crm.subscriber.model.impl,\
+	com.alepo.se.crm.subscriber.upgrade,\
+	com.alepo.se.crm.subscriber.aspect
+Import-Package:\
+	!org.aspectj.runtime.internal,\
+	!com.bea.jvm,\
+	*
+-liferay-aggregate-resource-bundles: \
+	com.alepo.se.language
