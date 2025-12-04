@@ -7,5 +7,5 @@ ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DI
 String title = themeDisplay.getLayout().getName(themeDisplay.getLocale());
 %>
 <div align="center">
-<span><font size="4" color="black"><liferay-ui:message key="DEFAULT_MESSAGE"/> "<%=title %>"</font></span>
+<span class="message-style"><liferay-ui:message key="DEFAULT_MESSAGE"/> "<%=title %>"</span>
 </div>
