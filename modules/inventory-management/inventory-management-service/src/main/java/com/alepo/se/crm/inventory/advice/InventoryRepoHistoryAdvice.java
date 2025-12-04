@@ -24,6 +24,8 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -48,7 +50,11 @@ public class InventoryRepoHistoryAdvice
 {
 
     private static Log logger = LogFactoryUtil.getLog(InventoryRepoHistoryAdvice.class);
-
+    /**
+     * Executor service for handling inventory history operations in background threads.
+     * Uses a processor-based thread pool size for optimal resource utilization.
+     */
+    private static final ExecutorService executorService = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
 
     /**
      * Acts as an advice method for aspect-oriented programming around inventory
@@ -76,77 +82,66 @@ public class InventoryRepoHistoryAdvice
         {
             subscriberId = getUserId(String.valueOf(inventoryRepository.getUserIndex()));
         }
-        Object[] oldData = getOldInventoryStatusFromDataBase(inventoryRepository.getInventoryRepositoryIndex());
-        if (oldData != null && oldData.length > 0)
-        {
-            (new Thread(Thread.currentThread().getName() + " -InventoryRepoHistoryAdvice-ExecutorThread")
+        // Submit task to executor service instead of creating new thread
+        executorService.submit(() -> {
+            try
             {
-
-                /**
-                 * The entry point for the thread or runnable task. Implements the
-                 * business logic to be executed in this thread. This method is expected
-                 * to be overridden when implementing a Runnable interface or extending a
-                 * Thread class.
-                 *
-                 * @AIGeneratedComment.
-                 */
-                public void run()
+                CompanyThreadLocal.setCompanyId(companyId);
+                // Move database call inside executor thread to avoid blocking main thread
+                Object[] oldData = getOldInventoryStatusFromDataBase(inventoryRepository.getInventoryRepositoryIndex());
+                if (oldData != null && oldData.length > 0)
                 {
-                    try
+                    Integer oldStatus = (Integer) oldData[0];
+                    String oldLocation = String.valueOf(oldData[1]);
+                    String oldUserIndex = String.valueOf(oldData[2]);
+                    Integer oldEsimStatus = (Integer) oldData[3];
+                    if (oldStatus != inventoryRepository.getStatus())
                     {
-                        CompanyThreadLocal.setCompanyId(companyId);
-                        Integer oldStatus = (Integer) oldData[0];
-                        String oldLocation = String.valueOf(oldData[1]);
-                        String oldUserIndex = String.valueOf(oldData[2]);
-                        Integer oldEsimStatus = (Integer) oldData[3];
-                        if (oldStatus != inventoryRepository.getStatus())
-                        {
-                            logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new Status  "
-                                    + inventoryRepository.getStatus() + " old Status " + oldStatus);
-                            writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
-                        }
-                        // inventory type auto accept case
-                        else if (oldStatus == 0 && inventoryRepository.getStatus() == 0
-                                && !oldLocation.equalsIgnoreCase(inventoryRepository.getLocation()))
-                        {
-                            logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new location "
-                                    + inventoryRepository.getLocation() + " old Location " + oldLocation);
-                            writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
-                        }
-                        // reserver inventory case
-                        else if (oldStatus == 0 && inventoryRepository.getStatus() == 0 && oldUserIndex.equals("0")
-                                && inventoryRepository.getUserIndex() != 0)
-                        {
-                            logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new userindex "
-                                    + inventoryRepository.getUserIndex() + " old userindex " + oldUserIndex);
-                            writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
-                        }
-                        // release inventory case
-                        else if (oldStatus == 0 && inventoryRepository.getStatus() == 0 && !oldUserIndex.equals("0")
-                                && inventoryRepository.getUserIndex() == 0)
-                        {
-                            logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new userindex "
-                                    + inventoryRepository.getUserIndex() + " old userindex  " + oldUserIndex);
-                            writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
-                        }
-                        else if (oldEsimStatus != inventoryRepository.getEsimStatus())
-                        {
-                            logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new eSIM profile Status "
-                                    + inventoryRepository.getEsimStatus() + " old eSIM profile Status " + oldEsimStatus);
-                            writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
-                        }
+                        logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new Status  "
+                                + inventoryRepository.getStatus() + " old Status " + oldStatus);
+                        writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
                     }
-                    catch (Exception e)
+                    // inventory type auto accept case
+                    else if (oldStatus == 0 && inventoryRepository.getStatus() == 0
+                            && !oldLocation.equalsIgnoreCase(inventoryRepository.getLocation()))
                     {
-                        logger.error("error in writing inventory history" + e);
+                        logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new location "
+                                + inventoryRepository.getLocation() + " old Location " + oldLocation);
+                        writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
+                    }
+                    // reserver inventory case
+                    else if (oldStatus == 0 && inventoryRepository.getStatus() == 0 && oldUserIndex.equals("0")
+                            && inventoryRepository.getUserIndex() != 0)
+                    {
+                        logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new userindex "
+                                + inventoryRepository.getUserIndex() + " old userindex " + oldUserIndex);
+                        writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
+                    }
+                    // release inventory case
+                    else if (oldStatus == 0 && inventoryRepository.getStatus() == 0 && !oldUserIndex.equals("0")
+                            && inventoryRepository.getUserIndex() == 0)
+                    {
+                        logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new userindex "
+                                + inventoryRepository.getUserIndex() + " old userindex  " + oldUserIndex);
+                        writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
+                    }
+                    else if (oldEsimStatus != inventoryRepository.getEsimStatus())
+                    {
+                        logger.debug("inventoryRepository " + inventoryRepository.getInventoryItem() + " new eSIM profile Status "
+                                + inventoryRepository.getEsimStatus() + " old eSIM profile Status " + oldEsimStatus);
+                        writeInventoryRepoHistory(inventoryRepository, oldData, username, subscriberId);
                     }
                 }
-            }).start();
-        }
-        else
-        {
-            logger.info("unable to find old object from database ");
-        }
+                else
+                {
+                    logger.info("unable to find old inventory status from database ");
+                }
+            }
+            catch (Exception e)
+            {
+                logger.error("error in writing inventory history" + e);
+            }
+        });
     }
 
 
@@ -217,38 +212,26 @@ public class InventoryRepoHistoryAdvice
         String username = getUsername();
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
         long companyId = CompanyThreadLocal.getCompanyId();
-        final InventoryRepository refreshInventoryRepository = refreshInventoryRepo(inventoryRepository.getInventoryItem());
-        if (refreshInventoryRepository != null)
-        {
-            (new Thread(Thread.currentThread().getName() + " -InventoryRepoHistoryAdvice-ExecutorThread")
+        InventoryRepository refreshInventoryRepository = refreshInventoryRepo(inventoryRepository.getInventoryItem());
+        // Submit task to executor service instead of creating new thread
+        executorService.submit(() -> {
+            try
             {
-
-                /**
-                 * The run method is the entry point of a thread in a multi-threaded
-                 * environment. It contains the core logic that the thread will execute
-                 * once it's started. This method is typically overridden from the
-                 * Runnable interface.
-                 *
-                 * @AIGeneratedComment.
-                 */
-                public void run()
+                CompanyThreadLocal.setCompanyId(companyId);
+                if (refreshInventoryRepository != null)
                 {
-                    try
-                    {
-                        CompanyThreadLocal.setCompanyId(companyId);
-                        writeInventoryRepoHistory(refreshInventoryRepository, null, username, null);
-                    }
-                    catch (Exception e)
-                    {
-                        logger.error("error in writing history" + e);
-                    }
+                    writeInventoryRepoHistory(refreshInventoryRepository, null, username, null);
                 }
-            }).start();
-        }
-        else
-        {
-            logger.info("unable to refresh inventory");
-        }
+                else
+                {
+                    logger.info("unable to refresh inventory");
+                }
+            }
+            catch (Exception e)
+            {
+                logger.error("error in writing history" + e);
+            }
+        });
     }
 
 
@@ -563,37 +546,26 @@ public class InventoryRepoHistoryAdvice
     public void deleteInventoryRepoHistory(JoinPoint jp)
     {
         long companyId = CompanyThreadLocal.getCompanyId();
-        (new Thread(Thread.currentThread().getName() + " -InventoryRepoHistoryAdvice-ExecutorThread")
-        {
-
-            /**
-             * The run method is the entry point of a thread in a multi-threaded
-             * environment. It contains the core logic that the thread will execute once
-             * it's started.
-             *
-             * @AIGeneratedComment.
-             */
-            public void run()
+        InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
+        // Submit task to executor service instead of creating new thread
+        executorService.submit(() -> {
+            try
             {
-                try
+                CompanyThreadLocal.setCompanyId(companyId);
+                DynamicQuery query = InventoryRepositoryHistoryLocalServiceUtil.dynamicQuery()
+                        .add(PropertyFactoryUtil.forName("inventoryRepositoryIndex").eq(inventoryRepository.getInventoryRepositoryIndex()));
+                List<Object> inventoryHistoryList = InventoryRepositoryHistoryLocalServiceUtil.dynamicQuery(query);
+                for (Object obj : inventoryHistoryList)
                 {
-                    CompanyThreadLocal.setCompanyId(companyId);
-                    InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
-                    DynamicQuery query = InventoryRepositoryHistoryLocalServiceUtil.dynamicQuery()
-                            .add(PropertyFactoryUtil.forName("inventoryRepositoryIndex").eq(inventoryRepository.getInventoryRepositoryIndex()));
-                    List<Object> inventoryHistoryList = InventoryRepositoryHistoryLocalServiceUtil.dynamicQuery(query);
-                    for (Object obj : inventoryHistoryList)
-                    {
-                        InventoryRepositoryHistory inventoryRepositoryHistory = (InventoryRepositoryHistory) obj;
-                        logger.debug("InventoryRepositoryHistory " + inventoryRepositoryHistory);
-                        InventoryRepositoryHistoryLocalServiceUtil.deleteInventoryRepositoryHistory(inventoryRepositoryHistory);
-                    }
-                }
-                catch (Exception e)
-                {
-                    logger.error("error in deleting inventory history " + e);
+                    InventoryRepositoryHistory inventoryRepositoryHistory = (InventoryRepositoryHistory) obj;
+                    logger.debug("InventoryRepositoryHistory " + inventoryRepositoryHistory);
+                    InventoryRepositoryHistoryLocalServiceUtil.deleteInventoryRepositoryHistory(inventoryRepositoryHistory);
                 }
             }
-        }).start();
+            catch (Exception e)
+            {
+                logger.error("error in deleting inventory history " + e);
+            }
+        });
     }
 }
