@@ -1,6 +1,7 @@
 package com.alepo.se.hooks.login;
 
 import com.alepo.se.workflow.license.LicenseUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.security.auth.AuthException;
 import com.liferay.portal.kernel.security.auth.Authenticator;
 import com.liferay.portal.kernel.servlet.PortalSessionThreadLocal;
@@ -119,7 +120,7 @@ public class PreAuthLicenseValidation implements Authenticator
      */
     private void validateLicense() throws AuthException
     {
-        boolean shouldLogout = LicenseUtil.getGraceExpiryDate().before((new Date()));
+        boolean shouldLogout = LicenseUtil.getGraceExpiryDate().before(AjaxHelper.getCurrentDateTime());
         if (shouldLogout)
         {
             String messageToSend = LicenseUtil.getMessageToSend();

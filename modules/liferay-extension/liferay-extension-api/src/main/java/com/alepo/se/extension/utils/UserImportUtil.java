@@ -3,6 +3,7 @@ package com.alepo.se.extension.utils;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.pojo.LogWriterVO;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.AddressCityException;
 import com.liferay.portal.kernel.exception.AddressStreetException;
@@ -248,8 +249,8 @@ public class UserImportUtil
         {
             try
             {
-                Date lastLoginDate = user.getLastLoginDate();
-                Date createDate = user.getCreateDate();
+                Date lastLoginDate = AjaxHelper.getTenantDateTimeAsDate(user.getLastLoginDate());
+                Date createDate = AjaxHelper.getTenantDateTimeAsDate(user.getCreateDate());
                 Date compareTo = null;
                 if (lastLoginDate != null)
                 {
@@ -261,7 +262,7 @@ public class UserImportUtil
                 }
                 if (compareTo != null)
                 {
-                    Date currentDate = new Date();
+                    Date currentDate = AjaxHelper.getCurrentDateTime();
                     long timeDifference = currentDate.getTime() - compareTo.getTime();
                     long daysDifference = timeDifference / (1000 * 60 * 60 * 24); // Convert
                                                                                   // milliseconds
