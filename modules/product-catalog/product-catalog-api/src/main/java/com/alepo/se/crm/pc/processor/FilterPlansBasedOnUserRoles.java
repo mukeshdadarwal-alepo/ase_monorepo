@@ -157,6 +157,10 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
                         {
                             parameterMap.put("tags", planTags);
                         }
+                        if (tempMap.containsKey("autoApprove"))
+                        {
+                            parameterMap.put("autoApprove", "0".equals(tempMap.get("autoApprove")) ? "false" : "true");
+                        }
                         mapObj.add(parameterMap);
                         planList.add(tempMap.get("planIndex"));
                     }
