@@ -62,7 +62,7 @@ dependencies {
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
 	compileOnly project(":modules:config-management:config-management-api")
 	compileOnly 'commons-lang:commons-lang:2.6'
-	compileOnly 'commons-io:commons-io:2.8.0'
+	compileOnly 'commons-io:commons-io:2.14.0'
 	// 
 	extraLibs fileTree("src/main/resources/lib") {include "*.jar"}
     configurations.compile.extendsFrom(configurations.extraLibs)

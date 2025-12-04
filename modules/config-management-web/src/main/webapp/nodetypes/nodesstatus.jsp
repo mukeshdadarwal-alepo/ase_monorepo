@@ -75,7 +75,7 @@ $(document).ready(function() {
 		            'name': 'execute',
 		            'title': 'Execute',
 		            'render': function(data, type, row) {
-		            	var async = row['isGlobal']==1?true:false;
+		            	var async = row['isAsync']==1?true:false;
 						if(row['operationName'] =="uploadLicenseFile")
 							return " ";
 						else
