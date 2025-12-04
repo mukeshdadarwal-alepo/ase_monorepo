@@ -74,7 +74,7 @@ function attachmentDetails(row){
 	deleteKeyColumnIndex="1">
 
 	<fnrender columnIndex="2"> 		
-		return toDateTimeFormat(row['createdDate']);
+		return row['createdDate'];
 	</fnrender>
 	<fnrender columnIndex="5"> 		
 		return  (row['contentLength']/1024).toFixed(2);

@@ -670,7 +670,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                     objLockAdd.setEntity(TroubleTickets.class.getName());
                     objLockAdd.setLockID(troubleTicketIndex);
                     objLockAdd.setLockMode("UPDATE");
-                    objLockAdd.setLockTime(new Date());
+					objLockAdd.setLockTime(new Date());
                     objLockAdd.setLockedBy(userId);
                     EntityLocksLocalServiceUtil.addEntityLocks(objLockAdd);
                     obj.put("statusCode", "100");
@@ -686,7 +686,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                 EntityLocks entityLocks = EntityLocksLocalServiceUtil.createEntityLocks(recId);
                 entityLocks.setEntity(TroubleTickets.class.getName());
                 entityLocks.setLockID(troubleTicketIndex);
-                entityLocks.setLockTime(new Date());
+				entityLocks.setLockTime(new Date());
                 entityLocks.setLockMode("UPDATE");
                 entityLocks.setLockedBy(userId);
                 EntityLocksLocalServiceUtil.addEntityLocks(entityLocks);
@@ -736,7 +736,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                 seconds = timeArray[2];
                 cal.add(Calendar.SECOND, Integer.parseInt(seconds));
             }
-            return cal.getTime().after(new Date());
+			return cal.getTime().after(new Date());
         }
         else
         {
@@ -810,7 +810,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                 fileNme.deleteCharAt(fileNme.length() - 1);
                 TroubleTickets troubleTickets = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTicketIndex);
                 TroubleTicketsHistory history = TroubleTicketsLocalServiceUtil.getHistory(troubleTickets);
-                history.setHistoryDate(new Date());
+				history.setHistoryDate(new Date());
                 logger.debug("Attachment named - " + fileNme.toString() + " DELETED");
                 history.setInternalComments("Attachment named - " + fileNme.toString() + " DELETED");
                 logger.debug("Ticket history : " + history);

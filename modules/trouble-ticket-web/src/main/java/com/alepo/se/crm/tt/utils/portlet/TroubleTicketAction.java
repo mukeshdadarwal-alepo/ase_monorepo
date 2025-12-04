@@ -93,7 +93,7 @@ public class TroubleTicketAction extends TroubleTicketUtilsAction
                         .createTicketAttachments(CounterLocalServiceUtil.increment(TicketAttachments.class.getName()));
                 attachment.setTicketIndex(ParamUtil.getLong(req, "recId"));
                 attachment.setCreatedBy(user.getScreenName());
-                attachment.setCreatedDate(new Date());
+				attachment.setCreatedDate(new Date());
                 attachment.setDescription(GetterUtil.getString(req.getParameter("description")));
                 attachment.setContents(toHexString(contents));
                 attachment.setFilename(fileName);

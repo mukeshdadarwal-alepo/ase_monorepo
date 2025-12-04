@@ -117,16 +117,16 @@ $(document).ready(function() {
 	usePostMethod="true">
 
 	<fnrender columnIndex="0"> 
-		return toDateTimeFormat(row['historyDate']);		
+		return row['historyDate'];		
 	</fnrender>
 	<fnrender columnIndex="5"> 
 		return getStatusName(row['status']);		
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		return toDateTimeFormat(row['lastStatusUpdateTime']);		
+		return row['lastStatusUpdateTime'];		
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		return toDateTimeFormat(row['createDate']);		
+		return row['createDate'];		
 	</fnrender>
 	<fnrender columnIndex="10"> 
 		if(row['SCREENNAME']=="") {
