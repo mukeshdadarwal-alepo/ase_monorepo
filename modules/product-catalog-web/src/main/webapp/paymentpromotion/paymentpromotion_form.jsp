@@ -51,10 +51,10 @@
 		actionURL.setParameter("CMD", "updatePaymentPromotionPolicy");
 		paymentPromotionPolicy = PaymentPromotionPolicyLocalServiceUtil.getPaymentPromotionPolicy(recordId);
 		if(paymentPromotionPolicy.getAvailableFrom()!= null) {
-			sd = df.format(paymentPromotionPolicy.getAvailableFrom());
+			sd = AjaxHelper.getTenantDateTime(paymentPromotionPolicy.getAvailableFrom());
 		}
 		if(paymentPromotionPolicy.getAvailableUpto() != null) {
-			ed = df.format(paymentPromotionPolicy.getAvailableUpto());
+			ed = AjaxHelper.getTenantDateTime(paymentPromotionPolicy.getAvailableUpto());
 		}
 		List<PaymentPromotionPolicyDetail> policyDetailList = PaymentPromotionPolicyDetailLocalServiceUtil.getPaymentPromotionPolicyDetailByPromotionIndex(paymentPromotionPolicy.getPromotionIndex());
 		if(paymentPromotionPolicy.getPromotionType() == 1)

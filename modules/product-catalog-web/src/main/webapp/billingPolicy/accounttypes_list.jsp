@@ -69,7 +69,7 @@
 		table.billingPolicies.description,
 		table.billingPolicies.cycleDuration,
 		table.billingPolicies.isActive,
-		table.billingPolicies.cycleDate,
+		[d]table.billingPolicies.cycleDate,
 		table.billingPolicies.isBillInAdvance,
 		table.billingPolicies.isPrepaid,
 		Action"
