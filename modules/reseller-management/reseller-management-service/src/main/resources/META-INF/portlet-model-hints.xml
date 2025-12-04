@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.crm.reseller.model.AffiliateAllowances">
+		<field name="companyId" type="long" />
+		<field name="bankInstanceIndex" type="long" />
+		<field name="affiliateIndex" type="Long" />
+		<field name="bankTypeIndex" type="Long" />
+		<field name="balance" type="double" />
+		<field name="startDate" type="Date" />
+		<field name="validityDate" type="Date" />
+		<field name="creditLimit" type="double" />
+		<field name="isUnlimitedBank" type="boolean" />
+		<field name="customInfo1" type="String" />
+		<field name="customInfo2" type="String" />
+		<field name="customInfo3" type="String" />
+		<field name="customInfo4" type="String" />
+		<field name="customNumField1" type="Long" />
+		<field name="customNumField2" type="Long" />
+	</model>
+	<model name="com.alepo.se.crm.reseller.model.AffiliateCommission">
+		<field name="companyId" type="long" />
+		<field name="affiliateCommissionIndex" type="long" />
+		<field name="affiliateUserIndex" type="int" />
+		<field name="billIndex" type="int" />
+		<field name="userIndex" type="int" />
+		<field name="commissionAmount" type="float" />
+		<field name="createDate" type="Date" />
+		<field name="commissionPer" type="int" />
+		<field name="locationId" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.reseller.model.AffiliateHierarchy">
+		<field name="companyId" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="affiliateName" type="String" />
+		<field name="parentAffiliateIndex" type="Long" />
+		<field name="rootParent" type="Long" />
+		<field name="isRoot" type="Boolean" />
+		<field name="noOfChildAllowed" type="int" />
+		<field name="level" type="int" />
+		<field name="childHierarchyData" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.reseller.model.Affiliates">
+		<field name="companyId" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="affiliateName" type="String" />
+		<field name="address" type="String" />
+		<field name="city" type="String" />
+		<field name="phone" type="String" />
+		<field name="affiliateCommission" type="float" />
+		<field name="userIndex" type="Long" />
+		<field name="partnerType" type="int" />
+		<field name="partnerSubType" type="String" />
+		<field name="zip" type="String" />
+		<field name="state" type="String" />
+		<field name="country" type="long" />
+		<field name="email" type="String" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="Long" />
+		<field name="customNumField2" type="Long" />
+		<field name="customNumField3" type="Long" />
+		<field name="customNumField4" type="Long" />
+		<field name="customNumField5" type="Long" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+		<field name="policyIndex" type="Long" />
+		<field name="accountStatus" type="int" />
+		<field name="serviceIdentifier" type="String" />
+		<field name="airtimeReversalPolicyIndex" type="Long" />
+		<field name="userPaymentBalance" type="double" />
+		<field name="creditLimit" type="double" />
+		<field name="creationDate" type="Date" />
+		<field name="lastUpdateDate" type="Date" />
+		<field name="assignTicketOnEscalationTo" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.reseller.model.AirTimeReversalPolicy">
+		<field name="companyId" type="long" />
+		<field name="airtimeReversalPolicyIndex" type="long" />
+		<field name="policyName" type="String" />
+		<field name="description" type="String" />
+		<field name="reversalTimeLimit" type="long" />
+		<field name="reversalTimeUnit" type="int" />
+		<field name="limitPerDay" type="long" />
+		<field name="limitPerMonth" type="long" />
+		<field name="affiliateIndex" type="long" />
+	</model>
+</model-hints>

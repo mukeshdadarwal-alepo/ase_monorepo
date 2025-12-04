@@ -1,0 +1,9 @@
+com.alepo.se.crm.reseller.advice.helper
+com.alepo.se.crm.reseller.constants
+com.alepo.se.crm.reseller.exception
+com.alepo.se.crm.reseller.model
+com.alepo.se.crm.reseller.processor
+com.alepo.se.crm.reseller.service
+com.alepo.se.crm.reseller.service.persistence
+com.alepo.se.crm.reseller.vo
+com.alepo.se.crm.reseller.wrapper

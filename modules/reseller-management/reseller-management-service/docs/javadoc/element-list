@@ -1,0 +1,7 @@
+com.alepo.se.crm.reseller.aspect
+com.alepo.se.crm.reseller.model.impl
+com.alepo.se.crm.reseller.service.base
+com.alepo.se.crm.reseller.service.http
+com.alepo.se.crm.reseller.service.impl
+com.alepo.se.crm.reseller.service.persistence.impl
+com.alepo.se.crm.reseller.service.persistence.impl.constants
