@@ -1,0 +1,126 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.crm.pg">
+	<namespace>paymentgateway</namespace>
+	<entity name="PaymentGatewayConfig" table="PaymentGatewayConfig"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="gatewayIndex" type="long" primary="true" db-name="gatewayIndex" />
+		<column name="gatewayName" type="String" db-name="gatewayName" />
+		<column name="gatewayURL" type="String" db-name="gatewayURL" />
+		<column name="isEnabled" type="boolean" db-name="isEnabled" />
+		<column name="showCreditCardPanel" type="boolean" db-name="showCreditCardPanel" />
+		<column name="skipReturedURLValidation" type="boolean" db-name="skipReturedURLValidation" />
+		<column name="gatewayIdentifier" type="String" db-name="gatewayIdentifier" />
+		<column name="gatewayType" type="int" db-name="gatewayType" />
+		<column name="parametersBeanshell" type="String" db-name="parametersBeanshell" />
+		<column name="hashEnabled" type="boolean" db-name="hashEnabled" />
+		<column name="hashRequestKey" type="String" db-name="hashRequestKey" />
+		<column name="hashCalculationType" type="int" db-name="hashCalculationType" />
+		<column name="responseValidationType" type="int" db-name="responseValidationType" />
+		<column name="hashMethod" type="String" db-name="hashMethod" />
+		<column name="queryHashMethod" type="String" db-name="queryHashMethod" />
+		<column name="responseHashMethod" type="String" db-name="responseHashMethod" />
+		<column name="hashParamData" type="String" db-name="hashParamData" />
+		<column name="hashBeanShell" type="String" db-name="hashBeanShell" />
+		<column name="responseHashKey" type="String" db-name="responseHashKey" />
+		<column name="responseHashParameters" type="String" db-name="responseHashParameters" />
+		<column name="responseBeanShell" type="String" db-name="responseBeanShell" />
+		<column name="responseStatusKey" type="String" db-name="responseStatusKey" />
+		<column name="responseCancelCodes" type="String" db-name="responseCancelCodes" />
+		<column name="responsePendingCodes" type="String" db-name="responsePendingCodes" />
+		<column name="responseSuccessCodes" type="String" db-name="responseSuccessCodes" />
+		<column name="hostedPostPaymentOperation" type="String" db-name="hostedPostPaymentOperation" />
+		<column name="retryQueryURL" type="String" db-name="retryQueryURL" />
+		<column name="retryResponseType" type="String" db-name="retryResponseType" />
+		<column name="retryRequestType" type="String" db-name="retryRequestType" />
+		<column name="responseCodeStructure" type="String" db-name="responseCodeStructure" />
+		<column name="responseMessageStructure" type="String" db-name="responseMessageStructure" />
+		<column name="cronTextDescription" type="String" db-name="cronTextDescription" />
+		<column name="cronText" type="String" db-name="cronText" />
+		<column name="queryHashRequestKey" type="String" db-name="queryHashRequestKey" />
+		<column name="queryHashParamData" type="String" db-name="queryHashParamData" />
+		<column name="queryHashBeanShell" type="String" db-name="queryHashBeanShell" />
+		<column name="s2sBeanShell" type="String" db-name="s2sBeanShell" />
+		<column name="s2sPostAmountOperation" type="String" db-name="s2sPostAmountOperation" />
+		<column name="queryHashCalculationType" type="int" db-name="queryHashCalculationType" />
+		<column name="paymentFailedNotifications" type="String" db-name="paymentFailedNotifications" />
+		<column name="paymentSuccessNotifications" type="String" db-name="paymentSuccessNotifications" />
+		<column name="numberOfRetries" type="int" db-name="numberOfRetries" />
+		<column name="responseValidationEnabled" type="boolean" db-name="responseValidationEnabled" />
+		<column name="retryProcessingEnabled" type="boolean" db-name="retryProcessingEnabled" />
+		<column name="postParameterValidationEnabled" type="boolean" db-name="postParameterValidationEnabled" />
+		<column name="queryHashEnabled" type="boolean" db-name="queryHashEnabled" />
+		<column name="queryHashInHeader" type="boolean" db-name="queryHashInHeader" />
+		<column name="responseValidationURL" type="String" db-name="ResponseValidationURL"/>
+		<column name="responseValidURLParameters" type="String" db-name="ResponseValidURLParameters"/>
+		<column name="responseValidHashKey" type="String" db-name="ResponseValidHashKey"/>
+		<column name="responseValidHashParameters" type="String" db-name="ResponseValidHashParameters"/>
+		<column name="responseValidHashMethod" type="String" db-name="ResponseValidHashMethod"/>
+		<column name="responseValidOtherParameters" type="String" db-name="ResponseValidOtherParameters"/>
+		<column name="clientId" type="String" db-name="ClientId"/>
+		<column name="secretkey" type="String" db-name="Secretkey"/>
+		<finder name="Name" return-type="PaymentGatewayConfig" unique="true">
+			<finder-column name="gatewayName" />
+		</finder>
+	</entity>
+	<entity name="PaymentGatewayParameters" table="PaymentGatewayParameters"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="parameterIndex" type="long" primary="true" db-name="parameterIndex" />
+		<column name="gatewayIndex" type="long" db-name="gatewayIndex" />
+		<column name="parameterName" type="String" db-name="parameterName" />
+		<column name="parameterValue" type="String" db-name="parameterValue" />
+		<column name="requestParam" type="boolean" db-name="requestParam" />
+		<finder name="fetchByGatewayIndex" return-type="Collection">
+			<finder-column name="gatewayIndex" />
+		</finder>
+	</entity>
+	<entity name="WebPaymentLogs" table="WebPaymentLogs"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="paymentLogIndex" type="long" primary="true" db-name="paymentLogIndex" />
+		<column name="version" type="long" />
+		<column name="gatewayIndex" type="long" db-name="gatewayIndex" />
+		<column name="userIndex" type="long" db-name="userIndex" />
+		<column name="amount" type="double" db-name="amount" />
+		<column name="retryCount" type="int" db-name="retryCount" />
+		<column name="paymentStatus" type="int" db-name="paymentStatus" />
+		<column name="paymentDate" type="Date" db-name="paymentDate" />
+		<column name="lastProcessingDate" type="Date" db-name="lastProcessingDate" />
+		<column name="txn_ref" type="String" db-name="txn_ref" />
+		<column name="paymentGatewayCode" type="String" db-name="paymentGatewayCode" />
+		<column name="paymentGatewayMessage" type="String" db-name="paymentGatewayMessage" />
+		<column name="postAmountStatusCode" type="String" db-name="postAmountStatusCode" />
+		<column name="postAmountMessage" type="String" db-name="postAmountMessage" />
+		<column name="failureReason" type="String" db-name="failureReason" />
+		<column name="userIpAddress" type="String" db-name="userIpAddress" />
+		<column name="transactionFee" type="float" db-name="Transactionfee"></column>
+		<column name="invoiceNumber" type="String" db-name="InvoiceNumber"></column>
+	</entity>
+	<entity name="WebPaymentRequestParams" table="WebPaymentRequestParams"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="paymentLogIndex" type="long" db-name="paymentLogIndex" />
+		<column name="parameterIndex" type="long" primary="true" db-name="parameterIndex" />
+		<column name="parameterName" type="String" db-name="parameterName" />
+		<column name="parameterValue" type="String" db-name="parameterValue" />
+		<finder name="fetchByPaymentLogIndex" return-type="Collection">
+			<finder-column name="paymentLogIndex" />
+		</finder>
+	</entity>
+	<entity name="WebPaymentResponseParams" table="WebPaymentResponseParams"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="paymentLogIndex" type="long" db-name="paymentLogIndex" />
+		<column name="parameterIndex" type="long" primary="true" db-name="parameterIndex" />
+		<column name="parameterName" type="String" db-name="parameterName" />
+		<column name="parameterValue" type="String" db-name="parameterValue" />
+		<finder name="fetchByPaymentLogIndex" return-type="Collection">
+			<finder-column name="paymentLogIndex" />
+		</finder>
+	</entity>
+	<entity name="WebPaymentRetryResponse" table="WebPaymentRetryResponse"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="responseLogIndex" type="long" primary="true" db-name="responseLogIndex" />
+		<column name="paymentLogIndex" type="long" db-name="paymentLogIndex" />
+		<column name="responseString" type="String" db-name="responseString" />
+		<column name="processingDate" type="Date" db-name="processingDate" />
+	</entity>
+</service-builder>
