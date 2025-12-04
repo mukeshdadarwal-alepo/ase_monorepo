@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds"
+	package-path="com.alepo.report.birt">
+	<namespace>reports</namespace>
+	<entity name="Reports" table="reports" local-service="true"
+		cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="reportIndex" type="long" primary="true"
+			db-name="ReportIndex" />
+		<column name="reportLanguageKey" type="String"
+			db-name="ReportLanguageKey" />
+		<column name="rptFileName" type="String" db-name="RptFileName" />
+		<column name="tabLanguageKey" type="String"
+			db-name="TabLanguageKey" />
+		<column name="enabled" type="boolean" db-name="Enabled" />
+		<column name="iconPath" type="String" db-name="IconPath" />
+		<column name="lastUpdatedOn" type="Date"
+			db-name="LastUpdatedOn" />
+		<column name="lastUpdatedBy" type="String"
+			db-name="LastUpdatedBy" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="ReportRoleMapping" table="reportrolemapping"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="companyId" type="long"/>
+		<column name="mappingIndex" type="long" primary="true"
+			db-name="mappingIndex" />
+		<column name="reportIndex" type="long" db-name="reportIndex" />
+		<column name="roleId" type="long" db-name="roleId" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+</service-builder>
