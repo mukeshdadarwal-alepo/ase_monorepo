@@ -1604,7 +1604,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getLockoutTime() != null)
         {
-            return DateParserHelper.getInstance().getFormattedDateTime(getLockoutTime());
+        	return AjaxHelper.getTenantDateTime(super.getLockoutTime());
+//            return DateParserHelper.getInstance().getFormattedDateTime(getLockoutTime());
         }
         return "";
     }
@@ -1623,7 +1624,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getFirstLogon() != null)
         {
-            return DateParserHelper.getInstance().getFormattedDateTime(getFirstLogon());
+          	return AjaxHelper.getTenantDateTime(getFirstLogon());
+//            return DateParserHelper.getInstance().getFormattedDateTime(getFirstLogon());
         }
         return "";
     }
@@ -1640,34 +1642,24 @@ public class SubscriberImpl extends SubscriberBaseImpl
      */
     public String getLastModifyString()
     {
-        String displayDate = "";
-        try
-        {
-            long usersTime = 0;
-            long usersDetailTime = 0;
-            SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(getSubscriberIndex());
-            if (null != getLastModify())
-            {
-                usersTime = getLastModify().getTime();
-            }
-            if (null != subscriberDetail.getLastModify())
-            {
-                usersDetailTime = subscriberDetail.getLastModify().getTime();
-            }
-            if (usersTime >= usersDetailTime)
-            {
-                displayDate = DateParserHelper.getInstance().getFormattedDateTime(getLastModify());
-            }
-            else if (usersDetailTime >= usersTime)
-            {
-                displayDate = DateParserHelper.getInstance().getFormattedDateTime(getLastModify());
-            }
+    	SubscriberDetail subscriberDetail = null;
+		try {
+			subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(getSubscriberIndex());
+		} catch (PortalException e) {
+			e.printStackTrace();
+		}
+    	
+    	Date subModifyDate = AjaxHelper.getTenantDateTimeAsDate(getLastModify());
+        Date subDetailsModifyDate = AjaxHelper.getTenantDateTimeAsDate(subscriberDetail.getLastModify());
+        
+        String displayDate = DateParserHelper.getInstance().getFormattedDateTime(subDetailsModifyDate);
+
+        if(subModifyDate.after(subDetailsModifyDate)) {
+            displayDate = DateParserHelper.getInstance().getFormattedDateTime(subModifyDate);
+        } else {
+        	displayDate = DateParserHelper.getInstance().getFormattedDateTime(subDetailsModifyDate);        	
         }
-        catch (Exception ex)
-        {
-            log_.error("This seems to be deleteSubscriber operation , returning currentdate " + ex.getMessage());
-            displayDate = DateParserHelper.getInstance().getFormattedDateTime(new Date());
-        }
+       
         return displayDate;
     }
 
@@ -1707,7 +1699,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getExpiryDate() != null)
         {
-            return DateParserHelper.getInstance().getFormattedDateTime(super.getExpiryDate());
+        	return AjaxHelper.getTenantDateTime(super.getExpiryDate());
         }
         return "";
     }
@@ -1726,7 +1718,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getGracePeriodExpiration() != null)
         {
-            return DateParserHelper.getInstance().getFormattedDateTime(getGracePeriodExpiration());
+        	return AjaxHelper.getTenantDateTime(super.getGracePeriodExpiration());
+//            return DateParserHelper.getInstance().getFormattedDateTime(getGracePeriodExpiration());
         }
         return "";
     }
@@ -1745,7 +1738,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getAccountStatusDate() != null)
         {
-            return DateParserHelper.getInstance().getFormattedDateTime(getAccountStatusDate());
+        	return AjaxHelper.getTenantDateTime(super.getAccountStatusDate());
         }
         return "";
     }
@@ -1764,7 +1757,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getSuspendDate() != null)
         {
-            return DateParserHelper.getInstance().getFormattedDateTime(getSuspendDate());
+        	return AjaxHelper.getTenantDateTime(super.getSuspendDate());
         }
         return "";
     }
@@ -1858,8 +1851,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getStartDate() != null)
         {
-            DateParserHelper dateParserHelper = DateParserHelper.getInstance();
-            return dateParserHelper.getFormattedDateOnly(getStartDate());
+        	AjaxHelper.getTenantDateTime(super.getStartDate());
         }
         return "";
     }
@@ -1881,7 +1873,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
         return isPrepaid();
     }
 
-
+    
     /**
      * Checks if the subscriber is set to be billed on the anniversary of their account
      * activation. This method is used to ensure billing cycles align with the
@@ -2371,7 +2363,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
      */
     public String getPinExpiry()
     {
-        String expiryDate = PinHistoryImpl.getPinExpiry(getSubscriberIndex());
+        String expiryDate = AjaxHelper.getTenantDateTime(PinHistoryImpl.getPinExpiry(getSubscriberIndex()));
         return expiryDate;
     }
 
@@ -2387,5 +2379,24 @@ public class SubscriberImpl extends SubscriberBaseImpl
         {
             return false;
         }
+    }
+    
+    @Override
+    public Date getLastModify() {
+        return AjaxHelper.getTenantDateTimeAsDate(super.getLastModify());
+    }
+    
+	@Override
+    public Date getExpiryDate() {
+        return AjaxHelper.getTenantDateTimeAsDate(super.getExpiryDate());
+    }
+	
+    @Override
+    public Date getFirstActivationDate() {
+        return AjaxHelper.getTenantDateTimeAsDate(super.getFirstActivationDate());
+    }
+    @Override
+    public Date getStartDate() {
+    	return AjaxHelper.getTenantDateTimeAsDate(super.getStartDate());
     }
 }

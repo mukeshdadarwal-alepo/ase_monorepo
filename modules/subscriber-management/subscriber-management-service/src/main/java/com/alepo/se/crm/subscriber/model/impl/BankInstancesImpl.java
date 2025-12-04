@@ -406,7 +406,7 @@ public class BankInstancesImpl extends BankInstancesBaseImpl
     {
         // if (getIsUnlimitedBank() != 1 && getIsUnlimitedBank() != 1)
         // {
-        return AjaxHelper.formatDate(getValidityDate());
+        return AjaxHelper.formatDate(super.getValidityDate());
         // }
         // return "";
     }
