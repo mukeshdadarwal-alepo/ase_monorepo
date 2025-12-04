@@ -4,6 +4,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.automation.api.OpenIdConfigHelper;
 import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.extension.utils.DependencyUtil;
 import com.alepo.se.security.EncryptDecrypt;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
@@ -810,6 +811,7 @@ public class KeycloakImpl implements KeycloakService
         }
         try
         {
+            DependencyUtil.waitForCompanyCreation(CompanyThreadLocal.getCompanyId());
             String realm = getRealmName();
             RealmResource realmResource = getKeycloak().realm(realm);
             try
