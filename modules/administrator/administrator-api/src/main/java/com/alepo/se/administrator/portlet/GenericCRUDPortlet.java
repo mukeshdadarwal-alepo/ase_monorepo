@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.util.FileImpl;
+import com.alepo.se.administrator.utils.SensitiveDataMasker;
 
 import java.io.File;
 import java.io.IOException;
@@ -367,7 +368,7 @@ public class GenericCRUDPortlet extends GenericPortlet
                 pkMethod.invoke(entityImplObj, CounterLocalServiceUtil.increment(entity.getName()));
             }
             Method method = entityUtilClass.getMethod(StringPoolExt.ADD + entity.getSimpleName(), entity);
-            logger.debug("Adding New Entry: " + entityImplObj);
+            logger.debug("Adding New Entry: " +  SensitiveDataMasker.maskSensitiveData(entityImplObj));
             method.invoke(null, entityImplObj);
             AlepoCustomException ae = new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_SUCCESS);
             return new ActionResponseClass(ae.getErrorCode(), ae.getErrorMessage(), entityImplObj);
@@ -449,7 +450,7 @@ public class GenericCRUDPortlet extends GenericPortlet
         {
             Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
             Object entityImplObj = UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));
-            logger.debug("Entity Object : " + entityImplObj);
+            logger.debug("Entity Object : " + SensitiveDataMasker.maskSensitiveData(entityImplObj));
             Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
             try
             {
@@ -457,17 +458,17 @@ public class GenericCRUDPortlet extends GenericPortlet
                 Method getMethod = entityUtilClass.getMethod(StringPoolExt.GET + entity.getSimpleName(),
                         methods.get(StringPoolExt.PRIMARYKEY).getReturnType());
                 Object actualImplObj = getMethod.invoke(null, primaryKey);
-                logger.debug("Actual Impl : " + actualImplObj);
+                logger.debug("Actual Impl : " + SensitiveDataMasker.maskSensitiveData(actualImplObj));
                 UIHelper.copyBean(actualImplObj, entityImplObj, req);
                 Method updateMethod = entityUtilClass.getMethod("update" + entity.getSimpleName(), entity);
-                logger.debug("Updating " + actualImplObj);
+                logger.debug("Updating " + SensitiveDataMasker.maskSensitiveData(actualImplObj));
                 updateMethod.invoke(null, actualImplObj);
             }
             catch (Exception ex)
             {
                 logger.warn("object not found in database, trying merge operation ...");
                 Method method = entityUtilClass.getMethod("update" + entity.getSimpleName(), entity);
-                logger.debug("Updating " + entityImplObj);
+                logger.debug("Updating " + SensitiveDataMasker.maskSensitiveData(entityImplObj));
                 method.invoke(null, entityImplObj);
             }
             AlepoCustomException ae = new AlepoCustomException("UPDATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_SUCCESS);

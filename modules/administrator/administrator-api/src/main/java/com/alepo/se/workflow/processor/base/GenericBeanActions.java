@@ -1,6 +1,7 @@
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.utils.SensitiveDataMasker;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -150,7 +151,7 @@ public class GenericBeanActions extends RequestProcessorAbstract
             pkMethod.invoke(entityImplObj, CounterLocalServiceUtil.increment(entity.getName()));
         }
         Method method = entityUtilClass.getMethod(StringPoolExt.ADD + entity.getSimpleName(), entity);
-        logger_.debug("Adding New Entry: " + entityImplObj + " in " + entityImplObj.getClass().getSimpleName());
+        logger_.debug("Adding New Entry: " + SensitiveDataMasker.maskSensitiveData(entityImplObj) + " in " + entityImplObj.getClass().getSimpleName());
         method.invoke(null, entityImplObj);
         ctx.setValue(entity.getName(), entityImplObj);
         response.setValue(String.valueOf((ctx.getValue(StringPoolExt.ENTITY))), entityImplObj);
@@ -185,10 +186,10 @@ public class GenericBeanActions extends RequestProcessorAbstract
             Method getMethod = entityUtilClass.getMethod(StringPoolExt.GET + entity.getSimpleName(),
                     methods.get(StringPoolExt.PRIMARYKEY).getReturnType());
             Object actualImplObj = getMethod.invoke(null, primaryKey);
-            logger_.debug("Actual Impl : " + actualImplObj);
+            logger_.debug("Actual Impl : " + SensitiveDataMasker.maskSensitiveData(actualImplObj));
             UIHelper.copyBean(actualImplObj, entityImplObj, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
             Method updateMethod = entityUtilClass.getMethod(StringPoolExt.UPDATE + entity.getSimpleName(), entity);
-            logger_.debug("Updating " + actualImplObj);
+            logger_.debug("Updating " + SensitiveDataMasker.maskSensitiveData(actualImplObj));
             updateMethod.invoke(null, actualImplObj);
         }
         catch (Exception ex)
@@ -228,10 +229,10 @@ public class GenericBeanActions extends RequestProcessorAbstract
             Method getMethod = entityUtilClass.getMethod(StringPoolExt.GET + entity.getSimpleName(),
                     methods.get(StringPoolExt.PRIMARYKEY).getReturnType());
             Object actualImplObj = getMethod.invoke(null, primaryKey);
-            logger_.debug("Actual Impl : " + actualImplObj);
+            logger_.debug("Actual Impl : " + SensitiveDataMasker.maskSensitiveData(actualImplObj));
             UIHelper.copyBean(actualImplObj, entityImplObj, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
             Method deleteMethod = entityUtilClass.getMethod(StringPoolExt.DELETE + entity.getSimpleName(), entity);
-            logger_.debug("Deleting " + actualImplObj);
+            logger_.debug("Deleting " + SensitiveDataMasker.maskSensitiveData(actualImplObj));
             deleteMethod.invoke(null, actualImplObj);
         }
         catch (Exception ex)
