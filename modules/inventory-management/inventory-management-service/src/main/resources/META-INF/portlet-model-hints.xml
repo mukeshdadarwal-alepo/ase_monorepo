@@ -1,0 +1,329 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.crm.inventory.model.AirtimeReversals">
+		<field name="airtimeReversalIndex" type="long" />
+		<field name="salesOrderIndex" type="long" />
+		<field name="dispatchOrderDetailIndex" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="systemUserIndex" type="long" />
+		<field name="serialNumber" type="String" />
+		<field name="transactionDate" type="Date" />
+		<field name="comments" type="String" />
+		<field name="debitedFrom" type="long" />
+		<field name="creditedTo" type="long" />
+		<field name="glCode" type="int" />
+		<field name="remark" type="String" />
+		<field name="rewardPoints" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.AirtimeTransaction">
+		<field name="airtimeTransactionIndex" type="long" />
+		<field name="historyIndex" type="long" />
+		<field name="afiliateIndex" type="long" />
+		<field name="banktypeIndex" type="int" />
+		<field name="senderMobile" type="String" />
+		<field name="receiverMobile" type="String" />
+		<field name="quantity" type="double" />
+		<field name="calculatedTax" type="double" />
+		<field name="tax" type="double" />
+		<field name="discount" type="double" />
+		<field name="discounttype" type="int" />
+		<field name="calculatedDiscount" type="double" />
+		<field name="cost" type="double" />
+		<field name="total" type="double" />
+		<field name="taxExclusiveAmount" type="double" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customDateField1" type="Date" />
+		<field name="customDateField2" type="Date" />
+		<field name="customDateField3" type="Date" />
+		<field name="customDateField4" type="Date" />
+		<field name="customDateField5" type="Date" />
+		<field name="customNumField1" type="long" />
+		<field name="customNumField2" type="long" />
+		<field name="customNumField3" type="long" />
+		<field name="customNumField4" type="long" />
+		<field name="customNumField5" type="long" />
+		<field name="taxTypeIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.DispatchOrder">
+		<field name="dispatchOrderIndex" type="long" />
+		<field name="DispatchDate" type="Date" />
+		<field name="salesOrderIndex" type="long" />
+		<field name="customerName" type="String" />
+		<field name="customerMobile" type="String" />
+		<field name="affiliateIndex" type="long" />
+		<field name="SystemUserIndex" type="long" />
+		<field name="taxTotal" type="double" />
+		<field name="discountTotal" type="double" />
+		<field name="costTotal" type="double" />
+		<field name="totalPayable" type="double" />
+		<field name="paymentMethod" type="int" />
+		<field name="downloadFilePath" type="String" />
+		<field name="remark" type="String" />
+		<field name="glCode" type="int" />
+		<field name="debitedFrom" type="long" />
+		<field name="creditedTo" type="long" />
+		<field name="rewardPoints" type="String" />
+		<field name="paymentMethodsDetails" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.DispatchOrderDetail">
+		<field name="dispatchOrderDetailIndex" type="long" />
+		<field name="dispatchOrderIndex" type="long" />
+		<field name="inventoryTypeIndex" type="long" />
+		<field name="deviceType" type="String" />
+		<field name="quantity" type="long" />
+		<field name="cost" type="double" />
+		<field name="serialNumber" type="String" />
+		<field name="taxPercent" type="double" />
+		<field name="taxTotal" type="double" />
+		<field name="discountPercent" type="double" />
+		<field name="discountTotal" type="double" />
+		<field name="itemTotal" type="double" />
+		<field name="isReturned" type="boolean" />
+		<field name="discountFlat" type="double" />
+		<field name="taxExclusiveAmount" type="double" />
+		<field name="taxTypeIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.InventoryDepletionThreshold">
+		<field name="thresholdIndex" type="long" />
+		<field name="inventoryTypeIndex" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="depletionAlertThreshold" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.InventoryRepository">
+		<field name="inventoryRepositoryIndex" type="long" />
+		<field name="inventoryItem" type="String" />
+		<field name="userIndex" type="long" />
+		<field name="dateOfUse" type="Date" />
+		<field name="createDate" type="Date" />
+		<field name="inventoryTypeIndex" type="int" />
+		<field name="status" type="int" />
+		<field name="inputData1" type="String" />
+		<field name="inputData2" type="String" />
+		<field name="inputData3" type="String" />
+		<field name="inputData4" type="String" />
+		<field name="inputData5" type="String" />
+		<field name="inputData6" type="String" />
+		<field name="inputData7" type="String" />
+		<field name="inputData8" type="String" />
+		<field name="inputData9" type="String" />
+		<field name="inputData10" type="String" />
+		<field name="inputData11" type="String" />
+		<field name="inputData12" type="String" />
+		<field name="inputData13" type="String" />
+		<field name="inputData14" type="String" />
+		<field name="inputData15" type="String" />
+		<field name="inputData16" type="String" />
+		<field name="inputData17" type="String" />
+		<field name="inputData18" type="String" />
+		<field name="inputData19" type="String" />
+		<field name="inputData20" type="String" />
+		<field name="inputData21" type="String" />
+		<field name="inputData22" type="String" />
+		<field name="inputData23" type="String" />
+		<field name="inputData24" type="String" />
+		<field name="inputData25" type="String" />
+		<field name="inputData26" type="String" />
+		<field name="inputData27" type="String" />
+		<field name="inputData28" type="String" />
+		<field name="inputData29" type="String" />
+		<field name="inputData30" type="String" />
+		<field name="releaseDate" type="Date" />
+		<field name="inventoryType" type="int" />
+		<field name="quarantinePeriod" type="int" />
+		<field name="batchNumber" type="String" />
+		<field name="location" type="String" />
+		<field name="cost" type="double" />
+		<field name="serialNumber" type="String" />
+		<field name="totalCapacity" type="int" />
+		<field name="availableCapacity" type="int" />
+		<field name="reservedCapacity" type="int" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.InventoryRepositoryHistory">
+		<field name="inventoryRepositoryHistoryIndex" type="long" />
+		<field name="inventoryRepositoryIndex" type="long" />
+		<field name="quarantinePeriod" type="int" />
+		<field name="releaseDate" type="Date" />
+		<field name="operation" type="String" />
+		<field name="performedOn" type="Date" />
+		<field name="performedBy" type="String" />
+		<field name="performedByType" type="String" />
+		<field name="toLocation" type="String" />
+		<field name="toLocationType" type="String" />
+		<field name="fromLocation" type="String" />
+		<field name="fromLocationType" type="String" />
+		<field name="oldStatus" type="int" />
+		<field name="newStatus" type="int" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="double" />
+		<field name="customNumField2" type="double" />
+		<field name="customNumField3" type="double" />
+		<field name="customNumField4" type="double" />
+		<field name="customNumField5" type="double" />
+		<field name="customDate1" type="Date" />
+		<field name="customDate2" type="Date" />
+		<field name="customDate3" type="Date" />
+		<field name="customDate4" type="Date" />
+		<field name="customDate5" type="Date" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.InventoryType">
+		<field name="inventoryTypeIndex" type="long" />
+		<field name="inventoryTypeName" type="String" />
+		<field name="description" type="String" />
+		<field name="category" type="Integer" />
+		<field name="subcategory" type="Integer" />
+		<field name="quarantinePeriod" type="Integer" />
+		<field name="threshold" type="Integer" />
+		<field name="inputDataLabel1" type="String" />
+		<field name="inputDataLabel2" type="String" />
+		<field name="inputDataLabel3" type="String" />
+		<field name="inputDataLabel4" type="String" />
+		<field name="inputDataLabel5" type="String" />
+		<field name="inputDataLabel6" type="String" />
+		<field name="inputDataLabel7" type="String" />
+		<field name="inputDataLabel8" type="String" />
+		<field name="inputDataLabel9" type="String" />
+		<field name="inputDataLabel10" type="String" />
+		<field name="inputDataLabel11" type="String" />
+		<field name="inputDataLabel12" type="String" />
+		<field name="inputDataLabel13" type="String" />
+		<field name="inputDataLabel14" type="String" />
+		<field name="inputDataLabel15" type="String" />
+		<field name="inputDataLabel16" type="String" />
+		<field name="inputDataLabel17" type="String" />
+		<field name="inputDataLabel18" type="String" />
+		<field name="inputDataLabel19" type="String" />
+		<field name="inputDataLabel20" type="String" />
+		<field name="inputDataLabel21" type="String" />
+		<field name="inputDataLabel22" type="String" />
+		<field name="inputDataLabel23" type="String" />
+		<field name="inputDataLabel24" type="String" />
+		<field name="inputDataLabel25" type="String" />
+		<field name="inputDataLabel26" type="String" />
+		<field name="inputDataLabel27" type="String" />
+		<field name="inputDataLabel28" type="String" />
+		<field name="inputDataLabel29" type="String" />
+		<field name="inputDataLabel30" type="String" />
+		<field name="cost" type="double" />
+		<field name="isSaleable" type="boolean" />
+		<field name="saleableTag" type="String" />
+		<field name="totalCapacity" type="int" />
+		<field name="isAutoAccept" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.InventoryTypeConfig">
+		<field name="configIndex" type="long" />
+		<field name="inventorySalesConfigName" type="String" />
+		<field name="description" type="String" />
+		<field name="inventoryTypeIndex" type="long" />
+		<field name="discountPolicyIndex" type="long" />
+		<field name="globalTaxPolicyIndex" type="long" />
+		<field name="stateTaxPolicyIndex" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.SalesOrder">
+		<field name="salesOrderIndex" type="long" />
+		<field name="salesOrderDate" type="Date" />
+		<field name="customerName" type="String" />
+		<field name="customerMobile" type="String" />
+		<field name="affiliateIndex" type="long" />
+		<field name="systemUserIndex" type="long" />
+		<field name="dispatched" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.SalesOrderDetail">
+		<field name="salesOrderDetailIndex" type="long" />
+		<field name="salesOrderIndex" type="long" />
+		<field name="inventoryTypeIndex" type="long" />
+		<field name="deviceType" type="String" />
+		<field name="quantity" type="long" />
+		<field name="cost" type="double" />
+		<field name="taxPercent" type="double" />
+		<field name="discountPercent" type="double" />
+		<field name="serialNumber" type="String" />
+		<field name="discountFlat" type="double" />
+		<field name="taxExclusiveAmount" type="double" />
+		<field name="taxTypeIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.SalesReturn">
+		<field name="returnIndex" type="long" />
+		<field name="dispatchOrderIndex" type="long" />
+		<field name="refundTotal" type="double" />
+		<field name="dateOfReturn" type="Date" />
+		<field name="performedBy" type="long" />
+		<field name="downloadFilePath" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.SalesReturnDetail">
+		<field name="returnDetailIndex" type="long" />
+		<field name="returnIndex" type="long" />
+		<field name="dispatchOrderItemIndex" type="long" />
+		<field name="reason" type="String" />
+		<field name="remark" type="String" />
+		<field name="refund" type="double" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.StockTransferHistory">
+		<field name="id" type="long" />
+		<field name="stockTransferId" type="long" />
+		<field name="status" type="int" />
+		<field name="transactionDate" type="Date" />
+		<field name="performedBy" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.StockTransferItems">
+		<field name="transferItemIndex" type="long" />
+		<field name="itemIndex" type="long" />
+		<field name="noteIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.StockTransferNoteDetail">
+		<field name="stockTransferNoteDetailIndex" type="long" />
+		<field name="noteIndex" type="long" />
+		<field name="inventoryTypeIndex" type="long" />
+		<field name="quantity" type="long" />
+		<field name="cost" type="double" />
+		<field name="tax" type="double" />
+		<field name="calculatedTax" type="double" />
+		<field name="discount" type="double" />
+		<field name="calculatedDiscount" type="double" />
+		<field name="taxExclusiveAmount" type="double" />
+		<field name="discountType" type="int" />
+		<field name="total" type="double" />
+		<field name="totalWaiverAmount" type="double" />
+		<field name="taxTypeIndex" type="long" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.StockTransferNotes">
+		<field name="noteIndex" type="long" />
+		<field name="transferType" type="String" />
+		<field name="creationTime" type="Date" />
+		<field name="createdBy" type="String" />
+		<field name="issuedWhen" type="Date" />
+		<field name="issuedBy" type="String" />
+		<field name="status" type="int" />
+		<field name="salesTerm" type="int" />
+		<field name="transferFrom" type="String" />
+		<field name="transferTo" type="String" />
+		<field name="comment" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.StockTransferPolicy">
+		<field name="policyIndex" type="long" />
+		<field name="affiliateIndex" type="long" />
+		<field name="description" type="String" />
+		<field name="tags" type="String" />
+		<field name="stockTransferPolicyName" type="String" />
+		<field name="allowOutsideHierarchy" type="boolean" />
+		<field name="allowExternalToInternalTransfers" type="boolean" />
+		<field name="allowTransfersUpwardsInHierarchy" type="boolean" />
+	</model>
+	<model name="com.alepo.se.crm.inventory.model.StockTransferPolicyDetail">
+		<field name="policyDetailIndex" type="long" />
+		<field name="policyIndex" type="long" />
+		<field name="taxTypeIndex" type="long" />
+		<field name="discountType" type="int" />
+		<field name="discount" type="double" />
+		<field name="inventoryTypeIndex" type="long" />
+		<field name="cost" type="double" />
+	</model>
+</model-hints>
