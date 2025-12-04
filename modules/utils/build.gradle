@@ -36,7 +36,8 @@ tasks.withType(Checkstyle) {
 		resources.text.fromFile("${rootDir}/codequality/checkstyle/xsl/checkstyle-custom.xsl")
     }
 }
-
+group = "com.alepo.se"
+apply from: "../../gradle/publish.gradle"
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
