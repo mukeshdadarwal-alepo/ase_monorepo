@@ -1,0 +1,303 @@
+.pipelineportlet {
+	font: 80.5% "Trebuchet MS", sans-serif;
+}
+.pipeline .controllsToolbar{
+	padding: 0px 0px 3px 0px;
+}
+.pipeline .ui-widget-header{
+	padding: 5px;
+	margin: 0px;
+	background: #838383 !important;
+	color: #ffffff;
+	font-weight: bold;
+}
+table.responsetable td, th {
+    padding: 5px;
+}
+.descriptionButton{
+	padding: 5px;
+    margin: 0px 10px;	
+}
+.contentDiv{
+	border: 1px solid #A6C9E2;
+	border-radius: 5px; 
+	height: 500px; 
+	padding: 5px; 
+	overflow: auto;
+}
+
+.pipeline .ui-widget-content{
+	padding:5px;
+	margin-bottom:5px;
+	border-bottom-left-radius:5px;
+	border-bottom-right-radius:5px;
+}
+.pipeline .ui-draggable{
+	cursor:pointer;
+}
+.pipeline #pipeline-content{
+	padding: 10px;
+    margin: 0;
+    display:flex;
+}
+
+.pipeline .ui-form select,.ui-form textarea, .ui-form input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) {
+    border: 1px solid #CECECE;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) inset, 0 1px 0 rgba(255, 255, 255, 0.2);
+    outline: medium none;
+    padding: 3px;
+    transition: all 250ms ease-in-out 0s;
+}
+
+.pipeline .operationsContainser{	
+	margin:5px 0 0 0;
+}
+.pipeline .operationsContainser a{	
+	text-decoration:none;
+}
+.pipeline .operationsContainser  div.operation{
+	border:1px solid #e2eaf0;	
+	background:#f5f6f6;
+	color:#336699;
+	font-weight:bold;
+	margin-bottom:5px;
+	padding:2px;	
+	border-radius:5px;
+}
+
+/* Clearfix for the menu */
+.pipeline .ui-menu:after {
+    content: ".";
+    display: block;
+    clear: both;
+    visibility: hidden;
+    line-height: 0;
+    height: 0;
+}
+.pipeline .ui-menu .ui-menu-item {
+    display: inline-block;
+    float: left;
+    margin: 0;
+    padding: 0;
+    width: auto;
+}
+.pipeline #menu{
+	float:right;
+}
+.pipeline #menu:after {
+	 clear: both;
+}
+.pipeline label{
+	font-size:14px;
+	 float:left; 
+  margin-right:0.5em;
+  padding-top:0.3em;  
+  font-weight:bold;	
+}
+.pipeline .draggable-control{
+	text-align:center;
+	width: 80%;
+	margin:5px 20px;
+	padding: 15px 15px;
+	border: 2px solid #e2eaf0;
+	border-radius: 5px;
+}
+
+.pipeline .fixed-controls{
+	width:100px;
+	right:5px;
+	top:10%;
+	position:fixed;
+}
+.pipeline .dropable{
+	padding:5px 0px;
+}
+.pipeline .dropable ol{
+	margin:0px;
+	padding:0 0 10px 0 ;
+}
+.pipeline .operationsContainser h4.ui-widget-header{
+cursor:pointer;
+}
+.pipeline .ui-state-hover-hover{
+	background:#FF9D5C;
+}
+.pipeline .ui-state-hover-active{
+	background:#75D1FF;
+}
+.pipeline .processing {
+    background: url("../images/ajax-loader.gif") no-repeat scroll center center rgba(0, 0, 0, 0);
+    display: block;
+    font-weight: bold;
+    margin: 1px 0 2px;
+    padding: 10px;
+}
+.pipeline .beanshellPanel,.processorPanel{
+	border-radius:5px;
+}
+.pipeline .ifpanel{
+	border-top-left-radius:5px;
+	border-top-right-radius:5px;
+}
+.pipeline .ifcontaintpanel{
+	border-top:none;
+	border-bottom-left-radius:5px;
+	border-bottom-right-radius:5px;
+}
+.pipeline .statusDivPanel{
+	display:none;
+	margin-bottom:4px;
+}
+
+.pipeline .alert-info {
+    background-color: #D9EDF7;
+    border-color: #BCE8F1;
+    color: #3A87AD;
+}
+.pipeline .alert {
+    border: 1px solid rgba(0, 0, 0, 0);
+    border-radius: 4px;
+    font-size: 12px;
+    margin: 0;
+    padding: 9px;
+}
+.pipeline #loading-div-background{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #fff;
+    width: 100%;
+    height: 100%;
+	z-index:99999;
+}
+
+.pipeline #loading-div{
+    width: 300px;
+    padding: 15px;
+    background-color: #fff;
+    border: 5px solid #1468b3;
+    text-align: center;
+    color: #202020;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -150px;
+    margin-top: -100px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+    behavior: url("/css/pie/PIE.htc"); /* HANDLES IE */
+}
+.pipeline .oprationscontrolls a{
+	padding:5px;
+}
+
+.pipeline .import_export_container .draggable-control{
+	 float: left;
+    padding-left: 20px;
+    text-align: left;
+    width: 27px;
+	text-align:center;
+	margin:5px 0;
+}
+
+.second div{
+    padding: 45px 3px;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+    background: none repeat scroll 0 0 #f5f6f6;
+    border: 1px solid #e2eaf0;
+    width: 20px;
+    top: 40%;
+    position: relative;
+    left: -17px;
+}
+
+/* IE7: setting "separate" results in bad visuals; all other browsers work fine with either value */
+/* if set to "separate", then this rule is also needed to prevent double vertical borders on hover:
+table.ui-styled-table tr * + th, table.ui-styled-table tr * + td  { border-left-width: 0px !important; } */
+.pipeline table.ui-styled-table { border-collapse: collapse; }
+
+/* undo the "bolding" that jQuery UI theme may cause on hovered elements
+/* IE7: does not support "inherit", so use a MS proprietary expression along with an IE <= 7 targeting hack
+        to make the visuals consistent across all supported browsers */
+.pipeline table.ui-styled-table td.ui-state-hover {
+    font-weight: inherit;
+    *font-weight: expression(this.parentNode.currentStyle['fontWeight']);
+}
+.pipeline table.ui-styled-table th{
+	background:none repeat scroll 0 0 #E8F2F8 !important;
+	color:#336699 !important;
+}
+/* initally remove bottom border for all cells */
+.pipeline table.ui-styled-table th, table.ui-styled-table td { border-bottom-width: 0px !important; padding:5px; font-size:13px; }
+
+/* hovered-row cells should show bottom border (will be highlighted) */
+.pipeline table.ui-styled-table tbody tr:hover th,
+.pipeline table.ui-styled-table tbody tr:hover td
+{ border-bottom-width: 1px !important; }
+
+/* remove top border if the above row is being hovered to prevent double horizontal borders */
+.pipeline table.ui-styled-table tbody tr:hover + tr th,
+.pipeline table.ui-styled-table tbody tr:hover + tr td
+{ border-top-width: 0px !important; }
+
+/* last-row cells should always show bottom border (not necessarily highlighted if not hovered) */
+/* IE7, IE8: selector dependent on CSS classes because of no support for :last-child */
+.pipeline table.ui-styled-table tbody tr.last-child th,
+.pipeline table.ui-styled-table tbody tr.last-child td
+{ border-bottom-width: 1px !important; }
+
+/* last-row cells should always show bottom border (not necessarily highlighted if not hovered) */
+/* IE8 BUG: if these (unsupported) selectors are added to a rule, other selectors for that rule will stop working as well! */
+/* IE9+, FF, Chrome: make sure the visuals are working even without the CSS classes crutch */
+.pipeline table.ui-styled-table tbody tr:last-child th,
+.pipeline table.ui-styled-table tbody tr:last-child td
+{ border-bottom-width: 1px !important; }
+
+.pipeline .descriptionPanel{
+		border:2px solid #dde2e3;
+		background:none repeat scroll 0 0 #f5f6f6;
+		padding:2px 10px 10px;
+		border-radius:5px;
+		margin:3px 0;
+}
+
+.pipeline .fixed-controls span{
+	color: #838383;
+}
+.moon .contentDiv{
+	border: 2px solid var(--alepo-dark400) !important;
+}
+.moon .pipeline .draggable-control{
+	border: 2px solid var(--alepo-dark400) !important;
+}
+.moon .pipeline .operationsContainser  div.operation {
+    background: var(--alepo-dark700);
+    border: 2px solid var(--alepo-dark400);
+   
+}
+.moon .pipeline .ui-widget-header {
+    background: var(--alepo-dark900) !important;
+    border: 2px solid var(--alepo-dark400);
+}
+.moon .import_export_container div {
+    border: 2px solid var(--alepo-dark400);
+}
+.sun .pipeline .btn-outline-secondary.ui-button.ui-corner-all.ui-widget:hover, .sun .pipeline .btn-outline-secondary.ui-button.ui-corner-all.ui-widget:focus{
+	color:var(--alepo-color500) !important;
+}
+
+.moon .ui-button.ui-corner-all.ui-widget{
+	color: var(--alepo-color1000) !important;
+	border-color: var(--alepo-color500) !important;
+    box-shadow: 0px 3px 6px var(--alepo-color100) !important;
+    border: 1px solid var(--alepo-dark200);
+    background: var(--alepo-dark700) !important;
+}
+.moon .pipeline .descriptionPanel{
+	border:2px solid var(--alepo-dark400) !important;
+	background:none repeat scroll 0 0 var(--alepo-dark700) !important;
+}
