@@ -6978,6 +6978,9 @@ public class BankInstancesPersistenceImpl extends BasePersistenceImpl<BankInstan
         dbColumnNames.put("bankTypeIndex", "BankTypeIndex");
         dbColumnNames.put("associatedServices", "AssociatedServices");
         dbColumnNames.put("creditLimit", "CreditLimit");
+        dbColumnNames.put("validityDays", "validityTime");
+        dbColumnNames.put("originalBal", "originalBalance");
+        dbColumnNames.put("pcOfferName", "OfferName");
         setDBColumnNames(dbColumnNames);
         setModelClass(BankInstances.class);
         setModelImplClass(BankInstancesImpl.class);
@@ -7709,8 +7712,8 @@ public class BankInstancesPersistenceImpl extends BasePersistenceImpl<BankInstan
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No BankInstances exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No BankInstances exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(BankInstancesPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"bankTypeIndex", "associatedServices", "creditLimit"});
-
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"bankTypeIndex", "associatedServices", "creditLimit", "validityDays", "originalBal", "pcOfferName"});
 
     @Override
     protected FinderCache getFinderCache()

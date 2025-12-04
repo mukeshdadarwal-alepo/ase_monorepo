@@ -64,7 +64,7 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(37);
+        StringBundler sb = new StringBundler(47);
         sb.append("{companyId=");
         sb.append(companyId);
         sb.append(", bankInstanceIndex=");
@@ -101,6 +101,16 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
         sb.append(recurringBalance);
         sb.append(", reservedUnits=");
         sb.append(reservedUnits);
+        sb.append(", priorityLevel=");
+        sb.append(priorityLevel);
+        sb.append(", activationStatus=");
+        sb.append(activationStatus);
+        sb.append(", validityDays=");
+        sb.append(validityDays);
+        sb.append(", originalBal=");
+        sb.append(originalBal);
+        sb.append(", pcOfferName=");
+        sb.append(pcOfferName);
         sb.append("}");
         return sb.toString();
     }
@@ -163,6 +173,18 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
         bankInstancesImpl.setPreviousBalance(previousBalance);
         bankInstancesImpl.setRecurringBalance(recurringBalance);
         bankInstancesImpl.setReservedUnits(reservedUnits);
+        bankInstancesImpl.setPriorityLevel(priorityLevel);
+        bankInstancesImpl.setActivationStatus(activationStatus);
+        bankInstancesImpl.setValidityDays(validityDays);
+        bankInstancesImpl.setOriginalBal(originalBal);
+        if (pcOfferName == null)
+        {
+            bankInstancesImpl.setPcOfferName("");
+        }
+        else
+        {
+            bankInstancesImpl.setPcOfferName(pcOfferName);
+        }
         bankInstancesImpl.resetOriginalValues();
         return bankInstancesImpl;
     }
@@ -189,6 +211,11 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
         previousBalance = objectInput.readDouble();
         recurringBalance = objectInput.readDouble();
         reservedUnits = objectInput.readDouble();
+        priorityLevel = objectInput.readInt();
+        activationStatus = objectInput.readInt();
+        validityDays = objectInput.readInt();
+        originalBal = objectInput.readDouble();
+        pcOfferName = objectInput.readUTF();
     }
 
 
@@ -234,6 +261,18 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
         objectOutput.writeDouble(previousBalance);
         objectOutput.writeDouble(recurringBalance);
         objectOutput.writeDouble(reservedUnits);
+        objectOutput.writeInt(priorityLevel);
+        objectOutput.writeInt(activationStatus);
+        objectOutput.writeInt(validityDays);
+        objectOutput.writeDouble(originalBal);
+        if (pcOfferName == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(pcOfferName);
+        }
     }
 
     public long companyId;
@@ -254,4 +293,9 @@ public class BankInstancesCacheModel implements CacheModel<BankInstances>, Exter
     public double previousBalance;
     public double recurringBalance;
     public double reservedUnits;
+    public int priorityLevel;
+    public int activationStatus;
+    public int validityDays;
+    public double originalBal;
+    public String pcOfferName;
 }

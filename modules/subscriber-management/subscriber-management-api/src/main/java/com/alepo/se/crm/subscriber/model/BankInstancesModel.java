@@ -355,4 +355,74 @@ public interface BankInstancesModel extends BaseModel<BankInstances>, ShardedMod
      * @param reservedUnits the reserved units of this bank instances
      */
     public void setReservedUnits(Double reservedUnits);
+	/**
+	 * Returns the priority level of this bank instances.
+	 *
+	 * @return the priority level of this bank instances
+	 */
+	public int getPriorityLevel();
+
+	/**
+	 * Sets the priority level of this bank instances.
+	 *
+	 * @param priorityLevel the priority level of this bank instances
+	 */
+	public void setPriorityLevel(int priorityLevel);
+
+	/**
+	 * Returns the activation status of this bank instances.
+	 *
+	 * @return the activation status of this bank instances
+	 */
+	public int getActivationStatus();
+
+	/**
+	 * Sets the activation status of this bank instances.
+	 *
+	 * @param activationStatus the activation status of this bank instances
+	 */
+	public void setActivationStatus(int activationStatus);
+
+	/**
+	 * Returns the validity days of this bank instances.
+	 *
+	 * @return the validity days of this bank instances
+	 */
+	public int getValidityDays();
+
+	/**
+	 * Sets the validity days of this bank instances.
+	 *
+	 * @param validityDays the validity days of this bank instances
+	 */
+	public void setValidityDays(int validityDays);
+
+	/**
+	 * Returns the original bal of this bank instances.
+	 *
+	 * @return the original bal of this bank instances
+	 */
+	public Double getOriginalBal();
+
+	/**
+	 * Sets the original bal of this bank instances.
+	 *
+	 * @param originalBal the original bal of this bank instances
+	 */
+	public void setOriginalBal(Double originalBal);
+
+	/**
+	 * Returns the pc offer name of this bank instances.
+	 *
+	 * @return the pc offer name of this bank instances
+	 */
+	@AutoEscape
+	public String getPcOfferName();
+
+	/**
+	 * Sets the pc offer name of this bank instances.
+	 *
+	 * @param pcOfferName the pc offer name of this bank instances
+	 */
+	public void setPcOfferName(String pcOfferName);
 }

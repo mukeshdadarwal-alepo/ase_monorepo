@@ -78,7 +78,8 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
             {"accumulatedUsage", Types.DOUBLE}, {"startDate", Types.TIMESTAMP}, {"validityDate", Types.TIMESTAMP},
             {"AssociatedServices", Types.VARCHAR}, {"CreditLimit", Types.DOUBLE}, {"creditLine", Types.DOUBLE}, {"isUnlimitedBank", Types.INTEGER},
             {"subscriptionIdentifierIndex", Types.BIGINT}, {"features", Types.VARCHAR}, {"previousBalance", Types.DOUBLE},
-            {"recurringBalance", Types.DOUBLE}, {"reservedUnits", Types.DOUBLE}};
+            {"recurringBalance", Types.DOUBLE}, {"reservedUnits", Types.DOUBLE}, {"priorityLevel", Types.INTEGER},
+            {"activationStatus", Types.INTEGER}, {"validityTime", Types.INTEGER}, {"originalBalance", Types.DOUBLE}, {"OfferName", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -100,8 +101,13 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         TABLE_COLUMNS_MAP.put("previousBalance", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("recurringBalance", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("reservedUnits", Types.DOUBLE);
+        TABLE_COLUMNS_MAP.put("priorityLevel", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("activationStatus", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("validityTime", Types.INTEGER);
+        TABLE_COLUMNS_MAP.put("originalBalance", Types.DOUBLE);
+        TABLE_COLUMNS_MAP.put("OfferName", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table bankinstances (companyId LONG,bankInstanceIndex LONG not null primary key,subscriptionIndex LONG,BankTypeIndex LONG,crmSystemId VARCHAR(75) null,balance DOUBLE,accumulatedUsage DOUBLE,startDate DATE null,validityDate DATE null,AssociatedServices VARCHAR(75) null,CreditLimit DOUBLE,creditLine DOUBLE,isUnlimitedBank INTEGER,subscriptionIdentifierIndex LONG,features VARCHAR(75) null,previousBalance DOUBLE,recurringBalance DOUBLE,reservedUnits DOUBLE)";
+    public static final String TABLE_SQL_CREATE = "create table bankinstances (companyId LONG,bankInstanceIndex LONG not null primary key,subscriptionIndex LONG,BankTypeIndex LONG,crmSystemId VARCHAR(75) null,balance DOUBLE,accumulatedUsage DOUBLE,startDate DATE null,validityDate DATE null,AssociatedServices VARCHAR(75) null,CreditLimit DOUBLE,creditLine DOUBLE,isUnlimitedBank INTEGER,subscriptionIdentifierIndex LONG,features VARCHAR(75) null,previousBalance DOUBLE,recurringBalance DOUBLE,reservedUnits DOUBLE,priorityLevel INTEGER,activationStatus INTEGER,validityTime INTEGER,originalBalance DOUBLE,OfferName VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table bankinstances";
     public static final String ORDER_BY_JPQL = " ORDER BY bankInstances.bankInstanceIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY bankinstances.bankInstanceIndex ASC";
@@ -201,6 +207,11 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         model.setPreviousBalance(soapModel.getPreviousBalance());
         model.setRecurringBalance(soapModel.getRecurringBalance());
         model.setReservedUnits(soapModel.getReservedUnits());
+        model.setPriorityLevel(soapModel.getPriorityLevel());
+        model.setActivationStatus(soapModel.getActivationStatus());
+        model.setValidityDays(soapModel.getValidityDays());
+        model.setOriginalBal(soapModel.getOriginalBal());
+        model.setPcOfferName(soapModel.getPcOfferName());
         return model;
     }
 
@@ -384,6 +395,16 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         attributeSetterBiConsumers.put("recurringBalance", (BiConsumer<BankInstances, Double>) BankInstances::setRecurringBalance);
         attributeGetterFunctions.put("reservedUnits", BankInstances::getReservedUnits);
         attributeSetterBiConsumers.put("reservedUnits", (BiConsumer<BankInstances, Double>) BankInstances::setReservedUnits);
+        attributeGetterFunctions.put("priorityLevel", BankInstances::getPriorityLevel);
+        attributeSetterBiConsumers.put("priorityLevel", (BiConsumer<BankInstances, Integer>) BankInstances::setPriorityLevel);
+        attributeGetterFunctions.put("activationStatus", BankInstances::getActivationStatus);
+        attributeSetterBiConsumers.put("activationStatus", (BiConsumer<BankInstances, Integer>) BankInstances::setActivationStatus);
+        attributeGetterFunctions.put("validityDays", BankInstances::getValidityDays);
+        attributeSetterBiConsumers.put("validityDays", (BiConsumer<BankInstances, Integer>) BankInstances::setValidityDays);
+        attributeGetterFunctions.put("originalBal", BankInstances::getOriginalBal);
+        attributeSetterBiConsumers.put("originalBal", (BiConsumer<BankInstances, Double>) BankInstances::setOriginalBal);
+        attributeGetterFunctions.put("pcOfferName", BankInstances::getPcOfferName);
+        attributeSetterBiConsumers.put("pcOfferName", (BiConsumer<BankInstances, String>) BankInstances::setPcOfferName);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -829,6 +850,108 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     }
 
 
+    @JSON
+    @Override
+    public int getPriorityLevel()
+    {
+        return _priorityLevel;
+    }
+
+
+    @Override
+    public void setPriorityLevel(int priorityLevel)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _priorityLevel = priorityLevel;
+    }
+
+
+    @JSON
+    @Override
+    public int getActivationStatus()
+    {
+        return _activationStatus;
+    }
+
+
+    @Override
+    public void setActivationStatus(int activationStatus)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _activationStatus = activationStatus;
+    }
+
+
+    @JSON
+    @Override
+    public int getValidityDays()
+    {
+        return _validityDays;
+    }
+
+
+    @Override
+    public void setValidityDays(int validityDays)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _validityDays = validityDays;
+    }
+
+
+    @JSON
+    @Override
+    public Double getOriginalBal()
+    {
+        return _originalBal;
+    }
+
+
+    @Override
+    public void setOriginalBal(Double originalBal)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _originalBal = originalBal;
+    }
+
+
+    @JSON
+    @Override
+    public String getPcOfferName()
+    {
+        if (_pcOfferName == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _pcOfferName;
+        }
+    }
+
+
+    @Override
+    public void setPcOfferName(String pcOfferName)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _pcOfferName = pcOfferName;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -899,6 +1022,11 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         bankInstancesImpl.setPreviousBalance(getPreviousBalance());
         bankInstancesImpl.setRecurringBalance(getRecurringBalance());
         bankInstancesImpl.setReservedUnits(getReservedUnits());
+        bankInstancesImpl.setPriorityLevel(getPriorityLevel());
+        bankInstancesImpl.setActivationStatus(getActivationStatus());
+        bankInstancesImpl.setValidityDays(getValidityDays());
+        bankInstancesImpl.setOriginalBal(getOriginalBal());
+        bankInstancesImpl.setPcOfferName(getPcOfferName());
         bankInstancesImpl.resetOriginalValues();
         return bankInstancesImpl;
     }
@@ -1061,6 +1189,20 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         {
             bankInstancesCacheModel.reservedUnits = reservedUnits;
         }
+        bankInstancesCacheModel.priorityLevel = getPriorityLevel();
+        bankInstancesCacheModel.activationStatus = getActivationStatus();
+        bankInstancesCacheModel.validityDays = getValidityDays();
+        Double originalBal = getOriginalBal();
+        if (originalBal != null)
+        {
+            bankInstancesCacheModel.originalBal = originalBal;
+        }
+        bankInstancesCacheModel.pcOfferName = getPcOfferName();
+        String pcOfferName = bankInstancesCacheModel.pcOfferName;
+        if ((pcOfferName != null) && (pcOfferName.length() == 0))
+        {
+            bankInstancesCacheModel.pcOfferName = null;
+        }
         return bankInstancesCacheModel;
     }
 
@@ -1135,7 +1277,11 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
     private Double _previousBalance;
     private Double _recurringBalance;
     private Double _reservedUnits;
-
+    private int _priorityLevel;
+    private int _activationStatus;
+    private int _validityDays;
+    private Double _originalBal;
+    private String _pcOfferName;
 
     public <T> T getColumnValue(String columnName)
     {
@@ -1184,6 +1330,11 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         _columnOriginalValues.put("previousBalance", _previousBalance);
         _columnOriginalValues.put("recurringBalance", _recurringBalance);
         _columnOriginalValues.put("reservedUnits", _reservedUnits);
+        _columnOriginalValues.put("priorityLevel", _priorityLevel);
+        _columnOriginalValues.put("activationStatus", _activationStatus);
+        _columnOriginalValues.put("validityTime", _validityDays);
+        _columnOriginalValues.put("originalBalance", _originalBal);
+        _columnOriginalValues.put("OfferName", _pcOfferName);
     }
 
     private static final Map<String, String> _attributeNames;
@@ -1193,6 +1344,9 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         attributeNames.put("BankTypeIndex", "bankTypeIndex");
         attributeNames.put("AssociatedServices", "associatedServices");
         attributeNames.put("CreditLimit", "creditLimit");
+        attributeNames.put("validityTime", "validityDays");
+        attributeNames.put("originalBalance", "originalBal");
+        attributeNames.put("OfferName", "pcOfferName");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
@@ -1225,6 +1379,11 @@ public class BankInstancesModelImpl extends BaseModelImpl<BankInstances> impleme
         columnBitmasks.put("previousBalance", 32768L);
         columnBitmasks.put("recurringBalance", 65536L);
         columnBitmasks.put("reservedUnits", 131072L);
+        columnBitmasks.put("priorityLevel", 262144L);
+        columnBitmasks.put("activationStatus", 524288L);
+        columnBitmasks.put("validityTime", 1048576L);
+        columnBitmasks.put("originalBalance", 2097152L);
+        columnBitmasks.put("OfferName", 4194304L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
