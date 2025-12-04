@@ -52,7 +52,7 @@
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0">
-		return toDateTimeFormat(row['HistoryDate']);
+		return row['HistoryDate'];
 	</fnrender>	
 	<fnrender columnIndex="5"> 
 	if((row['TransactionValue'] != null) || (row['TransactionValue'] != ""))
