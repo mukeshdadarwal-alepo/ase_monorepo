@@ -1,0 +1,475 @@
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
+logger.info("========HSS Provisioning: IN ========");
+def hssclient = restFactory.getClient(targetServerUser, targetServerPassword, "HSS", "Basic");
+if(!basicAuth)
+{
+	hssclient = restFactory.getClient(targetServerUser, targetServerPassword, "HSS");
+}
+
+boolean onAdd=false, onRemove=false, onUpdate=false;
+def SERVICE_TRANSACTION_INDEX="";
+def CONTEXT_IDENTIFIER="";
+def USERINDEX = "";
+def IMSI="";
+def SUBSCRIBED_UE_AMBR_UL="";
+def SUBSCRIBED_UE_AMBR_DL="";
+def EPSSUBSCRIBEDCHARGINGCHARACTERISTICS="";
+def MSISDN="";
+def IMEI="";
+def IMEISV="";
+def SERVED_ADDRESS="";
+def OLD_IMSI="";
+def OLD_MSISDN="";
+def OLD_SUBSCRIBED_UE_AMBR_UL="";
+def OLD_SUBSCRIBED_UE_AMBR_DL="";
+def BARRINGSTATUS="";
+
+logger.info("HSSPROV: Looping through arguments");
+for (String argument : arguments){   
+	
+	keyVal = argument.split("=",-1);
+	key = keyVal[0];
+	value = keyVal.length == 2 ? keyVal[1] : "";  
+  
+  	if(key.equalsIgnoreCase("OPERATIONNAME")){
+		logger.info("HSSPROV: Operation name: " + value);
+		if (value != null){
+			operationName=value;
+		}
+	}
+	else if (key.equalsIgnoreCase("SERVICE_TRANSACTION_INDEX")){
+			logger.info("HSSPROV: SERVICE_TRANSACTION_INDEX: " + value);
+			SERVICE_TRANSACTION_INDEX=value;
+		}	
+  	else if (key.equalsIgnoreCase("PROVISIONING_HOOK")){
+		logger.info("HSSPROV: Provisioning hook: " + value);
+		if (value.equalsIgnoreCase("Services.onAddCommand")){
+			logger.info("HSSPROV: Add Command");
+			onAdd = true; 				
+		}
+		else if (value.equalsIgnoreCase("Services.onRemoveCommand")){   
+			logger.info("HSSPROV: Remove Command");
+			onRemove = true;	
+		}
+		else if (value.equalsIgnoreCase("Services.onUpdateCommand")){
+			logger.info("HSSPROV: Update Command");
+			onUpdate = true; 
+		}
+	}
+	if (keyVal[0].toUpperCase().startsWith("HSS."))
+	{
+		key = keyVal[0].replace("HSS.", "");
+		value = keyVal[1].replace(",", "");
+		//Mapping Of Users columns with the Key required at HSS EMS End.
+		if (key.equalsIgnoreCase("CRM_CORRELATION_INDEX")){
+			logger.info("HSSPROV: CRM_CORRELATION_INDEX: " + value);
+			USERINDEX=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("IMSI")){
+			logger.info("HSSPROV: IMSI: " + value);
+			IMSI=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("CONTEXT_IDENTIFIER")){
+			logger.info("HSSPROV: CONTEXT_IDENTIFIER: " + value);
+		    CONTEXT_IDENTIFIER=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("SUBSCRIBED-UE-AMBR-UL")){
+			logger.info("HSSPROV: SUBSCRIBED-UE-AMBR-UL: " + value);
+		    SUBSCRIBED_UE_AMBR_UL=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("SUBSCRIBED-UE-AMBR-DL")){
+			logger.info("HSSPROV: SUBSCRIBED-UE-AMBR-DL: " + value);
+		    SUBSCRIBED_UE_AMBR_DL=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("EPSSUBSCRIBEDCHARGINGCHARACTERISTICS")){
+			logger.info("HSSPROV: EPSSUBSCRIBEDCHARGINGCHARACTERISTICS: " + value);
+		    EPSSUBSCRIBEDCHARGINGCHARACTERISTICS=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("MSISDN")){
+			logger.info("HSSPROV: MSISDN: " + value);
+		    MSISDN=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("IMEI")){
+			logger.info("HSSPROV: IMEI: " + value);
+		    IMEI=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("IMEISV")){
+			logger.info("HSSPROV: IMEISV: " + value);
+		    IMEISV=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("SERVED-ADDRESS")){
+			logger.info("HSSPROV: SERVED-ADDRESS: " + value);	
+		    SERVED_ADDRESS=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("OLD_IMSI")){
+			logger.info("HSSPROV: OLD_IMSI: " + value);
+		    OLD_IMSI=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("OLD_MSISDN")){
+			logger.info("HSSPROV: OLD_MSISDN: " + value);
+		    OLD_MSISDN=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("OLD_SUBSCRIBED-UE-AMBR-UL")){
+			logger.info("HSSPROV: OLD_SUBSCRIBED-UE-AMBR-UL: " + value);
+		    OLD_SUBSCRIBED_UE_AMBR_UL=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("OLD_SUBSCRIBED-UE-AMBR-DL")){
+			logger.info("HSSPROV: OLD_SUBSCRIBED-UE-AMBR-DL: " + value);
+		    OLD_SUBSCRIBED_UE_AMBR_DL=value;
+		}
+		else if (key.toUpperCase().equalsIgnoreCase("BARRINGSTATUS")){
+			logger.info("HSSPROV: BARRINGSTATUS: " + value);
+		    BARRINGSTATUS=value;
+		}
+	}
+}
+//END OF PROCESSING INPUT PARAMETER
+
+if(IMSI.isEmpty())
+{
+	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(new Long(USERINDEX));
+
+	List<ServicesTransactions> serviceTransactionsList = ServicesTransactionsLocalServiceUtil.getServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
+	
+	for(ServicesTransactions servicesTransaction : serviceTransactionsList)
+	{
+		if(SERVICE_TRANSACTION_INDEX.equalsIgnoreCase((String)servicesTransaction.getServiceTransactionIndex()))
+		{
+			IMSI = servicesTransaction.getImsi().toString();
+		}
+	}
+	logger.info("HSSPROV: UPDATED IMSI: " + value);
+}
+
+
+if(onAdd){
+	logger.info("HSSPROV: ADD hook: ");
+	try{
+			if( operationName.equalsIgnoreCase("addSubscriber") || operationName.equalsIgnoreCase("addSubscriberMigration"))
+			{
+			
+				logger.info("HSSPROV: Sending provisioning request.");
+						
+				addURL = targetServerURL + IMSI;
+				logger.info("HSSPROV: URL for addSubscriber: " + addURL );
+				
+				hssclient.addParameter("MSISDN",MSISDN);
+				if(SUBSCRIBED_UE_AMBR_UL){
+					hssclient.addParameter("Subscribed-UE-AMBR-UL",SUBSCRIBED_UE_AMBR_UL);
+				}
+				if(SUBSCRIBED_UE_AMBR_DL){
+					hssclient.addParameter("Subscribed-UE-AMBR-DL",SUBSCRIBED_UE_AMBR_DL);
+				}
+				if(EPSSUBSCRIBEDCHARGINGCHARACTERISTICS){
+					hssclient.addParameter("EPSSubscribedChargingCharacteristics",EPSSUBSCRIBEDCHARGINGCHARACTERISTICS);
+				}
+				if(IMEI){
+					hssclient.addParameter("IMEI",IMEI);
+				}
+				if(IMEISV){
+					hssclient.addParameter("IMEISV",IMEISV);
+				}
+				if(SERVED_ADDRESS){
+					hssclient.addParameter("Served-Address",SERVED_ADDRESS);
+				}
+				if(CONTEXT_IDENTIFIER){
+					hssclient.addParameter("Context-Identifier",CONTEXT_IDENTIFIER);
+				}
+				
+				restResponse = hssclient.put(addURL);
+				logger.info("HSSPROV: response: " + restResponse.toString());
+				int statusCode = restResponse.getStatusCode();
+				String statusMessage = restResponse.getStatusMessage();
+				logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);					
+				if (statusCode == 200)
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(0);
+					response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+				}
+				else
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(statusCode);
+					response.setStatusMessage(statusMessage);
+				}
+			}			
+	}
+	catch (Exception e){
+		logger.info("HSSPROV: ADD: Catch Block: Exception Occurred. Exiting provisioning.");
+		logger.error(e.getMessage(), e);
+		response.setStatusCode(9000);
+		response.setStatusMessage("Provisioning failed. Exception Occurred.");
+	}
+	finally{
+		     	
+	}
+}else if(onRemove){
+	logger.info("HSSPROV: REMOVE hook: ");
+	try{
+		if(operationName.equalsIgnoreCase("deleteSubscriber")){
+			
+			logger.info("HSSPROV: Sending provisioning request.");
+					
+			deleteURL = targetServerURL + IMSI;
+			logger.info("HSSPROV: URL for deleteSubscriber: " + deleteURL );	
+			restResponse = hssclient.delete(deleteURL);
+			logger.info("HSSPROV: response: " + restResponse.toString());
+			int statusCode = restResponse.getStatusCode();
+			String statusMessage = restResponse.getStatusMessage();
+			logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);				
+			if (statusCode == 200)
+			{
+				statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+				logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+			}
+			else
+			{
+				statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+				logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+				response.setStatusCode(statusCode);
+				response.setStatusMessage(statusMessage);
+			}
+		}		
+		if(operationName.equalsIgnoreCase("cancelService")){
+			
+			logger.info("HSSPROV: Sending provisioning request.");
+					
+			deleteURL =  targetServerURL + IMSI + "/pdn/"+ CONTEXT_IDENTIFIER;;
+			logger.info("HSSPROV: URL for deleteSubscriber: " + deleteURL );	
+			restResponse = hssclient.delete(deleteURL);
+			logger.info("HSSPROV: response: " + restResponse.toString());
+			int statusCode = restResponse.getStatusCode();
+			String statusMessage = restResponse.getStatusMessage();
+			logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);				
+			if (statusCode == 200)
+			{
+				statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+				logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+			}
+			else
+			{
+				statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+				logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+				response.setStatusCode(statusCode);
+				response.setStatusMessage(statusMessage);
+			}
+		}
+	}
+	catch (Exception e){
+		logger.info("HSSPROV: DELETE: Catch Block: Exception Occurred. Exiting provisioning.");
+		logger.error(e.getMessage(), e);
+		response.setStatusCode(9000);
+		response.setStatusMessage("Provisioning failed. Exception Occurred.");
+	}
+	finally{
+		     	
+	}	
+}else if(onUpdate){
+	logger.info("HSSPROV: UPDATE hook: ");
+	try{
+		if(operationName.equalsIgnoreCase("purchaseService")){
+			
+			logger.info("HSSPROV: Sending provisioning request.");
+			//https://demo.hss.com:8080/hss-ems/v10.1/subscriptions/eps/imsi/{IMSI}/pdn/{Context-Identifier}
+						
+			updateURL = targetServerURL + IMSI + "/pdn/"+ CONTEXT_IDENTIFIER;
+			logger.info("HSSPROV: URL for addSubscriber: " + updateURL );
+			if(SUBSCRIBED_UE_AMBR_UL){
+				hssclient.addParameter("Subscribed-UE-AMBR-UL",SUBSCRIBED_UE_AMBR_UL);
+			}
+			if(SUBSCRIBED_UE_AMBR_DL){
+				hssclient.addParameter("Subscribed-UE-AMBR-DL",SUBSCRIBED_UE_AMBR_DL);
+			}
+			if(SERVED_ADDRESS){
+				hssclient.addParameter("Served-Address",SERVED_ADDRESS);
+			}			
+			restResponse = hssclient.put(updateURL);
+			logger.info("HSSPROV: response: " + restResponse.toString());
+			int statusCode = restResponse.getStatusCode();
+			String statusMessage = restResponse.getStatusMessage();
+			logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);					
+			if (statusCode == 200)
+			{
+				statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+				logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+				response.setStatusCode(0);
+				response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+			}
+			else
+			{
+				statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+				logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+				response.setStatusCode(statusCode);
+				response.setStatusMessage(statusMessage);
+			}
+		}
+		else if(operationName.equalsIgnoreCase("updateSubscriberService")){
+
+			if(!SUBSCRIBED_UE_AMBR_DL.equals(OLD_SUBSCRIBED_UE_AMBR_DL))
+			{
+				logger.info("HSSPROV: Sending provisioning request.");
+				//https://demo.hss.com:8080/hss-ems/v10.1/subscriptions/eps/imsi/{IMSI}/pdn/{Context-Identifier}/speed/{speedType}/{speed}
+							
+				updateURL = targetServerURL + IMSI + "/pdn/"+ CONTEXT_IDENTIFIER+"/speed/"+"Subscribed-UE-AMBR-DL/"+SUBSCRIBED_UE_AMBR_DL;
+				logger.info("HSSPROV: URL for UPDATE PDN SPEED: " + updateURL );
+				restResponse = hssclient.put(updateURL);
+				logger.info("HSSPROV: response: " + restResponse.toString());
+				int statusCode = restResponse.getStatusCode();
+				String statusMessage = restResponse.getStatusMessage();
+				logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);					
+				if (statusCode == 200)
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(0);
+					response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+				}
+				else
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(statusCode);
+					response.setStatusMessage(statusMessage);
+				}
+			}
+			if(!SUBSCRIBED_UE_AMBR_UL.equals(OLD_SUBSCRIBED_UE_AMBR_UL))
+			{
+				logger.info("HSSPROV: Sending provisioning request.");
+				//https://demo.hss.com:8080/hss-ems/v10.1/subscriptions/eps/imsi/{IMSI}/pdn/{Context-Identifier}/speed/{speedType}/{speed}
+							
+				updateURL = targetServerURL + IMSI + "/pdn/"+ CONTEXT_IDENTIFIER+"/speed/"+"Subscribed-UE-AMBR-UL/"+SUBSCRIBED_UE_AMBR_UL;
+				logger.info("HSSPROV: URL for UPDATE PDN SPEED: " + updateURL );
+				restResponse = hssclient.put(updateURL);
+				logger.info("HSSPROV: response: " + restResponse.toString());
+				int statusCode = restResponse.getStatusCode();
+				String statusMessage = restResponse.getStatusMessage();
+				logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);					
+				if (statusCode == 200)
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(0);
+					response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+				}
+				else
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(statusCode);
+					response.setStatusMessage(statusMessage);
+				}
+			}
+			if(!IMSI.equalsIgnoreCase(OLD_IMSI) && MSISDN.equalsIgnoreCase(OLD_MSISDN))
+			{
+				logger.info("HSSPROV: Sending provisioning request.");
+				//https://demo.hss.com:8080/hss-ems/v10.1/subscriptions/eps/imsi/{IMSI}/simswap/{NEWIMSI}
+							
+				updateURL = targetServerURL + OLD_IMSI + "/simswap/"+IMSI;
+				logger.info("HSSPROV: URL for SIM SWAP: " + updateURL );
+				restResponse = hssclient.put(updateURL);
+				logger.info("HSSPROV: response: " + restResponse.toString());
+				int statusCode = restResponse.getStatusCode();
+				String statusMessage = restResponse.getStatusMessage();
+				logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);					
+				if (statusCode == 200)
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(0);
+					response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+				}
+				else
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(statusCode);
+					response.setStatusMessage(statusMessage);
+				}
+			}
+			
+		}
+		else if(operationName.equalsIgnoreCase("BlockSubscriber"))
+		{
+				logger.info("HSSPROV: Sending provisioning request.");
+				//https://demo.hss.com:8080/hss-ems/v10.1/subscriptions/eps/imsi/{IMSI}/bar
+							
+				updateURL = targetServerURL + IMSI + "/bar";
+				logger.info("HSSPROV: URL for BAR ALL LEVELS: " + updateURL );
+				restResponse = hssclient.put(updateURL);
+				logger.info("HSSPROV: response: " + restResponse.toString());
+				int statusCode = restResponse.getStatusCode();
+				String statusMessage = restResponse.getStatusMessage();
+				logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);					
+				if (statusCode == 200)
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(0);
+					response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+				}
+				else
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(statusCode);
+					response.setStatusMessage(statusMessage);
+				}
+		}
+		else if(operationName.equalsIgnoreCase("UnBlockSubscriber"))
+		{
+				logger.info("HSSPROV: Sending provisioning request.");
+				//https://demo.hss.com:8080/hss-ems/v10.1/subscriptions/eps/imsi/{IMSI}/unbar
+							
+				updateURL = targetServerURL + IMSI + "/unbar";
+				logger.info("HSSPROV: URL for UNBAR ALL LEVELS: " + updateURL );
+				restResponse = hssclient.put(updateURL);
+				logger.info("HSSPROV: response: " + restResponse.toString());
+				int statusCode = restResponse.getStatusCode();
+				String statusMessage = restResponse.getStatusMessage();
+				logger.info("HSSPROV: StatusCode:StatusMessage " + statusCode + ":" +statusMessage);					
+				if (statusCode == 200)
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: SUCCESS. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(0);
+					response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY.");					
+				}
+				else
+				{
+					statusMessage = GetterUtil.getString(restResponse.getStatusMessage(),"");
+					logger.info("HSSPROV: FAIL. StatusCode:StatusMessage " + statusCode + ":" +statusMessage);
+					response.setStatusCode(statusCode);
+					response.setStatusMessage(statusMessage);
+				}	
+		}
+		else
+		{
+			logger.info("The operation is called for " + operationName + " but no action taken on HSS side");
+			response.setStatusCode(0);
+			response.setStatusMessage("REQUEST PROCESSED SUCCESSFULLY");
+		}
+	}
+	catch (Exception e){
+		logger.info("HSSPROV: DELETE: Catch Block: Exception Occurred. Exiting provisioning.");
+		logger.error(e.getMessage(), e);
+		response.setStatusCode(9000);
+		response.setStatusMessage("Provisioning failed. Exception Occurred.");
+	}
+	finally{
+		     	
+	}	
+}
+logger.info("=========HSS Provisioning: OUT=========");
+		
