@@ -1,0 +1,39 @@
+Bundle-Name: Alepo Provisioning API
+Bundle-SymbolicName: com.alepo.se.crm.provisioning.api
+Bundle-Version: 12.3.1
+Export-Package:\
+	com.alepo.se.crm.provisioning.exception,\
+	com.alepo.se.crm.provisioning.model,\
+	com.alepo.se.crm.provisioning.service,\
+	com.alepo.se.crm.provisioning.service.persistence,\
+	com.alepo.se.crm.provisioning.advice,\
+	com.alepo.se.crm.provisioning.constants,\
+	com.alepo.se.crm.provisioning.custom.model,\
+	com.alepo.se.crm.provisioning.executor,\
+	com.alepo.se.crm.provisioning.executor.factory,\
+	com.alepo.se.crm.provisioning.facade,\
+	com.alepo.se.crm.provisioning.helper,\
+	com.alepo.se.crm.provisioning.listener.impl,\
+	com.alepo.se.crm.provisioning.processor,\
+	com.alepo.se.crm.provisioning.producer,\
+	com.alepo.se.crm.provisioning.util
+
+Import-Package:\
+	!com.thoughtworks.xstream.*,\
+	\
+	!javax.swing.*,\
+	\
+	!org.apache.commons.cli.*,\
+	!org.apache.ivy.*,\
+	\
+	!org.fusesource.jansi.*,\
+	!org.aspectj.runtime.internal,\
+	!org.apache.avalon.*,\
+	!org.apache.log.*,\
+	\
+	*
+DynamicImport-Package: *	
+-liferay-aggregate-resource-bundles: \
+	com.alepo.se.language		
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../provisioning-service/service.xml
