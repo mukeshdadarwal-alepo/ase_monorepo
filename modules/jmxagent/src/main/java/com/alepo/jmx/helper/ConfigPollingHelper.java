@@ -1,7 +1,8 @@
 package com.alepo.jmx.helper;
 
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
+import java.util.logging.Logger;
+
+import com.alepo.jmx.beans.AlepoConfiguration;
 
 import java.util.Map;
 import java.util.Queue;
@@ -10,7 +11,7 @@ import java.util.Queue;
 public class ConfigPollingHelper extends Thread
 {
 
-    private static Log log = LogFactoryUtil.getLog(ConfigPollingHelper.class);
+    private static Logger log = Logger.getLogger(AlepoConfiguration.class.getName());
     CommandHelper helper = CommandHelper.getInstance();
     Queue<Map<String, Object>> queue = helper.getQueue();
     public static ConfigPollingHelper instance = new ConfigPollingHelper();
@@ -44,7 +45,7 @@ public class ConfigPollingHelper extends Thread
             }
             catch (Exception e)
             {
-                log.error(e);
+                log.severe(e.getMessage());
             }
             try
             {
@@ -52,7 +53,7 @@ public class ConfigPollingHelper extends Thread
             }
             catch (InterruptedException e)
             {
-                log.error(e);
+                log.severe(e.getMessage());
             }
             log.info("Configuration Helper Finished Loop...");
         }

@@ -3,20 +3,19 @@ package com.alepo.jmx.beans;
 import com.alepo.jmx.helper.CommandHelper;
 import com.alepo.jmx.helper.FilePaginator;
 import com.alepo.jmx.helper.TailReturn;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 
 public class AlepoConfiguration implements AlepoConfigurationMBean
 {
 
-    private static Log log = LogFactoryUtil.getLog(AlepoConfiguration.class);
+    private static  Logger log = Logger.getLogger(AlepoConfiguration.class.getName());
     private CommandHelper helper = CommandHelper.getInstance();
 
 
@@ -45,7 +44,7 @@ public class AlepoConfiguration implements AlepoConfigurationMBean
     @Override
     public Map<String, String> executeCommand(Map<String, Object> map)
     {
-        log.debug("Input map values for execute command: " + map);
+        log.fine("Input map values for execute command: " + map);
         if (map.containsKey("async") && map.get("async").equals("true"))
         {
             log.info("Executing async command");
@@ -112,7 +111,7 @@ public class AlepoConfiguration implements AlepoConfigurationMBean
         }
         catch (Exception e)
         {
-            log.error("Exception " + e.getMessage());
+            log.severe("Exception " + e.getMessage());
             return false;
         }
     }

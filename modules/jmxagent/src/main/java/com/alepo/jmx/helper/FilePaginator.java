@@ -1,7 +1,8 @@
 package com.alepo.jmx.helper;
 
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
+import java.util.logging.Logger;
+
+import com.alepo.jmx.beans.AlepoConfiguration;
 
 import java.io.RandomAccessFile;
 
@@ -12,7 +13,7 @@ public class FilePaginator
     /**
      * @param args
      */
-    static Log _logger = LogFactoryUtil.getLog(FilePaginator.class);
+    static Logger log = Logger.getLogger(FilePaginator.class.getName());
 
 
     public static TailReturn getReverseChunk(String fileName, int chunkSize, long cursorPosition) throws Exception
@@ -23,9 +24,9 @@ public class FilePaginator
         RandomAccessFile raf = new RandomAccessFile(fileName, "r");
         try
         {
-            _logger.info("cursorPosition: " + cursorPosition);
+            log.info("cursorPosition: " + cursorPosition);
             eof = raf.length();
-            _logger.info("file length : " + eof);
+            log.info("file length : " + eof);
             if (cursorPosition <= 0)
             {
                 // rotate to EOF
@@ -63,12 +64,12 @@ public class FilePaginator
             else
                 tailReturn.setData("");
             tailReturn.setEndOfFile(eof);
-            _logger.info("tailReturn set to : " + tailReturn);
+            log.info("tailReturn set to : " + tailReturn);
             return tailReturn;
         }
         catch (Exception e)
         {
-            _logger.error(e);
+            log.severe(e.getMessage());
             throw new Exception(e);
         }
         finally
@@ -87,9 +88,9 @@ public class FilePaginator
         RandomAccessFile raf = new RandomAccessFile(fileName, "r");
         try
         {
-            _logger.info("cursorPosition: " + cursorPosition);
+            log.info("cursorPosition: " + cursorPosition);
             eof = raf.length();
-            _logger.info("file length : " + raf.length());
+            log.info("file length : " + raf.length());
             if (cursorPosition >= eof)
             {
                 cursorPosition = 0;
@@ -119,12 +120,12 @@ public class FilePaginator
             TailReturn tailReturn = new TailReturn();
             tailReturn.setCurrentPosition(fromPos + chunkSize);
             tailReturn.setData(new String(bytearray));
-            _logger.info("tailReturn set to : " + tailReturn);
+            log.info("tailReturn set to : " + tailReturn);
             return tailReturn;
         }
         catch (Exception e)
         {
-            _logger.error(e);
+            log.severe(e.getMessage());
             throw new Exception(e);
         }
         finally

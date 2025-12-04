@@ -4,8 +4,6 @@ import com.alepo.jmx.beans.AlepoConfiguration;
 import com.alepo.jmx.beans.AlepoConfigurationMBean;
 import com.alepo.jmx.helper.ConfigFileHelper;
 import com.alepo.jmx.helper.ConfigPollingHelper;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.lang.management.ManagementFactory;
 import java.net.Inet4Address;
@@ -15,6 +13,8 @@ import java.net.SocketException;
 import java.rmi.registry.LocateRegistry;
 import java.util.Enumeration;
 import java.util.HashMap;
+import java.util.logging.Logger;
+
 
 import javax.management.MBeanServer;
 import javax.management.ObjectName;
@@ -27,8 +27,9 @@ import org.apache.commons.configuration.Configuration;
 
 public class ListenerServer
 {
+   
 
-    private static Log log = LogFactoryUtil.getLog(ListenerServer.class);
+    private static  Logger log = Logger.getLogger(ListenerServer.class.getName());
 
 
     public void start()
@@ -37,15 +38,15 @@ public class ListenerServer
         int namingPort = config.getInt("cm.namingPort");
         String hostIP = config.getString("cm.host.ip");
         int port = config.getInt("cm.port");;
-        log.debug("CM Naming port " + namingPort);
-        log.debug("CM port " + port);
+        log.fine("CM Naming port " + namingPort);
+        log.fine("CM port " + port);
         if (namingPort == 0 || port == 0)
             return;
         try
         {
             // String host = getIPAddress();
             String host = hostIP;
-            log.debug("Host IP address " + port);
+            log.fine("Host IP address " + port);
             String jmxUrl = "";
             // naming
             LocateRegistry.createRegistry(namingPort);
@@ -68,13 +69,13 @@ public class ListenerServer
             }
             catch (Exception e)
             {
-                log.error("Error while starting JMXConnectorServer " + e.getMessage());
+                log.severe("Error while starting JMXConnectorServer " + e.getMessage());
                 System.exit(-1);
             }
         }
         catch (Exception ex)
         {
-            log.error("Error while setting up remote JMX connector" + ex.getMessage());
+            log.severe("Error while setting up remote JMX connector" + ex.getMessage());
             System.exit(-1);
         }
     }
@@ -106,7 +107,7 @@ public class ListenerServer
                         }
                         catch (Exception e)
                         {
-                            log.error("Error while getting the HOST IP: " + e.getMessage());
+                            log.severe("Error while getting the HOST IP: " + e.getMessage());
                         }
                     }
                 }
@@ -114,7 +115,7 @@ public class ListenerServer
         }
         catch (SocketException e1)
         {
-            log.error("SocketException handled in Networking.getIPAddress!." + e1.getMessage());
+            log.severe("SocketException handled in Networking.getIPAddress!." + e1.getMessage());
         }
         return "";
     }

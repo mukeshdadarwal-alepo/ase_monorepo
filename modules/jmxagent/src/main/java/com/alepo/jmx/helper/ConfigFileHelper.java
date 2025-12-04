@@ -1,16 +1,18 @@
 package com.alepo.jmx.helper;
 
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
+import java.util.logging.Logger;
 
 import org.apache.commons.configuration.Configuration;
 import org.apache.commons.configuration.PropertiesConfiguration;
+
+import com.alepo.jmx.beans.AlepoConfiguration;
 
 
 public class ConfigFileHelper
 {
 
-    private static Log log = LogFactoryUtil.getLog(ConfigFileHelper.class);
+    
+    private static Logger log = Logger.getLogger(CommandHelper.class.getName());
     static Configuration config;
 
 
@@ -24,7 +26,7 @@ public class ConfigFileHelper
             }
             catch (Exception e)
             {
-                log.error("Error while reading the configuration file " + e.getMessage());
+                log.severe("Error while reading the configuration file " + e.getMessage());
             }
         }
         return config;

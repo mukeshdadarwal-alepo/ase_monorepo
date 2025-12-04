@@ -1,12 +1,13 @@
 package com.alepo.jmx.process;
 
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Map;
+import java.util.logging.Logger;
+
+import com.alepo.jmx.main.ListenerServer;
 
 import bsh.Interpreter;
 
@@ -14,7 +15,7 @@ import bsh.Interpreter;
 public class BeanShellExecuter
 {
 
-    private static Log log = LogFactoryUtil.getLog(BeanShellExecuter.class);
+    private static  Logger log = Logger.getLogger(BeanShellExecuter.class.getName());
     private static BeanShellExecuter beanShellExecuter;
 
 
@@ -38,7 +39,7 @@ public class BeanShellExecuter
             BufferedReader outCommand = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             while ((str = outCommand.readLine()) != null)
             {
-                log.debug("output data is in loop " + str);
+                log.fine("output data is in loop " + str);
                 strBuf.append(str);
                 if (strBuf.toString().contains("<statuscode>1</statuscode>"))
                 {
@@ -47,16 +48,16 @@ public class BeanShellExecuter
                 }
             }
             proc.destroy();
-            log.debug("output data is " + strBuf.toString());
+            log.fine("output data is " + strBuf.toString());
         }
         catch (IOException e)
         {
-            log.error("Error executing shell script");
+            log.severe("Error executing shell script");
             throw new IOException(e.getMessage(), e);
         }
         catch (RuntimeException e)
         {
-            log.error("Error executing shell script");
+            log.severe("Error executing shell script");
             throw new RuntimeException(e.getMessage(), e.getCause());
         }
         return strBuf.toString();
@@ -73,19 +74,19 @@ public class BeanShellExecuter
             BufferedReader outCommand = new BufferedReader(new InputStreamReader(proc.getInputStream()));
             while ((str = outCommand.readLine()) != null)
             {
-                log.debug("output data is in loop " + str);
+                log.fine("output data is in loop " + str);
                 strBuf.append(str);
             }
-            log.debug("output data is " + strBuf.toString());
+            log.fine("output data is " + strBuf.toString());
         }
         catch (IOException e)
         {
-            log.error("Error executing shell script");
+            log.severe("Error executing shell script");
             throw new IOException(e.getMessage(), e);
         }
         catch (RuntimeException e)
         {
-            log.error("Error executing shell script");
+            log.severe("Error executing shell script");
             throw new RuntimeException(e.getMessage(), e.getCause());
         }
         return strBuf.toString();
@@ -97,12 +98,12 @@ public class BeanShellExecuter
         try
         {
             Interpreter interpreter = new Interpreter();
-            log.debug("executing bash file" + filePath);
+            log.fine("executing bash file" + filePath);
             return interpreter.source(filePath);
         }
         catch (Exception e)
         {
-            log.error("Error executing bash file" + e.getCause());
+            log.severe("Error executing bash file" + e.getCause());
             throw new RuntimeException(e.getMessage(), e);
         }
     }
