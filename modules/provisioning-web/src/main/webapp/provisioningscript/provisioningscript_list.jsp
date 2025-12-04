@@ -1,37 +1,34 @@
 <%@ include file="../init.jsp" %>
 <%
-    PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
-            themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editURL.setParameter("mvcPath", "/provisioningscript/provisioningscript_form.jsp");
-    editURL.setParameter("CMD", "form");
-    editURL.setParameter("recId", "recId_value");
-    cleanResourceURL.setParameter("BLOCK_MODE", "true");
+    long provisioningTargetIdx=GetterUtil.getLong(request.getAttribute("provisioningTargetIndex"),0);
+    String pushVariables = "appFilter=table.PROVISIONINGSCRIPTS.provisioningTargetIndex:" + provisioningTargetIdx;
+    
 %>
 
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningScript"	
 	datatableColumns="
 		checkbox,
-		table.PROVISIONINGSCRIPT.scriptIndex,
-		table.PROVISIONINGSCRIPT.scriptName,
-		[d]table.PROVISIONINGSCRIPT.createDate,
-		[d]table.PROVISIONINGSCRIPT.modifiedDate"
-	searchColumns="
-		table.PROVISIONINGSCRIPT.scriptName"
+		table.PROVISIONINGSCRIPTS.scriptIndex,
+		table.PROVISIONINGSCRIPTS.scriptName,
+		[d]table.PROVISIONINGSCRIPTS.createDate,
+		[d]table.PROVISIONINGSCRIPTS.modifiedDate,
+		table.PROVISIONINGSCRIPTS.provisioningTargetIndex"
 	queryId="PROVISIONINGSCRIPT.LIST" 
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	languageKeyPrefix="PROVISIONINGSCRIPT"
-	entityClass="<%=ProvisioningScript.class.getName()%>"
+	entityClass="<%=ProvisioningScripts.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hiddenColumnsIndex="1"
+	hiddenColumnsIndex="1,5"
 	deleteKeyColumnIndex="1" 
 	sortedColumnIndex="2"
 	aaSorting="[[ 2, 'asc' ]]"
 	addVisible="true"
 	linkColumnIndex="2"
-	addMvcPath="/provisioningscript/provisioningscript_form.jsp"
+	addMvcPath="/provisioningscript/provisioningscript_form.jsp?provisioningTargetIndex=<%=provisioningTargetIdx%>"
 	updateMvcPath="/provisioningscript/provisioningscript_form.jsp" 
+	pushVariables="<%=pushVariables%>"
 	deleteCMD="deleteProvisioningScripts"
 	deleteVisible="true" 
 	showUpdateLink="true" 
-	addUpdateWithPopup="false">
+	addUpdateWithPopup="true">
 </alepo-datatable:datatable>
