@@ -1,0 +1,129 @@
+
+//To override css from _default.css file add .red class for red theme
+:root .red {
+  --alepo-btn-primary-background-color: #880848 !important;
+  --alepo-btn-primary-border-color: #880848 !important;
+  --alepo-btn-primary-color: #ffffff !important; 
+  --alepo-btn-primary-hover-background-color: #B03070 !important;
+  --alepo-btn-primary-hover-border-color: #B03070 !important;
+  --alepo-btn-primary-hover-color: #ffffff !important;
+}
+
+:root .red {
+  --alepo-btn-outline-primary-border-color: #880848 !important;
+  --alepo-btn-outline-primary-color: #880848 !important;
+  --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
+  --alepo-btn-outline-primary-hover-border-color: #880848 !important;
+  --alepo-btn-outline-primary-hover-color: #880848 !important;
+}
+
+:root .red {
+  --alepo-btn-secondary-background-color: #ffffff !important;
+  --alepo-btn-secondary-border-color: #880848 !important;
+  --alepo-btn-secondary-color: #880848 !important;
+  --alepo-btn-secondary-hover-background-color: #f6f6f6 !important;
+  --alepo-btn-secondary-hover-border-color: #880848 !important;
+  --alepo-btn-secondary-hover-color: #880848 !important;
+}
+
+:root .red {
+  --alepo-btn-outline-secondary-border-color: #880848 !important;
+  --alepo-btn-outline-secondary-color: #880848 !important;
+  --alepo-btn-outline-secondary-hover-background-color: #f6f6f6!important;
+  --alepo-btn-outline-secondary-hover-border-color: #B03070 !important;
+  --alepo-btn-outline-secondary-hover-color: #B03070 !important;
+}
+
+:root .red {
+  --btn-link-color: #0b5fff;
+  --btn-link-hover-color: #004ad7;
+  --generic-text-color : #424242;
+  --link-hover : #B03070;
+  --datatable-pagination : #880848;
+  --alepo-background-white : #ffffff;
+  --alepo-generic-text-color : #272833;
+  --nav-text-color : #efefef;
+  --nav-bg-color : #8A2E5C;
+  --nav-dropdown-bgcolor : #9E4270;
+  --alepo-background : #f2f4f5;
+  --alepo-footer-text-color : #efefef;
+  --alepo-footer-background : #880848 ;
+  --alepo-table-odd-color : #EFD1E0;
+  --alepo-table-even-color : #ffffff;
+  --alepo-inpgrp-color : #EFD1E0;
+  --nav-selected-bgcolor : #531c37;
+}
+
+.red .alepo-row-title-bar {
+  background-color: #EFD1E0;
+  padding: 10px;
+  margin: 0px;
+}
+.red .alepo-row-title {
+  color: #8A2E5C;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.red #footer a:hover {
+    color: #efefef;
+    text-decoration: underline;
+}
+
+.red .aleposewrapper legend ,.red .notificationwrapper legend {
+	color : #880848;
+}
+
+.red table.dataTable.no-footer {
+    border-bottom: 1px solid #880848 !important; 
+   	border-radius: 0px;
+  }
+  
+  .red table.dataTable.row-border tbody tr:first-child th,.red table.dataTable.row-border tbody tr:first-child td,.red table.dataTable.display tbody tr:first-child th,.red table.dataTable.display tbody tr:first-child td {
+  	border-top: 2px solid #EFD1E0 !important;
+  }
+  
+.red table.dataTable tr.dtrg-group.dtrg-level-0 td {
+    color: #531C37;
+}
+
+.red .preferences-dialog .row:nth-child(even) {
+    background-color: #EFD1E0;
+}
+
+.red .preferences-header{
+	background-color: #880848;
+}
+
+.red .preferences-header .col label{
+ 	color : #ffffff !important;
+}
+
+.red .ui-widget.ui-widget-content {
+    border: 1px solid #880848;
+}
+
+.red .ui-state-default,.red .ui-widget-content .ui-state-default,.red .ui-widget-header .ui-state-default,.red .ui-button,.red html .ui-button.ui-state-disabled:hover,.red html .ui-button.ui-state-disabled:active {
+    border: 1px solid #880848 !important;
+    color: #880848 !important;
+}
+
+.red .ui-datepicker-current-day .ui-state-default.ui-state-active {
+    background-color: #EFD1E0 !important;
+    border: 1px solid #880848 !important;
+    color: #880848;
+}
+
+.red .ui-state-highlight,.red .ui-widget-content .ui-state-highlight,.red .ui-widget-header .ui-state-highlight {
+    border: 1px solid #EFD1E0;
+    color: #880848;
+}
+
+.red .ui-widget-content {
+    color: #880848;
+}
+
+.red .ui-widget-header {
+    border: 1px solid #880848;
+    background: #EFD1E0;
+}
