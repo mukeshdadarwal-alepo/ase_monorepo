@@ -1,0 +1,7 @@
+com.alepo.se.crm.pc.model.aspect
+com.alepo.se.crm.pc.model.impl
+com.alepo.se.crm.pc.service.base
+com.alepo.se.crm.pc.service.http
+com.alepo.se.crm.pc.service.impl
+com.alepo.se.crm.pc.service.persistence.impl
+com.alepo.se.crm.pc.service.persistence.impl.constants
