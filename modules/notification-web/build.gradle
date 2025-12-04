@@ -59,7 +59,7 @@ dependencies {
 	compileOnly project(":modules:notification:notification-api")
 	compileOnly project(":modules:config-management:config-management-api")
 	compileOnly 'commons-lang:commons-lang:2.6'
-	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileOnly group: 'org.json', name: 'json', version: '20231013'
 	compileOnly group: 'org.quartz-scheduler', name: 'quartz', version: '2.3.2'
 }
 
