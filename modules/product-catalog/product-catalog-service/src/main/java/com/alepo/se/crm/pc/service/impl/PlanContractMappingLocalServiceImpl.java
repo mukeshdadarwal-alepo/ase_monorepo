@@ -41,7 +41,6 @@ public class PlanContractMappingLocalServiceImpl extends PlanContractMappingLoca
 
     private static final Log logger = LogFactoryUtil.getLog(PlanContractMappingLocalServiceImpl.class);
 
-
     /**
      * Finds all plan-contract mappings for a given plan index. This method is used to
      * retrieve all mappings between plans and contracts that correspond to the specified

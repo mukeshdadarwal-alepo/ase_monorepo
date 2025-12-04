@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RewardPointPoliciesModel extends BaseModel<RewardPointPolicies>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public interface RewardPointPoliciesModel extends BaseModel<RewardPointPolicies>
      * point policies model instance should use the {@link RewardPointPolicies} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this reward point policies.
      *

@@ -96,7 +96,6 @@ public class CreditTransferLimitsPersistenceImpl extends BasePersistenceImpl<Cre
     private FinderPath _finderPathWithoutPaginationFindByCreditTransferPolicyIndex;
     private FinderPath _finderPathCountByCreditTransferPolicyIndex;
 
-
     /**
      * Returns all the credit transfer limitses where creditTransferPolicyIndex = &#63;
      * and companyId = &#63;.
@@ -619,7 +618,6 @@ public class CreditTransferLimitsPersistenceImpl extends BasePersistenceImpl<Cre
     private FinderPath _finderPathFetchByPolicyLimitypeAndBank;
     private FinderPath _finderPathCountByPolicyLimitypeAndBank;
 
-
     /**
      * Returns the credit transfer limits where creditTransferPolicyIndex = &#63; and
      * limitType = &#63; and bankTypeIndex = &#63; and companyId = &#63; or throws a
@@ -863,7 +861,6 @@ public class CreditTransferLimitsPersistenceImpl extends BasePersistenceImpl<Cre
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the credit transfer limitses where companyId = &#63;.
@@ -1348,7 +1345,6 @@ public class CreditTransferLimitsPersistenceImpl extends BasePersistenceImpl<Cre
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "creditTransferLimits.companyId = ?";
-
 
     public CreditTransferLimitsPersistenceImpl()
     {
@@ -2006,7 +2002,6 @@ public class CreditTransferLimitsPersistenceImpl extends BasePersistenceImpl<Cre
             "bankTypeIndex", "limitType", "minTransactionValue", "maxTransactionValue", "offerId", "customField1", "customField2", "customField3",
             "customField4", "customField5", "customNumField1", "customNumField2", "customNumField3", "customNumField4", "customNumField5",
             "customDate1", "customDate2", "customDate3", "customDate4", "customDate5"});
-
 
     @Override
     protected FinderCache getFinderCache()

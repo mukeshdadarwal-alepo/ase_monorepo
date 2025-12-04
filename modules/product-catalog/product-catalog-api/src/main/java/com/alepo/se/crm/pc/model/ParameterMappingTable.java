@@ -38,7 +38,6 @@ public class ParameterMappingTable extends BaseTable<ParameterMappingTable>
     public final Column<ParameterMappingTable, Long> targetParameterIndex = createColumn("targetParameterIndex", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);
 
-
     private ParameterMappingTable()
     {
         super("ParameterMapping", ParameterMappingTable::new);

@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface DiscountPoliciesModel extends BaseModel<DiscountPolicies>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface DiscountPoliciesModel extends BaseModel<DiscountPolicies>, Shar
      * discount policies model instance should use the {@link DiscountPolicies} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this discount policies.
      *

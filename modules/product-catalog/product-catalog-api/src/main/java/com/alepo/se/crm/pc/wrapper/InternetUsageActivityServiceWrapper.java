@@ -30,7 +30,6 @@ public class InternetUsageActivityServiceWrapper extends InternetUsageActivityLo
 
     private static final Log _logger = LogFactoryUtil.getLog(InternetUsageActivityServiceWrapper.class);
 
-
     public InternetUsageActivityServiceWrapper()
     {
         super(null);

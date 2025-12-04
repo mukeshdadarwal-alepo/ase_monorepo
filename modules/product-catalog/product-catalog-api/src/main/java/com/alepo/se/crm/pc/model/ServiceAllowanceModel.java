@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceAllowanceModel extends BaseModel<ServiceAllowance>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface ServiceAllowanceModel extends BaseModel<ServiceAllowance>, Shar
      * service allowance model instance should use the {@link ServiceAllowance} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this service allowance.
      *

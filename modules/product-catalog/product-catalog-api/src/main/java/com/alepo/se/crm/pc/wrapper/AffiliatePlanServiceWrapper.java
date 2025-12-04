@@ -31,7 +31,6 @@ public class AffiliatePlanServiceWrapper extends AffiliatePlanLocalServiceWrappe
 
     private static final Log _logger = LogFactoryUtil.getLog(AffiliatePlanServiceWrapper.class);
 
-
     public AffiliatePlanServiceWrapper()
     {
         super(null);

@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditTransferPolicyModel extends BaseModel<CreditTransferPolicy>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface CreditTransferPolicyModel extends BaseModel<CreditTransferPolic
      * transfer policy model instance should use the {@link CreditTransferPolicy}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this credit transfer policy.
      *

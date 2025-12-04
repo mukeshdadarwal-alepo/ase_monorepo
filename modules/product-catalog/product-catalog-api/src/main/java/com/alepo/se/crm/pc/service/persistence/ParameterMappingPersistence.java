@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ParameterMappingPersistence extends BasePersistence<ParameterMapping>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ParameterMappingPersistence extends BasePersistence<ParameterMa
      * ParameterMappingUtil} to access the parameter mapping persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the parameter mappings where provisioningTargetIndex = &#63; and
      * serviceParameterIndex = &#63; and companyId = &#63;.

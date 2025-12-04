@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface AccountsSwitchFeesModel extends BaseModel<AccountsSwitchFees>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface AccountsSwitchFeesModel extends BaseModel<AccountsSwitchFees>, 
      * accounts switch fees model instance should use the {@link AccountsSwitchFees}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this accounts switch fees.
      *

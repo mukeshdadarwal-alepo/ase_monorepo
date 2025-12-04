@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class BillingPolicyLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class BillingPolicyLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.BillingPolicyLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the billing policy to the database. Also notifies the appropriate model
      * listeners.

@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class LocationMappingLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class LocationMappingLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.LocationMappingLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the location mapping to the database. Also notifies the appropriate model
      * listeners.

@@ -44,7 +44,6 @@ public class PlanServiceOptionsLocalServiceImpl extends PlanServiceOptionsLocalS
 
     private static final Log logger = LogFactoryUtil.getLog(PlanServiceOptionsLocalServiceImpl.class);
 
-
     /**
      * Checks if a service is associated with any plan service options. This method is
      * used to determine whether a particular service is currently in use within any plan,

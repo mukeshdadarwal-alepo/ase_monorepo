@@ -31,7 +31,6 @@ public class AccountsSwitchFeesServiceWrapper extends AccountsSwitchFeesLocalSer
 
     private static final Log _logger = LogFactoryUtil.getLog(AccountsSwitchFeesServiceWrapper.class);
 
-
     public AccountsSwitchFeesServiceWrapper()
     {
         super(null);
@@ -127,7 +126,6 @@ public class AccountsSwitchFeesServiceWrapper extends AccountsSwitchFeesLocalSer
             throws SystemException
     {
         DynamicQuery query = super.dynamicQuery();
-
         if (ctxMap.containsKey("adminImmediate"))
         {
             query.add(RestrictionsFactoryUtil.eq("adminImmediate", true));
@@ -156,14 +154,10 @@ public class AccountsSwitchFeesServiceWrapper extends AccountsSwitchFeesLocalSer
         {
             query.add(RestrictionsFactoryUtil.eq("userPeriodEnd", true));
         }
-
-        query.add(RestrictionsFactoryUtil.or(
-                PropertyFactoryUtil.forName("origAccountIndex").eq(0),
+        query.add(RestrictionsFactoryUtil.or(PropertyFactoryUtil.forName("origAccountIndex").eq(0),
                 PropertyFactoryUtil.forName("origAccountIndex").eq(productIndex)));
-        query.add(RestrictionsFactoryUtil.or(
-                PropertyFactoryUtil.forName("destAccountIndex").eq(0),
+        query.add(RestrictionsFactoryUtil.or(PropertyFactoryUtil.forName("destAccountIndex").eq(0),
                 PropertyFactoryUtil.forName("destAccountIndex").eq(destProductIndex)));
-
         return super.dynamicQuery(DynamicQueryUtil.addCompanyIdRestriction(query));
     }
 
@@ -174,7 +168,6 @@ public class AccountsSwitchFeesServiceWrapper extends AccountsSwitchFeesLocalSer
     {
         List<AccountsSwitchFees> listAccountsSwitchFees = getAccountsSwitchFeess(ctxMap, productIndex, destProductIndex, operationCode);
         AccountsSwitchFees accountsSwitchFee = null;
-
         if (listAccountsSwitchFees.size() == 1)
         {
             accountsSwitchFee = listAccountsSwitchFees.get(0);

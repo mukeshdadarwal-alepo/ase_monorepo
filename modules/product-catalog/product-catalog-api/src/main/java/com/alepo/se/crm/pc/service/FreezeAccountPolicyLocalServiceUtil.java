@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class FreezeAccountPolicyLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class FreezeAccountPolicyLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.FreezeAccountPolicyLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the freeze account policy to the database. Also notifies the appropriate model
      * listeners.

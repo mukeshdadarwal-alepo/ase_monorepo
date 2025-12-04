@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.exception.NoSuchServicesException;
 import com.alepo.se.crm.pc.model.Services;
 
@@ -52,7 +53,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface ServicesLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -63,6 +63,7 @@ public interface ServicesLocalService extends BaseLocalService, PersistedModelLo
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * ServicesLocalServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Adds the services to the database. Also notifies the appropriate model listeners.
      *

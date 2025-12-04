@@ -63,7 +63,6 @@ public interface ServiceOptions extends PersistedModel, ServiceOptionsModel
         }
     };
 
-
     /**
      * Checks whether a bank is associated with the service options. This method could
      * throw a SystemException if there is an error accessing the system resources.

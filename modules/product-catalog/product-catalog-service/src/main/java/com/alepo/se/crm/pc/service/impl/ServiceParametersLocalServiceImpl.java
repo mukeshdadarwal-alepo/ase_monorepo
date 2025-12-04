@@ -86,7 +86,6 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
      */
     private static Map<String, ServiceParameters> serviceParameterMapByServiceOptionInputColumn = new ConcurrentHashMap<String, ServiceParameters>();
 
-
     /**
      * Obtains a list of overridden service parameters for a specified service and service
      * option index. It throws a SystemException in case of retrieval issues.

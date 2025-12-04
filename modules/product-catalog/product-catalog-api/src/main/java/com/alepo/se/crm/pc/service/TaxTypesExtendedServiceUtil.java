@@ -24,7 +24,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class TaxTypesExtendedServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class TaxTypesExtendedServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.TaxTypesExtendedServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

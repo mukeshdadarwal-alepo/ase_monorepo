@@ -45,7 +45,6 @@ public class PaymentPromotionPolicyTable extends BaseTable<PaymentPromotionPolic
             Column.FLAG_DEFAULT);
     public final Column<PaymentPromotionPolicyTable, Date> createDate = createColumn("CreateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
-
     private PaymentPromotionPolicyTable()
     {
         super("paymentPromotionPolicy", PaymentPromotionPolicyTable::new);

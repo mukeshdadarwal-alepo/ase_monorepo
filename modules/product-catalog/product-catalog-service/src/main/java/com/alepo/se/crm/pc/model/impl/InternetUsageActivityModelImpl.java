@@ -108,7 +108,6 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     @Deprecated
     public static final long ACTIVITYID_COLUMN_BITMASK = 2L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -324,7 +323,6 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -823,7 +821,6 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
     private long _usageCalcFactorInBytes;
     private boolean _isActive;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -880,7 +877,6 @@ public class InternetUsageActivityModelImpl extends BaseModelImpl<InternetUsageA
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

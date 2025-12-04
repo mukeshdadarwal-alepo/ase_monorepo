@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ProductLocationModel extends BaseModel<ProductLocation>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public interface ProductLocationModel extends BaseModel<ProductLocation>, Sharde
      * product location model instance should use the {@link ProductLocation} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this product location.
      *

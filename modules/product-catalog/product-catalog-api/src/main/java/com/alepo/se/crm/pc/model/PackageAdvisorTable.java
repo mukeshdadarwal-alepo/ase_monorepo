@@ -45,7 +45,6 @@ public class PackageAdvisorTable extends BaseTable<PackageAdvisorTable>
     public final Column<PackageAdvisorTable, String> SuitablePlanPeriod = createColumn("SuitablePlanPeriod", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
 
-
     private PackageAdvisorTable()
     {
         super("packageadvisor", PackageAdvisorTable::new);

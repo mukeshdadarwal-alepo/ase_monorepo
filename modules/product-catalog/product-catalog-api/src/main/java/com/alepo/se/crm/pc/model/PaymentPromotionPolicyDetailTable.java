@@ -44,7 +44,6 @@ public class PaymentPromotionPolicyDetailTable extends BaseTable<PaymentPromotio
     public final Column<PaymentPromotionPolicyDetailTable, Integer> rewardPoints = createColumn("RewardPoints", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private PaymentPromotionPolicyDetailTable()
     {
         super("paymentPromotionPolicyDetail", PaymentPromotionPolicyDetailTable::new);

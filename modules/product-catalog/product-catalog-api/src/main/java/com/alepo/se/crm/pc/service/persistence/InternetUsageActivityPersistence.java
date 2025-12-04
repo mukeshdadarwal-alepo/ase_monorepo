@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface InternetUsageActivityPersistence extends BasePersistence<InternetUsageActivity>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface InternetUsageActivityPersistence extends BasePersistence<Intern
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns all the internet usage activities where companyId = &#63;.
      *

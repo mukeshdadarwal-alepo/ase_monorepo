@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.*;
 
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -39,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface PaymentPromotionPolicyService extends BaseService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -51,6 +51,7 @@ public interface PaymentPromotionPolicyService extends BaseService
      * PaymentPromotionPolicyServiceUtil} if injection and service tracking are not
      * available.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

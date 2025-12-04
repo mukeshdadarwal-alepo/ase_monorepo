@@ -39,6 +39,7 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
 
     private static final Log logger_ = LogFactoryUtil.getLog(FilterPlansBasedOnUserRoles.class.getName());
 
+
     /**
      * Constructor for FilterPlansBasedOnUserRoles. Initializes the object and throws an
      * AlepoCustomException if an error occurs during initialization.

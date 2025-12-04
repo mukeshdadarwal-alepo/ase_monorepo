@@ -38,7 +38,6 @@ public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl
 
     private static Log logger = LogFactoryUtil.getLog(TaxTypesLocalServiceImpl.class);
 
-
     /**
      * Adds a new TaxTypes object to the database.
      *

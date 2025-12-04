@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PromotionalOfferModel extends BaseModel<PromotionalOffer>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface PromotionalOfferModel extends BaseModel<PromotionalOffer>, Shar
      * promotional offer model instance should use the {@link PromotionalOffer} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this promotional offer.
      *

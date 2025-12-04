@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface InternetUsageActivityModel extends BaseModel<InternetUsageActivity>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface InternetUsageActivityModel extends BaseModel<InternetUsageActiv
      * internet usage activity model instance should use the {@link InternetUsageActivity}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this internet usage activity.
      *

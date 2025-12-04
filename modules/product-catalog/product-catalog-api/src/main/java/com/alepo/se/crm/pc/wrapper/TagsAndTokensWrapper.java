@@ -31,7 +31,6 @@ public class TagsAndTokensWrapper extends TagsAndTokensLocalServiceWrapper
     private static final Log _logger = LogFactoryUtil.getLog(TagsAndTokensWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "TagsAndTokens entity does not belong to the current company";
 
-
     public TagsAndTokensWrapper()
     {
         super(null);

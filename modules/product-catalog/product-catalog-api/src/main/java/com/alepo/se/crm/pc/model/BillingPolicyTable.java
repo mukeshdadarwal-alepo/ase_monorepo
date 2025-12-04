@@ -99,7 +99,6 @@ public class BillingPolicyTable extends BaseTable<BillingPolicyTable>
     public final Column<BillingPolicyTable, Integer> refundRecurringFee = createColumn("RefundRecurringFee", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private BillingPolicyTable()
     {
         super("billingPolicies", BillingPolicyTable::new);

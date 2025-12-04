@@ -55,7 +55,6 @@ public class CreditTransferPolicyTable extends BaseTable<CreditTransferPolicyTab
     public final Column<CreditTransferPolicyTable, String> description = createColumn("Description", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
 
-
     private CreditTransferPolicyTable()
     {
         super("creditTransferPolicy", CreditTransferPolicyTable::new);

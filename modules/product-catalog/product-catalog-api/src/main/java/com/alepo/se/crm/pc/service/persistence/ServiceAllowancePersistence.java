@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllowance>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ServiceAllowancePersistence extends BasePersistence<ServiceAllo
      * ServiceAllowanceUtil} to access the service allowance persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the service allowances where serviceOptionIndex = &#63; and companyId =
      * &#63;.

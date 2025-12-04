@@ -92,7 +92,6 @@ public class AccountsSwitchFeesPersistenceImpl extends BasePersistenceImpl<Accou
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the accounts switch feeses where companyId = &#63;.
      *
@@ -571,7 +570,6 @@ public class AccountsSwitchFeesPersistenceImpl extends BasePersistenceImpl<Accou
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "accountsSwitchFees.companyId = ?";
-
 
     public AccountsSwitchFeesPersistenceImpl()
     {
@@ -1199,7 +1197,6 @@ public class AccountsSwitchFeesPersistenceImpl extends BasePersistenceImpl<Accou
             "destAccountIndex", "charge", "adminImmediate", "adminPeriodEnd", "userImmediate", "userPeriodEnd", "servicesSetupFee", "switchGlCode",
             "resetCycleCountonSwitch", "noRefundOnSwitch", "accountResetRemainBank", "customField1", "customField3", "customField4", "customField5",
             "customNumField1", "customNumField2", "customNumField3", "customNumField4", "customNumField5"});
-
 
     @Override
     protected FinderCache getFinderCache()

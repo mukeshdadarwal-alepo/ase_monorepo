@@ -729,7 +729,59 @@
             <finder-column name="companyId" />
         </finder>
 	</entity>
-	
+
+	<entity name="BusinessRule" table="businessrules" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="businessRuleIndex" type="long" primary="true" db-name="BusinessRuleIndex"/>
+		<column name="ruleId" type="String" db-name="RuleId"/>
+		<column name="ruleName" type="String" db-name="RuleName"/>
+		<column name="ruleDescription" type="String" db-name="RuleDescription"/>
+		<column name="ruleCategory" type="String" db-name="RuleCategory"/>
+		<column name="attributeName" type="String" db-name="AttributeName"/>
+		<column name="operator" type="String" db-name="Operator"/>
+		<column name="value" type="String" db-name="Value"/>
+		<column name="valueType" type="String" db-name="ValueType"/>
+		<column name="ruleStatus" type="String" db-name="RuleStatus"/>
+		<column name="createDate" type="Date" db-name="CreateDate"/>
+		<column name="modifiedDate" type="Date" db-name="ModifiedDate"/>
+		<finder name="RuleId" return-type="BusinessRule" unique="true">
+			<finder-column name="ruleId"/>
+			<finder-column name="companyId"/>
+		</finder>
+		<finder name="RuleCategory" return-type="Collection">
+			<finder-column name="ruleCategory"/>
+			<finder-column name="companyId"/>
+		</finder>
+		<finder name="RuleStatus" return-type="Collection">
+			<finder-column name="ruleStatus"/>
+			<finder-column name="companyId"/>
+		</finder>
+		<finder name="CompanyId" return-type="Collection">
+			<finder-column name="companyId"/>
+		</finder>
+	</entity>
+
+	<entity name="PlanBusinessRuleMapping" table="planbusinessrulemappings" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="planRuleMappingIndex" type="long" primary="true" db-name="PlanRuleMappingIndex"/>
+		<column name="planIndex" type="long" db-name="PlanIndex"/>
+		<column name="businessRuleIndex" type="long" db-name="BusinessRuleIndex"/>
+		<column name="ruleCombinationLogic" type="String" db-name="RuleCombinationLogic"/>
+		<column name="priority" type="int" db-name="Priority"/>
+		<column name="createDate" type="Date" db-name="CreateDate"/>
+		<finder name="PlanIndex" return-type="Collection">
+			<finder-column name="planIndex"/>
+			<finder-column name="companyId"/>
+		</finder>
+		<finder name="BusinessRuleIndex" return-type="Collection">
+			<finder-column name="businessRuleIndex"/>
+			<finder-column name="companyId"/>
+		</finder>
+		<finder name="CompanyId" return-type="Collection">
+			<finder-column name="companyId"/>
+		</finder>
+	</entity>
+
 	<entity name="FreezeAccountPolicy" table="freezeAccountPolicy" local-service="true" cache-enabled="true">
 		<column name="companyId" type="long"/>
 		<column name="freezeAccountPolicyIndex" type="long" primary="true" db-name="FreezeAccountPolicyIndex"/>

@@ -29,7 +29,6 @@ public class LocationPlanMappingServiceWrapper extends LocationPlanMappingLocalS
 
     private static final Log _logger = LogFactoryUtil.getLog(LocationPlanMappingServiceWrapper.class);
 
-
     public LocationPlanMappingServiceWrapper()
     {
         super(null);

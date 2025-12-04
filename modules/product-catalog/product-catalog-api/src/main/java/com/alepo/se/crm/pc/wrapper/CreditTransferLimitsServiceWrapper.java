@@ -32,7 +32,6 @@ public class CreditTransferLimitsServiceWrapper extends CreditTransferLimitsLoca
 
     private static final Log _logger = LogFactoryUtil.getLog(CreditTransferLimitsServiceWrapper.class);
 
-
     public CreditTransferLimitsServiceWrapper()
     {
         super(null);

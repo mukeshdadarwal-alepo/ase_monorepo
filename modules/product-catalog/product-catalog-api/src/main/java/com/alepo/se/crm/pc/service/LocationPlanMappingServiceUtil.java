@@ -24,7 +24,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class LocationPlanMappingServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class LocationPlanMappingServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.LocationPlanMappingServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

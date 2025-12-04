@@ -94,7 +94,6 @@ public class PaymentPromotionPolicyPersistenceImpl extends BasePersistenceImpl<P
     private FinderPath _finderPathFetchByPaymentMethod;
     private FinderPath _finderPathCountByPaymentMethod;
 
-
     /**
      * Returns the payment promotion policy where paymentMethod = &#63; and companyId =
      * &#63; or throws a <code>NoSuchPaymentPromotionPolicyException</code> if it could
@@ -306,7 +305,6 @@ public class PaymentPromotionPolicyPersistenceImpl extends BasePersistenceImpl<P
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the payment promotion policies where companyId = &#63;.
@@ -800,7 +798,6 @@ public class PaymentPromotionPolicyPersistenceImpl extends BasePersistenceImpl<P
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "paymentPromotionPolicy.companyId = ?";
-
 
     public PaymentPromotionPolicyPersistenceImpl()
     {
@@ -1435,7 +1432,6 @@ public class PaymentPromotionPolicyPersistenceImpl extends BasePersistenceImpl<P
     private static final Log _log = LogFactoryUtil.getLog(PaymentPromotionPolicyPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(
             new String[]{"promotionIndex", "paymentMethod", "description", "availableFrom", "availableUpto", "promotionType", "createDate"});
-
 
     @Override
     protected FinderCache getFinderCache()

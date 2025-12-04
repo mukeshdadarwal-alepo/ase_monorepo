@@ -127,7 +127,6 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     @Deprecated
     public static final long ACCOUNTSSWITCHFEESINDEX_COLUMN_BITMASK = 2L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -388,7 +387,6 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -1273,7 +1271,6 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
     private int _customNumField4;
     private int _customNumField5;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1359,7 +1356,6 @@ public class AccountsSwitchFeesModelImpl extends BaseModelImpl<AccountsSwitchFee
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

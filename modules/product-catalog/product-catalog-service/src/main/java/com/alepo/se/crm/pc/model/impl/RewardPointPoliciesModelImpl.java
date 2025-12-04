@@ -106,7 +106,6 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     @Deprecated
     public static final long REWARDPOINTPOLICYINDEX_COLUMN_BITMASK = 4L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -305,7 +304,6 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -637,7 +635,6 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
     private int _rewardPoints;
     private float _amount;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -685,7 +682,6 @@ public class RewardPointPoliciesModelImpl extends BaseModelImpl<RewardPointPolic
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

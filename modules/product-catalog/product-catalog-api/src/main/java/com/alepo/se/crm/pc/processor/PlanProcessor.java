@@ -7,7 +7,9 @@ import com.alepo.se.crm.pc.model.LocationPlanMapping;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.model.PlanServiceOptions;
 import com.alepo.se.crm.pc.service.AffiliatePlanLocalServiceUtil;
+import com.alepo.se.crm.pc.service.BusinessRuleLocalServiceUtil;
 import com.alepo.se.crm.pc.service.LocationPlanMappingLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanBusinessRuleMappingLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
@@ -111,6 +113,23 @@ public class PlanProcessor extends GenericEntityProcessor
                 }
             }
             AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productAffiliates")));
+            // Create business rule mappings
+            String businessRules = String.valueOf(ctx.getValue("businessRules"));
+            String ruleCombinationLogic = String.valueOf(ctx.getValue("ruleCombinationLogic", "ALL_MUST_PASS"));
+            if (businessRules != null && !businessRules.trim().isEmpty() && !"null".equals(businessRules))
+            {
+                try
+                {
+                    PlanBusinessRuleMappingLocalServiceUtil.addRulesToPlan(planObj.getPlanIndex(), businessRules, ruleCombinationLogic, 1 // Default
+                                                                                                                                          // priority
+                    );
+                    logger_.debug("Business rules associated successfully with plan: " + planObj.getPlanName());
+                }
+                catch (Exception e)
+                {
+                    logger_.warn("Failed to create business rule mappings for plan: " + planObj.getPlanName(), e);
+                }
+            }
             if (null != ctx.getValue("serviceOptionIndex") && StringUtils.isNotBlank((String) ctx.getValue("serviceOptionIndex")))
             {
                 long serviceOptionIndex = GetterUtil.getLong((String) ctx.getValue("serviceOptionIndex"));
@@ -269,6 +288,30 @@ public class PlanProcessor extends GenericEntityProcessor
             {
                 AffiliatePlanLocalServiceUtil.removeAffiliatePlanMapping(planObj.getPlanIndex());
                 AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productAffiliates")));
+            }
+            // Handle business rule mappings if businessRules parameter exists
+            if (ctx.containsKey("businessRules") && ctx.getValue("businessRules") != null)
+            {
+                String businessRules = String.valueOf(ctx.getValue("businessRules"));
+                String ruleCombinationLogic = String.valueOf(ctx.getValue("ruleCombinationLogic", "ALL_MUST_PASS"));
+                try
+                {
+                    // Remove existing business rule mappings
+                    PlanBusinessRuleMappingLocalServiceUtil.removePlanRuleMappings(planObj.getPlanIndex());
+                    logger_.debug("Removed existing business rule mappings for plan: " + planObj.getPlanName());
+                    // Add new business rule mappings if provided
+                    if (businessRules != null && !businessRules.trim().isEmpty() && !"null".equals(businessRules))
+                    {
+                        PlanBusinessRuleMappingLocalServiceUtil.addRulesToPlan(planObj.getPlanIndex(), businessRules, ruleCombinationLogic, 1 // Default
+                                                                                                                                              // priority
+                        );
+                        logger_.debug("Business rules updated successfully for plan: " + planObj.getPlanName());
+                    }
+                }
+                catch (Exception e)
+                {
+                    logger_.warn("Failed to update business rule mappings for plan: " + planObj.getPlanName(), e);
+                }
             }
             return delegateResponse;
         }

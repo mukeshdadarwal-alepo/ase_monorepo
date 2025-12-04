@@ -36,7 +36,6 @@ public class FeesTypeLocalServiceImpl extends FeesTypeLocalServiceBaseImpl
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
-
     /**
      * Searches for a FeesType by its name.
      *

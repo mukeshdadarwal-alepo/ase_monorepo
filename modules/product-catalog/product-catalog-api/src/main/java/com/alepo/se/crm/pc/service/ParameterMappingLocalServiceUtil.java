@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ParameterMappingLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ParameterMappingLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ParameterMappingLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the parameter mapping to the database. Also notifies the appropriate model
      * listeners.

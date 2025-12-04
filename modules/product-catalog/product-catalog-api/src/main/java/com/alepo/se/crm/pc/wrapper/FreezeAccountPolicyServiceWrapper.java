@@ -31,7 +31,6 @@ public class FreezeAccountPolicyServiceWrapper extends FreezeAccountPolicyLocalS
 
     private static final Log _logger = LogFactoryUtil.getLog(FreezeAccountPolicyServiceWrapper.class);
 
-
     public FreezeAccountPolicyServiceWrapper()
     {
         super(null);

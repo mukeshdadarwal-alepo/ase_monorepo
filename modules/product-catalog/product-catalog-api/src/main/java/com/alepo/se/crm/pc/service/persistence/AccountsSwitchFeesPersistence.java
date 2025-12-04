@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface AccountsSwitchFeesPersistence extends BasePersistence<AccountsSwitchFees>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface AccountsSwitchFeesPersistence extends BasePersistence<AccountsS
      * AccountsSwitchFeesUtil} to access the accounts switch fees persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the accounts switch feeses where companyId = &#63;.
      *

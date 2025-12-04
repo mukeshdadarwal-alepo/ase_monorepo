@@ -5,6 +5,7 @@
 	<import class="com.alepo.se.crm.pc.model.AccountsSwitchFees" />
 	<import class="com.alepo.se.crm.pc.model.AffiliatePlan" />
 	<import class="com.alepo.se.crm.pc.model.BillingPolicy" />
+	<import class="com.alepo.se.crm.pc.model.BusinessRule" />
 	<import class="com.alepo.se.crm.pc.model.ChargePolicy" />
 	<import class="com.alepo.se.crm.pc.model.Contract" />
 	<import class="com.alepo.se.crm.pc.model.CreditTransferLimits" />
@@ -22,6 +23,7 @@
 	<import class="com.alepo.se.crm.pc.model.PaymentPromotionPolicy" />
 	<import class="com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail" />
 	<import class="com.alepo.se.crm.pc.model.Plan" />
+	<import class="com.alepo.se.crm.pc.model.PlanBusinessRuleMapping" />
 	<import class="com.alepo.se.crm.pc.model.PlanContractMapping" />
 	<import class="com.alepo.se.crm.pc.model.PlanServiceOptions" />
 	<import class="com.alepo.se.crm.pc.model.ProductLocation" />
@@ -125,6 +127,23 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="customDate5" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="FreezeAccountPolicyIndex" name="freezeAccountPolicyIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RefundRecurringFee" name="refundRecurringFee" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+	</class>
+	<class name="com.alepo.se.crm.pc.model.impl.BusinessRuleImpl" table="businessrules">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="BusinessRuleIndex" name="businessRuleIndex" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="companyId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RuleId" name="ruleId" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RuleName" name="ruleName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RuleDescription" name="ruleDescription" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RuleCategory" name="ruleCategory" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="AttributeName" name="attributeName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Operator" name="operator" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Value" name="value" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="ValueType" name="valueType" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RuleStatus" name="ruleStatus" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="CreateDate" name="createDate" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="ModifiedDate" name="modifiedDate" type="org.hibernate.type.TimestampType" />
 	</class>
 	<class name="com.alepo.se.crm.pc.model.impl.ChargePolicyImpl" table="ChargePolicy">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="chargePolicyIndex" type="long">
@@ -410,6 +429,17 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="startDate" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="endDate" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="availableOnDays" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+	</class>
+	<class name="com.alepo.se.crm.pc.model.impl.PlanBusinessRuleMappingImpl" table="planbusinessrulemappings">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="PlanRuleMappingIndex" name="planRuleMappingIndex" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="companyId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="PlanIndex" name="planIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="BusinessRuleIndex" name="businessRuleIndex" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="RuleCombinationLogic" name="ruleCombinationLogic" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="Priority" name="priority" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="CreateDate" name="createDate" type="org.hibernate.type.TimestampType" />
 	</class>
 	<class name="com.alepo.se.crm.pc.model.impl.PlanContractMappingImpl" table="planContractMapping">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="PlanContractMappingIndex" name="planContractMappingIndex" type="long">

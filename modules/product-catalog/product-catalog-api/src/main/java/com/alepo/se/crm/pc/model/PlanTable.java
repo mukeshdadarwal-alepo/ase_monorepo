@@ -46,7 +46,6 @@ public class PlanTable extends BaseTable<PlanTable>
     public final Column<PlanTable, Date> endDate = createColumn("endDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<PlanTable, Integer> availableOnDays = createColumn("availableOnDays", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 
-
     private PlanTable()
     {
         super("plans", PlanTable::new);

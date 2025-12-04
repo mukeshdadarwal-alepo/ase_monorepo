@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PlanPersistence extends BasePersistence<Plan>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PlanPersistence extends BasePersistence<Plan>
      * access the plan persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the plan where planName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchPlanException</code> if it could not be found.

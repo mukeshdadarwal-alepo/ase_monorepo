@@ -12,6 +12,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
@@ -51,7 +52,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface TagsAndTokensLocalService extends BaseLocalService, PersistedModelLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -62,6 +62,7 @@ public interface TagsAndTokensLocalService extends BaseLocalService, PersistedMo
      * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
      * TagsAndTokensLocalServiceUtil} if injection and service tracking are not available.
      */
+
     /**
      * Adds tags and tokens to the entity specified by the entityIndex. This method may
      * throw a SystemException if there is a problem adding the tags and tokens.

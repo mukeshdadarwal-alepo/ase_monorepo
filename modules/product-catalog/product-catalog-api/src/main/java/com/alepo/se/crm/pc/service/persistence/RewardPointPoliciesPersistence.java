@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RewardPointPoliciesPersistence extends BasePersistence<RewardPointPolicies>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface RewardPointPoliciesPersistence extends BasePersistence<RewardPo
      * RewardPointPoliciesUtil} to access the reward point policies persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the reward point policieses where planIndex = &#63; and companyId =
      * &#63;.

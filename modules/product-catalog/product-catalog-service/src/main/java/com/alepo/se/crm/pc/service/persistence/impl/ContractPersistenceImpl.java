@@ -94,7 +94,6 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
     private FinderPath _finderPathFetchByName;
     private FinderPath _finderPathCountByName;
 
-
     /**
      * Returns the contract where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchContractException</code> if it could not be found.
@@ -327,7 +326,6 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the contracts where companyId = &#63;.
@@ -802,7 +800,6 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "contract.companyId = ?";
-
 
     public ContractPersistenceImpl()
     {
@@ -1448,7 +1445,6 @@ public class ContractPersistenceImpl extends BasePersistenceImpl<Contract> imple
             "availableFrom", "withdrawOn", "customField1", "customField2", "customField3", "customField4", "customField5", "customNumField1",
             "customNumField2", "customNumField3", "customNumField4", "customNumField5", "customNumField6", "customNumField7", "customNumField8",
             "customNumField9", "customNumField10", "customDate1", "customDate2", "customDate3", "customDate4", "customDate5"});
-
 
     @Override
     protected FinderCache getFinderCache()

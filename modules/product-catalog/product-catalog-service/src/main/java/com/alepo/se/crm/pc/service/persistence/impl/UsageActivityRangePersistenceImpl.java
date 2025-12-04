@@ -92,7 +92,6 @@ public class UsageActivityRangePersistenceImpl extends BasePersistenceImpl<Usage
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the usage activity ranges where companyId = &#63;.
      *
@@ -571,7 +570,6 @@ public class UsageActivityRangePersistenceImpl extends BasePersistenceImpl<Usage
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "usageActivityRange.companyId = ?";
-
 
     public UsageActivityRangePersistenceImpl()
     {
@@ -1177,7 +1175,6 @@ public class UsageActivityRangePersistenceImpl extends BasePersistenceImpl<Usage
     private static final Log _log = LogFactoryUtil.getLog(UsageActivityRangePersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"activityRangeID", "activityID", "activityRangePeriod", "lowUsageValue", "normalUsageValue", "heavyUsageValue"});
-
 
     @Override
     protected FinderCache getFinderCache()

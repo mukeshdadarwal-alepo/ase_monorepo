@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface TaxTypesExtendedModel extends BaseModel<TaxTypesExtended>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface TaxTypesExtendedModel extends BaseModel<TaxTypesExtended>, Shar
      * types extended model instance should use the {@link TaxTypesExtended} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this tax types extended.
      *

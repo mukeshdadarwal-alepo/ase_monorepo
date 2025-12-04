@@ -53,7 +53,6 @@ public class ServiceAllowanceLocalServiceImpl extends ServiceAllowanceLocalServi
     private static final Log logger = LogFactoryUtil.getLog(ServiceAllowanceLocalServiceImpl.class);
     private static Map<Long, List<ServiceAllowance>> allServiceAllowanceListMap = new ConcurrentHashMap<Long, List<ServiceAllowance>>();
 
-
     /**
      * Retrieves all service banks associated with a given service option. This method
      * fetches a list of all service allowance banks linked to a specific service option.

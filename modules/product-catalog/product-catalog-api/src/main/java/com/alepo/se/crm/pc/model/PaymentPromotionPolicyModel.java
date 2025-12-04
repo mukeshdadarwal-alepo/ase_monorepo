@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PaymentPromotionPolicyModel extends BaseModel<PaymentPromotionPolicy>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface PaymentPromotionPolicyModel extends BaseModel<PaymentPromotionP
      * payment promotion policy model instance should use the {@link
      * PaymentPromotionPolicy} interface instead.
      */
+
     /**
      * Returns the primary key of this payment promotion policy.
      *

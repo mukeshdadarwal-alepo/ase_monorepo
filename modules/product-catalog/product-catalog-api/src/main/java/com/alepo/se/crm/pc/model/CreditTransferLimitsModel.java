@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface CreditTransferLimitsModel extends BaseModel<CreditTransferLimits>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface CreditTransferLimitsModel extends BaseModel<CreditTransferLimit
      * transfer limits model instance should use the {@link CreditTransferLimits}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this credit transfer limits.
      *

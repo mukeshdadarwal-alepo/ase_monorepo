@@ -47,7 +47,6 @@ public class PromotionalOfferTable extends BaseTable<PromotionalOfferTable>
     public final Column<PromotionalOfferTable, Integer> promotionType = createColumn("PromotionType", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private PromotionalOfferTable()
     {
         super("promotionalOffer", PromotionalOfferTable::new);

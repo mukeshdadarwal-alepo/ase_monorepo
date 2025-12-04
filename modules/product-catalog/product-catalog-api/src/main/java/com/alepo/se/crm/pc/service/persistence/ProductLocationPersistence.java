@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ProductLocationPersistence extends BasePersistence<ProductLocation>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ProductLocationPersistence extends BasePersistence<ProductLocat
      * ProductLocationUtil} to access the product location persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the product locations where companyId = &#63;.
      *

@@ -41,7 +41,6 @@ public class CreditTransferPolicyLocalServiceImpl extends CreditTransferPolicyLo
 
     private static Log logger_ = LogFactoryUtil.getLog(CreditTransferPolicyLocalServiceImpl.class);
 
-
     /**
      * Updates an existing credit transfer policy with new information. This method is
      * crucial for maintaining the relevance and accuracy of credit transfer rules as

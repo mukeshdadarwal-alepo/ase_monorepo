@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class ServiceAllowanceLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class ServiceAllowanceLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ServiceAllowanceLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the service allowance to the database. Also notifies the appropriate model
      * listeners.

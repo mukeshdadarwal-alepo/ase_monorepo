@@ -40,7 +40,6 @@ public class PromotionalPolicyTable extends BaseTable<PromotionalPolicyTable>
     public final Column<PromotionalPolicyTable, Integer> promotionalGlCode = createColumn("PromotionalGLCode", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
 
-
     private PromotionalPolicyTable()
     {
         super("promotionalpolicy", PromotionalPolicyTable::new);

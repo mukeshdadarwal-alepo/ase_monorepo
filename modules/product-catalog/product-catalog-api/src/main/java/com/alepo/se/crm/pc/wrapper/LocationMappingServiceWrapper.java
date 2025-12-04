@@ -30,7 +30,6 @@ public class LocationMappingServiceWrapper extends LocationMappingLocalServiceWr
 
     private static final Log _logger = LogFactoryUtil.getLog(LocationMappingServiceWrapper.class);
 
-
     public LocationMappingServiceWrapper()
     {
         super(null);

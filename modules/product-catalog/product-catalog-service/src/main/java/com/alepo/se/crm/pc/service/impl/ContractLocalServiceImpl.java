@@ -49,7 +49,6 @@ public class ContractLocalServiceImpl extends ContractLocalServiceBaseImpl
 
     private static final Log logger = LogFactoryUtil.getLog(ContractLocalServiceImpl.class);
 
-
     /**
      * Finds a single contract by its name.
      *

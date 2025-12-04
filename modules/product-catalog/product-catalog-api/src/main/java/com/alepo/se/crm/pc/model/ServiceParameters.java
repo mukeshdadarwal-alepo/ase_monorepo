@@ -63,7 +63,6 @@ public interface ServiceParameters extends PersistedModel, ServiceParametersMode
         }
     };
 
-
     /**
      * Retrieves the default value of a service parameter.
      *

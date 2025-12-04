@@ -95,7 +95,6 @@ public class ServiceOptionsFeesPersistenceImpl extends BasePersistenceImpl<Servi
     private FinderPath _finderPathWithoutPaginationFindByServiceOption;
     private FinderPath _finderPathCountByServiceOption;
 
-
     /**
      * Returns all the service options feeses where serviceOptionIndex = &#63; and
      * companyId = &#63;.
@@ -613,7 +612,6 @@ public class ServiceOptionsFeesPersistenceImpl extends BasePersistenceImpl<Servi
     private FinderPath _finderPathFetchByServiceOptionAndFeeType;
     private FinderPath _finderPathCountByServiceOptionAndFeeType;
 
-
     /**
      * Returns the service options fees where serviceOptionIndex = &#63; and feeTypeIndex
      * = &#63; and companyId = &#63; or throws a
@@ -841,7 +839,6 @@ public class ServiceOptionsFeesPersistenceImpl extends BasePersistenceImpl<Servi
     private FinderPath _finderPathWithPaginationFindByServiceOptionAndFeeCategory;
     private FinderPath _finderPathWithoutPaginationFindByServiceOptionAndFeeCategory;
     private FinderPath _finderPathCountByServiceOptionAndFeeCategory;
-
 
     /**
      * Returns all the service options feeses where serviceOptionIndex = &#63; and
@@ -1390,7 +1387,6 @@ public class ServiceOptionsFeesPersistenceImpl extends BasePersistenceImpl<Servi
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the service options feeses where companyId = &#63;.
      *
@@ -1869,7 +1865,6 @@ public class ServiceOptionsFeesPersistenceImpl extends BasePersistenceImpl<Servi
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "serviceOptionsFees.companyId = ?";
-
 
     public ServiceOptionsFeesPersistenceImpl()
     {
@@ -2518,7 +2513,6 @@ public class ServiceOptionsFeesPersistenceImpl extends BasePersistenceImpl<Servi
     private static final Log _log = LogFactoryUtil.getLog(ServiceOptionsFeesPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"serviceOptionFeeIndex", "serviceOptionIndex", "feeTypeIndex",
             "feeType", "feeAmount", "referenceColumn", "feeMultiplier", "feeCategory"});
-
 
     @Override
     protected FinderCache getFinderCache()

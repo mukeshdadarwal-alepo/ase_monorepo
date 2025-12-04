@@ -32,7 +32,6 @@ public class ContractServiceWrapper extends ContractLocalServiceWrapper
 
     private static final Log _logger = LogFactoryUtil.getLog(ContractServiceWrapper.class);
 
-
     public ContractServiceWrapper()
     {
         super(null);

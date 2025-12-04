@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class ProductLocationLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class ProductLocationLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ProductLocationLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the product location to the database. Also notifies the appropriate model
      * listeners.

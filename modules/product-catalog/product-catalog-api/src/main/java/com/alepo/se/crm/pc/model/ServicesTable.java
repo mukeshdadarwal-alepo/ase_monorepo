@@ -40,7 +40,6 @@ public class ServicesTable extends BaseTable<ServicesTable>
     public final Column<ServicesTable, String> serviceDisplayName = createColumn("ServiceDisplayName", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
 
-
     private ServicesTable()
     {
         super("services", ServicesTable::new);

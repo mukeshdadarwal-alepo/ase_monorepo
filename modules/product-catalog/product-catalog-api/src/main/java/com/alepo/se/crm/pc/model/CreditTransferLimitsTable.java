@@ -68,7 +68,6 @@ public class CreditTransferLimitsTable extends BaseTable<CreditTransferLimitsTab
     public final Column<CreditTransferLimitsTable, Date> customDate4 = createColumn("CUSTOMDATE4", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<CreditTransferLimitsTable, Date> customDate5 = createColumn("CUSTOMDATE5", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
-
     private CreditTransferLimitsTable()
     {
         super("creditTransferLimits", CreditTransferLimitsTable::new);

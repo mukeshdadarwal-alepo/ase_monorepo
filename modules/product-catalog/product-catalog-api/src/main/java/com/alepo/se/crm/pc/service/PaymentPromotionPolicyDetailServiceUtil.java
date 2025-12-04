@@ -25,7 +25,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class PaymentPromotionPolicyDetailServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -33,6 +32,7 @@ public class PaymentPromotionPolicyDetailServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.PaymentPromotionPolicyDetailServiceImpl</
      * code> and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

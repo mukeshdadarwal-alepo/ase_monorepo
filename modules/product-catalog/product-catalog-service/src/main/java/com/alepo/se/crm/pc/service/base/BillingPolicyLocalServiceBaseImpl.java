@@ -12,12 +12,14 @@
 package com.alepo.se.crm.pc.service.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.BillingPolicy;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalService;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
 import com.alepo.se.crm.pc.service.persistence.AccountsSwitchFeesPersistence;
 import com.alepo.se.crm.pc.service.persistence.AffiliatePlanPersistence;
 import com.alepo.se.crm.pc.service.persistence.BillingPolicyPersistence;
+import com.alepo.se.crm.pc.service.persistence.BusinessRulePersistence;
 import com.alepo.se.crm.pc.service.persistence.ChargePolicyPersistence;
 import com.alepo.se.crm.pc.service.persistence.ContractPersistence;
 import com.alepo.se.crm.pc.service.persistence.CreditTransferLimitsPersistence;
@@ -34,6 +36,7 @@ import com.alepo.se.crm.pc.service.persistence.PackageAdvisorPersistence;
 import com.alepo.se.crm.pc.service.persistence.ParameterMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PaymentPromotionPolicyDetailPersistence;
 import com.alepo.se.crm.pc.service.persistence.PaymentPromotionPolicyPersistence;
+import com.alepo.se.crm.pc.service.persistence.PlanBusinessRuleMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanContractMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanServiceOptionsPersistence;
@@ -109,7 +112,6 @@ public abstract class BillingPolicyLocalServiceBaseImpl extends BaseLocalService
             BillingPolicyLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -118,6 +120,7 @@ public abstract class BillingPolicyLocalServiceBaseImpl extends BaseLocalService
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>BillingPolicyLocalServiceUtil</code>.
      */
+
     /**
      * Adds the billing policy to the database. Also notifies the appropriate model
      * listeners.
@@ -560,6 +563,8 @@ public abstract class BillingPolicyLocalServiceBaseImpl extends BaseLocalService
     @Reference
     protected BillingPolicyPersistence billingPolicyPersistence;
     @Reference
+    protected BusinessRulePersistence businessRulePersistence;
+    @Reference
     protected ChargePolicyPersistence chargePolicyPersistence;
     @Reference
     protected ContractPersistence contractPersistence;
@@ -593,6 +598,8 @@ public abstract class BillingPolicyLocalServiceBaseImpl extends BaseLocalService
     protected PaymentPromotionPolicyDetailPersistence paymentPromotionPolicyDetailPersistence;
     @Reference
     protected PlanPersistence planPersistence;
+    @Reference
+    protected PlanBusinessRuleMappingPersistence planBusinessRuleMappingPersistence;
     @Reference
     protected PlanContractMappingPersistence planContractMappingPersistence;
     @Reference

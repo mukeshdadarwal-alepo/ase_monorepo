@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class DiscountPoliciesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class DiscountPoliciesLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.DiscountPoliciesLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the discount policies to the database. Also notifies the appropriate model
      * listeners.

@@ -11,12 +11,14 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.ChargePolicy;
 import com.alepo.se.crm.pc.service.ChargePolicyLocalService;
 import com.alepo.se.crm.pc.service.ChargePolicyLocalServiceUtil;
 import com.alepo.se.crm.pc.service.persistence.AccountsSwitchFeesPersistence;
 import com.alepo.se.crm.pc.service.persistence.AffiliatePlanPersistence;
 import com.alepo.se.crm.pc.service.persistence.BillingPolicyPersistence;
+import com.alepo.se.crm.pc.service.persistence.BusinessRulePersistence;
 import com.alepo.se.crm.pc.service.persistence.ChargePolicyPersistence;
 import com.alepo.se.crm.pc.service.persistence.ContractPersistence;
 import com.alepo.se.crm.pc.service.persistence.CreditTransferLimitsPersistence;
@@ -33,6 +35,7 @@ import com.alepo.se.crm.pc.service.persistence.PackageAdvisorPersistence;
 import com.alepo.se.crm.pc.service.persistence.ParameterMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PaymentPromotionPolicyDetailPersistence;
 import com.alepo.se.crm.pc.service.persistence.PaymentPromotionPolicyPersistence;
+import com.alepo.se.crm.pc.service.persistence.PlanBusinessRuleMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanContractMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanServiceOptionsPersistence;
@@ -108,7 +111,6 @@ public abstract class ChargePolicyLocalServiceBaseImpl extends BaseLocalServiceI
             ChargePolicyLocalService,
             IdentifiableOSGiService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -117,6 +119,7 @@ public abstract class ChargePolicyLocalServiceBaseImpl extends BaseLocalServiceI
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>ChargePolicyLocalServiceUtil</code>.
      */
+
     /**
      * Adds the charge policy to the database. Also notifies the appropriate model
      * listeners.
@@ -548,6 +551,8 @@ public abstract class ChargePolicyLocalServiceBaseImpl extends BaseLocalServiceI
     protected AffiliatePlanPersistence affiliatePlanPersistence;
     @Reference
     protected BillingPolicyPersistence billingPolicyPersistence;
+    @Reference
+    protected BusinessRulePersistence businessRulePersistence;
     protected ChargePolicyLocalService chargePolicyLocalService;
     @Reference
     protected ChargePolicyPersistence chargePolicyPersistence;
@@ -583,6 +588,8 @@ public abstract class ChargePolicyLocalServiceBaseImpl extends BaseLocalServiceI
     protected PaymentPromotionPolicyDetailPersistence paymentPromotionPolicyDetailPersistence;
     @Reference
     protected PlanPersistence planPersistence;
+    @Reference
+    protected PlanBusinessRuleMappingPersistence planBusinessRuleMappingPersistence;
     @Reference
     protected PlanContractMappingPersistence planContractMappingPersistence;
     @Reference

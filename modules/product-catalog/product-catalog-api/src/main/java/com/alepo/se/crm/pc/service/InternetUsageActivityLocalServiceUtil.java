@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class InternetUsageActivityLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class InternetUsageActivityLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.InternetUsageActivityLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the internet usage activity to the database. Also notifies the appropriate
      * model listeners.

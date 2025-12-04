@@ -36,7 +36,6 @@ public class ServiceParametersWrapper extends ServiceParametersLocalServiceWrapp
     private static final Log _logger = LogFactoryUtil.getLog(ServiceParametersWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ServiceParameters entity does not belong to the current company";
 
-
     public ServiceParametersWrapper()
     {
         super(null);

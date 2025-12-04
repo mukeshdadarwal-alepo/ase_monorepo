@@ -32,7 +32,6 @@ public class ServiceOptionsFeesWrapper extends ServiceOptionsFeesLocalServiceWra
     private static final Log _logger = LogFactoryUtil.getLog(ServiceOptionsFeesWrapper.class);
     private static final String COMPANY_MISMATCH_MESSAGE = "ServiceOptionsFees entity does not belong to the current company";
 
-
     public ServiceOptionsFeesWrapper()
     {
         super(null);

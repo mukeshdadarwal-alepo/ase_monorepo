@@ -92,7 +92,6 @@ public class ProductLocationPersistenceImpl extends BasePersistenceImpl<ProductL
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the product locations where companyId = &#63;.
      *
@@ -571,7 +570,6 @@ public class ProductLocationPersistenceImpl extends BasePersistenceImpl<ProductL
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "productLocation.companyId = ?";
-
 
     public ProductLocationPersistenceImpl()
     {
@@ -1176,7 +1174,6 @@ public class ProductLocationPersistenceImpl extends BasePersistenceImpl<ProductL
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No ProductLocation exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(ProductLocationPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"planIndex", "ppCardTemplateIndex"});
-
 
     @Override
     protected FinderCache getFinderCache()

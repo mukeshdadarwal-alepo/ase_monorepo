@@ -94,7 +94,6 @@ public class FeesTypePersistenceImpl extends BasePersistenceImpl<FeesType> imple
     private FinderPath _finderPathFetchByName;
     private FinderPath _finderPathCountByName;
 
-
     /**
      * Returns the fees type where name = &#63; and companyId = &#63; or throws a
      * <code>NoSuchFeesTypeException</code> if it could not be found.
@@ -327,7 +326,6 @@ public class FeesTypePersistenceImpl extends BasePersistenceImpl<FeesType> imple
     private FinderPath _finderPathFetchByGLCode;
     private FinderPath _finderPathCountByGLCode;
 
-
     /**
      * Returns the fees type where glCode = &#63; and companyId = &#63; or throws a
      * <code>NoSuchFeesTypeException</code> if it could not be found.
@@ -533,7 +531,6 @@ public class FeesTypePersistenceImpl extends BasePersistenceImpl<FeesType> imple
     private FinderPath _finderPathWithPaginationFindByFeeCategory;
     private FinderPath _finderPathWithoutPaginationFindByFeeCategory;
     private FinderPath _finderPathCountByFeeCategory;
-
 
     /**
      * Returns all the fees types where feeCategory = &#63; and companyId = &#63;.
@@ -1045,7 +1042,6 @@ public class FeesTypePersistenceImpl extends BasePersistenceImpl<FeesType> imple
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the fees types where companyId = &#63;.
      *
@@ -1519,7 +1515,6 @@ public class FeesTypePersistenceImpl extends BasePersistenceImpl<FeesType> imple
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "feesType.companyId = ?";
-
 
     public FeesTypePersistenceImpl()
     {
@@ -2158,7 +2153,6 @@ public class FeesTypePersistenceImpl extends BasePersistenceImpl<FeesType> imple
     private static final Log _log = LogFactoryUtil.getLog(FeesTypePersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"feeTypeIndex", "name", "description", "glCode", "feeCategory"});
-
 
     @Override
     protected FinderCache getFinderCache()

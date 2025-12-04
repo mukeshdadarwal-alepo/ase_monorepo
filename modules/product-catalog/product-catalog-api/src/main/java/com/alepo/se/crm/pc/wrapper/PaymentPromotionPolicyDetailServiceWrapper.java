@@ -31,7 +31,6 @@ public class PaymentPromotionPolicyDetailServiceWrapper extends PaymentPromotion
 
     private static final Log _logger = LogFactoryUtil.getLog(PaymentPromotionPolicyDetailServiceWrapper.class);
 
-
     public PaymentPromotionPolicyDetailServiceWrapper()
     {
         super(null);

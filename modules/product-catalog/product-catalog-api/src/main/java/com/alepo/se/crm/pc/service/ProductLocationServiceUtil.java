@@ -24,7 +24,6 @@ package com.alepo.se.crm.pc.service;
  */
 public class ProductLocationServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -32,6 +31,7 @@ public class ProductLocationServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ProductLocationServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Returns the OSGi service identifier.
      *

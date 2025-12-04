@@ -93,7 +93,6 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
     private FinderPath _finderPathFetchByFreezeAccountPolicyName;
     private FinderPath _finderPathCountByFreezeAccountPolicyName;
 
-
     /**
      * Returns the freeze account policy where freezeAccountPolicyName = &#63; and
      * companyId = &#63; or throws a <code>NoSuchFreezeAccountPolicyException</code> if it
@@ -321,7 +320,6 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
     private FinderPath _finderPathWithPaginationFindByActiveFreezePolicies;
     private FinderPath _finderPathWithoutPaginationFindByActiveFreezePolicies;
     private FinderPath _finderPathCountByActiveFreezePolicies;
-
 
     /**
      * Returns all the freeze account policies where active = &#63; and companyId = &#63;.
@@ -840,7 +838,6 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
 
-
     /**
      * Returns all the freeze account policies where companyId = &#63;.
      *
@@ -1322,7 +1319,6 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "freezeAccountPolicy.companyId = ?";
-
 
     public FreezeAccountPolicyPersistenceImpl()
     {
@@ -1962,7 +1958,6 @@ public class FreezeAccountPolicyPersistenceImpl extends BasePersistenceImpl<Free
     private static final Set<String> _badColumnNames = SetUtil
             .fromArray(new String[]{"freezeAccountPolicyIndex", "freezeAccountPolicyName", "description", "maxFreezePeriod", "minInterval",
                     "maxTimesInYear", "fixedFreezeFee", "glCodeForFixedFreezeFee", "active", "freezeFeePerBillingCycle", "glCodePerBillingCycle"});
-
 
     @Override
     protected FinderCache getFinderCache()

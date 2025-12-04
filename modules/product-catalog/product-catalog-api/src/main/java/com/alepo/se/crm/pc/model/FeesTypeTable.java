@@ -35,7 +35,6 @@ public class FeesTypeTable extends BaseTable<FeesTypeTable>
     public final Column<FeesTypeTable, Integer> glCode = createColumn("GLCode", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<FeesTypeTable, Integer> feeCategory = createColumn("FeeCategory", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 
-
     private FeesTypeTable()
     {
         super("feesType", FeesTypeTable::new);

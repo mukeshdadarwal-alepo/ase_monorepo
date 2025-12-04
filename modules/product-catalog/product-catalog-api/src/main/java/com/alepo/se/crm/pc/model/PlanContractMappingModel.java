@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PlanContractMappingModel extends BaseModel<PlanContractMapping>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public interface PlanContractMappingModel extends BaseModel<PlanContractMapping>
      * contract mapping model instance should use the {@link PlanContractMapping}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this plan contract mapping.
      *

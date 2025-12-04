@@ -40,7 +40,6 @@ import java.util.Set;
  */
 public class ServiceParametersLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public class ServiceParametersLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ServiceParametersLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the service parameters to the database. Also notifies the appropriate model
      * listeners.

@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class LocationPlanMappingLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class LocationPlanMappingLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.LocationPlanMappingLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the location plan mapping to the database. Also notifies the appropriate model
      * listeners.
@@ -340,6 +340,18 @@ public class LocationPlanMappingLocalServiceUtil
 
 
     /**
+     * Gets location indices for a plan (optimized for company).
+     *
+     * @param planIndex The plan index
+     * @return List of location indices
+     */
+    public static List<Long> getLocationsByPlanIndex(long planIndex)
+    {
+        return getService().getLocationsByPlanIndex(planIndex);
+    }
+
+
+    /**
      * Returns the OSGi service identifier.
      *
      * @return the OSGi service identifier
@@ -371,6 +383,18 @@ public class LocationPlanMappingLocalServiceUtil
     public static List<LocationPlanMapping> getPlanLocationList(long planIndex) throws SystemException
     {
         return getService().getPlanLocationList(planIndex);
+    }
+
+
+    /**
+     * Gets plan location mappings for a plan (optimized for company).
+     *
+     * @param planIndex The plan index
+     * @return List of LocationPlanMapping objects
+     */
+    public static List<LocationPlanMapping> getPlanLocationMappings(long planIndex)
+    {
+        return getService().getPlanLocationMappings(planIndex);
     }
 
 

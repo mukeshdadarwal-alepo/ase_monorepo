@@ -36,7 +36,6 @@ public class RewardPointPoliciesTable extends BaseTable<RewardPointPoliciesTable
             Column.FLAG_DEFAULT);
     public final Column<RewardPointPoliciesTable, Float> amount = createColumn("Amount", Float.class, Types.FLOAT, Column.FLAG_DEFAULT);
 
-
     private RewardPointPoliciesTable()
     {
         super("rewardPointPolicies", RewardPointPoliciesTable::new);

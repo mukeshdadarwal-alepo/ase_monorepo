@@ -44,7 +44,6 @@ public class PackageAdvisorLogTable extends BaseTable<PackageAdvisorLogTable>
     public final Column<PackageAdvisorLogTable, String> suggestedPlanList = createColumn("SuggestedPlanList", String.class, Types.VARCHAR,
             Column.FLAG_DEFAULT);
 
-
     private PackageAdvisorLogTable()
     {
         super("packageadvisorlog", PackageAdvisorLogTable::new);

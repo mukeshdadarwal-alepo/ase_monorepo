@@ -63,7 +63,6 @@ public class ServiceParametersTable extends BaseTable<ServiceParametersTable>
             Column.FLAG_DEFAULT);
     public final Column<ServiceParametersTable, String> packageName = createColumn("packageName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
-
     private ServiceParametersTable()
     {
         super("ServiceParameters", ServiceParametersTable::new);

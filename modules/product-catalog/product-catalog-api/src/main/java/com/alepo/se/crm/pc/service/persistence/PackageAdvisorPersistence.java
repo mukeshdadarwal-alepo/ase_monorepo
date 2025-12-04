@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PackageAdvisorPersistence extends BasePersistence<PackageAdvisor>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PackageAdvisorPersistence extends BasePersistence<PackageAdviso
      * PackageAdvisorUtil} to access the package advisor persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the package advisors where companyId = &#63;.
      *

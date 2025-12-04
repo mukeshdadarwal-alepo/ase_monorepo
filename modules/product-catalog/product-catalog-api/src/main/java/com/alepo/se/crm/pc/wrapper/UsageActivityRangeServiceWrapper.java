@@ -31,7 +31,6 @@ public class UsageActivityRangeServiceWrapper extends UsageActivityRangeLocalSer
 
     private static final Log _logger = LogFactoryUtil.getLog(UsageActivityRangeServiceWrapper.class);
 
-
     public UsageActivityRangeServiceWrapper()
     {
         super(null);

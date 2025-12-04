@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface AffiliatePlanPersistence extends BasePersistence<AffiliatePlan>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface AffiliatePlanPersistence extends BasePersistence<AffiliatePlan>
      * AffiliatePlanUtil} to access the affiliate plan persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the affiliate plans where planIndex = &#63; and companyId = &#63;.
      *

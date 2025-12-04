@@ -37,7 +37,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ParameterMappingModel extends BaseModel<ParameterMapping>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public interface ParameterMappingModel extends BaseModel<ParameterMapping>, Shar
      * parameter mapping model instance should use the {@link ParameterMapping} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this parameter mapping.
      *

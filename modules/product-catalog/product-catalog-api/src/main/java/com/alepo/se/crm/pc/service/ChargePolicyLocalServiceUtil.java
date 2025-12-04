@@ -37,7 +37,6 @@ import java.util.List;
  */
 public class ChargePolicyLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -45,6 +44,7 @@ public class ChargePolicyLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.ChargePolicyLocalServiceImpl</code> and
      * rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the charge policy to the database. Also notifies the appropriate model
      * listeners.

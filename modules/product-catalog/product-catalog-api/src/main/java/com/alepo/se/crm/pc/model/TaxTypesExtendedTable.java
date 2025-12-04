@@ -70,7 +70,6 @@ public class TaxTypesExtendedTable extends BaseTable<TaxTypesExtendedTable>
             Column.FLAG_DEFAULT);
     public final Column<TaxTypesExtendedTable, Integer> taxTenGlCode = createColumn("TAX10GLCODE", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 
-
     private TaxTypesExtendedTable()
     {
         super("taxtypesextended", TaxTypesExtendedTable::new);

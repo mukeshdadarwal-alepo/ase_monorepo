@@ -40,7 +40,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface BillingPolicyModel extends BaseModel<BillingPolicy>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -48,6 +47,7 @@ public interface BillingPolicyModel extends BaseModel<BillingPolicy>, ShardedMod
      * billing policy model instance should use the {@link BillingPolicy} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this billing policy.
      *

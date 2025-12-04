@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface UsageActivityRangeModel extends BaseModel<UsageActivityRange>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface UsageActivityRangeModel extends BaseModel<UsageActivityRange>, 
      * activity range model instance should use the {@link UsageActivityRange} interface
      * instead.
      */
+
     /**
      * Returns the primary key of this usage activity range.
      *

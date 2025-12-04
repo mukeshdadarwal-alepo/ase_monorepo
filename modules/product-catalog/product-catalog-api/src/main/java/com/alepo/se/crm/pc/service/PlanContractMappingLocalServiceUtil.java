@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class PlanContractMappingLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class PlanContractMappingLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.PlanContractMappingLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the plan contract mapping to the database. Also notifies the appropriate model
      * listeners.

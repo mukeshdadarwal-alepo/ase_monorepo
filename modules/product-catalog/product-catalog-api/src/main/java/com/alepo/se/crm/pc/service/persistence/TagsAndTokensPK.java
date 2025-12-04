@@ -28,7 +28,6 @@ public class TagsAndTokensPK implements Comparable<TagsAndTokensPK>, Serializabl
     public long entityIndex;
     public String tagToken;
 
-
     public TagsAndTokensPK()
     {
     }

@@ -46,7 +46,6 @@ public class ServicesImpl extends ServicesBaseImpl
     public static final int SERVICE_CUG_ = 4;
     public static final int SERVICE_CONTENT_ = 5;
 
-
     /**
      * Retrieves the add command for a given target system.
      *

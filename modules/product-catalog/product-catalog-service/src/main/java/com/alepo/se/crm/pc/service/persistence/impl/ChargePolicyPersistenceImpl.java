@@ -92,7 +92,6 @@ public class ChargePolicyPersistenceImpl extends BasePersistenceImpl<ChargePolic
     private FinderPath _finderPathFetchByChargePolicyName;
     private FinderPath _finderPathCountByChargePolicyName;
 
-
     /**
      * Returns the charge policy where chargePolicyName = &#63; and companyId = &#63; or
      * throws a <code>NoSuchChargePolicyException</code> if it could not be found.
@@ -329,7 +328,6 @@ public class ChargePolicyPersistenceImpl extends BasePersistenceImpl<ChargePolic
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the charge policies where companyId = &#63;.
@@ -805,7 +803,6 @@ public class ChargePolicyPersistenceImpl extends BasePersistenceImpl<ChargePolic
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "chargePolicy.companyId = ?";
-
 
     public ChargePolicyPersistenceImpl()
     {
@@ -1413,7 +1410,6 @@ public class ChargePolicyPersistenceImpl extends BasePersistenceImpl<ChargePolic
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ChargePolicy exists with the primary key ";
     private static final String _NO_SUCH_ENTITY_WITH_KEY = "No ChargePolicy exists with the key {";
     private static final Log _log = LogFactoryUtil.getLog(ChargePolicyPersistenceImpl.class);
-
 
     @Override
     protected FinderCache getFinderCache()

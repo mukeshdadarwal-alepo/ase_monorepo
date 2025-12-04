@@ -34,7 +34,6 @@ public class TagsAndTokensTable extends BaseTable<TagsAndTokensTable>
     public final Column<TagsAndTokensTable, Integer> type = createColumn("type", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<TagsAndTokensTable, String> tagToken = createColumn("tag_token", String.class, Types.VARCHAR, Column.FLAG_PRIMARY);
 
-
     private TagsAndTokensTable()
     {
         super("tagsandtokens", TagsAndTokensTable::new);

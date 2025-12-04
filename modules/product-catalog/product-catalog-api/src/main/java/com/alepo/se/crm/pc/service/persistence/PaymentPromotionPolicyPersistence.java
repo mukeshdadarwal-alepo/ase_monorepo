@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PaymentPromotionPolicyPersistence extends BasePersistence<PaymentPromotionPolicy>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -42,6 +41,7 @@ public interface PaymentPromotionPolicyPersistence extends BasePersistence<Payme
      * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this
      * interface.
      */
+
     /**
      * Returns the payment promotion policy where paymentMethod = &#63; and companyId =
      * &#63; or throws a <code>NoSuchPaymentPromotionPolicyException</code> if it could

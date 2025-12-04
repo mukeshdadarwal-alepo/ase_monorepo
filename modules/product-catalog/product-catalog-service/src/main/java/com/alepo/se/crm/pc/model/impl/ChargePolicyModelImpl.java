@@ -130,7 +130,6 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     @Deprecated
     public static final long CHARGEPOLICYINDEX_COLUMN_BITMASK = 4L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -385,7 +384,6 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -1267,7 +1265,6 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     private Date _customDate4;
     private Date _customDate5;
 
-
     public <T> T getColumnValue(String columnName)
     {
         Function<ChargePolicy, Object> function = _attributeGetterFunctions.get(columnName);
@@ -1323,7 +1320,6 @@ public class ChargePolicyModelImpl extends BaseModelImpl<ChargePolicy> implement
     }
 
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

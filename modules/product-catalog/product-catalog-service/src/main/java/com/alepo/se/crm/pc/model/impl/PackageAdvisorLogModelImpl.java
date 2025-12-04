@@ -107,7 +107,6 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     @Deprecated
     public static final long PACKAGEADVISORLOGINDEX_COLUMN_BITMASK = 2L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -317,7 +316,6 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -782,7 +780,6 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
     private Date _timestamp;
     private String _suggestedPlanList;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -837,7 +834,6 @@ public class PackageAdvisorLogModelImpl extends BaseModelImpl<PackageAdvisorLog>
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

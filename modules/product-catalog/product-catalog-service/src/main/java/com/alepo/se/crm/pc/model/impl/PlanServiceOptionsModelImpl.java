@@ -116,7 +116,6 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     @Deprecated
     public static final long PLANSERVICEOPTIONINDEX_COLUMN_BITMASK = 16L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -315,7 +314,6 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -669,7 +667,6 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
     private long _serviceOptionIndex;
     private long _planIndex;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -717,7 +714,6 @@ public class PlanServiceOptionsModelImpl extends BaseModelImpl<PlanServiceOption
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

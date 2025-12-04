@@ -32,7 +32,6 @@ public class ServiceOptionsServiceWrapper extends ServiceOptionsLocalServiceWrap
 
     private static final Log _logger = LogFactoryUtil.getLog(ServiceOptionsServiceWrapper.class);
 
-
     public ServiceOptionsServiceWrapper()
     {
         super(null);

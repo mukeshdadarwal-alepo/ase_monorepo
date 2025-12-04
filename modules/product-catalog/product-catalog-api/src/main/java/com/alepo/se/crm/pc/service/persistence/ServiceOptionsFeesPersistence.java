@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceOptionsFeesPersistence extends BasePersistence<ServiceOptionsFees>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ServiceOptionsFeesPersistence extends BasePersistence<ServiceOp
      * ServiceOptionsFeesUtil} to access the service options fees persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the service options feeses where serviceOptionIndex = &#63; and
      * companyId = &#63;.

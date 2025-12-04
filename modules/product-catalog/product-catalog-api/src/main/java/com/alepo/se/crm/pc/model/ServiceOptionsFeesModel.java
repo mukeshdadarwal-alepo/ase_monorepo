@@ -38,7 +38,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServiceOptionsFeesModel extends BaseModel<ServiceOptionsFees>, ShardedModel
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public interface ServiceOptionsFeesModel extends BaseModel<ServiceOptionsFees>, 
      * service options fees model instance should use the {@link ServiceOptionsFees}
      * interface instead.
      */
+
     /**
      * Returns the primary key of this service options fees.
      *

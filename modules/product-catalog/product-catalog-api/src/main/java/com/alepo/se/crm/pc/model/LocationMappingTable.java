@@ -48,7 +48,6 @@ public class LocationMappingTable extends BaseTable<LocationMappingTable>
             Column.FLAG_DEFAULT);
     public final Column<LocationMappingTable, Integer> nasIndex = createColumn("NASIndex", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 
-
     private LocationMappingTable()
     {
         super("locationMapping", LocationMappingTable::new);

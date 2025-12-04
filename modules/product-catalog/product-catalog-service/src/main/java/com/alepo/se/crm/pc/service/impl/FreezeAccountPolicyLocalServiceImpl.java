@@ -39,7 +39,6 @@ public class FreezeAccountPolicyLocalServiceImpl extends FreezeAccountPolicyLoca
 
     protected static final Log logger = LogFactoryUtil.getLog(FreezeAccountPolicyLocalServiceImpl.class);
 
-
     /**
      * Fetches the freeze account policy.
      *

@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface LocationPlanMappingPersistence extends BasePersistence<LocationPlanMapping>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface LocationPlanMappingPersistence extends BasePersistence<Location
      * LocationPlanMappingUtil} to access the location plan mapping persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the location plan mappings where planIndex = &#63; and companyId =
      * &#63;.

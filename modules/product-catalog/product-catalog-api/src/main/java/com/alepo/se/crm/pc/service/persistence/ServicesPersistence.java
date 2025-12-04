@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface ServicesPersistence extends BasePersistence<Services>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface ServicesPersistence extends BasePersistence<Services>
      * to access the services persistence. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns the services where serviceName = &#63; and companyId = &#63; or throws a
      * <code>NoSuchServicesException</code> if it could not be found.

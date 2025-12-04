@@ -153,7 +153,6 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     @Deprecated
     public static final long DISPLAYORDER_COLUMN_BITMASK = 128L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -403,7 +402,6 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -1321,7 +1319,6 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
     private boolean _serviceIdentifier;
     private String _packageName;
 
-
     public <T> T getColumnValue(String columnName)
     {
         columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1384,7 +1381,6 @@ public class ServiceParametersModelImpl extends BaseModelImpl<ServiceParameters>
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {

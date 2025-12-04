@@ -55,7 +55,6 @@ public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl
     private static Map<String, Services> allServiceMap = new ConcurrentHashMap<String, Services>();
     private static final Log logger = LogFactoryUtil.getLog(ServicesLocalServiceImpl.class);
 
-
     /**
      * Retrieves a service by its name. This method looks up a service in the persistent
      * store based on its name. It throws SystemException or NoSuchServicesException if

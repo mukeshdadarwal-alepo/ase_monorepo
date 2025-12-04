@@ -28,7 +28,6 @@ public class AuditTrailAspect
     public static final int UPDATE = 2;
     public static final int DELETE = 3;
 
-
     /**
      * Logs the audit trail for add/create operations. This method is called by an aspect
      * that intercepts add operations on entities. It captures the state of the entity

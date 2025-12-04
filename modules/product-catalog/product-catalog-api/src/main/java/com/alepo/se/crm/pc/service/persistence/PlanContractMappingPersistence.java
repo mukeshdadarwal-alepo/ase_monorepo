@@ -33,7 +33,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface PlanContractMappingPersistence extends BasePersistence<PlanContractMapping>
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -41,6 +40,7 @@ public interface PlanContractMappingPersistence extends BasePersistence<PlanCont
      * PlanContractMappingUtil} to access the plan contract mapping persistence. Modify
      * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
      */
+
     /**
      * Returns all the plan contract mappings where planIndex = &#63; and companyId =
      * &#63;.

@@ -11,12 +11,14 @@
  */
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.crm.pc.exception.*;
 import com.alepo.se.crm.pc.model.RewardPointPolicies;
 import com.alepo.se.crm.pc.service.RewardPointPoliciesLocalService;
 import com.alepo.se.crm.pc.service.RewardPointPoliciesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.persistence.AccountsSwitchFeesPersistence;
 import com.alepo.se.crm.pc.service.persistence.AffiliatePlanPersistence;
 import com.alepo.se.crm.pc.service.persistence.BillingPolicyPersistence;
+import com.alepo.se.crm.pc.service.persistence.BusinessRulePersistence;
 import com.alepo.se.crm.pc.service.persistence.ChargePolicyPersistence;
 import com.alepo.se.crm.pc.service.persistence.ContractPersistence;
 import com.alepo.se.crm.pc.service.persistence.CreditTransferLimitsPersistence;
@@ -33,6 +35,7 @@ import com.alepo.se.crm.pc.service.persistence.PackageAdvisorPersistence;
 import com.alepo.se.crm.pc.service.persistence.ParameterMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PaymentPromotionPolicyDetailPersistence;
 import com.alepo.se.crm.pc.service.persistence.PaymentPromotionPolicyPersistence;
+import com.alepo.se.crm.pc.service.persistence.PlanBusinessRuleMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanContractMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanPersistence;
 import com.alepo.se.crm.pc.service.persistence.PlanServiceOptionsPersistence;
@@ -108,7 +111,6 @@ public abstract class RewardPointPoliciesLocalServiceBaseImpl extends BaseLocalS
             IdentifiableOSGiService,
             RewardPointPoliciesLocalService
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -117,6 +119,7 @@ public abstract class RewardPointPoliciesLocalServiceBaseImpl extends BaseLocalS
      * <code>org.osgi.util.tracker.ServiceTracker</code> or use
      * <code>RewardPointPoliciesLocalServiceUtil</code>.
      */
+
     /**
      * Adds the reward point policies to the database. Also notifies the appropriate model
      * listeners.
@@ -551,6 +554,8 @@ public abstract class RewardPointPoliciesLocalServiceBaseImpl extends BaseLocalS
     @Reference
     protected BillingPolicyPersistence billingPolicyPersistence;
     @Reference
+    protected BusinessRulePersistence businessRulePersistence;
+    @Reference
     protected ChargePolicyPersistence chargePolicyPersistence;
     @Reference
     protected ContractPersistence contractPersistence;
@@ -584,6 +589,8 @@ public abstract class RewardPointPoliciesLocalServiceBaseImpl extends BaseLocalS
     protected PaymentPromotionPolicyDetailPersistence paymentPromotionPolicyDetailPersistence;
     @Reference
     protected PlanPersistence planPersistence;
+    @Reference
+    protected PlanBusinessRuleMappingPersistence planBusinessRuleMappingPersistence;
     @Reference
     protected PlanContractMappingPersistence planContractMappingPersistence;
     @Reference

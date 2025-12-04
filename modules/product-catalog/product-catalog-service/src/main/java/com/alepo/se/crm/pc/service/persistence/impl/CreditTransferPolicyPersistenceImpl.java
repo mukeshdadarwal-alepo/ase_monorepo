@@ -95,7 +95,6 @@ public class CreditTransferPolicyPersistenceImpl extends BasePersistenceImpl<Cre
     private FinderPath _finderPathFetchByGifterAndGifteePlan;
     private FinderPath _finderPathCountByGifterAndGifteePlan;
 
-
     /**
      * Returns the credit transfer policy where allowedPlanIndex = &#63; and destPlanIndex
      * = &#63; and companyId = &#63; or throws a
@@ -378,7 +377,6 @@ public class CreditTransferPolicyPersistenceImpl extends BasePersistenceImpl<Cre
     private FinderPath _finderPathWithPaginationFindByCompanyId;
     private FinderPath _finderPathWithoutPaginationFindByCompanyId;
     private FinderPath _finderPathCountByCompanyId;
-
 
     /**
      * Returns all the credit transfer policies where companyId = &#63;.
@@ -863,7 +861,6 @@ public class CreditTransferPolicyPersistenceImpl extends BasePersistenceImpl<Cre
     }
 
     private static final String _FINDER_COLUMN_COMPANYID_COMPANYID_2 = "creditTransferPolicy.companyId = ?";
-
 
     public CreditTransferPolicyPersistenceImpl()
     {
@@ -1495,7 +1492,6 @@ public class CreditTransferPolicyPersistenceImpl extends BasePersistenceImpl<Cre
     private static final Log _log = LogFactoryUtil.getLog(CreditTransferPolicyPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"creditTransferPolicyIndex", "policyName", "allowedPlanIndex",
             "destPlanIndex", "allowedTransfer", "dataCommissionUnit", "chargeAmountType", "dataCommissionType", "description"});
-
 
     @Override
     protected FinderCache getFinderCache()

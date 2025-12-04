@@ -36,7 +36,6 @@ public class PlanServiceOptionsTable extends BaseTable<PlanServiceOptionsTable>
             Column.FLAG_DEFAULT);
     public final Column<PlanServiceOptionsTable, Long> planIndex = createColumn("planindex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 
-
     private PlanServiceOptionsTable()
     {
         super("planserviceoptions", PlanServiceOptionsTable::new);

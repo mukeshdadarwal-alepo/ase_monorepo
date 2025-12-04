@@ -39,7 +39,6 @@ import java.util.List;
  */
 public class CreditTransferLimitsLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -47,6 +46,7 @@ public class CreditTransferLimitsLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.CreditTransferLimitsLocalServiceImpl</code>
      * and rerun ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the credit transfer limits to the database. Also notifies the appropriate
      * model listeners.

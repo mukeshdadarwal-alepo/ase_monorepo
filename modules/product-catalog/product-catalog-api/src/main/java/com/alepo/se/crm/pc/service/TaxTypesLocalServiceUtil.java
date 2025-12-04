@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class TaxTypesLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class TaxTypesLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.TaxTypesLocalServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the tax types to the database. Also notifies the appropriate model listeners.
      *

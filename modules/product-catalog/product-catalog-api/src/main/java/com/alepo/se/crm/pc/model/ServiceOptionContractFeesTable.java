@@ -40,7 +40,6 @@ public class ServiceOptionContractFeesTable extends BaseTable<ServiceOptionContr
     public final Column<ServiceOptionContractFeesTable, Double> feeAmount = createColumn("FeeAmount", Double.class, Types.DOUBLE,
             Column.FLAG_DEFAULT);
 
-
     private ServiceOptionContractFeesTable()
     {
         super("serviceOptionContractFees", ServiceOptionContractFeesTable::new);

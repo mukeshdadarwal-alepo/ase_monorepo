@@ -38,7 +38,6 @@ import java.util.List;
  */
 public class PlanLocalServiceUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
@@ -46,6 +45,7 @@ public class PlanLocalServiceUtil
      * <code>com.alepo.se.crm.pc.service.impl.PlanLocalServiceImpl</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * Adds the plan to the database. Also notifies the appropriate model listeners.
      *

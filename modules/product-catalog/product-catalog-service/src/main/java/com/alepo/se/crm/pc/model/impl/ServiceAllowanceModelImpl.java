@@ -117,7 +117,6 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     @Deprecated
     public static final long SERVICEALLOWANCEINDEX_COLUMN_BITMASK = 8L;
 
-
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
      */
@@ -330,7 +329,6 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @JSON
     @Override
@@ -803,7 +801,6 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     private String _rollOverRule;
     private long _rolloverpoliciesindex;
 
-
     public <T> T getColumnValue(String columnName)
     {
         Function<ServiceAllowance, Object> function = _attributeGetterFunctions.get(columnName);
@@ -845,7 +842,6 @@ public class ServiceAllowanceModelImpl extends BaseModelImpl<ServiceAllowance> i
     }
 
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {
