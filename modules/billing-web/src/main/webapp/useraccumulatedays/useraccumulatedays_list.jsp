@@ -107,7 +107,7 @@ datatableColumns="
     </fnrender>
 
     <fnrender columnIndex="2">
-        return toDateTimeFormat(row['ADJUSTEDONDATE']);
+        return row['ADJUSTEDONDATE'];
     </fnrender>
 
     <fnrender columnIndex="3">
