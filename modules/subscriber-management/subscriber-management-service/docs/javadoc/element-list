@@ -1,0 +1,9 @@
+com.alepo.se.crm.subscriber.aspect
+com.alepo.se.crm.subscriber.model.impl
+com.alepo.se.crm.subscriber.model.util
+com.alepo.se.crm.subscriber.service.base
+com.alepo.se.crm.subscriber.service.http
+com.alepo.se.crm.subscriber.service.impl
+com.alepo.se.crm.subscriber.service.persistence.impl
+com.alepo.se.crm.subscriber.service.persistence.impl.constants
+com.alepo.se.crm.subscriber.utils
