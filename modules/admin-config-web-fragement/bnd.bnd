@@ -1,0 +1,10 @@
+Bundle-Name: Alepo Admin Config Web Fragement
+Bundle-SymbolicName: com.alepo.se.admin.config.web.fragement
+Bundle-Version: 12.3.1
+Fragment-Host: com.liferay.configuration.admin.web;bundle-version="5.0.9"
+Portal-Bundle-Version: 7.4.1
+Export-Package:\
+    com.liferay.configuration.admin.web.internal.display.context,\
+    com.liferay.configuration.admin.web.internal.model,\
+    com.liferay.configuration.admin.web.internal.portlet.action,\
+    com.liferay.configuration.admin.web.internal.util
