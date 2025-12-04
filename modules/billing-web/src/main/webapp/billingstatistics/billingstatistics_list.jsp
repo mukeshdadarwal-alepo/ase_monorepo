@@ -21,9 +21,9 @@
 <alepo-datatable:datatable tableIdentifier="oTableBillingStatistics" 
 		datatableColumns="
         table.billingstatistics.billingstatisticsindex,
-        table.billingstatistics.actiondate,
-		table.billingstatistics.starttime,
-		table.billingstatistics.endtime,
+        [d]table.billingstatistics.actiondate,
+		[d]table.billingstatistics.starttime,
+		[d]table.billingstatistics.endtime,
 		table.billingstatistics.status,
         table.billingstatistics.totalnoofuserspicked,
         table.billingstatistics.totalnoofusersprocessed,
