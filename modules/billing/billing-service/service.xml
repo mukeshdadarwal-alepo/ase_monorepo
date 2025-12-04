@@ -1,0 +1,426 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.crm.billing">
+	<namespace>billing</namespace>
+	<entity name="CurrencyExchangeRates" table="currencyexchangerates"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="currencyRatesIndex" type="long" primary="true"
+			db-name="CurrencyRatesIndex" />
+		<column name="fromCurrencyName" type="String" db-name="FromCurrencyName" />
+		<column name="toCurrencyName" type="String" db-name="ToCurrencyName" />
+		<column name="exchangeRate" type="Double" db-name="ExchangeRate" />
+		<column name="importDate" type="Date" db-name="ImportDate" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="ProvisioningTransaction" table="provisioningtransactions"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="provisioningTransactionIndex" type="long"
+			primary="true" db-name="provisioningTransactionIndex" />
+		<column name="createDate" type="Date" db-name="createDate" />
+		<column name="billIndex" type="long" db-name="billIndex" />
+		<column name="operationName" type="String" db-name="OperationName" />
+		<column name="serviceTransactionIndex" type="Long"
+			db-name="serviceTransactionIndex" />
+		<column name="subscriberIndex" type="Long" db-name="SubscriberIndex" />
+		<column name="serviceOptionIndex" type="Long" db-name="serviceOptionIndex" />
+		<column name="serviceOptionName" type="String" db-name="serviceOptionName" />
+		<column name="serviceIndex" type="String" db-name="serviceIndex" />
+		<finder return-type="Collection" name="BillIndex">
+			<finder-column name="billIndex" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+
+	<!-- billing logs -->
+	<entity name="SystemActionHistory" table="systemactionhistory"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="actionType" type="int" primary="true" db-name="ActionType" />
+		<column name="actionDate" type="Date" db-name="ActionDate" />
+		<column name="startTime" type="Date" db-name="StartTime" />
+		<column name="endTime" type="Date" db-name="EndTime" />
+		<column name="status" type="String" db-name="Status" />
+		<column name="maxBillingErrorAllowed" type="int" db-name="MaxBillingErrorAllowed" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+
+
+	<entity name="Payments" table="payments" local-service="true"
+		cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="paymentNumber" type="long" primary="true" db-name="PaymentNumber"></column>
+		<column name="paymentMethod" type="int" db-name="PaymentMethod"></column>
+		<column name="createDate" type="Date" db-name="CreateDate"></column>
+		<column name="userIndex" type="long" db-name="UserIndex"></column>
+		<column name="amount" type="double" db-name="Amount"></column>
+		<column name="remark" type="String" db-name="Remark"></column>
+		<column name="exported1" type="int" db-name="Exported1"></column>
+		<column name="prepayCardId" type="String" db-name="PrepayCardId"></column>
+		<column name="paymentId" type="String" db-name="PaymentId"></column>
+		<column name="paymentReceiver" type="String" db-name="PaymentReceiver"></column>
+		<column name="paymentCurrency" type="String" db-name="PaymentCurrency"></column>
+		<column name="paymentAmount" type="float" db-name="PaymentAmount"></column>
+		<column name="paymentCurrencyRate" type="float" db-name="PaymentCurrencyRate"></column>
+		<column name="paymentInfo1" type="String" db-name="PaymentInfo1"></column>
+		<column name="paymentInfo2" type="String" db-name="PaymentInfo2"></column>
+		<column name="paymentInfo3" type="String" db-name="PaymentInfo3"></column>
+		<column name="paymentInfo4" type="String" db-name="PaymentInfo4"></column>
+		<column name="paymentInfo5" type="String" db-name="PaymentInfo5"></column>
+		<column name="paymentInfo6" type="String" db-name="PaymentInfo6"></column>
+		<column name="paymentInfo7" type="String" db-name="PaymentInfo7"></column>
+		<column name="paymentInfo8" type="String" db-name="PaymentInfo8"></column>
+		<column name="paymentInfo9" type="String" db-name="PaymentInfo9"></column>
+		<column name="paymentInfo10" type="String" db-name="PaymentInfo10"></column>
+		<column name="customDate1" type="Date" db-name="customDate1"></column>
+		<column name="customDate2" type="Date" db-name="customDate2"></column>
+		<column name="transactionFee" type="double" db-name="Transactionfee"></column>
+		<column name="unAllocatedAmount" type="double" db-name="UnAllocatedAmount"></column>
+		<column name="reversalPaymentNumber" type="long" db-name="ReversalPaymentNumber"></column>
+		<finder return-type="Collection" name="UnAllocatedAmount">
+			<finder-column name="userIndex" />
+			<finder-column name="unAllocatedAmount" comparator="&gt;"/>
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="debitedPayment">
+			<finder-column name="userIndex" />
+			<finder-column name="unAllocatedAmount" comparator="&lt;"/>
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="ReversalPaymentsList">
+			<finder-column name="reversalPaymentNumber" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="Bills" table="bills" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="billIndex" type="long" primary="true" db-name="BillIndex" />
+		<column name="billType" type="int" db-name="BillType" />
+		<column name="userIndex" type="long" db-name="UserIndex" />
+		<column name="paymentNumber" type="int" db-name="PaymentNumber" />
+		<column name="billStartDate" type="Date" db-name="BillStartDate" />
+		<column name="billEndDate" type="Date" db-name="BillEndDate" />
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="emailed" type="boolean" db-name="Emailed" />
+		<column name="charged" type="boolean" db-name="Charged" />
+		<column name="emailedSessions" type="boolean" db-name="EmailedSessions" />
+		<column name="exported1" type="boolean" db-name="Exported1" />
+		<column name="exported2" type="boolean" db-name="Exported2" />
+		<column name="paymentBalance" type="double" db-name="PaymentBalance" />
+		<column name="total" type="double" db-name="Total" />
+		<column name="subTotal" type="double" db-name="SubTotal" />
+		<column name="exported3" type="int" db-name="Exported3" />
+		<column name="dueDate" type="Date" db-name="DueDate" />
+		<column name="invoicePath" type="String" db-name="InvoicePath" />
+		<column name="preferredCurrency" type="String" db-name="PreferredCurrency" />
+		<column name="totalForeignCurrencyCharge" type="float" db-name="TotalForeignCurrencyCharge" />
+		<column name="toForeignCurrencyExchRate" type="float" db-name="ToForeignCurrencyExchRate" />
+		<column name="fromForeignCurrencyExchRate" type="float" db-name="FromForeignCurrencyExchRate" />
+		<column name="foreignCurrencyTotal" type="double" db-name="ForeignCurrencyTotal" />
+		<column name="foreignCurrencySubTotal" type="double" db-name="ForeignCurrencySubTotal" />
+		<column name="unpaidAmount" type="double" db-name="UnpaidAmount"></column>
+		<column name="payBydate" type="Date" db-name="PayBydate" />
+		<column name="sendForAllocation" type="boolean" db-name="SendForAllocation" />
+		<column name="status" type="int" db-name="Status" />
+		<column name="referenceBillIndex" type="int" db-name="ReferenceBillIndex" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
+		<column name="externalRefNo" type="String" db-name="ExternalRefNo" />
+		<column name="usagePeriodStartDate" type="Date" db-name="UsagePeriodStartDate" />
+		<column name="usagePeriodEndDate" type="Date" db-name="UsagePeriodEndDate" />
+		<column name="srcAcctIndex" type="int" db-name="SrcAcctIndex" />
+		<column name="descAcctIndex" type="int" db-name="destAcctIndex" />
+		<column name="billingFunctionalCode" type="int" db-name="billingFunctionCode" />
+		<column name="billTestTargetIndex" type="int" db-name="BillTestTargetIndex" />
+		<order>
+			<order-column name="createDate" order-by="asc" />
+		</order>
+		<finder return-type="Bills" name="Bills">
+			<finder-column name="billIndex" />
+			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="BillsBySubscriberIndex">
+			<finder-column name="userIndex" />
+			<finder-column name="companyId" />
+		</finder>
+		<finder return-type="Collection" name="UnPaidAmount">
+			<finder-column name="userIndex" />
+			<finder-column name="unpaidAmount" comparator="&gt;"/>
+			<finder-column name="status" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="BillsSections" table="billssections"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="billSectionIndex" type="long" primary="true"
+			db-name="BillSectionIndex" />
+		<column name="billIndex" type="int" db-name="BillIndex"
+			primary="true" />
+		<column name="type" type="int" db-name="Type" />
+		<column name="charge" type="float" db-name="Charge" />
+		<column name="infoOne" type="int" db-name="Info1" />
+		<column name="infoTwo" type="int" db-name="Info2" />
+		<column name="infoThree" type="int" db-name="Info3" />
+		<column name="remark" type="String" db-name="Remark" />
+		<column name="glCode" type="int" db-name="GLCode" />
+		<column name="foreignCurrencyCharge" type="float" db-name="ForeignCurrencyCharge" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="serviceTransactionIndex" type="Long" db-name="ServiceTransactionIndex" />
+		<column name="serviceOptionIndex" type="int" db-name="ServiceOptionIndex" />
+		<column name="productIndex" type="int" db-name="ProductIndex" />
+		<column name="serviceIdentifier" type="String" db-name="serviceIdentifier" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="ManualBilling" table="manualbilling"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="manualBillingIndex" type="long" primary="true"
+			db-name="ManualBillingIndex" /> <!--Not Null -->
+		<column name="createDate" type="Date" db-name="CreateDate" />
+		<column name="type" type="int" db-name="Type" />
+		<column name="userIndex" type="long" db-name="UserIndex" />
+		<column name="creator" type="long" db-name="Creator" />
+		<column name="charge" type="float" db-name="Charge" />
+		<column name="remark" type="String" db-name="Remark" />
+		<column name="chargeGlCode" type="int" db-name="ChargeGLCode" /> <!--Not Null -->
+		<column name="chargePolicyIndex" type="int" db-name="ChargePolicyIndex" />
+		<column name="status" type="int" db-name="Status" />
+		<column name="info1" type="String" db-name="Info1" />
+		<column name="info2" type="String" db-name="Info2" />
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	
+	<entity name="UserAccumulateDays" table="useraccumulatedays"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="accumulateDaysIndex" type="long" primary="true"
+			db-name="AccumulateDaysIndex" />
+		<column name="userIndex" type="long" db-name="UserIndex" />
+		<column name="adjustedOnDate" type="Date" db-name="AdjustedOnDate" />
+		<column name="days" type="int" db-name="Days" />
+		<column name="months" type="int" db-name="Months" />
+		<column name="minutes" type="int" db-name="Minutes" />
+		<column name="transactionType" type="int" db-name="TransactionType" />
+		<column name="comments" type="String" db-name="Comments" />
+		<column name="adminUser" type="String" db-name="AdminUser" />
+		<column name="operationEventIndex" type="long" db-name="OperationEventIndex" />
+		<column name="bankName" type="String" db-name="BankName" />
+		<column name="bankCategory" type="int" db-name="BankCategory" />
+		<column name="serviceIndices" type="String" db-name="ServiceIndices" />
+		<column name="serviceIdentifier" type="String" db-name="ServiceIdentifier" />
+		<finder return-type="UserAccumulateDays" name="UserAccumulateDays">
+			<finder-column name="userIndex" />
+			<finder-column name="adjustedOnDate" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+		
+	<!-- Payment Allocation -->
+	<entity name="PaymentAllocation" table="paymentallocation" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="paymentAllocationIndex" type="long" primary="true" db-name="PaymentAllocationIndex" />
+		<column name="userIndex" type="long" db-name="UserIndex"/>
+		<column name="paymentIndex" type="long" db-name="PaymentIndex"/>
+		<column name="billIndex" type="long" db-name="BillIndex"/>
+		<column name="debitPaymentIndex" type="long" db-name="debitPaymentIndex"/>
+		<column name="allocatedAmount" type="double" db-name="AllocatedAmount" />
+		<column name="billDueDate" type="Date" db-name="BillDueDate" />
+		<column name="paymentDate" type="Date" db-name="paymentDate" />
+		<column name="discrepancyAdjusted" type="int" db-name="DiscrepancyAdjusted"/>
+		<column name="adjustedGlCode" type="int" db-name="AdjustedGLCode"/>
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customNumField1" type="double" db-name="CustomNumField1" />
+		<column name="customNumField2" type="double" db-name="CustomNumField2" />
+		<column name="customNumField3" type="double" db-name="CustomNumField3" />
+		<column name="customNumField4" type="double" db-name="CustomNumField4" />
+		<column name="customNumField5" type="double" db-name="CustomNumField5" />
+		<column name="customDate1" type="Date" db-name="customDate1" />
+		<column name="customDate2" type="Date" db-name="customDate2" />
+		<column name="customDate3" type="Date" db-name="customDate3" />
+		<column name="customDate4" type="Date" db-name="customDate4" />
+		<column name="customDate5" type="Date" db-name="customDate5" />
+		<finder return-type="Collection" name="AllocatedPaymentDetails">
+			<finder-column name="paymentIndex" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	
+	<!-- Instalment Charge -->
+	<entity name="InstalmentCharge" table="instalmentcharge" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="instalmentChargeIndex" type="long" primary="true" db-name="InstalmentChargeIndex" />
+		<column name="serviceOptionIndex" type="Long" db-name="ServiceOptionIndex" />
+		<column name="serviceIndex" type="Long" db-name="ServiceIndex" />
+		<column name="billed" type="int" db-name="Billed" />
+		<column name="charge" type="double" db-name="Charge" />
+		<column name="userIndex" type="Long" db-name="UserIndex" />
+		<column name="chargeDate" type="Date" db-name="ChargeDate" />
+		<column name="billDate" type="Date" db-name="BillDate" />
+		<column name="productIndex" type="Long" db-name="ProductIndex" />
+		<column name="chargeType" type="int" db-name="ChargeType" />
+		<column name="instalmentNumber" type="int" db-name="instalmentNumber" />
+		<column name="billIndex" type="long" db-name="billIndex" />
+		<finder return-type="Collection" name="BalanceSetupFee">
+			<finder-column name="userIndex" />
+			<finder-column name="productIndex" />
+			<finder-column name="serviceOptionIndex" />
+			<finder-column name="chargeType" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	
+	<!-- Cash Drawer  -->
+	<entity name="CashRegister" table="cashRegister"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="cashRegisterIndex" type="long" primary="true"
+			db-name="cashRegisterIndex" />
+		<column name="cashRegisterId" type="String" db-name="cashRegisterId" />
+		<column name="description" type="String" db-name="description" />
+		<column name="currentBalance" type="double" db-name="currentBalance" />
+		<column name="affiliateIndex" type="long" db-name="affiliateIndex" />
+		<column name="assignedTo" type="String" db-name="assignedTo" />
+		<column name="updatedBy" type="String" db-name="updatedBy" />
+		<column name="updatedDate" type="Date" db-name="updatedDate" />
+		<column name="clockInOutTime" type="Date" db-name="clockInOutTime" />
+		<column name="status" type="int" db-name="status" />
+		<finder return-type="cashRegister" name="AssignedTo">
+			<finder-column name="assignedTo" />
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<!-- Cash Register  -->
+	<entity name="CashRegisterLedger" table="CashRegisterLedger"
+		local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="ledgerIndex" type="long" primary="true"
+			db-name="ledgerIndex" />
+		<column name="cashRegisterIndex" type="long" db-name="cashRegisterIndex" />
+		<column name="cashTendered" type="double" db-name="cashTendered" />
+		<column name="transactionValue" type="double" db-name="transactionValue" />
+		<column name="changeReturned" type="double" db-name="changeReturned" />
+		<column name="balance" type="double" db-name="balance" />
+		<column name="transactionType" type="String" db-name="transactionType" />
+		<column name="transactionBy" type="String" db-name="transactionBy" />
+		<column name="transactionDate" type="Date" db-name="transactionDate" />
+		<column name="remarks" type="String" db-name="remarks" />
+		<column name="subscriberId" type="String" db-name="subscriberId" />
+		<column name="paymentMethod" type="int" db-name="paymentMethod" />
+		<column name="operation" type="String" db-name="operation" />
+		<column name="reference" type="int" db-name="reference" />
+		<column name="adjustmentType" type="String" db-name="adjustmentType" />
+		<column name="number" type="String" db-name="number" /> <!-- it is store to used checq/credit/debit card numbers -->
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="CashRegisterAudit" table="CashRegisterAudit" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="auditIndex" type="long" primary="true" db-name="auditIndex"></column>
+		<column name="cashRegisterId" type="String" db-name="cashRegisterId"></column>
+		<column name="remarks" type="String" db-name="remarks"></column>
+		<column name="openBalance" type="double" db-name="openBalance"></column>
+		<column name="closeBalance" type="double" db-name="closeBalance"></column>
+		<column name="balanceDifference" type="double" db-name="balanceDifference"></column>
+		<column name="updatedBy" type="String" db-name="updatedBy"></column>
+		<column name="closeTime" type="Date" db-name="closeTime"></column>
+		<column name="startDate" type="Date" db-name="startDate"></column>
+		<column name="status" type="int" db-name="status"></column>
+		<column name="isVerified" type="boolean" db-name="isVerified"></column>
+		<finder return-type="CashRegisterAudit" name="CashRegisterAudit">
+			<finder-column name="cashRegisterId"></finder-column>
+			<finder-column name="status"></finder-column>
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<entity name="BillingStatistics" table="billingstatistics" local-service="true" cache-enabled="false">
+		<column name="companyId" type="long"/>
+		<column name="billingStatisticsIndex" type="long" primary="true" db-name="billingstatisticsindex"></column>
+		<column name="actionDate" type="Date" db-name="actiondate"></column>
+		<column name="startTime" type="Date" db-name="starttime"></column>
+		<column name="endTime" type="Date" db-name="endtime"></column>
+		<column name="status" type="String" db-name="status"></column>
+		<column name="totalNoOfUsersPicked" type="long" db-name="totalnoofuserspicked"></column>
+		<column name="totalNoOfUsersProcessed" type="long" db-name="totalnoofusersprocessed"></column>
+		<column name="noOfUsersBilledSuccessfully" type="long" db-name="noofusersbilledsuccessfully"></column>
+		<column name="noOfUsersFailed" type="long" db-name="noofusersfailed"></column>
+		<column name="noOfInvoices" type="long" db-name="noofinvoices"></column>
+		<column name="duration" type="long" db-name="duration"></column>
+
+		<finder return-type="BillingStatistics" name="BillingStatisticsByStatus">
+			<finder-column name="status"></finder-column>
+			<finder-column name="companyId" />
+		</finder>
+		<!-- Add finder for companyId -->
+        <finder name="CompanyId" return-type="Collection">
+            <finder-column name="companyId" />
+        </finder>
+	</entity>
+	<!-- CustomQuery -->
+	<entity name="CustomQuery" table="QustomQuery"
+		local-service="true" remote-service="false">
+		<column name="companyId" type="long"/>
+		<column name="queryId" type="long" primary="true" />
+	</entity>
+</service-builder>
