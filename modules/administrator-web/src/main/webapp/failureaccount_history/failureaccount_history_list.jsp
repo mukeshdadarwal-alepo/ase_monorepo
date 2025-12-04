@@ -75,14 +75,14 @@ $(document).ready(function()
     	table.OperationsErrorHistory.OperatorId,
     	table.OperationsErrorHistory.Comments,
     	table.OperationsErrorHistory.EventLogIndex,
-    	[d]table.OperationsErrorHistory.EventDate,
+    	table.OperationsErrorHistory.EventDate,
     	table.OperationsErrorHistory.TransactionId,
     	table.OperationsErrorHistory.InstanceId,
     	null"
 	searchColumns="
 	    table.OperationsErrorHistory.UserId,
 	    table.OperationsErrorHistory.OperatorId,
-	    [d]table.OperationsErrorHistory.EventDate,
+	    table.OperationsErrorHistory.EventDate,
 	    table.OperationsErrorHistory.OperationErrorMessage,
 	    table.OperationsErrorHistory.OperationsEventIndex"
 	queryId="failure_operations_hisotry.list" 	

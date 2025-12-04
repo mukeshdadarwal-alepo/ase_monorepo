@@ -18,13 +18,13 @@ String fnRender3Index = StringPool.BLANK;
 if(!isFromCust360)
 {
 	queryId = "accounthistory_active.list";
-	datatableColumns = "table.users.userId,[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId";
+	datatableColumns = "table.users.userId,table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId";
 	if(additionalColumns != null && additionalColumns.length()>0)
 	{
 		datatableColumns += "," + additionalColumns;
 	}
 	datatableColumns += ",null";
-	searchColumns = "table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,table.users.userId,[d]table.operationshistory.eventdate";
+	searchColumns = "table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,table.users.userId,table.operationshistory.eventdate";
 	if(additionalColumns != null && additionalColumns.length()>0)
 	{
 	    searchColumns += "," + additionalColumns;
@@ -39,8 +39,8 @@ if(!isFromCust360)
 else
 {
     queryId = "accounthistory_user.list";
-    datatableColumns = "[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId,null";
-	searchColumns = "table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,[d]table.operationshistory.eventdate";
+    datatableColumns = "table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId,null";
+	searchColumns = "table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,table.operationshistory.eventdate";
 	hiddenColumnIndex="3,6,7,8,10,11";
 	sortedColumnIndex = "0";
 	aaSortingIndex = "[[ 0, 'desc' ]]";
