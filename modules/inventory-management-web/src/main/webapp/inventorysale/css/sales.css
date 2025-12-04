@@ -1,0 +1,286 @@
+.panel{
+	box-shadow: 1px 5px 5px 1px rgba(0, 0, 0, 0.25);
+	border: medium none;
+}
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
+a:hover {
+ cursor:pointer;
+}
+i:hover {
+ cursor:pointer;
+}
+._2MWPVK {
+    padding: 18px 8px;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+    width: 98%;
+    border: none;
+    float: left;
+    background: #ff9f00;
+    color: #fff;
+}
+._3ycxrs ._3cto0P ._3RkJty {
+    width: 120px;
+    text-align: center;
+    display: inline-block;
+}
+.panel-title {
+    color: var(--body-color) !important;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding: 20px;
+    text-align: center;
+    background-color: #fff ;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom: 1px solid #ddd;
+}
+._2CQPOE ._14O7kc {
+    padding: 15px 30px;
+    min-width: 250px;
+    margin-right: 6px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, .1);
+    font-size: 16px;
+    font-weight: 500;
+}
+._2AkmmA._7UHT_c {
+    background: #337ab7;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+    border: none;
+    color: #fff;
+    height: 23px;
+    width: 100%;
+}
+._2AkmmA._7UHT_c:hover{
+	background: #206eb2;
+}
+._2AkmmB._7UHT_c {
+    background: #dee0e2;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+    border: none;
+    color: #fff;
+    height: 23px;
+    width: 100%;
+}
+._2AkmmB._7UHT_c:hover{
+	background: #c9cacc;
+}
+
+.placeorderbtn {
+    background: #388e3c;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+    border: none;
+    color: #fff;
+    height: 25px;
+    width: 100%;
+    border-radius:3px;
+}
+.discardorderbtn {
+    background: #706f6f;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+    border: none;
+    color: #fff;
+    height: 25px;
+     width: 30px;
+    border-radius:3px;
+}
+.placeorderbtn:hover{
+	background: #205b22;
+}
+
+.downloadbtn {
+    background: #337ab7;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, .2);
+    border: none;
+    color: #fff;
+    height: 23px;
+    width: 100%;
+    border-radius:3px;
+}
+.downloadbtn:hover{
+	background: #206eb2;
+}
+
+.cartEmpty{
+	display: block;
+    font-size: 18px;
+    margin-bottom: 15px;
+    margin-top: 15px;
+    text-align: center;
+}
+.success1{
+	color: #388e3c;
+}
+.error1{
+	color: #d80015;
+}
+#response{
+	padding-top: 10px;
+}
+.carttotal{
+	border-bottom: 1px solid #ddd;	
+	font-size: 15px;
+	margin-top: 5px;
+}
+
+.paymentMethod-radio {
+    color: #555;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1;
+    padding: 6px 12px;
+    text-align: left;
+}
+#inventory-sales-fm{
+	color: #555;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1;
+}
+.itemdetail{
+	border-left: 1px solid #337ab7;
+}
+.padding{
+	padding-top: 3px;
+}
+.topdetail{
+	border-top: 1px solid #ddd;
+    height: 1px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+.serialNumber{
+	border-radius: 3px;
+    height: 17px;
+}
+.detail{
+	padding-top: 5px;
+}
+.price{
+	text-align: right;
+}
+.modal-dialog {
+	top: 200px;
+}
+.modal-title{
+	color: #388e3c;
+}
+#responselabel{
+	line-height: 1.5;
+    white-space: pre-wrap;	
+}
+.textbox{
+	border-radius: 3px;
+}
+.makePayment textarea, .makePayment input[type="text"] {
+    width: 80%;
+}
+#inventory-return-fm{
+	color: #555;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: 1;
+}
+#returnOrderSummary .row{
+	padding-top: 10px;
+}
+#returnOrderDetail .row{
+	padding-top: 10px;
+}
+
+/* ################################ CSS For Check box ################################# */
+.container {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Hide the browser's default checkbox */
+.container input {
+    position: absolute;
+    opacity: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 22px;
+    background-color: #ddd;
+}
+
+/* On mouse-over, add a grey background color */
+.container:hover input ~ .checkmark {
+    background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.container input:checked ~ .checkmark {
+    background-color: #337ab7;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the checkmark when checked */
+.container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Style the checkmark/indicator */
+.container .checkmark:after {
+    left: 9px;
+    top: 5px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+.returnedItem{
+	background-color:#ddd;
+}
+.item{
+	border-radius: 5px;
+}
+.portlet-barebone .panel, .portlet-borderless .panel {
+  	background-color: #fff !important;
+}
+.panel-footer{
+	border-top:1px solid var(--form-border-inactive) !important;
+}
+.panel-label{
+	color: var(--body-color) !important;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 0;
+    margin-top: 0;
+    padding: 20px;
+    text-align: left;
+    background-color: #fff ;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom: 1px solid #ddd;
+}    
