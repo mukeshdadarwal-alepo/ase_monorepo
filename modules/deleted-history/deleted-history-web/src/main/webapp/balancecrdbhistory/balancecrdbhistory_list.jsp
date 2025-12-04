@@ -56,10 +56,10 @@
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return toDateTimeFormat(row['HistoryDate']);
+        return row['HistoryDate'];
     </fnrender>	
 	<fnrender columnIndex="2"> 
-        return toDateTimeFormat(row['CreateDate']);				
+        return row['CreateDate'];				
     </fnrender>	
 	<fnrender columnIndex="4"> 	
 		if(parseFloat(row['Charge'])>= 0) { return "Debit"; } else { return "Credit"; }
