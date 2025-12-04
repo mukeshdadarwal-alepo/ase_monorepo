@@ -1,9 +1,6 @@
 package com.alepo.se.notification.processors.factory;
 
-import com.alepo.notification.processors.vo.DataItem;
-import com.alepo.notification.processors.vo.TriggerRequest;
-import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.notification.utils.ProcessEventUtil;
 
 
 /**
@@ -35,18 +32,6 @@ public class CustomScheduleEventProcessor implements ScheduledEventProcessor
     @Override
     public void processScheduledEvent(String eventName, String jobName)
     {
-        TriggerRequest request = new TriggerRequest();
-        request.setEventName(eventName);
-        DataItem[] dataItems = new DataItem[1];
-        dataItems[0] = new DataItem("ScheduledJobName", jobName);
-        request.setDataItems(dataItems);
-        request.setSync(true);
-        TriggerRequest[] requestArr = new TriggerRequest[1];
-        requestArr[0] = request;
-        TriggerResponse[] trigger = NotificationServiceUtil.trigger(requestArr);
-        if (trigger != null && trigger.length > 0)
-        {
-            trigger[0].getNotificationId();
-        }
+        ProcessEventUtil.getInstance().triggerScheduler(eventName, jobName);
     }
 }

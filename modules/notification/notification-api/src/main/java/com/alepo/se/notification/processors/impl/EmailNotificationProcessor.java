@@ -7,10 +7,12 @@ import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.workflow.helper.DynamicQueryHelper;
 import com.liferay.mail.kernel.model.FileAttachment;
 import com.liferay.mail.kernel.model.MailMessage;
+import com.liferay.mail.kernel.service.MailServiceUtil;
 import com.liferay.petra.mail.MailEngine;
 import com.liferay.petra.mail.MailEngineException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -21,7 +23,18 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
+import javax.activation.DataHandler;
+import javax.activation.DataSource;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.AddressException;
 import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+import javax.mail.util.ByteArrayDataSource;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -70,34 +83,33 @@ public class EmailNotificationProcessor extends Notification
         TriggerResponse response = new TriggerResponse();
         MailMessage mailMessage = new MailMessage();
         logger.debug("Email Notification Process Started");
-        subject = parseContents(event.getSubject());
-        mailMessage.setSubject(subject);
-        if (eventType.getHtmlcontents().equals("1"))
-        {
-            mailMessage.setHTMLFormat(true);
-        }
-        else
-        {
-            mailMessage.setHTMLFormat(false);
-        }
         try
         {
             emailFrom = new InternetAddress(parseVariable(event.getSentfrom()));
-            mailMessage.setFrom(emailFrom);
-            String contents = parseContents(parseContents(event.getContents()));
-            // dynamic message content replacement
             if (!StringUtils.isEmpty(event.getCustom1()))
             {
                 processCustom1(mailMessage);
             }
             List<String> extraVariables = extractVariables(event.getCustom3());
-            processExtraVariable(extraVariables);
-            mailMessage.setCC(ccAdresses.toArray(new InternetAddress[ccAdresses.size()]));
-            mailMessage.setBCC(bccAdresses.toArray(new InternetAddress[bccAdresses.size()]));
-            mailMessage.setBody(contents);
             List<String> varList = extractVariables(event.getCustom2());
-            mailMessage = getMailattachemeht(varList, mailMessage);
-            response = processResponse(response, mailMessage);
+            processExtraVariable(extraVariables);
+            String contents = parseContents(parseContents(event.getContents()));
+            subject = parseContents(event.getSubject());
+            if (hasInlineAttachment(contents))
+            {
+                byte[] byteArray = (byte[]) resultMap.get("byteArray");
+                response = sendEmailWithInlineAttachment(response, contents, byteArray, "image/png");
+            }
+            else
+            {
+                mailMessage.setSubject(subject);
+                mailMessage.setFrom(emailFrom);
+                mailMessage.setCC(ccAdresses.toArray(new InternetAddress[ccAdresses.size()]));
+                mailMessage.setBCC(bccAdresses.toArray(new InternetAddress[bccAdresses.size()]));
+                mailMessage.setBody(contents);
+                mailMessage = getMailattachemeht(varList, mailMessage);
+                response = processResponse(response, mailMessage);
+            }
         }
         catch (RuntimeException e)
         {
@@ -307,6 +319,278 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
+     * Processes the response after attempting to send an email with a MimeMessage. It
+     * updates the response based on the success or failure of the email sending.
+     *
+     * @param response The initial TriggerResponse object to be updated.
+     * @param message The MimeMessage used for sending the email.
+     * @param htmlContent The HTML content of the email that was sent.
+     * @param contentId The ID used for the inline content.
+     * @return The updated TriggerResponse object reflecting the result of the email
+     *         sending.
+     *
+     * @AIGeneratedComment.
+     */
+    private TriggerResponse processResponse(TriggerResponse response, MimeMessage message, String htmlContent, String contentId)
+            throws TriggerProcessException, MessagingException
+    {
+        String separator = "-----------------------------------------------------------\n";
+        String endLine = "}\n";
+        StringBuffer buff = new StringBuffer(110);
+        buff.append("Sending Email: \n ");
+        buff.append(separator);
+        buff.append("{Email To: ").append(Arrays.toString(message.getRecipients(Message.RecipientType.TO))).append(endLine);
+        buff.append("{Email From: ").append(Arrays.toString(message.getFrom())).append(endLine);
+        buff.append("{Email CC: ").append(Arrays.toString(message.getRecipients(Message.RecipientType.CC))).append(endLine);
+        buff.append("{Email Bcc: ").append(Arrays.toString(message.getRecipients(Message.RecipientType.BCC))).append(endLine);
+        buff.append("{EMail Subject: ").append(message.getSubject()).append(endLine);
+        buff.append("{Inline Content-Id: ").append(contentId).append(endLine);
+        buff.append("{EMail body: ").append(htmlContent).append(endLine);
+        buff.append(separator);
+        logger.info(buff.toString());
+        boolean isSent = sendEmail(message);
+        if (!isSent)
+        {
+            sendStatus = "Failed to send";
+            throw new TriggerProcessException(new StringBuilder().append("Send Email failed - Email=")
+                    .append(Arrays.toString(message.getRecipients(Message.RecipientType.TO))).toString());
+        }
+        logger.info("Email sent successfully to user: " + Arrays.toString(message.getRecipients(Message.RecipientType.TO)));
+        response.setResponseDate(new Date());
+        response.setNotificationId(getNotificationId());
+        response.setStatusCode(102);
+        response.setStatusMessage("Email Request processed successfully Emails:" + Arrays.toString(message.getRecipients(Message.RecipientType.TO)));
+        return response;
+    }
+
+
+    /**
+     * Sends an email using a MimeMessage object.
+     *
+     * @param message The MimeMessage containing the email content and configuration.
+     * @return True if the email was sent successfully, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    private boolean sendEmail(MimeMessage message)
+    {
+        try
+        {
+            Transport.send(message);
+        }
+        catch (MessagingException e)
+        {
+            return false;
+        }
+        return true;
+    }
+
+
+    /**
+     * Sends an email using the details provided in the MailMessage object. It attempts to
+     * send the email and returns a boolean indicating the success of the operation.
+     *
+     * @param mailMessage The MailMessage object containing the email content and
+     *            configuration.
+     * @return True if the email was sent successfully, false otherwise.
+     *
+     * @AIGeneratedComment.
+     */
+    private boolean sendEmail(MailMessage mailMessage)
+    {
+        try
+        {
+            MailEngine.send(mailMessage);
+        }
+        catch (MailEngineException e)
+        {
+            return false;
+        }
+        return true;
+    }
+
+
+    /**
+     * Sends an email with an inline attachment and updates the response accordingly.
+     *
+     * @param response The initial TriggerResponse object to be updated after sending the
+     *            email.
+     * @param htmlContent The HTML content of the email to be sent.
+     * @param byteArray The byte array representing the inline attachment.
+     * @param attachmentMimeType The MIME type of the attachment.
+     * @return The updated TriggerResponse object after attempting to send the email.
+     *
+     * @AIGeneratedComment.
+     */
+    private TriggerResponse sendEmailWithInlineAttachment(TriggerResponse response, String htmlContent, byte[] byteArray, String attachmentMimeType)
+            throws AddressException
+    {
+        Session session = null;
+        try
+        {
+            logger.info("\nEmail with Inline attachment initiated\n");
+            session = MailServiceUtil.getSession();
+            String protocol = GetterUtil.getString(session.getProperty("mail.transport.protocol"), "smtp");
+            Transport transport = session.getTransport(protocol);
+            // Creating a new MimeMessage
+            MimeMessage message = new MimeMessage(session);
+            message.setFrom(emailFrom);
+            message.setSubject(subject);
+            // Setting the recipients of the email (To, CC, BCC)
+            addRecipients(message, Message.RecipientType.TO, adresses);
+            addRecipients(message, Message.RecipientType.CC, ccAdresses);
+            addRecipients(message, Message.RecipientType.BCC, bccAdresses);
+            MimeBodyPart messageBodyPart = createMessageBodyPart(htmlContent);
+            String contentId = "<" + (String) resultMap.get("contentId") + ">";
+            if (StringUtils.isEmpty(contentId))
+            {
+                logger.info("Content-Id should not be NULL for an inline attachment");
+            }
+            MimeBodyPart attachmentBodyPart = createInlineAttachment(byteArray, "image/png", contentId);
+            // Creating a MimeMultipart container for the message and attachment
+            MimeMultipart multipart = createMultipart(messageBodyPart, attachmentBodyPart);
+            message.setContent(multipart);
+            // Processing the response and returning it
+            response = processResponse(response, message, htmlContent, contentId);
+        }
+        catch (MessagingException e)
+        {
+            e.printStackTrace();
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        finally
+        {
+            // Close the session if it was obtained successfully
+            if (session != null)
+            {
+                try
+                {
+                    session.getTransport().close();
+                }
+                catch (MessagingException e)
+                {
+                    e.printStackTrace();
+                }
+            }
+        }
+        return response;
+    }
+
+
+    /**
+     * Adds a list of recipients to the provided MimeMessage under a specific recipient
+     * type.
+     *
+     * @param message The MimeMessage object to which recipients are to be added.
+     * @param recipientType The type of recipients to add (e.g., TO, CC, BCC).
+     * @param recipients A list of InternetAddress objects representing the recipients.
+     * @throws MessagingException if there is an issue modifying the MimeMessage.
+     *
+     * @AIGeneratedComment.
+     */
+    private void addRecipients(MimeMessage message, Message.RecipientType recipientType, List<InternetAddress> recipients) throws MessagingException
+    {
+        message.setRecipients(recipientType, recipients.toArray(new InternetAddress[recipients.size()]));
+    }
+
+
+    /**
+     * Creates a MimeBodyPart for the email message body using the provided HTML content.
+     * This method encapsulates the HTML content in a format suitable for email
+     * transmission.
+     *
+     * @param htmlContent The HTML content to be included in the email message body.
+     * @return A MimeBodyPart that contains the HTML content.
+     * @throws MessagingException if there is an error creating the message body part.
+     *
+     * @AIGeneratedComment.
+     */
+    private MimeBodyPart createMessageBodyPart(String htmlContent) throws MessagingException
+    {
+        MimeBodyPart messageBodyPart = new MimeBodyPart();
+        messageBodyPart.setContent(htmlContent, "text/html");
+        return messageBodyPart;
+    }
+
+
+    /**
+     * Creates an inline attachment MimeBodyPart from the given byte array and content ID.
+     * This method constructs a body part that can be used to embed an attachment directly
+     * within the email content.
+     *
+     * @param byteArray The byte array representing the attachment content.
+     * @param attachmentMimeType The MIME type of the attachment.
+     * @param contentId The content ID used to reference the attachment within the email.
+     * @return A MimeBodyPart representing the inline attachment.
+     * @throws MessagingException if there is an error during the creation of the inline
+     *             attachment.
+     *
+     * @AIGeneratedComment.
+     */
+    private MimeBodyPart createInlineAttachment(byte[] byteArray, String attachmentMimeType, String contentId) throws MessagingException
+    {
+        MimeBodyPart attachmentBodyPart = new MimeBodyPart();
+        DataSource source = new ByteArrayDataSource(byteArray, attachmentMimeType);
+        attachmentBodyPart.setDataHandler(new DataHandler(source));
+        attachmentBodyPart.setHeader("Content-ID", contentId);
+        attachmentBodyPart.setContentID(contentId);
+        attachmentBodyPart.setDisposition(MimeBodyPart.INLINE);
+        return attachmentBodyPart;
+    }
+
+
+    /**
+     * Creates a new MimeMultipart object containing the provided message body and
+     * attachment parts. This method is responsible for combining the message content and
+     * attachment into a multipart email structure.
+     *
+     * @param messageBodyPart The body part of the email message.
+     * @param attachmentBodyPart The attachment part of the email.
+     * @return A MimeMultipart object containing both the message body and the attachment.
+     * @throws MessagingException if there is an error creating the multipart content.
+     *
+     * @AIGeneratedComment.
+     */
+    private MimeMultipart createMultipart(MimeBodyPart messageBodyPart, MimeBodyPart attachmentBodyPart) throws MessagingException
+    {
+        MimeMultipart multipart = new MimeMultipart("related");
+        multipart.addBodyPart(messageBodyPart);
+        multipart.addBodyPart(attachmentBodyPart);
+        return multipart;
+    }
+
+
+    /**
+     * Adds an email address to the specified list of InternetAddress objects. It takes
+     * the raw email address, converts it to an InternetAddress object, and adds it to the
+     * provided list.
+     *
+     * @param address The email address to add.
+     * @param varName The variable name associated with the email address, used for
+     *            logging.
+     * @param addressList The list of InternetAddress objects to which the address will be
+     *            added.
+     *
+     * @AIGeneratedComment.
+     */
+    private void addAddress(String address, String varName, List<InternetAddress> addressList)
+    {
+        try
+        {
+            addressList.add(new InternetAddress(address));
+            logger.info("Added address : " + address);
+        }
+        catch (Exception e)
+        {
+            logger.error("Invalid Address [" + address + "] defined in variable [" + varName + "] - Error Message: " + e.getMessage());
+        }
+    }
+
+
+    /**
      * Retrieves a string representation of all file paths attached to the given
      * MailMessage. This method processes the MailMessage object to extract all the file
      * paths of attachments for logging or other purposes.
@@ -372,53 +656,22 @@ public class EmailNotificationProcessor extends Notification
 
 
     /**
-     * Sends an email using the details provided in the MailMessage object. It attempts to
-     * send the email and returns a boolean indicating the success of the operation.
+     * Checks if the provided HTML content contains an inline attachment. This static
+     * method parses the HTML content to determine the presence of inline attachments.
      *
-     * @param mailMessage The MailMessage object containing the email content and
-     *            configuration.
-     * @return True if the email was sent successfully, false otherwise.
-     *
-     * @AIGeneratedComment.
-     */
-    private boolean sendEmail(MailMessage mailMessage)
-    {
-        try
-        {
-            MailEngine.send(mailMessage);
-        }
-        catch (MailEngineException e)
-        {
-            return false;
-        }
-        return true;
-    }
-
-
-    /**
-     * Adds an email address to the specified list of InternetAddress objects. It takes
-     * the raw email address, converts it to an InternetAddress object, and adds it to the
-     * provided list.
-     *
-     * @param address The email address to add.
-     * @param varName The variable name associated with the email address, used for
-     *            logging.
-     * @param addressList The list of InternetAddress objects to which the address will be
-     *            added.
+     * @param htmlContent The HTML content to check for inline attachments.
+     * @return True if an inline attachment is found, false otherwise.
      *
      * @AIGeneratedComment.
      */
-    private void addAddress(String address, String varName, List<InternetAddress> addressList)
+    public static boolean hasInlineAttachment(String htmlContent)
     {
-        try
-        {
-            addressList.add(new InternetAddress(address));
-            logger.info("Added address : " + address);
-        }
-        catch (Exception e)
-        {
-            logger.error("Invalid Address [" + address + "] defined in variable [" + varName + "] - Error Message: " + e.getMessage());
-        }
+        logger.info("\n\n\n" + htmlContent + "\n\n");
+        // Regular expression pattern to match inline attachment syntax
+        Pattern pattern = Pattern.compile("src=\"cid:([a-zA-Z0-9_-]+)\"");
+        // Create a matcher object for the given HTML content
+        Matcher matcher = pattern.matcher(htmlContent);
+        return matcher.find();
     }
 
 
