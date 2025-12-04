@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+	<service name="Plugin_notification_EmailRuleTransactionLogService" provider="java:RPC" style="rpc" use="encoded">
+		<parameter name="allowedMethods" value="*" />
+		<parameter name="className" value="com.alepo.se.notification.service.http.EmailRuleTransactionLogServiceSoap" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="EmailRuleTransactionLogServiceSoap" />
+		<parameter name="wsdlServiceElement" value="EmailRuleTransactionLogServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_notification_EmailRuleTransactionLogService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.notification.se.alepo.com" />
+	</service>
+</deployment>
