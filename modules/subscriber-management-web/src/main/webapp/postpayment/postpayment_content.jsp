@@ -94,7 +94,7 @@
         return textboxHtml;
 	</fnrender>
 	<fnrender columnIndex="1">
-		return toDateTimeFormat(row['dueDate']);
+		return row['dueDate'];
 	</fnrender>
 	<fnrender columnIndex="2">
 		var num = parseFloat(row['total']).toFixed(4);

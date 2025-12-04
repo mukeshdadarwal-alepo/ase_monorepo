@@ -667,7 +667,7 @@ $(document).ready(function() {
 				table.userDetails.usercategory,
 				table.plans.planName,
 				table.affiliates.affiliateName,
-				[d]table.users.lastModify,
+				table.users.lastModify,
 				table.users.userIndex,
 				table.userhierarchy.isparent,
 				table.userDetails.company,
@@ -716,7 +716,7 @@ $(document).ready(function() {
         	return '';
     	</fnrender>
 		<fnrender columnIndex="7">
-		    return toDateTimeFormat(row['lastModify']);
+		    return row['lastModify'];
 		</fnrender>
        <fnrender columnIndex="11">
            if(row['isparent'] == "1"){

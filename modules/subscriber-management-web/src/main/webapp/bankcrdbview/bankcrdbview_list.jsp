@@ -94,7 +94,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	        table.USERS.USERID,
 			table.BANKTYPES.BANKNAME,
 			table.BANKCATEGORY.CONFIGVALUE@BANKCATEGORY,
-	        [d]table.USERBANKLOG.CREATEDATE,
+	        table.USERBANKLOG.CREATEDATE,
 			table.USERBANKLOG.type,
 	        table.USERBANKLOG.TRANSACTIONVALUE,
 		    table.USER_.SCREENNAME,
@@ -106,7 +106,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	        table.USERS.USERID=userId,
             table.BANKTYPES.BANKNAME,
 			table.BANKCATEGORY.CONFIGVALUE,
-			[d]table.USERBANKLOG.CREATEDATE,
+			table.USERBANKLOG.CREATEDATE,
 			table.OPERATIONSEVENT.operationsEventIndex"
 		    
 	queryId="USERBANKLOG"	

@@ -72,7 +72,7 @@ function renderURL(userId, userIndex){
 			  table.users.userId,
 		      table.userDetails.firstName,
 			  table.userdetails.lastName,
-			  [d]table.userdetails.createDate,
+			  table.userdetails.createDate,
 	          table.plans.planName,
 			  table.billingPolicies.billingPolicyName,
 			  table.affiliates.affiliateName,
@@ -86,7 +86,7 @@ function renderURL(userId, userIndex){
 	        table.users.accountStatus,
 			table.billingPolicies.isPrepaid,
 			table.affiliates.affiliateIndex@affiliates_affiliateName,
-			[d]table.userdetails.createDate"
+			table.userdetails.createDate"
     queryId="UNAPPROVEDUSERS.LIST"
 	deleteVisible="false"
     languageKeyPrefix="ApproveAccounts"

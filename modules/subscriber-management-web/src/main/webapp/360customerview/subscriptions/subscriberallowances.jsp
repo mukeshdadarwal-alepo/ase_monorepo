@@ -35,7 +35,7 @@
 			  table.bi.balance,
 			  table.bi.creditLimit,
 			  table.bi.accumulatedusage,
-			  [d]table.bi.validityDate,
+			  table.bi.validityDate,
 			  table.bi.isUnlimitedBank,
 			  table.bt.isExternalBank,
 			  Adjust"
