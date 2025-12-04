@@ -3,6 +3,7 @@ package com.alepo.se.workflow.utils;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -14,6 +15,7 @@ import com.liferay.portal.kernel.dao.orm.Junction;
 import com.liferay.portal.kernel.dao.orm.Property;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.TextFormatter;
 
@@ -21,8 +23,12 @@ import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 import java.util.Collection;
@@ -30,6 +36,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
@@ -643,18 +650,41 @@ public class AjaxHelper
      *
      * @AIGeneratedComment.
      */
-    public static String formatDate(Date d)
-    {
-        try
-        {
-            return new SimpleDateFormat(getConfigDateFormat()).format(d);
-        }
-        catch (Exception e)
-        {
-            return StringPool.BLANK;
-        }
-    }
-
+	public static String formatDate(Date d) {
+		
+		User  user = UserObjectThreadLocal.getObject().getUser();
+		if(user != null) {
+			 String timeZoneId = user.getTimeZoneId();
+				if (timeZoneId == null || timeZoneId.isEmpty()) {
+					timeZoneId = "Asia/Kolkata";
+				}
+				LOGGER.info("Timezone to be passed is " + timeZoneId);
+				return getTenantDateTime(d, getConfigDateFormat());	
+			
+		} else {
+			LOGGER.info("not able to get user !!");
+			SimpleDateFormat sdt = new SimpleDateFormat(getConfigDateFormat());
+			try {
+				return sdt.format(d);
+			} catch (Exception e) {
+				LOGGER.error("Exception:" + e.getMessage());
+				return sdt.format(new Date());
+			}
+		}
+		
+	}
+	
+	public static String formatDate(Date d, String timezone) {
+		if(timezone == null) {
+			return formatDate(d);
+		}
+		else {
+			LocalDateTime localDateTime = getTenantLocalDateTime(d, timezone);
+			String returnValue = localDateTime.format(DateTimeFormatter.ofPattern(getConfigDateFormat()));
+	    	LOGGER.info("UI value - "+returnValue);
+	    	return returnValue;
+		}
+	}
 
     /**
      * Converts a string representation of a date to a Date object. This method is
@@ -667,12 +697,162 @@ public class AjaxHelper
      *
      * @AIGeneratedComment.
      */
-    public static Date parseDate(String dateToParse) throws ParseException
-    {
+    public static Date parseDate(String dateToParse) throws ParseException {
         return new SimpleDateFormat(getConfigDateFormat()).parse(dateToParse);
     }
 
 
+    /*
+     * Utility Methods to support Time Zones - Start
+     * 
+     * 	(date)(date)
+		(date)(date, format)
+		----------------------------
+		(str)(date)
+		(str)(date, format)
+		----------------------------
+		(str)(str)
+		(str)(str, format)
+		----------------------------
+		(date)(str)
+		(date)(str, format)
+		----------------------------
+		(date)()
+		(date)(format)
+		----------------------------
+		(str)()
+		(str)(format)
+     * */
+    
+    public static LocalDateTime getTenantLocalDateTime(Date date, String tenantTimezone){
+    	
+    	Instant instant = date.toInstant();
+    	
+    	ZoneId defaultZoneId = ZoneId.systemDefault();
+    	LOGGER.info("defaultZoneId - "+ defaultZoneId);
+    	
+    	ZonedDateTime deafaultZonedDateTime = instant.atZone(defaultZoneId);
+    	LOGGER.info("deafaultZonedDateTime - "+ deafaultZonedDateTime);
+    	
+    	ZonedDateTime gmtDateTime = deafaultZonedDateTime;
+    	if(!defaultZoneId.equals(ZoneId.of("UTC"))) {
+    		gmtDateTime = deafaultZonedDateTime.withZoneSameInstant(ZoneId.of("UTC"));
+    	}
+    	LOGGER.info("gmtDateTime - "+ gmtDateTime);
+    	
+    	ZonedDateTime tenantDateTime = gmtDateTime.withZoneSameInstant(ZoneId.of(tenantTimezone));
+    	LOGGER.info("tenantDateTime - "+ tenantDateTime);
+    
+    	return tenantDateTime.toLocalDateTime();
+    }
+    
+    /*-----------------------------------------------------------------------------------*/
+    
+    public static String getTenantDateTime(Date date){
+    	return getTenantDateTime(date, getConfigDateFormat());
+    }
+    
+    public static String getTenantDateTime(Date date, String dateFormat){
+    	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+    	LocalDateTime localDateTime = getTenantLocalDateTime(date, tenantTimezone);	
+    	String returnValue = localDateTime.format(DateTimeFormatter.ofPattern(dateFormat));
+    	LOGGER.info("UI value - "+returnValue);
+    	return returnValue;
+    }
+    
+	/*-----------------------------------------------------------------------------------*/
+	
+    public static Date getTenantDateTimeAsDate(Date date) {
+		return getTenantDateTimeAsDate(date, getConfigDateFormat());
+	}
+    
+    public static Date getTenantDateTimeAsDate(Date date, String format) {
+    	String strDate = getTenantDateTime(date, format);
+		try {
+			return new SimpleDateFormat(format).parse(strDate);
+		} catch (ParseException e) {
+			LOGGER.error(e);
+			return new Date();
+		}
+	}
+	
+    /*--------------------------------------------------------------------------------------*/	
+	
+	public static String getTenantDateTime(String dateToParse) {
+		return getTenantDateTime(dateToParse, getConfigDateFormat());
+	}
+	
+	public static String getTenantDateTime(String dateToParse, String format) {
+		Date date = null;
+		try {
+			date = new SimpleDateFormat(format).parse(dateToParse);
+		} catch (ParseException e) {
+			LOGGER.error(e);
+			return getCurrentDateTimeAsString();
+		}
+		return getTenantDateTime(date);
+	}
+	
+	/*--------------------------------------------------------------------------------------*/
+	public static Date getTenantDateTimeAsDate(String dateToParse) {
+		Date date = null;
+		String format = getConfigDateFormat();
+		try {
+			date = new SimpleDateFormat(format).parse(dateToParse);
+		} catch (ParseException e) {
+			LOGGER.error(e);
+			getCurrentDateTime();
+		}
+		
+		return getTenantDateTimeAsDate(date, format);
+	}
+	
+	public static Date getTenantDateTimeAsDate(String dateToParse, String format) {
+		Date date = null;
+		try {
+			date = new SimpleDateFormat(format).parse(dateToParse);
+		} catch (ParseException e) {
+			LOGGER.error(e);
+			getCurrentDateTime();
+		}
+		return getTenantDateTimeAsDate(date, format);
+	}
+	/*--------------------------------------------------------------------------------------*/
+	
+	public static String getCurrentDateTimeAsString() {
+    	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+    	return getCurrentDateTimeAsString(tenantTimezone);
+    }
+	
+    public static String getCurrentDateTimeAsString(String tenantTimezone) {
+    	LocalDateTime localDateTime = LocalDateTime.now();
+    	DateTimeFormatter formatter = DateTimeFormatter.ofPattern(getConfigDateFormat());
+        ZonedDateTime zonedDateTime = localDateTime.atZone(ZoneId.systemDefault()).withZoneSameInstant(ZoneId.of(tenantTimezone));
+    	return formatter.format(zonedDateTime);
+    }
+    
+    /*--------------------------------------------------------------------------------------*/
+    
+    public static Date getCurrentDateTime(){
+
+    	return getCurrentDateTime(getConfigDateFormat());
+    }
+    
+    public static Date getCurrentDateTime(String format) {
+    	String tenantTimezone = UserObjectThreadLocal.getObject().getUser().getTimeZoneId();
+    	String strDate = getCurrentDateTimeAsString(tenantTimezone);
+        try {
+			return new SimpleDateFormat(format).parse(strDate);
+		} catch (ParseException e) {
+			LOGGER.error(e);
+			return new Date();
+		}
+    }
+    
+    /*
+     * Utility Methods to support Time Zones - Stop
+     * */
+    
     /**
      * Fetches a value from an entity based on a specified condition. This method is used
      * to retrieve a specific value from an entity where the search condition matches. It
@@ -943,12 +1123,9 @@ public class AjaxHelper
      * Validates the provided date string and parses it into a Date object. If the date
      * string is not in a valid format, an AlepoCustomException is thrown.
      *
-     * @param dateToValidate The string representation of the date to be validated and
-     *            parsed.
-     * @return The Date object parsed from the input string.
-     * @throws AlepoCustomException If the date string is invalid or cannot be parsed.
-     *
-     * @AIGeneratedComment.
+     * @param dateToValidate The string representation of the date to be validated and parsed
+     * @return The Date object parsed from the input string
+     * @throws AlepoCustomException If the date string is invalid, empty, or cannot be parsed
      */
     @Deprecated
     public static Date validateAndParseDate(String dateToValidate) throws AlepoCustomException
