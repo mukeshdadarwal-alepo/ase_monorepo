@@ -13,6 +13,7 @@ import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
 import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -93,7 +94,7 @@ public class TroubleTicketAction extends TroubleTicketUtilsAction
                         .createTicketAttachments(CounterLocalServiceUtil.increment(TicketAttachments.class.getName()));
                 attachment.setTicketIndex(ParamUtil.getLong(req, "recId"));
                 attachment.setCreatedBy(user.getScreenName());
-                attachment.setCreatedDate(new Date());
+				attachment.setCreatedDate(AjaxHelper.getCurrentDateTime()/* new Date() */);
                 attachment.setDescription(GetterUtil.getString(req.getParameter("description")));
                 attachment.setContents(toHexString(contents));
                 attachment.setFilename(fileName);

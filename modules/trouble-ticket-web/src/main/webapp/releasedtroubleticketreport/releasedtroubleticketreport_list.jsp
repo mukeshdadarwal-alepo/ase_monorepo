@@ -21,10 +21,10 @@
 		datatableColumns="
 				table.tt.troubleticketindex,
 				table.tth.operator,
-				[d]table.tth.historydate" 
+				table.tth.historydate" 
 		searchColumns="
 				table.tth.operator,
-				[d]table.tth.historydate"
+				table.tth.historydate"
 		queryId="releasetroubletickets.list" 
 		entityClass="<%=TroubleTickets.class.getName()%>"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
