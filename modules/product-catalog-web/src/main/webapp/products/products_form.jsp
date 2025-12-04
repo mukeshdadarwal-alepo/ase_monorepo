@@ -26,6 +26,9 @@
 	autoregAccounts.setPlanIndex(0L);
 	StringJoiner affiliateIndexes = new StringJoiner(",");
 	StringJoiner affiliateNames = new StringJoiner(",");
+	StringJoiner businessRuleIndexes = new StringJoiner(",");
+	StringJoiner businessRuleNames = new StringJoiner(",");
+	String ruleCombinationLogic = "ALL_MUST_PASS";
 	if (mode.equals("form") || mode.equals("360"))
 	{
 		mode = "form";
@@ -61,7 +64,27 @@
 		tags = TagsAndTokensLocalServiceUtil.getTag(productIndex,Plan.class);
 		availableOnDay = autoregAccounts.getAvailableOnDays();
 		locationList= LocationPlanMappingLocalServiceUtil.getLocations(productIndex);
-		affiliateList=AffiliatePlanLocalServiceUtil.getAffiliates(productIndex);		
+		affiliateList=AffiliatePlanLocalServiceUtil.getAffiliates(productIndex);
+
+		// Load business rules for this plan
+		List<PlanBusinessRuleMapping> planRuleMappings = null;
+		try {
+			planRuleMappings = PlanBusinessRuleMappingLocalServiceUtil.getPlanRuleMappings(productIndex);
+			if (planRuleMappings != null && !planRuleMappings.isEmpty()) {
+				ruleCombinationLogic = planRuleMappings.get(0).getRuleCombinationLogic();
+				for (PlanBusinessRuleMapping mapping : planRuleMappings) {
+					try {
+						BusinessRule rule = BusinessRuleLocalServiceUtil.getBusinessRule(mapping.getBusinessRuleIndex());
+						businessRuleIndexes.add(String.valueOf(rule.getBusinessRuleIndex()));
+						businessRuleNames.add(rule.getRuleName());
+					} catch (Exception ex) {
+						// Rule might have been deleted
+					}
+				}
+			}
+		} catch (Exception e) {
+			// No rules configured yet
+		}		
 		for(Long index :affiliateList)
 		{
 			if(index!=0)
@@ -82,10 +105,17 @@
     
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	affListURL.setParameter("mvcPath", "/products/affiliates_popup.jsp");
-	affListURL.setParameter("CMD", "affiliateList");	
+	affListURL.setParameter("CMD", "affiliateList");
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#checkAffiliateIndexValue");
 	affListURL.setParameter("affiliateDisplayELE", "#checkAffiliateNames");
+
+	PortletURL businessRulesListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	businessRulesListURL.setParameter("mvcPath", "/products/businessrules_popup.jsp");
+	businessRulesListURL.setParameter("CMD", "businessRuleList");
+	businessRulesListURL.setWindowState(LiferayWindowState.POP_UP);
+	businessRulesListURL.setParameter("ruleELE", "#checkBusinessRuleIndexValue");
+	businessRulesListURL.setParameter("ruleDisplayELE", "#checkBusinessRuleNames");
 %>
 
 <script type="text/javascript">
@@ -303,34 +333,48 @@
 							</alepo-core:div>
 						</alepo-core:div>
 						<alepo-core:div class="col-md-12 pb-4">
-							<alepo-core:div dependson="productLocation" class="row">
-								<label><alepo-core:message key="ALLOWED_LOCATIONS" dependson="productLocation"/></label>
+							<alepo-core:div class="row">
+								<label>Business Rules (Eligibility Criteria)</label>
 							</alepo-core:div>
 						<% 	if (mode.equals("form") || mode.equals("360")) { %>
-								<alepo-core:div dependson="productLocation" class="row">
-									<alepo-core:select name="productLocations" multiple="multiple" class="">
-								<% 	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
-									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
-									{
-										boolean isSelected = "All".equals(entry.getKey()) && "0".equals(entry.getValue());
-									%>	
-										<option value="<%=entry.getValue()%>" <%= isSelected ? "selected" : "" %>> <%=entry.getKey() %> </option>
-									<%} %>
-									</alepo-core:select>
+								<alepo-core:div class="row">
+								    <div class="search-input-container">
+									<input readonly id="checkBusinessRuleNames" type="text" value="No Rules" class="col-md-12 pb-4" placeholder="No business rules configured">
+										<button type="button" name="searchBusinessRule" onclick="var ruleWindow = modalPopup('Select Business Rules','<%=businessRulesListURL%>',900, 600); ruleWindow.focus();" class="search-icon-button searchBtn" ><i class="fa-solid fa-magnifying-glass gray-icon"></i></button>
+										<input id="checkBusinessRuleIndexValue"  name="<portlet:namespace/>businessRules" type="hidden" value=""/>
+										</div>
 								</alepo-core:div>
-						<% } else { %>
-								<alepo-core:div dependson="productLocation" class="row">
-									<alepo-core:select name="productLocations"  multiple="multiple" class="">
-								<%	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
-								allowedLocations.remove("All","All");								
-									for(Map.Entry<String,String> entry : allowedLocations.entrySet()) 
-									{
-								    %>  
-											<option value="<%=entry.getValue()%>" <%= locationList.contains(Long.parseLong(entry.getValue())) ? "selected" :"" %>> <%=entry.getKey() %> </option>
-								    <%} %> 											
-								</alepo-core:select>
-							</alepo-core:div>
-						<%	}	%>
+								<alepo-core:div class="row pt-2">
+									<label>Rule Combination Logic:</label>
+									<select name="<portlet:namespace/>ruleCombinationLogic" id="ruleCombinationLogic" class="form-control" style="width: auto; margin-left: 10px;">
+										<option value="ALL_MUST_PASS" selected>All Rules Must Pass (AND)</option>
+										<option value="ANY_CAN_PASS">Any Rule Can Pass (OR)</option>
+									</select>
+								</alepo-core:div>
+						<%	} else { %>
+								<alepo-core:div class="row">
+								<div class="search-input-container">
+								<%	if(businessRuleIndexes.length() == 0) { %>
+										<input readonly id="checkBusinessRuleNames" type="text" value="No Rules" class="col-md-12 pb-4" placeholder="No business rules configured">
+										    <button type="button" name="searchBusinessRule" onclick="var ruleWindow = modalPopup('Select Business Rules','<%=businessRulesListURL%>',900, 600); ruleWindow.focus();" class=" search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+										<input id="checkBusinessRuleIndexValue"  name="<portlet:namespace/>businessRules" type="hidden" value=""/>
+								<%}
+								 else { %>
+								 <input readonly id="checkBusinessRuleNames" type="text" value="<%=businessRuleNames.toString()%>" class="col-md-12 pb-4">
+										<button type="button" name="searchBusinessRule" onclick="var ruleWindow = modalPopup('Select Business Rules','<%=businessRulesListURL%>',900, 600); ruleWindow.focus();" class="search-icon-button  searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+										<input id="checkBusinessRuleIndexValue"  name="<portlet:namespace/>businessRules" type="hidden" value="<%=businessRuleIndexes.toString()%>"/>
+								<% }
+							    %>
+								</div>
+								</alepo-core:div>
+								<alepo-core:div class="row pt-2">
+									<label>Rule Combination Logic:</label>
+									<select name="<portlet:namespace/>ruleCombinationLogic" id="ruleCombinationLogic" class="form-control" style="width: auto; margin-left: 10px;">
+										<option value="ALL_MUST_PASS" <%= "ALL_MUST_PASS".equals(ruleCombinationLogic) ? "selected" : "" %>>All Rules Must Pass (AND)</option>
+										<option value="ANY_CAN_PASS" <%= "ANY_CAN_PASS".equals(ruleCombinationLogic) ? "selected" : "" %>>Any Rule Can Pass (OR)</option>
+									</select>
+								</alepo-core:div>
+						<%	} %>
 						</alepo-core:div>
 						<alepo-core:div dependson="productAffiliates" class="col-md-12 pb-4">
 							<alepo-core:div dependson="productAffiliates" class="row">
