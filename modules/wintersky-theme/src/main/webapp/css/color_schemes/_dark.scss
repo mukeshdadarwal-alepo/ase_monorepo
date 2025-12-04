@@ -1,0 +1,31 @@
+
+//To override css from _default.css file add .dark class for dark theme
+
+:root .dark {
+  --alepo-btn-primary-background-color: #3f51b5 !important;
+  --alepo-btn-primary-border-color: #3f51b5 !important;
+  --alepo-btn-primary-color: #ffffff !important; 
+  --alepo-btn-primary-hover-background-color: #3949ab !important;
+  --alepo-btn-primary-hover-border-color: #3949ab !important;
+  --alepo-btn-primary-hover-color: #ffffff !important;
+
+  --alepo-btn-outline-primary-border-color: #3f51b5 !important;
+  --alepo-btn-outline-primary-color: #3f51b5 !important;
+  --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
+  --alepo-btn-outline-primary-hover-border-color: #3f51b5 !important;
+  --alepo-btn-outline-primary-hover-color: #3f51b5 !important;
+
+  --alepo-btn-secondary-background-color: #ffffff !important;
+  --alepo-btn-secondary-border-color: #3f51b5 !important;
+  --alepo-btn-secondary-color: #3f51b5 !important;
+  --alepo-btn-secondary-hover-background-color: #f6f6f6 !important;
+  --alepo-btn-secondary-hover-border-color: #3f51b5 !important;
+  --alepo-btn-secondary-hover-color: #3f51b5 !important;
+
+  --alepo-btn-outline-secondary-border-color: #3949ab !important;
+  --alepo-btn-outline-secondary-color: #3f51b5 !important;
+  --alepo-btn-outline-secondary-hover-background-color: #f6f6f6 !important;
+  --alepo-btn-outline-secondary-hover-border-color: #3f51b5 !important;
+  --alepo-btn-outline-secondary-hover-color: #3949ab !important;
+  --link-hover : #3f51b5 !important;
+}
