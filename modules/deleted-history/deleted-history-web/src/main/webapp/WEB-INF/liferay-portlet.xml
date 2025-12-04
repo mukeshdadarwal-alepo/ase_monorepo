@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><liferay-portlet-app>
+    <portlet>
+        <portlet-name>userhistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>userhistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>PcrfUserBankLogHistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>PcrfUserBankLogHistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>sessioncallshistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>sessioncallshistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>invoiceshistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>invoiceshistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>paymentshistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>paymentshistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>balancecrdbhistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>balancecrdbhistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>bankcrdbhistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>bankcrdbhistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>timecrdbhistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>timecrdbhistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>transactionshistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>transactionshistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>customerviewhistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>customerviewhistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>bundledpkgtranstransactionhistory</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>bundledpkgtranstransactionhistory aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>purgedata</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>purgedata aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>invoiceview</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>invoiceview aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>Deleted Subscribers</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>Deleted Subscribers aleposewrapper</css-class-wrapper>
+    </portlet>
+    <portlet>
+        <portlet-name>customercareaudittrail</portlet-name>
+        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+        <instanceable>false</instanceable>
+        <requires-namespaced-parameters>false</requires-namespaced-parameters>
+        <header-portal-css>/css/main.css</header-portal-css>
+        <css-class-wrapper>customercareaudittrail aleposewrapper</css-class-wrapper>
+    </portlet>
+    <role-mapper>
+        <role-name>administrator</role-name>
+        <role-link>Administrator</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>guest</role-name>
+        <role-link>Guest</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>power-user</role-name>
+        <role-link>Power User</role-link>
+    </role-mapper>
+    <role-mapper>
+        <role-name>user</role-name>
+        <role-link>User</role-link>
+    </role-mapper>
+</liferay-portlet-app>
