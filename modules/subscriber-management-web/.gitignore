@@ -1,0 +1,16 @@
+.gradle/
+.sass-cache/
+build/
+target/
+.settings
+bin/
+.classpath
+docs
+.project.json
+.*.md
+.specstory
+.vscode
+.idea
+.DS_Store
+.cursorindexingignore
+.cursorignore
