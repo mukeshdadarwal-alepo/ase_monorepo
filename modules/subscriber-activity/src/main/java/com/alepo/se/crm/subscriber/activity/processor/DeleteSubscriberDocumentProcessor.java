@@ -85,7 +85,6 @@ public class DeleteSubscriberDocumentProcessor extends RequestProcessorAbstract
             {
                 deletedUserDocument = UserDocumentsLocalServiceUtil.getUserDocuments(Long.valueOf(ctx.getStringValue("primaryKey")));
             }
-
             ctx.setValue("DOCUMENT", deletedUserDocument.getDocument());
             ctx.setValue("DOCUMENTTYPE", deletedUserDocument.getDocumentType());
             ctx.setValue("VERIFIEDBY", deletedUserDocument.getVerifiedBy());

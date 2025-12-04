@@ -62,6 +62,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
+
     /**
      * Constructor for AddSubscriberProcessor. It initializes the processor with necessary
      * configurations.
@@ -101,10 +102,6 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             }
             plan.validatePlanForPurchase();
             plan.checkIfBillingPolicyIsWithdrawn();
-            
-            // Validate plan location for subscriber's city
-            validatePlanLocationForCity(plan, ctx);
-            
             Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
             if (ctx.getKeyparamMap().containsKey("subscriberIndex"))
             {
@@ -377,7 +374,6 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     private void processCountryAndState(DelegateContext ctx) throws PortalException
     {
         long companyId = CompanyThreadLocal.getCompanyId();
-
         // Process country parameter
         if (ctx.containsKey("country"))
         {
@@ -395,7 +391,6 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                 {
                     // First try exact match
                     Country country = CountryServiceUtil.getCountryByName(companyId, countryValue);
-                    
                     // If not found, try case-insensitive search
                     if (country == null)
                     {
@@ -409,12 +404,10 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                             }
                         }
                     }
-                    
                     if (country != null)
                     {
                         ctx.setValue("country", country.getCountryId());
                         logger_.info("Converted country name '" + countryValue + "' to ID: " + country.getCountryId());
-
                         // Process state parameter only if country is found
                         if (ctx.containsKey("state"))
                         {
@@ -443,8 +436,8 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                                 if (!regionFound)
                                 {
                                     logger_.error("State '" + stateValue + "' not found for country '" + countryValue + "'");
-                                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_STATE_FOR_COUNTRY, 
-                                            stateValue, countryValue);
+                                    throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_STATE_FOR_COUNTRY, stateValue,
+                                            countryValue);
                                 }
                             }
                         }
@@ -462,134 +455,5 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                 }
             }
         }
-    }
-
-    /**
-     * Validates if the plan is available for the subscriber's city/location.
-     * Checks if the plan is mapped to the subscriber's city in locationplanmappings table
-     * or if the plan is available for all locations (locationIndex = 0).
-     *
-     * @param plan The plan to validate
-     * @param ctx The delegate context containing the city information
-     * @throws AlepoRollBackException if the plan is not available for the city
-     */
-    private void validatePlanLocationForCity(Plan plan, DelegateContext ctx) throws AlepoRollBackException
-    {
-        String city = ctx.getStringValue("city");
-        
-        try
-        {
-            // Get plan location mappings
-            List<LocationPlanMapping> mappings = LocationPlanMappingLocalServiceUtil.getPlanLocationList(plan.getPlanIndex());
-        
-            // Check if plan is available for ALL locations (locationIndex = 0)
-            boolean isAvailableForAll = mappings.stream().anyMatch(m -> m.getLocationIndex() == 0);
-            
-            if (isAvailableForAll)
-            {
-                // Plan is available for all locations, no need to validate city
-                logger_.debug("Plan " + plan.getPlanName() + " is available for all locations");
-                return;
-            }
-            
-            // Get location index for the city from systemconfigurations
-            Long locationIndex = getLocationIndexForCity(city.trim());
-            
-            if (locationIndex == null)
-            {
-                logger_.error("City '" + city + "' not found in allowed plan locations configuration");
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_PLAN_FOR_CITY, plan.getPlanName(), city);
-            }
-            
-            // Check if plan is mapped to this location
-            boolean isValidLocation = mappings.stream().anyMatch(m -> m.getLocationIndex() == locationIndex);
-            
-            if (!isValidLocation)
-            {
-                logger_.error("Plan '" + plan.getPlanName() + "' is not available for city '" + city + "'");
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_PLAN_FOR_CITY, plan.getPlanName(), city);
-            }
-            
-            logger_.info("Plan location validation successful for plan: " + plan.getPlanName() + " and city: " + city);
-        }
-        catch (SystemException e)
-        {
-            logger_.error("Error validating plan location: " + e.getMessage(), e);
-            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SYSTEM_ERROR, e.getMessage());
-        }
-    }
-    
-    /**
-     * Gets the location index for a given city name from systemconfigurations table.
-     * Performs case-insensitive matching for city names.
-     *
-     * @param city The city name to look up
-     * @return The location index for the city, or null if not found
-     */
-    private Long getLocationIndexForCity(String city)
-    {
-        try
-        {
-            // Get the SQL query from SqlQueriesUtil and replace parameters
-            String queryTemplate = SqlQueriesUtil.getInstance().getQuery("SUBSCRIBER.ADD_SUBSCRIBER.GET_LOCATION_INDEX_FOR_CITY");
-            String query = queryTemplate
-                .replace("${CITY_NAME}", city.replace("'", "''"))
-                .replace("${COMPANY_ID}", String.valueOf(CompanyThreadLocal.getCompanyId()));
-            
-            List<?> results = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 1);
-            
-            if (results != null && !results.isEmpty())
-            {
-                Object result = results.get(0);
-                String configValue = null;
-                
-                // Handle different return types from the query
-                if (result instanceof Object[])
-                {
-                    Object[] row = (Object[]) result;
-                    if (row != null && row.length > 0)
-                    {
-                        configValue = String.valueOf(row[0]);
-                    }
-                }
-                else
-                {
-                    configValue = String.valueOf(result);
-                }
-                
-                // Convert the config value to location index
-                if (configValue != null && !configValue.isEmpty())
-                {
-                    return Long.parseLong(configValue);
-                }
-            }
-            
-            // If direct query doesn't work, try using ConfUtil
-            Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", "");
-            
-            if (allowedLocations != null)
-            {
-                // Case-insensitive search through configuration
-                for (Map.Entry<String, String> entry : allowedLocations.entrySet())
-                {
-                    if (city.equalsIgnoreCase(entry.getValue()))
-                    {
-                        String key = entry.getKey();
-                        if ("All".equalsIgnoreCase(key))
-                        {
-                            return 0L;
-                        }
-                        return GetterUtil.getLong(key, -1L);
-                    }
-                }
-            }
-            
-        }
-        catch (Exception e)
-        {
-            logger_.error("Error getting location index for city: " + city, e);
-        }
-        
-        return null;
     }
 }
