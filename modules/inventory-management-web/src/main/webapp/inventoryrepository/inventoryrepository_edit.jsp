@@ -29,12 +29,12 @@
     String dateOfUse="";
     if(null!=inventoryRepository.getReleaseDate()){
         Date d1=inventoryRepository.getReleaseDate();
-        releaseDate=DateUtil.getDate(d1, AjaxHelper.getAlepoDateFormat(), Locale.getDefault());
+        releaseDate=AjaxHelper.getTenantDateTime(d1);
         request.setAttribute("releaseDate",releaseDate);
     }
     if(null!=inventoryRepository.getDateOfUse()){
         Date d2=inventoryRepository.getDateOfUse();
-        dateOfUse=DateUtil.getDate(d2, AjaxHelper.getAlepoDateFormat(), Locale.getDefault());
+        dateOfUse=AjaxHelper.getTenantDateTime(d2);
         request.setAttribute("dateOfUse",dateOfUse);
     }
 
