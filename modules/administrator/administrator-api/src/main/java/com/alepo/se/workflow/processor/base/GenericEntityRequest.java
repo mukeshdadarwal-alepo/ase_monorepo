@@ -650,7 +650,6 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
             logger_.trace("Unable to process." + e);
             throw new AlepoCustomException(AdminErrorCodes.KEY_UNKNOWN_ERROR);
         }
-
         try
         {
             actualImplObj = getMethod.invoke(null, objParameter);
@@ -667,7 +666,6 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract
             logger_.trace("Error invoking method: " + e);
             throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_UNKNOWN_ERROR, e);
         }
-
         return actualImplObj;
     }
 
